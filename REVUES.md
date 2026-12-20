@@ -75,4 +75,4 @@ Corrigé après son avis :
 
 Laissé : le N° 27 vu vide dans un film n'est pas reproduit (texte présent à chaque image après défilement).
 
-**Raphael :** en attente.
+**Raphael, 20/12/2026 :** « Oui je valide »
