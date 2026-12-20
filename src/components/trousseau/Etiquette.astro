@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+import orange from "../../assets/images/etiquette-orange.png";
+import violet from "../../assets/images/etiquette-violet.png";
+import vert from "../../assets/images/etiquette-vert.png";
+
+interface Props {
+  couleur: "orange" | "violet" | "vert";
+  sizes?: string;
+  class?: string;
+}
+const { couleur, sizes = "340px", class: classe } = Astro.props;
+const images = { orange, violet, vert };
+---
+
+<div class:list={["etiquette-cle", classe]}>
+  <Image src={images[couleur]} alt="" widths={[320, 631]} sizes={sizes} loading="eager" />
+  <div class="papier">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .etiquette-cle {
+    position: relative;
+    aspect-ratio: 631 / 1300;
+    filter: drop-shadow(0 18px 22px rgb(33 24 56 / 0.22));
+  }
+  .etiquette-cle > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .papier {
+    position: absolute;
+    inset: 33.7% 9.3% 5.9% 9.7%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 5% / 3.5%;
+  }
+</style>

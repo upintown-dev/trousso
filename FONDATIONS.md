@@ -38,3 +38,11 @@ Trousso, c'est le trousseau de clés. Une clé par service : le visiteur accroch
 
 - « Nos propres équipes », « partout en Belgique », le nombre de personnes dans l'entreprise.
 - Un avis, une référence ou un chiffre d'activité : Trousso démarre, on n'en invente pas.
+
+## Le style (couche 3)
+
+- Modèle principal : Area (I10), pour ses étiquettes de couleur posées en grand.
+- L'étiquette de clé est l'objet de la page : elle encadre la photo de chaque service, porte la case à cocher, puis la date limite.
+- Une couleur par service : orange (vidage), violet (nettoyage), vert (jardin). L'orange sert aussi au bouton, qui a le trou rond de l'étiquette.
+- Lavande pour les grands panneaux, encre pour le texte, blanc pour le fond. Police : Paloma, trois graisses.
+- Photos : 35 mm, lumière du jour claire, quelqu'un au travail, jamais présenté comme l'équipe de Trousso.
