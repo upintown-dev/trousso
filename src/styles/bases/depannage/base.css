@@ -1,0 +1,157 @@
+/* Dépannage base: base styles and the few patterns Tailwind utilities cannot express (the plate, reveals).
+   Values come from the tokens only. */
+
+@utility site-width {
+  width: 100%;
+  max-width: calc(var(--container-site) + 2 * var(--spacing-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility section {
+  padding-block: var(--spacing-section);
+}
+
+@utility display-face {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+}
+
+/* The enamel plate: a colour field with a thin rule inset from its edge (follows any fill, hover included).
+   The focus ring replaces the rule while focused. */
+@utility plate {
+  outline: var(--plate-rule-width) solid var(--plate-rule, var(--color-primary-rule));
+  outline-offset: calc(-1 * (var(--plate-inset) + var(--plate-rule-width)));
+}
+
+/* Long text written in Markdown (articles, service texts): headings, lists and links inside it. */
+@utility prose-content {
+  & h2 {
+    @apply mt-6 display-face text-title;
+  }
+  & h3 {
+    @apply mt-4 font-semibold;
+  }
+  & ul {
+    @apply list-disc pl-6;
+  }
+  & ol {
+    @apply list-decimal pl-6;
+  }
+  & li + li {
+    @apply mt-1;
+  }
+  & a {
+    @apply font-semibold underline;
+  }
+  & strong {
+    @apply font-semibold;
+  }
+}
+
+/* Press snaps in (100 ms) and releases a little slower; colour changes use plain ease. */
+@utility pressable {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) ease,
+    color var(--duration-ui) ease;
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 100ms, var(--duration-ui), var(--duration-ui);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-surface font-sans text-body text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    @apply underline-offset-4;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-on-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Reveals start hidden only when scripts run and motion is allowed (src/scripts/motion.ts adds .is-in). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+    transition:
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  html.js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile call bar: hidden while the hero's call button is on screen (JS only). */
+html.js [data-call-bar][data-hidden] {
+  transform: translateY(110%);
+}
+[data-call-bar] {
+  transition: transform var(--duration-ui) var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-call-bar] {
+    transition: opacity var(--duration-ui) ease;
+  }
+  html.js [data-call-bar][data-hidden] {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* FAQ marker turns into a cross when open. */
+.faq-marker {
+  transition: transform var(--duration-ui) var(--ease-out);
+}
+details[open] .faq-marker {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-marker {
+    transition: none;
+  }
+}
+
+/* Service rows: the arrow moves on hover, only with a real pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .row-link .row-arrow {
+    transition: transform var(--duration-ui) var(--ease-out);
+  }
+  .row-link:hover .row-arrow {
+    transform: translateX(4px);
+  }
+}

@@ -1,0 +1,9 @@
+/* Client overrides of the dépannage base (src/styles/bases/depannage/tokens.css).
+   Redefine only what the client's brand changes: colours, the display cut, radii.
+   Keep the email colours in src/emails/layout.ts in step. */
+
+@theme {
+}
+
+:root {
+}

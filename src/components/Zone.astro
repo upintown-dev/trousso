@@ -1,0 +1,64 @@
+---
+import { getEntry } from "astro:content";
+import Icon from "./ui/Icon.astro";
+import Section from "./Section.astro";
+import { site, t, type Locale } from "../data/site";
+import { ui } from "../i18n/ui";
+import { communeById, routes } from "../i18n/routes";
+import { frenchSpacing } from "../lib/typography";
+
+const { locale } = Astro.props as { locale: Locale };
+const s = ui[locale];
+const localPages = (await routes()).filter((r) => r.locale === locale && r.ref.kind === "local");
+const pageLinks = await Promise.all(
+  localPages.map(async (r) => {
+    const ref = r.ref as { kind: "local"; commune: string; service: string };
+    const entry = await getEntry("local", `${locale}/${ref.commune}--${ref.service}`);
+    return { href: r.path, label: entry?.data.title ?? t(communeById(ref.commune)!.name, locale) };
+  }),
+);
+// Brussels street plates carry both names: the page's language first, the other one under it when it differs.
+const other = locale === "nl" ? "fr" : "nl";
+const names = site.communes.map((c) => {
+  const main = t(c.name, locale);
+  const second = c.name[other];
+  return { id: c.id, main, second: second && second !== main ? second : undefined, postalCode: c.postalCode };
+});
+---
+
+<Section
+  id="zone"
+  title={s.zone.title}
+  intro={frenchSpacing(`${s.zone.intro} ${t(site.area, locale)}.`, locale)}
+  locale={locale}
+  tone="paper"
+  zone="zone"
+>
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-reveal>
+    {names.map((n) => (
+      <li class="plate grid min-h-20 content-center rounded-control bg-sign px-4 py-3 text-on-sign">
+        <span class="display-face text-lead leading-tight">{n.main}</span>
+        {n.second && (
+          <span class="text-small opacity-85" lang={other}>
+            {n.second}
+          </span>
+        )}
+      </li>
+    ))}
+  </ul>
+  {pageLinks.length > 0 && (
+    <div class="mt-12">
+      <h3 class="text-title font-bold">{s.zone.pages}</h3>
+      <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+        {pageLinks.map((p) => (
+          <li>
+            <a href={p.href} class="inline-flex items-center gap-2 font-semibold text-primary">
+              <Icon name="arrow" class="size-4" />
+              {p.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</Section>

@@ -1,0 +1,38 @@
+---
+import { locales, localeMeta } from "../i18n/config";
+import { homePath, type Alternates } from "../i18n/routes";
+import type { Locale } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  alternates: Alternates;
+  class?: string;
+  tone?: "light" | "dark";
+}
+
+const { locale, alternates, class: className, tone = "light" } = Astro.props;
+const current = tone === "dark" ? "bg-on-ink text-ink" : "bg-ink text-on-ink";
+const rest = tone === "dark" ? "text-on-ink-muted hover:text-on-ink" : "text-muted hover:text-ink";
+---
+
+{locales.length > 1 && (
+  <ul class:list={["flex items-center gap-1 text-small", className]} data-zone="langues">
+    {locales.map((l) => (
+      <li>
+        <a
+          href={alternates[l] ?? homePath(l)}
+          hreflang={localeMeta[l].htmlLang}
+          lang={localeMeta[l].htmlLang}
+          aria-current={l === locale ? "true" : undefined}
+          class:list={[
+            "inline-flex min-h-11 min-w-11 items-center justify-center rounded-control px-2 font-semibold uppercase no-underline",
+            l === locale ? current : rest,
+          ]}
+        >
+          <span aria-hidden="true">{l}</span>
+          <span class="sr-only">{localeMeta[l].label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

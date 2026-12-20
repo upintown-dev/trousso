@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & { as?: "div" | "article" | "li"; tone?: "surface" | "paper" };
+
+const { as: Tag = "div", tone = "surface", class: className, ...rest } = Astro.props;
+---
+
+<Tag
+  class:list={[
+    "rounded-card p-6",
+    tone === "surface" ? "bg-surface shadow-card border border-line" : "bg-paper",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>

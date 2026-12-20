@@ -1,0 +1,12 @@
+---
+import ContactView from "../views/ContactView.astro";
+import { defaultLocale } from "../data/site";
+import { routeFor } from "../i18n/routes";
+
+// Rendered on demand: the form posts to the contact action and the result is shown here.
+export const prerender = false;
+
+const route = (await routeFor({ kind: "contact" }, defaultLocale))!;
+---
+
+<ContactView route={route} />

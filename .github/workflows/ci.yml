@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A client site builds for production, so example content fails the build.
+# The starter itself sets the repository variable PUBLIC_PREVIEW=true: it is an example by nature.
+env:
+  PUBLIC_PREVIEW: ${{ vars.PUBLIC_PREVIEW || 'false' }}
+  SITE_URL: ${{ vars.SITE_URL }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+
+  quality:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      RESEND_API_KEY: ci
+      CONTACT_FROM_EMAIL: ci@localhost
+      CONTACT_TO_EMAIL: ci@localhost
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: npx playwright install --with-deps chromium
+      - name: Start the built site
+        run: |
+          node server.mjs &
+          for i in $(seq 1 30); do curl -sf http://localhost:4321/api/health && exit 0; sleep 1; done
+          exit 1
+      - run: npm run check:a11y
+      - run: npm run check:links

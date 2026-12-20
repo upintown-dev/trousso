@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import Cta from "../components/Cta.astro";
+import { ui } from "../i18n/ui";
+import { blogOrder, href, postId, postsIn, type Route } from "../i18n/routes";
+import { frenchSpacing } from "../lib/typography";
+
+// The highlighted article first, then the others in order (forced positions, then newest).
+const { route } = Astro.props as { route: Route };
+const { locale } = route;
+const s = ui[locale];
+const { lead, rest } = blogOrder(await postsIn(locale));
+const url = (id: string) => href({ kind: "post", post: id }, locale);
+---
+
+<BaseLayout locale={locale} title={s.blog.title} description={s.blog.intro} alternates={route.alternates}>
+  <section class="section bg-paper">
+    <div class="site-width">
+      <h1 class="text-display font-bold">{s.blog.title}</h1>
+      <p class="mt-4 max-w-text text-lead text-muted">{frenchSpacing(s.blog.intro, locale)}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="site-width grid gap-14">
+      {lead && <PostCard locale={locale} post={lead} url={await url(postId(lead))} lead />}
+      {rest.length > 0 && (
+        <div class="grid gap-x-8 gap-y-12 border-t border-line pt-12 sm:grid-cols-2 lg:grid-cols-3">
+          {await Promise.all(rest.map(async (p) => <PostCard locale={locale} post={p} url={await url(postId(p))} />))}
+        </div>
+      )}
+    </div>
+  </section>
+  <Cta locale={locale} />
+</BaseLayout>

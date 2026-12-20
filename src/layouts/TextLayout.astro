@@ -1,0 +1,27 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import type { Locale } from "../data/site";
+import type { Alternates } from "../i18n/routes";
+import { frenchSpacing } from "../lib/typography";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  alternates: Alternates;
+  updated?: { label: string; date: string };
+}
+
+const { locale, title, description, alternates, updated } = Astro.props;
+const date = updated && new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(updated.date));
+---
+
+<BaseLayout locale={locale} title={title} description={description} alternates={alternates}>
+  <article class="section">
+    <div class="site-width max-w-text [&_h2]:mt-10 [&_h2]:text-title [&_h2]:font-bold [&_p]:mt-3">
+      <h1 class="text-section font-bold">{frenchSpacing(title, locale)}</h1>
+      {updated && <p class="text-small text-muted">{frenchSpacing(`${updated.label}: ${date}`, locale)}</p>}
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

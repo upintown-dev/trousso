@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import Button from "./ui/Button.astro";
+import CallPlate from "./ui/CallPlate.astro";
+import Icon from "./ui/Icon.astro";
+import Stars from "./ui/Stars.astro";
+import { contactLinks, site, t, type Locale } from "../data/site";
+import { media } from "../data/media";
+import { localeMeta } from "../i18n/config";
+import { ui } from "../i18n/ui";
+import { href } from "../i18n/routes";
+import { frenchSpacing } from "../lib/typography";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  text: string;
+}
+
+const { locale, title, text } = Astro.props;
+const s = ui[locale];
+const f = (v: string) => frenchSpacing(v, locale);
+const lang = localeMeta[locale].htmlLang;
+---
+
+<section class="bg-paper" data-zone="hero">
+  <div
+    class:list={[
+      "site-width grid gap-10 pt-10 pb-14 md:pt-16 md:pb-20",
+      media.hero && "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-14",
+    ]}
+  >
+    <div class="grid content-start gap-6">
+      <h1 class="display-face max-w-4xl text-display">{f(title)}</h1>
+      <p class="max-w-text text-lead text-muted">{f(text)}</p>
+      <div class="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+        <CallPlate locale={locale} anchor />
+        <div class="grid gap-3 min-[360px]:grid-cols-[auto_1fr] sm:flex">
+          <Button href={contactLinks.whatsapp(locale)} size="lg" variant="whatsapp">
+            <Icon name="whatsapp" />
+            {s.cta.whatsapp}
+          </Button>
+          <Button href={await href({ kind: "contact" }, locale)} size="lg" variant="outline" data-quote>
+            {s.cta.quote}
+          </Button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-small">
+        {site.availability && (
+          <p class="inline-flex items-center gap-2 font-semibold">
+            <span class="size-2.5 rounded-pill bg-signal" aria-hidden="true" />
+            {f(t(site.availability, locale))}
+          </p>
+        )}
+        {site.rating && (
+          <a
+            href={site.rating.url}
+            class="inline-flex min-h-11 items-center gap-2 font-semibold text-ink no-underline hover:underline"
+          >
+            <Stars value={site.rating.value} locale={locale} class="h-4" />
+            <span>
+              {site.rating.value.toLocaleString(lang)} {s.reviews.outOf} · {s.reviews.count(site.rating.count)}
+            </span>
+          </a>
+        )}
+      </div>
+    </div>
+    {media.hero && (
+      <Image
+        src={media.hero.src}
+        alt={t(media.hero.alt, locale)}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] w-full rounded-card object-cover lg:aspect-[4/5]"
+      />
+    )}
+  </div>
+</section>

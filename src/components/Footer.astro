@@ -1,0 +1,75 @@
+---
+import Icon from "./ui/Icon.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { contactLinks, site, t, type Locale } from "../data/site";
+import { ui } from "../i18n/ui";
+import { href, type Alternates } from "../i18n/routes";
+
+interface Props {
+  locale: Locale;
+  alternates: Alternates;
+}
+
+const { locale, alternates } = Astro.props;
+const s = ui[locale];
+---
+
+<footer class="on-dark bg-ink text-on-ink" data-zone="footer">
+  <div class="site-width grid gap-10 py-14 md:grid-cols-3">
+    <div class="grid content-start gap-2">
+      <p class="display-face text-title">{site.name}</p>
+      <p class="text-small text-on-ink-muted">{t(site.tagline, locale)}</p>
+      <p class="text-small text-on-ink-muted">
+        {site.legal.companyNumber && `${s.footer.company} ${site.legal.companyNumber} · `}
+        {s.footer.vat} {site.legal.vatNumber}
+      </p>
+    </div>
+    <div class="grid content-start gap-3 text-small">
+      <p class="font-semibold">{s.footer.contact}</p>
+      <a href={contactLinks.phone} class="inline-flex min-h-6 items-center gap-2 text-on-ink tabular-nums">
+        <Icon name="phone" class="size-4" />
+        {site.phone.display}
+      </a>
+      <a href={contactLinks.whatsapp(locale)} class="inline-flex min-h-6 items-center gap-2 text-on-ink">
+        <Icon name="whatsapp" class="size-4" />
+        {s.cta.whatsapp}
+      </a>
+      <a href={contactLinks.email} class="inline-flex min-h-6 items-center gap-2 text-on-ink">
+        <Icon name="mail" class="size-4" />
+        {site.email}
+      </a>
+      {site.address.public && (
+        <p class="inline-flex items-center gap-2">
+          <Icon name="pin" class="size-4" />
+          {site.address.street}, {site.address.postalCode} {t(site.address.city, locale)}
+        </p>
+      )}
+    </div>
+    <div class="grid content-start gap-3 text-small">
+      {site.hours.length > 0 && (
+        <>
+          <p class="font-semibold">{s.footer.hours}</p>
+          {site.hours.map((h) => (
+            <p class="inline-flex items-center gap-2 text-on-ink-muted">
+              <Icon name="clock" class="size-4" />
+              {t(h.label, locale)}
+            </p>
+          ))}
+        </>
+      )}
+      <ul class="grid gap-1">
+        <li>
+          <a href={await href({ kind: "legal" }, locale)} class="inline-flex min-h-8 items-center text-on-ink">
+            {s.footer.legal}
+          </a>
+        </li>
+        <li>
+          <a href={await href({ kind: "privacy" }, locale)} class="inline-flex min-h-8 items-center text-on-ink">
+            {s.footer.privacy}
+          </a>
+        </li>
+      </ul>
+      <LanguageSwitcher locale={locale} alternates={alternates} tone="dark" />
+    </div>
+  </div>
+</footer>

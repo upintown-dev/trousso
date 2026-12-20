@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Services from "../components/Services.astro";
+import Zone from "../components/Zone.astro";
+import Cta from "../components/Cta.astro";
+import { site, t } from "../data/site";
+import { ui } from "../i18n/ui";
+import { servicesIn, type Route } from "../i18n/routes";
+import { frenchSpacing } from "../lib/typography";
+
+const { route } = Astro.props as { route: Route };
+const { locale } = route;
+const s = ui[locale];
+const services = await servicesIn(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={s.services.title}
+  description={t(site.description, locale)}
+  alternates={route.alternates}
+>
+  <section class="section bg-paper">
+    <div class="site-width">
+      <h1 class="text-display font-bold">{s.services.title}</h1>
+      <p class="mt-4 max-w-text text-lead text-muted">{frenchSpacing(t(site.description, locale), locale)}</p>
+    </div>
+  </section>
+  <Services locale={locale} services={services} title={s.services.all} />
+  <Zone locale={locale} />
+  <Cta locale={locale} />
+</BaseLayout>

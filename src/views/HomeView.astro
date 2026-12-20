@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Process from "../components/Process.astro";
+import Reviews from "../components/Reviews.astro";
+import Zone from "../components/Zone.astro";
+import Faq from "../components/Faq.astro";
+import Cta from "../components/Cta.astro";
+import { site, t, type Locale } from "../data/site";
+import { servicesIn, type Route } from "../i18n/routes";
+import { faqPage } from "../lib/schema";
+
+const { route } = Astro.props as { route: Route };
+const locale: Locale = route.locale;
+const services = await servicesIn(locale);
+const faq = services.flatMap((s) => s.data.faq).slice(0, 6);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(site.tagline, locale)}
+  description={t(site.description, locale)}
+  alternates={route.alternates}
+  schema={faq.length ? [faqPage(faq, locale)] : []}
+>
+  <Hero locale={locale} title={t(site.headline, locale)} text={t(site.intro, locale)} />
+  <Services locale={locale} services={services} />
+  <Process locale={locale} />
+  <Reviews locale={locale} />
+  <Zone locale={locale} />
+  <Faq locale={locale} items={faq} />
+  <Cta locale={locale} />
+</BaseLayout>

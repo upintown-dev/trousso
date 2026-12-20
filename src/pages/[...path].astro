@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from "astro";
+import HomeView from "../views/HomeView.astro";
+import ServicesView from "../views/ServicesView.astro";
+import ServiceView from "../views/ServiceView.astro";
+import LegalView from "../views/LegalView.astro";
+import PrivacyView from "../views/PrivacyView.astro";
+import BlogView from "../views/BlogView.astro";
+import PostView from "../views/PostView.astro";
+import { routes, type Route } from "../i18n/routes";
+
+// Every static page in every enabled language, from the routes map. The contact pages are server-rendered.
+export const getStaticPaths = (async () =>
+  (await routes())
+    .filter((route) => route.ref.kind !== "contact")
+    .map((route) => ({
+      params: { path: route.path.slice(1) || undefined },
+      props: { route },
+    }))) satisfies GetStaticPaths;
+
+const { route } = Astro.props as { route: Route };
+const views = {
+  home: HomeView,
+  services: ServicesView,
+  service: ServiceView,
+  local: ServiceView,
+  legal: LegalView,
+  privacy: PrivacyView,
+  blog: BlogView,
+  post: PostView,
+};
+const View = views[route.ref.kind as keyof typeof views];
+---
+
+<View route={route} />

@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./ui/Icon.astro";
+import type { Locale } from "../data/site";
+import { localeMeta } from "../i18n/config";
+import { ui } from "../i18n/ui";
+import type { Post } from "../i18n/routes";
+import { frenchSpacing } from "../lib/typography";
+
+// One article on the blog: `lead` is the large highlighted slot at the top.
+interface Props {
+  locale: Locale;
+  post: Post;
+  url: string;
+  lead?: boolean;
+}
+
+const { locale, post, url, lead = false } = Astro.props;
+const date = new Intl.DateTimeFormat(localeMeta[locale].htmlLang, {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(post.data.date);
+---
+
+<article
+  class:list={["group relative grid gap-4", lead && post.data.cover && "md:grid-cols-2 md:items-center md:gap-10"]}
+  data-reveal
+>
+  {post.data.cover && (
+    <Image
+      src={post.data.cover}
+      alt={post.data.coverAlt ?? ""}
+      widths={lead ? [640, 1280] : [480, 960]}
+      sizes={lead ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
+      loading={lead ? "eager" : "lazy"}
+      class="aspect-[3/2] w-full rounded-card object-cover"
+    />
+  )}
+  <div class="grid content-start gap-3">
+    <time datetime={post.data.date.toISOString()} class="text-small text-muted">
+      {date}
+    </time>
+    <h2 class:list={["display-face", lead ? "text-section" : "text-title"]}>
+      <a href={url} class="no-underline after:absolute after:inset-0 group-hover:underline">
+        {frenchSpacing(post.data.title, locale)}
+      </a>
+    </h2>
+    <p class="text-muted">{frenchSpacing(post.data.excerpt, locale)}</p>
+    <span class="flex items-center gap-2 text-small font-semibold" aria-hidden="true">
+      {ui[locale].blog.read}
+      <Icon name="arrow" class="size-4" />
+    </span>
+  </div>
+</article>

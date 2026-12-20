@@ -1,0 +1,23 @@
+---
+import Section from "./Section.astro";
+import type { Locale } from "../data/site";
+import { ui } from "../i18n/ui";
+import { frenchSpacing } from "../lib/typography";
+
+const { locale } = Astro.props as { locale: Locale };
+const s = ui[locale];
+---
+
+<Section id="etapes" title={s.process.title} locale={locale} tone="paper" zone="etapes">
+  <ol class="grid gap-8 md:grid-cols-3 md:gap-6">
+    {s.process.steps.map((step, i) => (
+      <li class="grid content-start gap-3 border-t-2 border-ink pt-5" data-reveal style={`--i:${i}`}>
+        <span class="display-face text-section text-primary tabular-nums" aria-hidden="true">
+          {i + 1}
+        </span>
+        <h3 class="text-title font-bold">{frenchSpacing(step.title, locale)}</h3>
+        <p class="text-muted">{frenchSpacing(step.text, locale)}</p>
+      </li>
+    ))}
+  </ol>
+</Section>

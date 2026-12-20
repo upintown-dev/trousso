@@ -1,0 +1,39 @@
+---
+import Icon from "./Icon.astro";
+import { contactLinks, site, type Locale } from "../../data/site";
+import { ui } from "../../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  inverse?: boolean;
+  class?: string;
+  anchor?: boolean;
+}
+
+// The phone number as the main action: the base's signature plate, one tap to call.
+const { locale, inverse = false, class: className, anchor = false } = Astro.props;
+const s = ui[locale];
+---
+
+<a
+  href={contactLinks.phone}
+  data-call-anchor={anchor ? "" : undefined}
+  class:list={[
+    "pressable plate group inline-grid grid-cols-[auto_1fr] items-center gap-x-4 rounded-control px-5 py-4 no-underline sm:px-6",
+    inverse
+      ? "bg-surface text-primary hover:bg-accent [--plate-rule:var(--color-primary)]"
+      : "bg-primary text-on-primary hover:bg-primary-hover",
+    className,
+  ]}
+>
+  <span
+    class:list={[
+      "row-span-2 grid size-11 place-items-center rounded-pill",
+      inverse ? "bg-primary text-on-primary" : "bg-on-primary text-primary",
+    ]}
+  >
+    <Icon name="phone" class="size-5" />
+  </span>
+  <span class="text-small font-semibold">{s.cta.callNow}</span>
+  <span class="display-face text-number tabular-nums">{site.phone.display}</span>
+</a>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import { redirects } from "../data/redirects";
+import { ui } from "../i18n/ui";
+import { localeFromPath } from "../i18n/config";
+import { homePath } from "../i18n/routes";
+
+// Server-rendered: every unknown URL lands here, so old URLs of the client's previous site are redirected here too,
+// and the page speaks the language of the URL it was asked for.
+export const prerender = false;
+
+const path = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const target = redirects[path];
+if (target) return Astro.redirect(target, 301);
+
+const locale = localeFromPath(path);
+const s = ui[locale].notFound;
+Astro.response.status = 404;
+---
+
+<BaseLayout locale={locale} title={s.title} description={s.text} noindex>
+  <section class="section">
+    <div class="site-width grid max-w-text gap-6">
+      <h1 class="text-display font-bold">{s.title}</h1>
+      <p class="text-lead text-muted">{s.text}</p>
+      <div>
+        <Button href={homePath(locale)}>{s.home}</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

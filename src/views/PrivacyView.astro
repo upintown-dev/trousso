@@ -1,0 +1,29 @@
+---
+import TextLayout from "../layouts/TextLayout.astro";
+import { site } from "../data/site";
+import { ui } from "../i18n/ui";
+import type { Route } from "../i18n/routes";
+import { umami } from "../lib/env";
+import { frenchSpacing } from "../lib/typography";
+
+const { route } = Astro.props as { route: Route };
+const { locale } = route;
+const s = ui[locale].privacy;
+const f = (text: string) => frenchSpacing(text, locale);
+---
+
+<TextLayout
+  locale={locale}
+  title={s.title}
+  description={f(s.intro)}
+  alternates={route.alternates}
+  updated={{ label: ui[locale].legal.updated, date: site.legal.privacyUpdated }}
+>
+  <p>{f(s.intro)}</p>
+  <h2>{s.form}</h2>
+  <p>{f(s.formText)}</p>
+  {umami && <h2>{s.stats}</h2>}
+  {umami && <p>{f(s.statsText)}</p>}
+  <h2>{s.rights}</h2>
+  <p>{f(s.rightsText(site.email))}</p>
+</TextLayout>

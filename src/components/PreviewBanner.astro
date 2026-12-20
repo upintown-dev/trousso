@@ -1,0 +1,16 @@
+---
+import { preview } from "../lib/env";
+import { ui } from "../i18n/ui";
+import type { Locale } from "../data/site";
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+{preview && (
+  <div
+    class="pointer-events-none fixed bottom-[calc(var(--spacing-bar)+0.75rem)] left-3 z-50 rounded-control bg-ink md:bottom-3 px-3 py-1 text-small font-semibold text-white shadow-float"
+    role="note"
+  >
+    {ui[locale].preview}
+  </div>
+)}

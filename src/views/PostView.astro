@@ -1,0 +1,116 @@
+---
+import { getEntry, render } from "astro:content";
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import CallPlate from "../components/ui/CallPlate.astro";
+import Faq from "../components/Faq.astro";
+import PostCard from "../components/PostCard.astro";
+import Cta from "../components/Cta.astro";
+import { localeMeta } from "../i18n/config";
+import { ui } from "../i18n/ui";
+import { homePath, href, postId, postsIn, serviceId, servicesIn, type Route } from "../i18n/routes";
+import { blogPosting, breadcrumbs, faqPage } from "../lib/schema";
+import { frenchSpacing } from "../lib/typography";
+
+const { route } = Astro.props as { route: Route };
+const { locale, ref } = route;
+const s = ui[locale];
+const id = ref.kind === "post" ? ref.post : "";
+const post = (await getEntry("posts", `${locale}/${id}`))!;
+const { Content } = await render(post);
+const { title, description, excerpt, date, updated, cover, coverAlt, faq } = post.data;
+// The call to action leads to the article's service when it exists in this language.
+const service = post.data.service
+  ? (await servicesIn(locale)).find((sv) => serviceId(sv) === post.data.service)
+  : undefined;
+const serviceUrl = service ? await href({ kind: "service", service: post.data.service! }, locale) : undefined;
+// Up to two others, in blog order.
+const related = (await postsIn(locale)).filter((p) => postId(p) !== id).slice(0, 2);
+const base = Astro.site!;
+const url = new URL(route.path, base).href;
+const blogUrl = new URL(await href({ kind: "blog" }, locale), base).href;
+const crumbs = [
+  { name: s.nav.home, url: new URL(homePath(locale), base).href },
+  { name: s.blog.title, url: blogUrl },
+  { name: title, url },
+];
+const image = cover ? new URL((await getImage({ src: cover, width: 1200 })).src, base).href : undefined;
+const schema = [
+  blogPosting(base, { title, description, url, date, updated, image }, locale),
+  breadcrumbs(crumbs),
+  ...(faq.length ? [faqPage(faq, locale)] : []),
+];
+const day = new Intl.DateTimeFormat(localeMeta[locale].htmlLang, { day: "numeric", month: "long", year: "numeric" });
+---
+
+<BaseLayout locale={locale} title={title} description={description} alternates={route.alternates} schema={schema}>
+  <article>
+    <header class="section bg-paper" data-zone="hero">
+      <div class="site-width grid gap-6">
+        <nav aria-label={s.nav.breadcrumb} class="text-small text-muted">
+          <ol class="flex flex-wrap gap-2">
+            {crumbs.slice(0, -1).map((c) => (
+              <li>
+                <a href={new URL(c.url).pathname}>{c.name}</a> /
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <h1 class="display-face max-w-[22ch] text-display">{frenchSpacing(title, locale)}</h1>
+        <p class="max-w-text text-lead text-muted">{frenchSpacing(excerpt, locale)}</p>
+        <p class="text-small text-muted">
+          <time datetime={date.toISOString()}>{day.format(date)}</time>
+          {updated && (
+            <>
+              , {s.blog.updated} <time datetime={updated.toISOString()}>{day.format(updated)}</time>
+            </>
+          )}
+        </p>
+      </div>
+    </header>
+
+    <div class="section">
+      <div class="site-width grid gap-10">
+        {cover && (
+          <Image
+            src={cover}
+            alt={coverAlt ?? ""}
+            widths={[640, 1280, 1920]}
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            loading="eager"
+            class="aspect-[2/1] w-full rounded-card object-cover"
+          />
+        )}
+        <div class="prose-content grid max-w-text gap-4 text-lead">
+          <Content />
+        </div>
+        <div class="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+          <CallPlate locale={locale} anchor />
+          {serviceUrl && (
+            <Button href={serviceUrl} size="lg" variant="outline">
+              {s.blog.service} : {service!.data.title}
+            </Button>
+          )}
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <Faq locale={locale} items={faq} title={s.blog.faq} />
+  {related.length > 0 && (
+    <section class="section bg-paper">
+      <div class="site-width grid gap-10">
+        <h2 class="display-face text-section">{s.blog.related}</h2>
+        <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
+          {await Promise.all(
+            related.map(async (p) => (
+              <PostCard locale={locale} post={p} url={await href({ kind: "post", post: postId(p) }, locale)} />
+            )),
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+  <Cta locale={locale} />
+</BaseLayout>

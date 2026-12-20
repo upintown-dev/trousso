@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "./bases/depannage/tokens.css";
+@import "./tokens.css";
+@import "./bases/depannage/base.css";

@@ -1,0 +1,31 @@
+---
+import Icon from "./ui/Icon.astro";
+import Section from "./Section.astro";
+import type { Locale } from "../data/site";
+import { ui } from "../i18n/ui";
+import { frenchSpacing } from "../lib/typography";
+
+interface Props {
+  locale: Locale;
+  items: { question: string; answer: string }[];
+  title?: string;
+}
+
+const { locale, items, title } = Astro.props;
+---
+
+{items.length > 0 && (
+  <Section id="faq" title={title ?? ui[locale].faq.title} locale={locale} zone="faq">
+    <div class="faq max-w-3xl border-t-2 border-ink">
+      {items.map((item) => (
+        <details class="group border-b border-line">
+          <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lead font-bold [&::-webkit-details-marker]:hidden">
+            {frenchSpacing(item.question, locale)}
+            <Icon name="plus" class="faq-marker size-6 shrink-0 text-primary" />
+          </summary>
+          <p class="max-w-text pb-6 text-muted">{frenchSpacing(item.answer, locale)}</p>
+        </details>
+      ))}
+    </div>
+  </Section>
+)}

@@ -1,0 +1,38 @@
+---
+import TextLayout from "../layouts/TextLayout.astro";
+import { site, t } from "../data/site";
+import { ui } from "../i18n/ui";
+import type { Route } from "../i18n/routes";
+import { frenchSpacing } from "../lib/typography";
+
+const { route } = Astro.props as { route: Route };
+const { locale } = route;
+const s = ui[locale];
+const l = site.legal;
+const f = (text: string) => frenchSpacing(text, locale);
+---
+
+<TextLayout
+  locale={locale}
+  title={s.legal.title}
+  description={`${s.legal.title}, ${site.name}`}
+  alternates={route.alternates}
+  updated={{ label: s.legal.updated, date: l.noticeUpdated }}
+>
+  <h2>{s.legal.publisher}</h2>
+  <p>
+    {l.owner}, {t(l.form, locale)}
+    <br />
+    {site.address.street}, {site.address.postalCode} {t(site.address.city, locale)}
+    <br />
+    {s.footer.company} {l.companyNumber} · {s.footer.vat} {l.vatNumber}
+    <br />
+    <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`tel:${site.phone.e164}`}>{site.phone.display}</a>
+  </p>
+  <h2>{s.legal.host}</h2>
+  <p>
+    {l.host.name}, {l.host.address}, <a href={l.host.url}>{l.host.url}</a>
+  </p>
+  <h2>{s.legal.ip}</h2>
+  <p>{f(s.legal.ipText)}</p>
+</TextLayout>

@@ -1,0 +1,27 @@
+---
+import { frenchSpacing } from "../lib/typography";
+import type { Locale } from "../data/site";
+
+interface Props {
+  id?: string;
+  title?: string;
+  intro?: string;
+  locale: Locale;
+  tone?: "surface" | "paper";
+  zone?: string;
+}
+
+const { id, title, intro, locale, tone = "surface", zone } = Astro.props;
+---
+
+<section id={id} class:list={["section", tone === "paper" && "bg-paper"]} data-zone={zone}>
+  <div class="site-width">
+    {title && (
+      <div class="mb-10 max-w-text md:mb-14" data-reveal>
+        <h2 class="display-face text-section">{frenchSpacing(title, locale)}</h2>
+        {intro && <p class="mt-4 text-lead text-muted">{frenchSpacing(intro, locale)}</p>}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

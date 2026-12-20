@@ -1,0 +1,109 @@
+---
+import { getEntry, render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import Icon from "../components/ui/Icon.astro";
+import CallPlate from "../components/ui/CallPlate.astro";
+import Faq from "../components/Faq.astro";
+import Services from "../components/Services.astro";
+import Cta from "../components/Cta.astro";
+import { t } from "../data/site";
+import { ui } from "../i18n/ui";
+import { communeById, homePath, href, serviceId, servicesIn, type Route } from "../i18n/routes";
+import { breadcrumbs, faqPage, service as serviceSchema } from "../lib/schema";
+import { frenchSpacing } from "../lib/typography";
+
+// Service page, or a commune × service page when the route is a local one (its own text, FAQ and title).
+const { route } = Astro.props as { route: Route };
+const { locale, ref } = route;
+const s = ui[locale];
+const id = ref.kind === "service" || ref.kind === "local" ? ref.service : "";
+const entry = (await getEntry("services", `${locale}/${id}`))!;
+const local = ref.kind === "local" ? (await getEntry("local", `${locale}/${ref.commune}--${ref.service}`))! : undefined;
+const commune = ref.kind === "local" ? communeById(ref.commune) : undefined;
+const { Content } = await render(local ?? entry);
+const title = local?.data.title ?? entry.data.title;
+const description = local?.data.description ?? entry.data.description;
+const faq = [...(local?.data.faq ?? []), ...entry.data.faq];
+const others = (await servicesIn(locale)).filter((o) => serviceId(o) !== id);
+const base = Astro.site!;
+const url = new URL(route.path, base).href;
+const crumbs = [
+  { name: s.nav.home, url: new URL(homePath(locale), base).href },
+  { name: s.nav.services, url: new URL(await href({ kind: "services" }, locale), base).href },
+  ...(local
+    ? [{ name: entry.data.title, url: new URL(await href({ kind: "service", service: id }, locale), base).href }]
+    : []),
+  { name: title, url },
+];
+const schema = [
+  serviceSchema(
+    base,
+    { name: entry.data.title, description, url, area: commune ? t(commune.name, locale) : undefined },
+    locale,
+  ),
+  breadcrumbs(crumbs),
+  ...(faq.length ? [faqPage(faq, locale)] : []),
+];
+const contact = `${await href({ kind: "contact" }, locale)}?service=${id}`;
+---
+
+<BaseLayout locale={locale} title={title} description={description} alternates={route.alternates} schema={schema}>
+  <section class="section bg-paper" data-zone="hero">
+    <div class="site-width grid gap-6">
+      <nav aria-label={s.nav.breadcrumb} class="text-small text-muted">
+        <ol class="flex flex-wrap gap-2">
+          {crumbs.slice(0, -1).map((c) => (
+            <li>
+              <a href={new URL(c.url).pathname}>{c.name}</a> /
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <h1 class="display-face max-w-[18ch] text-display">{frenchSpacing(title, locale)}</h1>
+      <p class="max-w-text text-lead text-muted">{frenchSpacing(local ? description : entry.data.summary, locale)}</p>
+      <div class="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+        <CallPlate locale={locale} anchor />
+        <Button href={contact} size="lg" variant="outline" data-quote>
+          {s.cta.quote}
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="site-width grid gap-10 md:grid-cols-[2fr_1fr]">
+      <div class="prose-content grid max-w-text gap-4 text-lead" data-reveal>
+        <Content />
+      </div>
+      {entry.data.included.length > 0 && (
+        <aside class="rounded-card bg-paper p-6" data-reveal>
+          <h2 class="display-face text-title">{s.services.included}</h2>
+          <ul class="mt-4 grid gap-3">
+            {entry.data.included.map((item) => (
+              <li class="flex gap-2">
+                <Icon name="check" class="size-5 shrink-0 text-success" />
+                {frenchSpacing(item, locale)}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+      {entry.data.image && (
+        <Image
+          src={entry.data.image}
+          alt={entry.data.imageAlt ?? ""}
+          widths={[480, 960]}
+          sizes="(min-width: 768px) 60vw, 100vw"
+          loading="lazy"
+          class="rounded-card md:col-span-2"
+        />
+      )}
+    </div>
+  </section>
+
+  <Faq locale={locale} items={faq} title={s.services.faq} />
+  {others.length > 0 && <Services locale={locale} services={others} title={s.services.other} intro={null} />}
+  <Cta locale={locale} />
+</BaseLayout>

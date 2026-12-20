@@ -1,0 +1,10 @@
+dist/
+.astro/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.playwright-cli/
+.taste-skill/

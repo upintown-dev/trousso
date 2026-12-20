@@ -1,0 +1,141 @@
+---
+import { actions, isInputError } from "astro:actions";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import Card from "../components/ui/Card.astro";
+import Field from "../components/ui/Field.astro";
+import Icon from "../components/ui/Icon.astro";
+import { contactLinks, site, t, type Locale } from "../data/site";
+import { ui } from "../i18n/ui";
+import { preview } from "../lib/env";
+import { href, serviceId, servicesIn, type Route } from "../i18n/routes";
+import { frenchSpacing } from "../lib/typography";
+
+const { route } = Astro.props as { route: Route };
+const locale: Locale = route.locale;
+const s = ui[locale];
+const f = (text: string) => frenchSpacing(text, locale);
+const errorText = (key: string | undefined) =>
+  key ? f(s.errors[key as keyof typeof s.errors] ?? s.errors.send) : undefined;
+
+const result = Astro.getActionResult(actions.contact);
+const fields = isInputError(result?.error) ? result.error.fields : {};
+// A filled honeypot reads as a failed send, never as a field to correct.
+const formError = result?.error
+  ? isInputError(result.error)
+    ? fields.website
+      ? errorText("spam")
+      : undefined
+    : errorText(result.error.message)
+  : undefined;
+const sent = result && !result.error ? result.data : undefined;
+const preselected = Astro.url.searchParams.get("service");
+const services = await servicesIn(locale);
+const fieldError = (name: keyof typeof fields) => errorText(fields[name]?.[0]);
+---
+
+<BaseLayout locale={locale} title={s.contact.title} description={f(s.contact.intro)} alternates={route.alternates}>
+  <section class="section">
+    <div class="site-width grid gap-10 md:grid-cols-[1fr_1.2fr]">
+      <div class="grid content-start gap-6">
+        <h1 class="text-display font-bold">{s.contact.title}</h1>
+        <p class="text-lead text-muted">{f(s.contact.intro)}</p>
+        <ul class="grid gap-3" data-zone="page-contact">
+          <li>
+            <a href={contactLinks.phone} class="inline-flex items-center gap-3 font-semibold">
+              <Icon name="phone" />
+              {site.phone.display}
+            </a>
+          </li>
+          <li>
+            <a href={contactLinks.whatsapp(locale)} class="inline-flex items-center gap-3 font-semibold">
+              <Icon name="whatsapp" />
+              {s.cta.whatsapp}
+            </a>
+          </li>
+          <li>
+            <a href={contactLinks.email} class="inline-flex items-center gap-3 font-semibold">
+              <Icon name="mail" />
+              {site.email}
+            </a>
+          </li>
+          <li class="inline-flex items-center gap-3 text-muted">
+            <Icon name="pin" />
+            {t(site.area, locale)}
+          </li>
+        </ul>
+      </div>
+
+      {sent ? (
+        <Card role="status" data-form-sent={sent.service} class="grid content-start gap-3">
+          <Icon name="check" class="size-10 text-success" />
+          <h2 class="text-title font-bold">{preview ? f(s.previewSent) : s.contact.sentTitle}</h2>
+          {!preview && <p class="text-muted">{f(s.contact.sentText)}</p>}
+        </Card>
+      ) : (
+        <Card>
+          <form method="post" action={actions.contact} class="grid gap-5" novalidate>
+            {formError && (
+              <p role="alert" class="rounded-control bg-danger-soft px-4 py-3 text-small font-medium text-danger">
+                {formError}
+              </p>
+            )}
+            <input type="hidden" name="locale" value={locale} />
+            <Field
+              label={s.contact.name}
+              name="name"
+              autocomplete="name"
+              required
+              maxlength={120}
+              error={fieldError("name")}
+            />
+            <div class="grid gap-5 sm:grid-cols-2">
+              <Field
+                label={s.contact.email}
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                error={fieldError("email")}
+              />
+              <Field label={s.contact.phone} name="phone" type="tel" autocomplete="tel" error={fieldError("phone")} />
+            </div>
+            <Field label={s.contact.service} name="service" as="select">
+              <option value="" selected={!preselected}>
+                {s.contact.servicePlaceholder}
+              </option>
+              {services.map((svc) => (
+                <option value={serviceId(svc)} selected={serviceId(svc) === preselected}>
+                  {svc.data.title}
+                </option>
+              ))}
+              <option value="autre">{s.contact.other}</option>
+            </Field>
+            <Field
+              label={s.contact.message}
+              name="message"
+              as="textarea"
+              placeholder={s.contact.messagePlaceholder}
+              required
+              minlength={10}
+              maxlength={5000}
+              error={fieldError("message")}
+            />
+            <div class="absolute -left-[9999px]" aria-hidden="true">
+              <label>
+                {s.contact.honeypot}
+                <input type="text" name="website" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+            <Button type="submit" size="lg">
+              {s.contact.send}
+            </Button>
+            <p class="text-small text-muted">
+              {f(s.contact.note)} <a href={await href({ kind: "privacy" }, locale)}>{s.contact.privacy}</a>
+            </p>
+          </form>
+        </Card>
+      )}
+    </div>
+  </section>
+</BaseLayout>
