@@ -9,6 +9,7 @@ import tailwindcss from "@tailwindcss/vite";
 const SITE_URL = loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), "").SITE_URL || "https://www.example.com";
 
 export default defineConfig({
+  devToolbar: { enabled: false },
   site: SITE_URL,
   // Clean URLs without a trailing slash: /contact, /services/debouchage.
   trailingSlash: "never",

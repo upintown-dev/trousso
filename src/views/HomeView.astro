@@ -1,15 +1,5 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { site, t, type Locale } from "../data/site";
-import type { Route } from "../i18n/routes";
-
-const { route } = Astro.props as { route: Route };
-const locale: Locale = route.locale;
+import StructureA from "../sections/structure/StructureA.astro";
 ---
 
-<BaseLayout
-  locale={locale}
-  title={t(site.tagline, locale)}
-  description={t(site.description, locale)}
-  alternates={route.alternates}
-/>
+<StructureA />

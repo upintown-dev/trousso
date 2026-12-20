@@ -1,0 +1,115 @@
+---
+interface Props {
+  liens: { texte: string; vers: string }[];
+}
+const { liens } = Astro.props;
+---
+
+<header class="entete">
+  <a href="#haut" class="marque">
+    Trousso <small>(vrai logo à la couche 4)</small>
+  </a>
+  <nav aria-label="Menu principal">
+    {liens.map((l) => (
+      <a href={l.vers}>{l.texte}</a>
+    ))}
+  </nav>
+  <a href="#contact" class="bouton devis">
+    Demander un devis
+  </a>
+  <details>
+    <summary>Menu</summary>
+    <div>
+      {liens.map((l) => (
+        <a href={l.vers}>{l.texte}</a>
+      ))}
+      <a href="#contact">Demander un devis</a>
+    </div>
+  </details>
+</header>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    height: 76px;
+    padding: 0 var(--marge);
+    background: #fff;
+  }
+  .marque {
+    margin-right: auto;
+    font-size: 22px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+  small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--g5);
+  }
+  nav {
+    display: flex;
+    gap: 28px;
+  }
+  nav a {
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  details {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .entete {
+      height: 64px;
+      gap: 12px;
+    }
+    nav,
+    .devis,
+    small {
+      display: none;
+    }
+    details {
+      display: block;
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1.5px solid var(--g9);
+      border-radius: 99px;
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    details div {
+      position: absolute;
+      inset: 64px 0 auto;
+      display: grid;
+      padding: 8px var(--marge) 24px;
+      background: #fff;
+      border-bottom: 1px solid var(--g3);
+    }
+    details div a {
+      padding: 14px 0;
+      font-size: 20px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".entete details");
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (menu.open = false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && menu && (menu.open = false));
+</script>

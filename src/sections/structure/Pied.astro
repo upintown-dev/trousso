@@ -1,0 +1,122 @@
+---
+import { telephone } from "./services";
+interface Props {
+  autre: { texte: string; vers: string };
+}
+const { autre } = Astro.props;
+---
+
+<footer>
+  <p>
+    <strong>Trousso</strong>
+    <br />
+    Remise en état de logements à Bruxelles et en Brabant wallon
+  </p>
+  <p>
+    {telephone}
+    <br />
+    bonjour@trousso.be
+  </p>
+  <p>
+    <a href="/mentions-legales">Mentions légales</a>
+    <br />
+    <a href="/politique-de-confidentialite">Confidentialité</a>
+  </p>
+</footer>
+<a class="autre" href={autre.vers}>
+  {autre.texte}
+</a>
+<details class="flottant" data-flottant>
+  <summary aria-label="Nous joindre">Devis</summary>
+  <div>
+    <a href="#contact">Demander un devis</a>
+    <a href="#telephone">Appeler</a>
+  </div>
+</details>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 28px 64px;
+    padding: 56px var(--marge) 72px;
+    background: var(--g9);
+    color: #fff;
+  }
+  .autre {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 40;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #ffe27a;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .flottant {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .flottant {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 41;
+      display: block;
+      transition: opacity 0.2s;
+    }
+    .flottant[data-cache] {
+      opacity: 0;
+      visibility: hidden;
+    }
+    summary {
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      margin-left: auto;
+      border-radius: 50%;
+      background: var(--g9);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 650;
+      list-style: none;
+      box-shadow: 0 4px 18px rgb(0 0 0 / 0.3);
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    .flottant div {
+      position: absolute;
+      right: 0;
+      bottom: 80px;
+      display: grid;
+      gap: 8px;
+    }
+    .flottant div a {
+      padding: 14px 20px;
+      border-radius: 99px;
+      background: var(--g9);
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+  }
+</style>
+
+<script>
+  const flottant = document.querySelector<HTMLDetailsElement>("[data-flottant]")!;
+  const visibles = new Set<Element>();
+  const zones = document.querySelectorAll("[data-bouton-haut], #contact, footer");
+  const vue = new IntersectionObserver((entrees) => {
+    for (const e of entrees) e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target);
+    flottant.toggleAttribute("data-cache", visibles.size > 0);
+    if (visibles.size) flottant.open = false;
+  });
+  zones.forEach((z) => vue.observe(z));
+  flottant.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (flottant.open = false)));
+</script>

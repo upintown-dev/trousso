@@ -1,0 +1,66 @@
+---
+const questions = [
+  [
+    "Faut-il vous appeler avant ou après l'état des lieux de sortie ?",
+    "Appelez-nous avant pour réserver la date, mais nous commençons après. Une fois le logement vidé et nettoyé, certains dégâts ne peuvent plus être constatés. Notre rapport photo ne remplace pas l'état des lieux.",
+  ],
+  [
+    "Le locataire a laissé ses meubles. Pouvez-vous les enlever ?",
+    "Oui, dès que vous avez le droit d'en disposer. Nous vous demandons de le confirmer par écrit. Si ce n'est pas clair, voyez d'abord la situation avec un avocat ou un huissier.",
+  ],
+  [
+    "La maison vient d'une succession. Comment faire ?",
+    "Nous demandons l'accord écrit de tous les héritiers avant de vider. Dites-nous ce que vous cherchez, un testament, des photos ou un bijou, et l'équipe y fera attention.",
+  ],
+  [
+    "Le prix peut-il changer en cours de route ?",
+    "Pas sans votre accord. Si nous découvrons quelque chose d'imprévu, comme une cave pleine que personne n'avait vue, nous vous envoyons des photos et un prix avant de continuer.",
+  ],
+  [
+    "Faites-vous aussi la peinture ou les réparations ?",
+    "Non. Nous nous occupons du vidage, du nettoyage et du jardin. Si nous voyons une fuite ou une vitre cassée, nous la signalons dans le rapport.",
+  ],
+];
+---
+
+<section id="questions" class="questions">
+  <h2>Avant de nous confier un logement</h2>
+  <div>
+    {questions.map(([q, r], i) => (
+      <details name="faq" open={i === 0}>
+        <summary>{q.replace(" ?", "\u00a0?")}</summary>
+        <p>{r}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .questions {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 32px 64px;
+  }
+  details {
+    padding: 20px 24px;
+    border-radius: 14px;
+    background: var(--g1);
+  }
+  details + details {
+    margin-top: 8px;
+  }
+  summary {
+    font-weight: 650;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  details p {
+    margin-top: 12px;
+    max-width: 62ch;
+  }
+  @media (max-width: 900px) {
+    .questions {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

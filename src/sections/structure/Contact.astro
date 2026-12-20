@@ -1,0 +1,204 @@
+---
+import { services, telephone, zone } from "./services";
+interface Props {
+  trousseau?: boolean;
+}
+const { trousseau = false } = Astro.props;
+---
+
+<section id="contact" class="fond contact">
+  <div class="infos">
+    <h2>Parlez-nous du logement</h2>
+    <p>
+      Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos prises au téléphone suffisent souvent. Sinon,
+      nous passons voir, gratuitement.
+    </p>
+    <p class="numero" id="telephone">
+      {telephone}
+    </p>
+    <p>bonjour@trousso.be</p>
+    <p>
+      Lundi à vendredi, 8 h à 18 h<br />
+      Samedi, 9 h à 13 h
+    </p>
+    <p class="petit">{zone}</p>
+  </div>
+  <form novalidate data-devis>
+    {trousseau && (
+      <div class="cadre porte">
+        <span>Le porte-clés revient ici, avec les clés choisies.</span>
+        <strong data-total></strong>
+      </div>
+    )}
+    <fieldset>
+      <legend>À faire</legend>
+      <div class="choix">
+        {services.map((s) => (
+          <label>
+            <input type="checkbox" name="services" value={s.id} data-cle={s.id} checked={s.id === "nettoyage"} />
+            {s.nom}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Vous êtes</legend>
+      <div class="choix">
+        <label>
+          <input type="radio" name="profil" value="agence" checked />
+          Agence ou gestionnaire
+        </label>
+        <label>
+          <input type="radio" name="profil" value="proprietaire" />
+          Propriétaire
+        </label>
+      </div>
+    </fieldset>
+    <label class="champ">
+      Commune du logement
+      <input name="commune" required autocomplete="address-level2" />
+    </label>
+    <label class="champ">
+      Votre téléphone ou votre e-mail
+      <input name="joindre" required />
+    </label>
+    <label class="champ">
+      Première visite ou acte prévu le (facultatif)
+      <input type="date" name="date" />
+    </label>
+    <label class="champ">
+      Photos (facultatif)
+      <input type="file" name="photos" accept="image/*" multiple class="fichier" />
+      <span class="joindre" data-fichiers>
+        Choisir des photos
+      </span>
+    </label>
+    <label class="champ">
+      Message (facultatif)<textarea name="message" rows="3"></textarea>
+    </label>
+    <p class="erreur" role="alert" hidden></p>
+    <div class="actions">
+      <button class="bouton">Demander un devis</button>
+      <span class="petit">Devis gratuit, écrit sous 48 h.</span>
+    </div>
+  </form>
+  <div class="merci" role="status" tabindex="-1" hidden>
+    <h3>Voici ce que verra votre client.</h3>
+    <p>Ceci est une maquette : rien n'a été envoyé.</p>
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 40px 64px;
+    align-items: start;
+  }
+  .infos {
+    display: grid;
+    gap: 18px;
+    max-width: 460px;
+  }
+  .numero {
+    font-size: 34px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  form,
+  .merci {
+    display: grid;
+    gap: 22px;
+    padding: clamp(20px, 3vw, 44px);
+    border-radius: var(--coin);
+    background: #fff;
+  }
+  form[hidden],
+  .merci[hidden] {
+    display: none;
+  }
+  .porte {
+    align-content: center;
+    gap: 10px;
+    min-height: 150px;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend,
+  .champ {
+    font-weight: 600;
+  }
+  legend {
+    margin-bottom: 8px;
+    padding: 0;
+  }
+  .champ {
+    display: grid;
+    gap: 8px;
+  }
+  .champ input,
+  .champ textarea {
+    font-weight: 400;
+  }
+  .champ {
+    position: relative;
+  }
+  .champ .fichier {
+    position: absolute;
+    inset: auto 0 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .joindre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    border: 1.5px dashed #777;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+  .champ:has(.fichier:focus-visible) .joindre {
+    outline: 3px solid #2266dd;
+    outline-offset: 3px;
+  }
+  .erreur {
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-devis]")!;
+  const erreur = form.querySelector<HTMLElement>(".erreur")!;
+  const merci = document.querySelector<HTMLElement>(".merci")!;
+  const photos = form.querySelector<HTMLInputElement>('[name="photos"]')!;
+  photos.addEventListener("change", () => {
+    const n = photos.files?.length ?? 0;
+    const s = n > 1 ? "s" : "";
+    form.querySelector("[data-fichiers]")!.textContent = n ? `${n} photo${s} choisie${s}` : "Choisir des photos";
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const vide = [...form.querySelectorAll<HTMLInputElement>("[required]")].find((c) => !c.value.trim());
+    const aucun = !form.querySelector('[name="services"]:checked');
+    erreur.hidden = !vide && !aucun;
+    if (aucun) erreur.textContent = "Choisissez au moins un service.";
+    if (vide) {
+      erreur.textContent =
+        vide.name === "commune" ? "Indiquez la commune du logement." : "Indiquez un téléphone ou un e-mail.";
+      vide.focus();
+    }
+    if (vide || aucun) return;
+    form.hidden = true;
+    merci.hidden = false;
+    merci.focus();
+  });
+</script>
