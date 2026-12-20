@@ -3,7 +3,22 @@
    Keep the email colours in src/emails/layout.ts in step. */
 
 @theme {
+  --color-ink: #211838;
+  --color-muted: #574d70;
+  --color-paper: #f5f2ff;
+  --color-line: #ddd6f2;
+  --color-primary: #ff7a2b;
+  --color-primary-hover: #ff9350;
+  --color-on-primary: #211838;
+  --color-primary-rule: transparent;
+  --color-accent: #d9cffb;
+  --color-sign: #211838;
+  --color-focus: #5b3fd6;
+  --radius-control: 0.875rem;
+  --radius-card: 1.75rem;
 }
 
 :root {
+  --display-stretch: 100%;
+  --display-weight: 800;
 }

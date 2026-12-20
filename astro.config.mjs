@@ -23,17 +23,17 @@ export default defineConfig({
     allowedDomains: [{ hostname: new URL(SITE_URL).hostname, protocol: "https" }],
   },
 
-  // Self-hosted font, served from /_astro. Dépannage base: Archivo (width and weight axes, Latin subset).
-  // A client brand replaces the file and the name, and sets --display-stretch in src/styles/tokens.css.
   fonts: [
     {
       provider: fontProviders.local(),
-      name: "Archivo",
+      name: "Paloma",
       cssVariable: "--font-brand",
       fallbacks: ["sans-serif"],
       options: {
         variants: [
-          { src: ["./src/assets/fonts/archivo.woff2"], weight: "100 900", stretch: "62% 125%", style: "normal" },
+          { src: ["./src/assets/fonts/PPPaloma-Regular.woff2"], weight: 400, style: "normal" },
+          { src: ["./src/assets/fonts/PPPaloma-Medium.woff2"], weight: 500, style: "normal" },
+          { src: ["./src/assets/fonts/PPPaloma-Heavy.woff2"], weight: 800, style: "normal" },
         ],
       },
     },

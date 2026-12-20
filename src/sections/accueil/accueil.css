@@ -1,0 +1,222 @@
+/* Every view shares one stylesheet: these rules stay on the home page. */
+html:has(.accueil) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+@media (max-width: 700px) {
+  html:has(.accueil) {
+    scroll-padding-top: 74px;
+  }
+}
+:where(.accueil) {
+  & {
+    --lavande: #d9cffb;
+    --pale: #f5f2ff;
+    --encre: #211838;
+    --gris: #574d70;
+    --orange: #ff7a2b;
+    --violet: #7a5cf0;
+    --vert: #35b36b;
+    --coin: 28px;
+    --bord: 16px;
+    --marge: clamp(22px, 3.6vw, 60px);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  & {
+    margin: 0;
+    padding: 0 var(--bord);
+    background: #fff;
+    color: var(--encre);
+    font:
+      400 18px/1.5 var(--font-brand),
+      sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  fieldset {
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(30px, 3.1vw, 50px);
+    line-height: 1.07;
+  }
+  h3 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  input,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  :focus-visible {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 3px;
+  }
+  .panneau {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--coin);
+  }
+  .petit {
+    font-size: 16px;
+  }
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 58px;
+    padding: 0 26px 0 20px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--orange);
+    color: var(--encre);
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      scale 0.16s var(--ease-out);
+  }
+  .bouton::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0 1.5px 2px rgb(33 24 56 / 0.45);
+  }
+  .bouton:hover {
+    background: #ff9350;
+  }
+  .bouton:active {
+    scale: 0.97;
+  }
+  .bouton.blanc {
+    padding: 0 24px;
+    background: #fff;
+  }
+  .bouton.blanc::before {
+    content: none;
+  }
+  .bouton.blanc:hover {
+    background: var(--pale);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .choix label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 0 20px;
+    border-radius: 12px;
+    background: var(--pale);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .choix label:hover {
+    background: var(--lavande);
+  }
+  .choix label:has(:checked) {
+    background: var(--encre);
+    color: #fff;
+  }
+  .choix label:has(:focus-visible) {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 3px;
+  }
+  .choix input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .coche {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border: 2px solid currentColor;
+    border-radius: 8px;
+  }
+  :checked ~ .coche,
+  :checked ~ * .coche {
+    border-color: var(--encre);
+    background: var(--encre);
+  }
+  :checked ~ .coche::after,
+  :checked ~ * .coche::after {
+    content: "";
+    width: 6px;
+    height: 12px;
+    margin-top: -3px;
+    border: solid #fff;
+    border-width: 0 2.5px 2.5px 0;
+    rotate: 42deg;
+  }
+  .cache {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+  @media (max-width: 1200px) {
+    .bouton {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 700px) {
+    & {
+      --bord: 10px;
+      --coin: 24px;
+    }
+    & {
+      font-size: 17px;
+    }
+    .bouton {
+      min-height: 54px;
+    }
+  }
+}

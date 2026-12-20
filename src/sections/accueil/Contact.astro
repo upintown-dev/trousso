@@ -1,0 +1,392 @@
+---
+import Trousseau from "../../components/trousseau/Trousseau.astro";
+import Etiquette from "../../components/trousseau/Etiquette.astro";
+import { prix, services, telephone, zone } from "./services";
+
+const etiquettes = [
+  { id: "vidage", nom: "Vidage", couleur: "orange", place: "gauche" },
+  { id: "jardin", nom: "Jardin", couleur: "vert", place: "droite" },
+  { id: "nettoyage", nom: "Nettoyage", couleur: "violet", place: "centre" },
+] as const;
+---
+
+<section id="contact" class="panneau contact">
+  <div class="infos">
+    <h2>Parlez-nous du logement</h2>
+    <p>
+      Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir,
+      gratuitement.
+    </p>
+    <div class="place" data-recap>
+      <Trousseau>
+        {etiquettes.map((e) => (
+          <div class="pend" data-pend={e.id} data-place={e.place} data-origine={e.place} hidden={e.id === "jardin"}>
+            <Etiquette couleur={e.couleur}>
+              <p class="recu">
+                {e.nom}
+                <span>
+                  dès <strong data-prix={e.id}>{prix[e.id].deux} €</strong>
+                </span>
+              </p>
+            </Etiquette>
+          </div>
+        ))}
+      </Trousseau>
+    </div>
+    <div class="joindre-nous">
+      <p class="numero" id="telephone">
+        {telephone}
+      </p>
+      <dl>
+        <dt>Lundi à vendredi</dt>
+        <dd>8&nbsp;h à 18&nbsp;h</dd>
+        <dt>Samedi</dt>
+        <dd>9&nbsp;h à 13&nbsp;h</dd>
+      </dl>
+      <p>bonjour@trousso.be</p>
+      <p class="petit">{zone}</p>
+    </div>
+  </div>
+  <form novalidate data-devis>
+    <fieldset>
+      <legend>À faire</legend>
+      <div class="choix">
+        {services.map((s) => (
+          <label class={s.id}>
+            <input type="checkbox" name="services" value={s.id} data-cle={s.id} checked={s.id !== "jardin"} />
+            {s.nom}
+          </label>
+        ))}
+      </div>
+      <p class="total" aria-live="polite">
+        <span data-quoi></span> <strong data-somme></strong>
+      </p>
+    </fieldset>
+    <fieldset>
+      <legend>Vous êtes</legend>
+      <div class="choix">
+        <label>
+          <input type="radio" name="profil" value="agence" checked />
+          Agence ou gestionnaire
+        </label>
+        <label>
+          <input type="radio" name="profil" value="proprietaire" />
+          Propriétaire
+        </label>
+      </div>
+    </fieldset>
+    <div class="deux">
+      <label class="champ">
+        Commune du logement
+        <input name="commune" required autocomplete="address-level2" />
+      </label>
+      <label class="champ">
+        Téléphone ou e-mail
+        <input name="joindre" required />
+      </label>
+      <label class="champ">
+        <span>
+          Visite ou acte le <small>facultatif</small>
+        </span>
+        <input type="date" name="date" />
+      </label>
+      <label class="champ">
+        <span>
+          Photos <small>facultatif</small>
+        </span>
+        <input type="file" name="photos" accept="image/*" multiple class="fichier" />
+        <span class="joindre" data-fichiers>
+          Choisir des photos
+        </span>
+      </label>
+    </div>
+    <label class="champ message">
+      <span>
+        Message <small>facultatif</small>
+      </span>
+      <textarea name="message" rows="3"></textarea>
+    </label>
+    <p class="erreur" role="alert" hidden></p>
+    <div class="actions">
+      <button class="bouton">Demander un devis</button>
+      <span>Devis gratuit, écrit sous 48&nbsp;h.</span>
+    </div>
+  </form>
+  <div class="merci" role="status" tabindex="-1" hidden>
+    <h3>Voici ce que verra votre client.</h3>
+    <p>Ceci est une maquette : rien n'a été envoyé.</p>
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 40px clamp(32px, 4vw, 68px);
+    padding: 24px 24px 24px var(--marge);
+    background: var(--lavande);
+  }
+  .infos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 46px 0 24px;
+  }
+  .infos > p {
+    max-width: 46ch;
+  }
+  .place {
+    position: relative;
+    flex: 1;
+    width: 0;
+    min-height: 520px;
+    margin: 0 auto;
+  }
+  .place :global(.trousseau) {
+    top: 114px;
+    scale: 0.53;
+  }
+  .recu {
+    display: grid;
+    align-content: center;
+    gap: 10px;
+    height: 100%;
+    padding: 0 18px;
+    font-size: 40px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .recu span {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .recu strong {
+    display: block;
+    font-size: 72px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  [data-nombre="3"] .recu strong {
+    font-size: 58px;
+  }
+  [data-nombre="3"] [data-place="gauche"] .recu {
+    padding: 0 78px 0 10px;
+  }
+  [data-nombre="3"] [data-place="droite"] .recu {
+    padding: 0 10px 0 78px;
+  }
+  [data-nombre="3"] .recu {
+    font-size: 34px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 22px;
+    margin: 0;
+  }
+  dd {
+    margin: 0;
+    font-weight: 800;
+  }
+  .joindre-nous {
+    display: grid;
+    gap: 8px;
+    max-width: 520px;
+  }
+  .numero {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    scroll-margin-top: 140px;
+  }
+  form,
+  .merci {
+    display: grid;
+    align-content: start;
+    gap: 26px;
+    padding: clamp(22px, 2.9vw, 46px);
+    border-radius: 20px;
+    background: #fff;
+  }
+  .merci {
+    align-content: center;
+    gap: 10px;
+    min-height: 420px;
+  }
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    margin-bottom: 10px;
+    padding: 0;
+  }
+  legend,
+  .champ {
+    font-weight: 500;
+  }
+  .vidage:has(:checked) {
+    background: var(--orange);
+    color: var(--encre);
+  }
+  .nettoyage:has(:checked) {
+    background: var(--violet);
+  }
+  .jardin:has(:checked) {
+    background: var(--vert);
+    color: var(--encre);
+  }
+  .total {
+    margin-top: 14px;
+  }
+  .total strong {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .deux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+  }
+  .champ {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    align-content: end;
+  }
+  .champ small {
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .champ input,
+  textarea {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    border: 1.5px solid #8d82ab;
+    border-radius: 14px;
+    background: #fff;
+    font-weight: 400;
+  }
+  form {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .message {
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .champ .fichier {
+    position: absolute;
+    inset: auto 0 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .joindre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    border-radius: 14px;
+    background: var(--pale);
+  }
+  .champ:has(.fichier:hover) .joindre {
+    background: var(--lavande);
+  }
+  .champ:has(.fichier:focus-visible) .joindre {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 3px;
+  }
+  .erreur {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #ffe3d3;
+    font-weight: 500;
+  }
+  @media (max-width: 1000px) {
+    .contact {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 0 14px 14px;
+    }
+    .infos {
+      display: contents;
+    }
+    .infos > :not(.place) {
+      margin-right: 10px;
+      margin-left: 10px;
+    }
+    h2 {
+      padding-top: 34px;
+    }
+    .joindre-nous {
+      order: 1;
+      padding: 10px 0 24px;
+    }
+    .place {
+      flex: none;
+      min-height: 0;
+      height: 296px;
+      margin: 0 auto;
+    }
+    .place :global(.trousseau) {
+      top: 72px;
+      scale: 0.34;
+    }
+  }
+  @media (max-width: 600px) {
+    .contact {
+      padding: 0 8px 8px;
+    }
+    .deux {
+      grid-template-columns: 1fr;
+    }
+    .choix label {
+      padding: 0 15px;
+    }
+    form {
+      padding: 24px 16px;
+    }
+    form .actions .bouton {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-devis]")!;
+  const erreur = form.querySelector<HTMLElement>(".erreur")!;
+  const merci = document.querySelector<HTMLElement>(".merci")!;
+  const photos = form.querySelector<HTMLInputElement>('[name="photos"]')!;
+  photos.addEventListener("change", () => {
+    const n = photos.files?.length ?? 0;
+    const s = n > 1 ? "s" : "";
+    form.querySelector("[data-fichiers]")!.textContent = n ? `${n} photo${s} choisie${s}` : "Choisir des photos";
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const vide = [...form.querySelectorAll<HTMLInputElement>("[required]")].find((c) => !c.value.trim());
+    const aucun = !form.querySelector('[name="services"]:checked');
+    erreur.hidden = !vide && !aucun;
+    if (aucun) erreur.textContent = "Choisissez au moins un service.";
+    if (vide) {
+      erreur.textContent =
+        vide.name === "commune" ? "Indiquez la commune du logement." : "Indiquez un téléphone ou un e-mail.";
+      vide.focus();
+    }
+    if (vide || aucun) return;
+    form.hidden = true;
+    merci.hidden = false;
+    merci.focus();
+  });
+</script>

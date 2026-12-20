@@ -35,6 +35,28 @@ Corrigé après son avis :
 - l'étiquette de la date est orange comme le vidage : lui donner une autre couleur ;
 - sur téléphone, montrer les noms et les cases des étiquettes dès le premier écran.
 
-**Raphael :** en attente
+**Raphael, 20/12/2026 :** « Top c'est très bien on peut continuer »
 
 Polices : les fichiers Paloma restent hors du dépôt, qui est public, tant que la licence n'est pas vérifiée pour ce cas. La branche n'est pas poussée d'ici là : sans eux, `/style` ne se construit pas.
+
+## Couche 4 : l'habillage et les photos
+
+**Directeur, 20/12/2026 : on montre.**
+
+Corrigé après son avis et celui du visiteur test (gestionnaire locatif, qui continue et penche pour demander un devis) :
+
+- les prix sont devenus de vraies étiquettes : trou, carton blanc, case cochée, prix ;
+- étiquettes du formulaire recomposées, texte centré et prix plus gros ;
+- sur téléphone, le formulaire arrive avant le numéro et les horaires ;
+- étiquette de la date, N° 27 et trousseau ne frôlent plus les bords ;
+- horaires présentés par jour ; bouton « Poser une question » sous le titre des questions.
+
+Laissé :
+
+- la date du panneau sombre n'arrive dans le formulaire que si le visiteur la choisit : la date affichée au départ est un exemple ;
+- le visiteur test cherche un numéro de TVA, une assurance et des avis : à demander au client, rien n'est inventé ;
+- le visiteur test ne sait pas si les étiquettes se cliquent : à montrer par le mouvement, à la couche 5.
+
+Photos : 12 images générées sur 12. L'avant-après est marqué « Exemple de rapport » ; de vraies photos devront le remplacer.
+
+**Raphael :** en attente

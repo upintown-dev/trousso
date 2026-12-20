@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import anneau from "../../assets/images/anneau-acier.png";
+import cle from "../../assets/images/cle-nickel.png";
+
+interface Props {
+  class?: string;
+  eager?: boolean;
+}
+const { class: classe, eager = false } = Astro.props;
+const loading = eager ? "eager" : "lazy";
+---
+
+<div class:list={["trousseau", classe]}>
+  <Image class="anneau" src={anneau} alt="" width={420} densities={[1, 2]} loading={loading} />
+  <slot />
+  <Image class="cle" src={cle} alt="" width={263} densities={[1, 2]} loading={loading} />
+  <Image class="anneau devant" src={anneau} alt="" width={420} densities={[1, 2]} loading={loading} />
+</div>
+
+<style is:global>
+  .trousseau {
+    position: absolute;
+    width: 0;
+    transform-origin: 0 0;
+  }
+  .trousseau .anneau {
+    position: absolute;
+    top: -206px;
+    left: -184px;
+    width: 368px;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+  .trousseau .pend {
+    position: absolute;
+    width: 318px;
+    margin-left: -159px;
+    transform-origin: 50% 4%;
+    transition: rotate 0.38s var(--ease-out);
+  }
+  .pend[data-place="gauche"] {
+    top: 60px;
+    left: -100px;
+    rotate: 17deg;
+  }
+  .pend[data-place="droite"] {
+    top: 60px;
+    left: 100px;
+    rotate: -17deg;
+  }
+  .pend[data-place="centre"] {
+    top: 96px;
+    left: 0;
+    rotate: 1.5deg;
+  }
+  .trousseau .cle {
+    position: absolute;
+    top: -10px;
+    left: 59px;
+    width: 190px;
+    height: auto;
+    max-width: none;
+    transform-origin: 50% 14%;
+    rotate: -62deg;
+    filter: drop-shadow(0 12px 14px rgb(33 24 56 / 0.22));
+    pointer-events: none;
+  }
+  /* The ring again, masked to the crossings, so that it passes through the tags' rings and the key. */
+  .trousseau .anneau.devant {
+    mask:
+      radial-gradient(circle 29px at 42px 268px, #000 97%, transparent) no-repeat,
+      radial-gradient(circle 29px at 246px 336px, #000 97%, transparent) no-repeat,
+      linear-gradient(#000 82%, transparent) 280px 120px / 88px 147px no-repeat;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import { Font } from "astro:assets";
+import "../sections/accueil/accueil.css";
+import { preview } from "../lib/env";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-brand" preload />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={preview ? "noindex, nofollow" : "index, follow"} />
+    <link rel="canonical" href={Astro.site!.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site!.href} />
+    <meta property="og:image" content={new URL("/og-image.png", Astro.site).href} />
+  </head>
+  <body class="accueil">
+    <slot />
+    <script>
+      import "../sections/accueil/choix";
+    </script>
+  </body>
+</html>

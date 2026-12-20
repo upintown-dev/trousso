@@ -1,0 +1,205 @@
+---
+import { Image } from "astro:assets";
+import cuisineAvant from "../../assets/images/cuisine-avant.jpg";
+import cuisineApres from "../../assets/images/cuisine-apres.jpg";
+import sejourAvant from "../../assets/images/sejour-avant.jpg";
+import sejourApres from "../../assets/images/sejour-apres.jpg";
+
+const pieces = [
+  { id: "cuisine", nom: "Cuisine", avant: cuisineAvant, apres: cuisineApres, x: 58 },
+  { id: "sejour", nom: "Séjour", avant: sejourAvant, apres: sejourApres, x: 50 },
+];
+const sizes = "(max-width: 1000px) 96vw, 64vw";
+---
+
+<section id="rapport" class="rapport" data-rapport>
+  <div class="dire">
+    <h2>Vous voyez le résultat sans vous déplacer</h2>
+    <p>
+      Vous recevez par e-mail les photos de chaque pièce, avant et après, prises du même endroit. L'agence peut les
+      transmettre au propriétaire.
+    </p>
+    <p>
+      <strong>Un coin oublié&nbsp;?</strong> Signalez-le dans les 48&nbsp;h, l'équipe revient sans supplément.
+    </p>
+    <div class="exemple">
+      <p>Exemple de rapport</p>
+      <div class="choix" role="group" aria-label="Pièce">
+        {pieces.map((p, i) => (
+          <label>
+            <input type="radio" name="piece" value={p.id} checked={i === 0} />
+            {p.nom}
+          </label>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="vues">
+    {pieces.map((p, i) => (
+      <div class="vue" data-piece={p.id} style={`--x:${p.x}%`} inert={i !== 0}>
+        <Image src={p.apres} alt={`${p.nom} après : pièce vide et propre`} widths={[700, 1200, 1600]} sizes={sizes} />
+        <Image
+          class="avant"
+          src={p.avant}
+          alt={`${p.nom} avant : meubles, cartons et sacs`}
+          widths={[700, 1200, 1600]}
+          sizes={sizes}
+        />
+        <span class="mot">Avant</span>
+        <span class="mot droite">Après</span>
+        <span class="poignee" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26">
+            <path d="M9 6l-6 6 6 6M15 6l6 6-6 6" />
+          </svg>
+        </span>
+        <input type="range" min="0" max="100" value={p.x} aria-label={`${p.nom} : glisser entre avant et après`} />
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .rapport {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 40px clamp(32px, 4vw, 68px);
+    align-items: center;
+    padding: clamp(64px, 6.4vw, 104px) 0 clamp(64px, 6.4vw, 104px) var(--marge);
+  }
+  .dire {
+    display: grid;
+    gap: 20px;
+  }
+  strong {
+    font-weight: 800;
+  }
+  .exemple {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    font-weight: 500;
+  }
+  .vues {
+    position: relative;
+  }
+  .vue {
+    position: relative;
+    aspect-ratio: 1.47;
+    max-height: 720px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--coin);
+  }
+  .vue[inert] {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+  .vue :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .vue :global(.avant) {
+    clip-path: inset(0 calc(100% - var(--x)) 0 0);
+  }
+  .vue::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 var(--x);
+    width: 4px;
+    margin-left: -2px;
+    background: #fff;
+    pointer-events: none;
+  }
+  .mot {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    padding: 7px 15px;
+    border-radius: 10px;
+    background: #fff;
+    font-weight: 500;
+  }
+  .droite {
+    right: 18px;
+    left: auto;
+  }
+  .poignee {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: var(--x);
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--orange);
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  path {
+    fill: none;
+    stroke: var(--encre);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  input[type="range"] {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .vue:has(:focus-visible) {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 3px;
+  }
+  @media (max-width: 1000px) {
+    .rapport {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-left: 0;
+    }
+    .dire {
+      max-width: 640px;
+      padding: 0 12px;
+    }
+  }
+  @media (max-width: 600px) {
+    .vue {
+      aspect-ratio: 1;
+    }
+    .mot {
+      bottom: 12px;
+      left: 12px;
+      font-size: 16px;
+    }
+    .droite {
+      right: 12px;
+      left: auto;
+    }
+  }
+</style>
+
+<script>
+  const rapport = document.querySelector<HTMLElement>("[data-rapport]")!;
+  const vues = rapport.querySelectorAll<HTMLElement>("[data-piece]");
+  rapport
+    .querySelectorAll<HTMLInputElement>('input[name="piece"]')
+    .forEach((choix) =>
+      choix.addEventListener("change", () => vues.forEach((v) => (v.inert = v.dataset.piece !== choix.value))),
+    );
+  vues.forEach((v) => {
+    const curseur = v.querySelector<HTMLInputElement>('input[type="range"]')!;
+    curseur.addEventListener("input", () => v.style.setProperty("--x", `${curseur.value}%`));
+  });
+</script>

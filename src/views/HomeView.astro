@@ -1,5 +1,29 @@
 ---
-import StructureA from "../sections/structure/StructureA.astro";
+import Layout from "../layouts/AccueilLayout.astro";
+import Entete from "../sections/accueil/Entete.astro";
+import Haut from "../sections/accueil/Haut.astro";
+import Prix from "../sections/accueil/Prix.astro";
+import Cles from "../sections/accueil/Cles.astro";
+import Rapport from "../sections/accueil/Rapport.astro";
+import Delai from "../sections/accueil/Delai.astro";
+import Questions from "../sections/accueil/Questions.astro";
+import Contact from "../sections/accueil/Contact.astro";
+import Pied from "../sections/accueil/Pied.astro";
 ---
 
-<StructureA />
+<Layout
+  title="Remise en état de logements à Bruxelles | Trousso"
+  description="Vidage, nettoyage complet et jardin avant une location ou une vente. Un seul contact, un devis écrit et un rapport photo. Bruxelles et Brabant wallon."
+>
+  <Entete />
+  <main>
+    <Haut />
+    <Prix />
+    <Cles />
+    <Rapport />
+    <Delai />
+    <Questions />
+    <Contact />
+  </main>
+  <Pied />
+</Layout>

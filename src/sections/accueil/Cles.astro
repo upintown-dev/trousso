@@ -1,0 +1,143 @@
+---
+import { Image } from "astro:assets";
+import claire from "../../assets/images/etiquette-claire.png";
+import Etiquette from "../../components/trousseau/Etiquette.astro";
+import cle from "../../assets/images/cle-nickel.png";
+---
+
+<section id="qui" class="panneau qui">
+  <div class="objet">
+    <Etiquette couleur="claire" sizes="400px">
+      <p class="numero">
+        <small>Logement</small>
+        N°&nbsp;27
+      </p>
+    </Etiquette>
+    <Image class="cle" src={cle} alt="" width={263} densities={[1, 2]} />
+    <Image class="devant" src={claire} alt="" widths={[320, 631]} sizes="400px" />
+  </div>
+  <div class="dire">
+    <h2>Qui entre chez vous, et avec quelles clés</h2>
+    <p class="fort">
+      Vos clés portent un numéro, jamais votre adresse. Vous recevez un reçu quand vous nous les remettez.
+    </p>
+    <p>
+      Le travail est fait par des équipes partenaires que nous avons sélectionnées, chacune dans son métier. Vous
+      n'appelez que Trousso : nous fixons les dates et nous contrôlons le résultat.
+    </p>
+    <p>Papiers, photos et bijoux retrouvés sont mis de côté. Vous décidez de la&nbsp;suite.</p>
+  </div>
+</section>
+
+<style>
+  .qui {
+    min-height: 680px;
+    background: var(--lavande);
+  }
+  .objet {
+    position: absolute;
+    top: -44px;
+    left: 12%;
+    width: 340px;
+    rotate: 7deg;
+    transform-origin: 50% 10%;
+  }
+  .objet :global(.cle) {
+    position: absolute;
+    top: 10.6%;
+    left: 45.5%;
+    width: 53%;
+    height: auto;
+    max-width: none;
+    transform-origin: 50% 11.5%;
+    rotate: -50deg;
+    filter: drop-shadow(0 12px 14px rgb(33 24 56 / 0.22));
+  }
+  /* The ring again, above the key only where it enters the hole. */
+  .objet :global(.devant) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    mask: linear-gradient(#000 88%, transparent) 100% 0 / 46% 19% no-repeat;
+  }
+  .numero {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    height: 100%;
+    font-size: 82px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .numero small {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  .dire {
+    display: grid;
+    align-content: center;
+    gap: 20px;
+    width: 43%;
+    min-height: 680px;
+    margin-left: 52%;
+    padding: 60px 0;
+  }
+  .fort {
+    font-size: 21px;
+    font-weight: 500;
+  }
+  @media (max-width: 1500px) {
+    .objet {
+      left: 8%;
+      width: 312px;
+    }
+  }
+  @media (max-width: 1200px) {
+    .qui,
+    .dire {
+      min-height: 560px;
+    }
+    .objet {
+      left: 7%;
+      width: 236px;
+    }
+    .objet :global(.cle) {
+      rotate: -27deg;
+    }
+    .numero {
+      font-size: 64px;
+    }
+  }
+  @media (max-width: 700px) {
+    .objet {
+      top: -24px;
+      left: 15%;
+      width: 190px;
+    }
+    .objet :global(.cle) {
+      rotate: -50deg;
+    }
+    .numero {
+      font-size: 44px;
+    }
+    .numero small {
+      font-size: 15px;
+    }
+    .dire {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 420px 22px 34px;
+      gap: 16px;
+    }
+    .fort {
+      font-size: 19px;
+    }
+  }
+</style>

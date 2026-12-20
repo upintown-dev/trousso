@@ -2,19 +2,21 @@
 import { Image } from "astro:assets";
 import orange from "../../assets/images/etiquette-orange.png";
 import violet from "../../assets/images/etiquette-violet.png";
+import claire from "../../assets/images/etiquette-claire.png";
 import vert from "../../assets/images/etiquette-vert.png";
 
 interface Props {
-  couleur: "orange" | "violet" | "vert";
+  couleur: "orange" | "violet" | "vert" | "claire";
   sizes?: string;
   class?: string;
+  eager?: boolean;
 }
-const { couleur, sizes = "340px", class: classe } = Astro.props;
-const images = { orange, violet, vert };
+const { couleur, sizes = "340px", class: classe, eager = false } = Astro.props;
+const images = { orange, violet, vert, claire };
 ---
 
 <div class:list={["etiquette-cle", classe]}>
-  <Image src={images[couleur]} alt="" widths={[320, 631]} sizes={sizes} loading="eager" />
+  <Image src={images[couleur]} alt="" widths={[320, 631]} sizes={sizes} loading={eager ? "eager" : "lazy"} />
   <div class="papier">
     <slot />
   </div>

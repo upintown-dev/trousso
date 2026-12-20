@@ -1,0 +1,128 @@
+---
+const liens = [
+  { texte: "Prix", vers: "#services" },
+  { texte: "Vos clés", vers: "#qui" },
+  { texte: "Rapport photo", vers: "#rapport" },
+  { texte: "Questions", vers: "#questions" },
+];
+---
+
+<header class="entete">
+  <a href="#haut" class="marque">
+    Trousso
+  </a>
+  <nav aria-label="Menu principal">
+    {liens.map((l) => (
+      <a href={l.vers}>{l.texte}</a>
+    ))}
+  </nav>
+  <a href="#contact" class="bouton devis">
+    Demander un devis
+  </a>
+  <details>
+    <summary>Menu</summary>
+    <div>
+      {liens.map((l) => (
+        <a href={l.vers}>{l.texte}</a>
+      ))}
+      <a href="#contact">Demander un devis</a>
+    </div>
+  </details>
+</header>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    height: 80px;
+    margin: 0 calc(var(--bord) * -1);
+    padding: 0 calc(var(--marge) + var(--bord));
+    padding-right: var(--bord);
+    background: #fff;
+  }
+  .marque {
+    margin-right: auto;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    gap: 32px;
+    font-weight: 500;
+  }
+  nav a {
+    padding: 8px 0;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 2px no-repeat;
+    transition: background-size 0.2s var(--ease-out);
+  }
+  nav a:hover {
+    background-size: 100% 2px;
+  }
+  .devis {
+    min-height: 50px;
+    font-size: 17px;
+  }
+  details {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .entete {
+      height: 64px;
+      padding: 0 var(--bord) 0 calc(var(--bord) + 18px);
+    }
+    .marque {
+      font-size: 26px;
+    }
+    nav,
+    .devis {
+      display: none;
+    }
+    details {
+      display: block;
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--pale);
+      font-weight: 500;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    details div {
+      position: absolute;
+      inset: 64px 0 auto;
+      display: grid;
+      padding: 8px 28px 24px;
+      border-radius: 0 0 var(--coin) var(--coin);
+      background: #fff;
+      box-shadow: 0 24px 40px rgb(33 24 56 / 0.18);
+    }
+    details div a {
+      padding: 12px 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".entete details")!;
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (menu.open = false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && (menu.open = false));
+  addEventListener("pointerdown", (e) => menu.contains(e.target as Node) || (menu.open = false));
+</script>
