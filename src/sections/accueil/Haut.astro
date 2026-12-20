@@ -57,7 +57,7 @@ const cles = [
   <div class="place">
     <Trousseau eager>
       {cles.map((c) => (
-        <label class="pend" data-place={c.place}>
+        <label class="pend" data-place={c.place} style={`--rang:${["vidage", "nettoyage", "jardin"].indexOf(c.id)}`}>
           <input class="cache" type="checkbox" data-cle={c.id} checked={c.id !== "jardin"} />
           <Etiquette couleur={c.couleur} eager>
             <Image
@@ -79,6 +79,16 @@ const cles = [
     </Trousseau>
   </div>
 </section>
+
+<script is:inline>
+  {
+    const haut = document.getElementById("haut");
+    const pret = () => haut.classList.add("pret");
+    const images = [...haut.querySelectorAll("img")].map((i) => i.decode().catch(() => {}));
+    Promise.all(images).then(pret);
+    setTimeout(pret, 1500);
+  }
+</script>
 
 <style>
   .haut {

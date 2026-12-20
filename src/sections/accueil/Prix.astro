@@ -14,7 +14,7 @@ const photos = {
 
 <section id="services" class="prix">
   <div class="tete">
-    <h2>Combien pour votre logement&nbsp;?</h2>
+    <h2 data-reveal="titre">Combien pour votre logement&nbsp;?</h2>
     <div class="choix" role="group" aria-label="Taille du logement">
       {tailles.map((t) => (
         <label>
@@ -24,9 +24,9 @@ const photos = {
       ))}
     </div>
   </div>
-  <div class="rang">
+  <div class="rang" data-reveal-group>
     {services.map((s) => (
-      <label class:list={["volet", s.id]}>
+      <label class:list={["volet", s.id]} data-reveal="carte">
         <input class="cache" type="checkbox" data-cle={s.id} checked={s.id !== "jardin"} />
         <span class="carton">
           <span class="fenetre">

@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import "../sections/accueil/accueil.css";
 import { preview } from "../lib/env";
+import Mouvement from "../components/Mouvement.astro";
 
 interface Props {
   title: string;
@@ -15,6 +16,7 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Mouvement />
     <Font cssVariable="--font-brand" preload />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -31,6 +33,7 @@ const { title, description } = Astro.props;
     <slot />
     <script>
       import "../sections/accueil/choix";
+      import "../sections/accueil/mouvement";
     </script>
   </body>
 </html>

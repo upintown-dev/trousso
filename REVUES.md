@@ -59,4 +59,20 @@ Laissé :
 
 Photos : 12 images générées sur 12. L'avant-après est marqué « Exemple de rapport » ; de vraies photos devront le remplacer.
 
-**Raphael :** en attente
+**Raphael, 20/12/2026 :** « On garde tout et on passe aux animations »
+
+## Couche 5 : animations
+
+Un seul rythme, une seule sortie (`--ease-out`). L'idée porte le mouvement principal : à l'arrivée, les trois étiquettes tombent sur l'anneau et se balancent (1,7 s, le bouton reste utilisable tout de suite). Quand on coche une étiquette, elle se balance. Le N° 27 et la date limite se balancent une fois en entrant. La poignée de l'avant-après fait un aller-retour une fois. Le reste apparaît simplement. Avec le mouvement réduit, tout est visible et rien ne bouge.
+
+**Directeur, 20/12/2026 : on montre.**
+
+Corrigé après son avis :
+
+- la chute ne part qu'une fois les images prêtes, elle tombe de plus haut : visible dans le film en 1648 et en 390 ;
+- après l'arrivée, la case vide « Jardin » s'entoure deux fois d'orange pour montrer qu'on peut cocher ;
+- bouton flottant caché à l'arrivée sur téléphone.
+
+Laissé : le N° 27 vu vide dans un film n'est pas reproduit (texte présent à chaque image après défilement).
+
+**Raphael :** en attente.

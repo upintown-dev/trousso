@@ -25,15 +25,15 @@ const questions = [
 
 <section id="questions" class="questions">
   <div class="dire">
-    <h2>Avant de nous confier un logement</h2>
+    <h2 data-reveal="titre">Avant de nous confier un logement</h2>
     <p>Un autre cas&nbsp;? Décrivez-le, vous aurez une réponse claire.</p>
     <a href="#contact" class="bouton">
       Poser une question
     </a>
   </div>
-  <div>
+  <div data-reveal-group>
     {questions.map(([q, r], i) => (
-      <details name="faq" open={i === 0}>
+      <details data-reveal name="faq" open={i === 0}>
         <summary>
           {q.replace(" ?", "\u00a0?")}
           <span aria-hidden="true" />
