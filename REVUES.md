@@ -76,3 +76,20 @@ Corrigé après son avis :
 Laissé : le N° 27 vu vide dans un film n'est pas reproduit (texte présent à chaque image après défilement).
 
 **Raphael, 20/12/2026 :** « Oui je valide »
+
+## Reprise du 21/12/2026 : structure grise
+
+La refonte de la nuit (nouvelle offre) est refusée : « un peu bordélique. On a des éléments qui se répètent, des éléments qui prennent beaucoup de place, une mauvaise organisation ». Nouvelle structure en gris sur `/structure` : Haut, Logement prêt (offre et 4 cartes identiques), Déroulement (frise par jour avec le N° 27 au jour 0), Rapport photo, Pour qui, Questions, Contact.
+
+**Directeur, 21/12/2026 : on montre.**
+
+Corrigé après son avis et le test visiteur :
+
+- « un seul devis » et le rapport photo ne sont plus répétés dans Logement prêt ;
+- le pied ne redonne plus téléphone, WhatsApp et e-mail ; la colonne de coordonnées reste visible à côté du formulaire ;
+- « Vous êtes » remplacé par le même interrupteur « Agence ou syndic : prix hors TVA » que dans le bandeau, synchronisé ;
+- la case « suite » de la frise nomme le métier et le jour (« Réparations, jour 2 ») ;
+- une ligne dit que le prix final se fixe sur photos ou après visite (le visiteur se demandait ce que vaut le « dès ») ;
+- place laissée sous le bouton flottant sur téléphone.
+
+Question laissée à Raphael : garder « Pour qui ».

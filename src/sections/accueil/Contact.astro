@@ -1,7 +1,6 @@
 ---
 import Trousseau from "../../components/trousseau/Trousseau.astro";
 import Etiquette from "../../components/trousseau/Etiquette.astro";
-import Lien from "./Lien.astro";
 import { options, prix, services, telephone, whatsapp, zone } from "./services";
 
 const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardin: "vert" } as const;
@@ -119,7 +118,7 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
     </label>
     <p class="erreur" role="alert" hidden></p>
     <p class="cg">
-      En envoyant votre demande, vous acceptez nos <Lien vers="/conditions-generales">conditions générales</Lien>.
+      En envoyant votre demande, vous acceptez nos <a href="/conditions-generales">conditions générales</a>.
     </p>
     <div class="actions">
       <button class="bouton">Demander un devis</button>
