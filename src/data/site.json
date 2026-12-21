@@ -2,7 +2,6 @@
   "version": 1,
   "fake": [
     "whatsapp",
-    "email",
     "nearby",
     "hours",
     "prices",
