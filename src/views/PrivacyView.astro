@@ -14,40 +14,33 @@ const { locale } = route;
 const s = ui[locale].privacy;
 const f = (text: string) => frenchSpacing(text, locale);
 const conditions = await href({ kind: "terms" }, locale);
-const l = site.legal;
 
 const sections = [
   {
     id: "responsable",
-    titre: "Qui est responsable de vos données",
-    quoi: "Le nom de l'entreprise, ses coordonnées et l'adresse à utiliser pour toute question sur vos données.",
+    titre: "Qui est responsable",
+    quoi: "Qui décide de ce qui est fait de vos données, et où écrire pour toute question.",
     connu: [
-      `${site.name} est responsable du traitement (conditions générales, article 13.3).`,
-      `Coordonnées tirées de la fiche du site : ${faits.forme}, ${faits.siege}, BCE ${faits.bce}, ${faits.email}, ${faits.telephone}.`,
+      `Le responsable du traitement est ${faits.responsable}, qui exerce sous le nom ${site.name}, ${faits.siege}, numéro d'entreprise ${faits.bce} (conditions générales, article 13.3).`,
+      `Contact : ${faits.email}.`,
     ],
     questions: ["Une adresse e-mail dédiée aux questions sur les données, ou l'adresse de contact habituelle ?"],
   },
   {
     id: "donnees",
-    titre: "Les données que nous recueillons",
-    quoi: "Ce que le visiteur nous donne lui-même, puis ce que nous recueillons pendant la prestation.",
+    titre: "Données traitées et pourquoi",
+    quoi: "Un paragraphe par situation : ce que nous recevons, à quoi ça sert, sur quelle base légale, et où c'est enregistré.",
     connu: [
-      "Formulaire du site : services choisis, particulier ou professionnel, nom, téléphone ou e-mail, commune, date de visite ou de l'acte, message, jusqu'à 8 photos.",
-      "Pendant la prestation : adresse du logement, nom et coordonnées des personnes de contact, photos avant et après, rapport.",
-      "Ce qui se voit dans le logement pendant l'intervention (courrier, objets personnels).",
-    ],
-    questions: ["Recevez-vous aussi des demandes par WhatsApp ou par téléphone, et les notez-vous quelque part ?"],
-  },
-  {
-    id: "finalites",
-    titre: "Pourquoi nous les utilisons",
-    quoi: "Chaque usage avec sa base légale : préparer le devis, exécuter la prestation, tenir la comptabilité, répondre à une réclamation.",
-    connu: [
-      "Exécuter le contrat, respecter nos obligations légales et gérer la relation commerciale (conditions générales, article 13.3).",
-      "Établir le devis, exécuter la prestation, rédiger le rapport et traiter une réclamation (article 13.1).",
+      "**Formulaire de devis.** Services choisis, agence ou syndic, nom, téléphone ou e-mail, commune, date de visite ou de l'acte, message, jusqu'à 8 photos. Sert à préparer le devis, à votre demande.",
+      "**Échanges.** E-mails, messages WhatsApp et appels, pour préparer et suivre la prestation.",
+      "**Clients.** Adresse du logement, nom et coordonnées des personnes de contact, devis et factures. Sert à exécuter le contrat et à respecter les obligations comptables et fiscales (article 13.3).",
+      "**Paiements.** Par virement ; éventuellement par Stripe, qui traite alors les données de paiement.",
+      "**Statistiques de visite.** Aucune pour l'instant : la mesure d'audience Umami est prévue dans le site mais éteinte.",
     ],
     questions: [
-      "Écrivez-vous à d'anciens clients (rappel, offre, demande d'avis Google) ? Si oui, il faut le dire ici.",
+      "Le formulaire : les demandes sont-elles seulement envoyées par e-mail, ou aussi enregistrées quelque part ?",
+      "Les appels sont-ils parfois enregistrés ?",
+      "Écrivez-vous à d'anciens clients (rappel, offre, demande d'avis Google) ?",
     ],
   },
   {
@@ -56,77 +49,78 @@ const sections = [
     quoi: "Qui les prend, à quoi elles servent, ce qui n'en sort jamais.",
     connu: [
       "Photos avant, pendant et après, pour le devis, la prestation, le rapport et une réclamation (article 13.1).",
-      "Aucune photo utilisée pour la publicité sans accord écrit et préalable du client (article 13.2).",
+      "Jamais utilisées en publicité sans l'accord écrit et préalable du client (article 13.2).",
       "Même avec cet accord, jamais l'adresse ni rien qui permette de reconnaître les occupants (article 13.2).",
       "Les partenaires ne photographient personne et ne gardent aucune copie une fois la mission validée.",
     ],
     questions: ["Où sont rangées les photos et le rapport (application, Drive, autre) ?"],
   },
   {
-    id: "destinataires",
-    titre: "Qui reçoit vos données",
-    quoi: "La liste des entreprises qui voient vos données, et pourquoi. Nous ne les vendons à personne.",
+    id: "ne-fait-pas",
+    titre: "Ce que ce site ne fait pas",
+    quoi: "Ce qui rassure : pas de cookie, pas de publicité, pas de suivi, pas de revente.",
     connu: [
-      "Les entreprises partenaires reçoivent seulement ce qui est nécessaire à l'intervention (article 13.3).",
-      "Elles agissent comme sous-traitants de Trousso au sens du RGPD (article 28) et effacent les données à la fin de chaque mission.",
-      `L'hébergeur du site : ${l.host.name}.`,
-      "L'envoi du formulaire par e-mail : prévu avec Resend.",
+      "Le site ne dépose aucun cookie et ne charge rien chez Google : les polices sont servies par le site lui-même.",
+      "Aucun outil publicitaire, aucun suivi sur d'autres sites.",
+      "Les données ne sont ni vendues ni utilisées pour une décision automatisée.",
     ],
     questions: [
-      "Quels outils utilisez-vous : messagerie, agenda, application des partenaires, logiciel de facturation, comptable ?",
-      "Confirmez-vous Resend pour l'envoi du formulaire ?",
+      "Voulez-vous la mesure d'audience Umami, sans cookie et installée sur notre serveur ?",
+      "Journal des visites : ce que garde le serveur (proxy de Coolify) reste à vérifier avant d'écrire « aucun journal ».",
     ],
-  },
-  {
-    id: "stockage",
-    titre: "Où sont conservées vos données",
-    quoi: "Les pays où se trouvent les serveurs, et les garanties quand un outil est hors de l'Union européenne.",
-    connu: [
-      `Le site est hébergé en Allemagne (${l.host.name}).`,
-      "Resend est une société américaine : si elle est retenue, il y a un transfert hors de l'Union européenne à décrire.",
-    ],
-    questions: ["Pour chaque outil cité plus haut : où sont ses serveurs ?"],
   },
   {
     id: "duree",
-    titre: "Combien de temps nous les gardons",
+    titre: "Durée de conservation",
     quoi: "Une durée par type de donnée, en mois ou en années, pas « le temps nécessaire ».",
-    connu: ["Les partenaires suppriment tout à la fin de chaque mission."],
+    connu: ["Les partenaires suppriment toutes les données à la fin de chaque mission."],
     questions: [
       "Une demande restée sans suite : combien de temps ?",
       "Un client : ses coordonnées, ses photos et son rapport, combien de temps après la prestation ?",
-      "Les factures : la durée légale, à confirmer avec votre comptable.",
+      "Devis et factures : la durée imposée par la loi pour la comptabilité, à confirmer avec votre comptable.",
     ],
   },
   {
-    id: "cookies",
-    titre: "Cookies et mesure d'audience",
-    quoi: "Ce que le site dépose sur l'appareil du visiteur, et ce qu'il mesure.",
+    id: "prestataires",
+    titre: "Prestataires",
+    quoi: "Chaque entreprise qui traite des données pour nous, son pays et ce qu'elle fait. Puis les garanties pour les transferts hors de l'Union européenne.",
     connu: [
-      "Le site ne dépose aucun cookie et ne charge rien chez Google : les polices sont servies par le site lui-même.",
-      "Une mesure d'audience sans cookie (Umami) est prévue, éteinte pour l'instant.",
+      "Hetzner (Allemagne) : hébergement du site.",
+      "Resend (États-Unis) : envoi des messages du formulaire, à confirmer.",
+      "Messagerie e-mail : laquelle, à confirmer.",
+      "WhatsApp (Irlande, transferts possibles hors de l'Union européenne) : messages et appels, à confirmer.",
+      "Accountable (Belgique) : facturation et comptabilité, à confirmer.",
+      "Stripe (Irlande) : paiements en ligne, éventuellement.",
+      "Les entreprises partenaires : seulement les données nécessaires à l'intervention (article 13.3). Elles agissent comme sous-traitants au sens du RGPD et effacent les données à la fin de chaque mission.",
     ],
-    questions: ["Voulez-vous la mesure d'audience Umami ? Elle ne demande pas de bandeau cookies."],
-  },
-  {
-    id: "securite",
-    titre: "Comment nous les protégeons",
-    quoi: "Les mesures concrètes, en quelques lignes : accès limités, clés, partenaires tenus à la confidentialité.",
-    connu: [
-      "Les partenaires sont tenus à la confidentialité et ne gardent aucune donnée en dehors de l'application de Trousso.",
-      "Une fuite de données chez un partenaire doit nous être signalée dans les 24 heures.",
+    questions: [
+      "Confirmez-vous chaque ligne ci-dessus ? Quelle messagerie e-mail ?",
+      "Un autre outil (agenda, stockage des photos, application des partenaires) ?",
     ],
-    questions: ["Qui, chez Trousso, a accès aux demandes et aux photos ?"],
   },
   {
     id: "droits",
     titre: "Vos droits",
-    quoi: "Accès, rectification, effacement, opposition, limitation, portabilité, retrait d'un accord donné (photos). Comment les exercer, en combien de temps nous répondons, et la plainte auprès de l'Autorité de protection des données.",
+    quoi: "Accès, correction, suppression, portabilité, limitation, opposition, retrait d'un accord donné (photos). Où écrire, en combien de temps nous répondons, et la plainte.",
     connu: [
-      "La réponse se donne en un mois au plus (RGPD, article 12).",
-      "Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles.",
+      "Réponse dans un délai d'un mois (RGPD, article 12).",
+      "Plainte possible auprès de l'Autorité de protection des données.",
     ],
     questions: ["Par quel moyen voulez-vous recevoir ces demandes (e-mail, courrier) ?"],
+  },
+  {
+    id: "securite",
+    titre: "Sécurité",
+    quoi: "Les mesures concrètes, en quelques lignes.",
+    connu: [
+      "Le site est servi en HTTPS.",
+      "Les partenaires sont tenus à la confidentialité et ne gardent aucune donnée en dehors de l'application de Trousso.",
+      "Une fuite de données chez un partenaire doit nous être signalée dans les 24 heures.",
+    ],
+    questions: [
+      "Double authentification sur vos comptes (e-mail, WhatsApp, facturation) ?",
+      "Qui, chez Trousso, a accès aux demandes et aux photos ?",
+    ],
   },
   {
     id: "modifications",
