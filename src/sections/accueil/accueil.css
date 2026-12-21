@@ -291,7 +291,7 @@ html:has(.accueil) {
   html.motion #haut:not(.pret) * {
     animation-play-state: paused;
   }
-  html.motion #haut .trousseau > img {
+  html.motion #haut .trousseau > picture > img {
     animation: arrive 0.7s var(--ease-out) both;
   }
   html.motion #haut .dire > * {

@@ -14,6 +14,13 @@ export default defineConfig({
   // Clean URLs without a trailing slash: /contact, /services/debouchage.
   trailingSlash: "never",
   build: { format: "directory" },
+  // One quality per format for every image of the site (tested side by side at 1:1: no visible loss).
+  image: {
+    service: {
+      entrypoint: "astro/assets/services/sharp",
+      config: { avif: { quality: 55 }, webp: { quality: 72 } },
+    },
+  },
 
   // Pages are static; only the contact pages, /review, /api/health and the 404 run on the Node server.
   // server.mjs wraps the handler to add caching and security headers.

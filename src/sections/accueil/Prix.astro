@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Photo from "../../components/ui/Photo.astro";
 import vidage from "../../assets/images/grenier-vide.jpg";
 import travaux from "../../assets/images/petits-travaux.jpg";
 import nettoyage from "../../assets/images/nettoyage-four.jpg";
@@ -49,7 +49,7 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
           {i + 1}
         </span>
         <div class="carton">
-          <Image
+          <Photo
             src={photos[s.id].src}
             alt={photos[s.id].alt}
             widths={[400, 800]}

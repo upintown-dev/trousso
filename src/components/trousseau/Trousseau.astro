@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Photo from "../ui/Photo.astro";
 import anneau from "../../assets/images/anneau-acier.png";
 import cle from "../../assets/images/cle-nickel.png";
 
@@ -18,10 +18,10 @@ const loading = eager ? "eager" : "lazy";
 ---
 
 <div class:list={["trousseau", classe]}>
-  <Image class="anneau" src={anneau} alt="" width={420} densities={[1, 2]} loading={loading} />
+  <Photo class="anneau" src={anneau} alt="" width={420} densities={[1, 2]} loading={loading} />
   <slot />
-  <Image class="cle" src={cle} alt="" width={263} densities={[1, 2]} loading={loading} />
-  <Image
+  <Photo class="cle" src={cle} alt="" width={263} densities={[1, 2]} loading={loading} />
+  <Photo
     class="anneau devant"
     src={anneau}
     alt=""

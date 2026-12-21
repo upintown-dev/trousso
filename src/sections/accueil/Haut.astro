@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Photo from "../../components/ui/Photo.astro";
 import Trousseau from "../../components/trousseau/Trousseau.astro";
 import Etiquette from "../../components/trousseau/Etiquette.astro";
 import fauteuil from "../../assets/images/fauteuil-sorti.jpg";
@@ -39,7 +39,7 @@ const vues = {
       {services.map((s, i) => (
         <div class="pend" style={`--k:${i - 1.5};--k2:${Math.abs(i - 1.5)};--rang:${i}`}>
           <Etiquette couleur={vues[s.id].couleur} eager>
-            <Image
+            <Photo
               class="vue"
               src={vues[s.id].photo}
               alt={vues[s.id].alt}

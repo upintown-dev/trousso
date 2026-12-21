@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Photo from "../../components/ui/Photo.astro";
 import cuisineAvant from "../../assets/images/cuisine-avant.jpg";
 import cuisineApres from "../../assets/images/cuisine-apres.jpg";
 import sejourAvant from "../../assets/images/sejour-avant.jpg";
@@ -34,8 +34,8 @@ const sizes = "(max-width: 1000px) 96vw, 64vw";
   <div class="vues" data-reveal="carte">
     {pieces.map((p, i) => (
       <div class="vue" data-piece={p.id} style={`--x:${p.x}%`} inert={i !== 0}>
-        <Image src={p.apres} alt={`${p.nom} après : pièce vide et propre`} widths={[700, 1200, 1600]} sizes={sizes} />
-        <Image
+        <Photo src={p.apres} alt={`${p.nom} après : pièce vide et propre`} widths={[700, 1200, 1600]} sizes={sizes} />
+        <Photo
           class="avant"
           src={p.avant}
           alt={`${p.nom} avant : meubles, cartons et sacs`}
