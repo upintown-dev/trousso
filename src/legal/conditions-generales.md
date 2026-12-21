@@ -6,7 +6,7 @@ version: Version 1, [date]
 
 ## Article 1. Identité de Trousso, services et champ d'application {.break}
 
-1.1. Les présentes conditions générales régissent les prestations fournies par Trousso, [forme juridique], dont le siège est établi [adresse], inscrite à la Banque-Carrefour des Entreprises sous le numéro [BCE], TVA [numéro], joignable à l'adresse [e-mail] et au [téléphone].
+1.1. Les présentes conditions générales régissent les prestations fournies sous le nom commercial « Trousso » par Raphaël Genu, entrepreneur indépendant (personne physique), dont le siège est établi Kerkedelle 51 boîte A, 1200 Woluwe-Saint-Lambert, inscrit à la Banque-Carrefour des Entreprises sous le numéro 1034.448.184, joignable à l'adresse [e-mail] et au [téléphone] (ci-après « Trousso »).
 
 1.2. Trousso remet en état des biens immobiliers situés à Bruxelles et dans les communes indiquées sur son site. Elle propose les services suivants, qu'elle coordonne et fait exécuter dans cet ordre lorsque plusieurs sont commandés pour un même Bien :
 
@@ -17,13 +17,11 @@ version: Version 1, [date]
 
 1.3. La formule « Logement prêt » réunit ces quatre services en un seul Devis et une seule intervention coordonnée, avec un Rapport photo. Trousso propose aussi des formules adaptées à certaines situations, notamment une succession, une fin de bail ou les besoins des agences immobilières et des syndics ; elles reprennent les mêmes services, dont le Devis précise le contenu.
 
-1.4. À la demande du Client, Trousso organise en outre, en option, des prestations réalisées par des professionnels agréés ou qualifiés : certificat de performance énergétique (PEB), contrôle de l'installation électrique et changement de serrure ou de cylindre. Les articles 6.6 et 6.7 s'y appliquent.
+1.4. Ne sont pas compris dans les services de Trousso : les travaux de rénovation et de gros œuvre ; toute intervention sur une installation électrique ou de plomberie au-delà du remplacement d'un élément, à l'identique et sans modification de l'installation ; toute intervention sur une installation de gaz ou de chauffage ; tout travail soumis à un agrément ou à un permis. Trousso peut refuser une demande qui sort de ce cadre, y compris sur place.
 
-1.5. Ne sont pas compris dans les services de Trousso : les travaux de rénovation et de gros œuvre ; toute intervention sur une installation électrique ou de plomberie au-delà du remplacement d'un élément, à l'identique et sans modification de l'installation ; toute intervention sur une installation de gaz ou de chauffage ; tout travail soumis à un agrément ou à un permis, sous réserve des options de l'article 1.4, réalisées par un professionnel qui dispose de l'agrément requis. Trousso peut refuser une demande qui sort de ce cadre, y compris sur place.
+1.5. Le Client accepte les présentes conditions en envoyant sa Demande. Le formulaire de Demande l'en informe, juste au-dessus du bouton d'envoi, par une mention qui renvoie aux présentes conditions et lui permet de les consulter et de les enregistrer. Les conditions sont jointes à nouveau au Devis. Elles s'appliquent à tout Devis et à toute Prestation qui en découle. Leurs conditions particulières figurent au Devis, qui prévaut en cas de contradiction.
 
-1.6. Le Client accepte les présentes conditions en envoyant sa Demande. Le formulaire de Demande l'en informe, juste au-dessus du bouton d'envoi, par une mention qui renvoie aux présentes conditions et lui permet de les consulter et de les enregistrer. Les conditions sont jointes à nouveau au Devis. Elles s'appliquent à tout Devis et à toute Prestation qui en découle. Leurs conditions particulières figurent au Devis, qui prévaut en cas de contradiction.
-
-1.7. Les conditions générales du Client ne s'appliquent pas, sauf accord écrit et exprès de Trousso.
+1.6. Les conditions générales du Client ne s'appliquent pas, sauf accord écrit et exprès de Trousso.
 
 ## Article 2. Définitions
 
@@ -34,7 +32,6 @@ version: Version 1, [date]
 - **Devis** : l'offre écrite de Trousso, qui décrit la Prestation, ce qui est inclus et exclu, le prix et la période d'intervention.
 - **Entreprise partenaire** : l'entreprise indépendante à laquelle Trousso confie l'exécution de tout ou partie de la Prestation.
 - **Prestation** : l'ensemble des services décrits au Devis accepté.
-- **Professionnel agréé** : l'Entreprise partenaire qui détient l'agrément, la certification ou l'enregistrement que la réglementation impose pour la prestation qu'elle réalise, notamment un certificateur PEB agréé ou un organisme de contrôle agréé.
 - **Rapport** : le document de fin de Prestation, avec les photos avant et après et les observations utiles.
 
 ## Article 3. Demande, devis et formation du contrat
@@ -51,13 +48,13 @@ version: Version 1, [date]
 
 ## Article 4. Prix et ajustements
 
-4.1. Le prix figurant au Devis est ferme pour la Prestation qui y est décrite. Pour un Consommateur, il est exprimé TVA comprise ; pour un professionnel, hors TVA. Il comprend le déplacement, le matériel, les produits, pour un vidage l'évacuation et le traitement des déchets et, pour les petites réparations et la peinture, les fournitures courantes, sauf mention contraire au Devis.
+4.1. Le prix figurant au Devis est ferme pour la Prestation qui y est décrite. Il s'agit d'un prix final : Trousso ne facture pas de TVA (article 4.4). Il comprend le déplacement, le matériel, les produits, pour un vidage l'évacuation et le traitement des déchets et, pour les petites réparations et la peinture, les fournitures courantes, sauf mention contraire au Devis.
 
 4.2. Si le Bien diffère de manière significative de la Demande, notamment par un volume à évacuer, une surface ou un état plus importants que ceux que montraient les photos, Trousso en informe le Client avant de poursuivre, photos à l'appui, et lui propose un Devis complémentaire. Aucun supplément n'est facturé sans son accord écrit.
 
 4.3. Si le Client refuse le Devis complémentaire, Trousso exécute la Prestation dans les limites du Devis initial lorsque c'est possible. Sinon, chaque partie peut mettre fin au contrat ; le Client paie alors la partie déjà exécutée, ainsi que les frais de déplacement indiqués au Devis.
 
-4.4. **TVA.** Le taux de TVA applicable à chaque service dépend de sa nature et des conditions fixées par la loi. Certains travaux réalisés dans un logement privé dont la première occupation remonte à plus de dix ans peuvent, sous des conditions légales strictes, bénéficier d'un taux réduit. Trousso n'applique ce taux que si ces conditions sont réunies et si le Client lui a remis, avant la facturation, la déclaration ou l'attestation exigée par la loi. Le Client répond de l'exactitude des informations qu'il fournit à cet effet. Si le taux réduit est refusé par l'administration fiscale en raison d'une information inexacte du Client, celui-ci rembourse à Trousso le supplément de taxe et, pour un Client professionnel, les intérêts et amendes qui en découlent.
+4.4. **TVA.** Trousso relève du régime de la franchise des petites entreprises prévu par l'article 56bis du Code de la TVA. Ses Devis et factures ne mentionnent pas de TVA et portent la mention « Régime de la franchise des petites entreprises. TVA non applicable. » Si Trousso quitte ce régime, elle en informe le Client par écrit. Les prix des Devis acceptés après cette information sont alors indiqués TVA comprise pour un Consommateur et hors TVA pour un professionnel. Pour un Devis déjà accepté et non encore facturé, le prix convenu reste inchangé pour un Consommateur ; pour un professionnel, la TVA due s'y ajoute.
 
 ## Article 5. Obligations du Client
 
@@ -67,13 +64,11 @@ version: Version 1, [date]
 
 5.3. **Accès.** Le Client organise l'accès au Bien à la date convenue : remise des clés, boîte à clés ou présence sur place. Il informe Trousso des contraintes d'accès : étage, ascenseur, stationnement, horaires imposés par le règlement de l'immeuble. Il obtient, si nécessaire, l'accord du syndic pour l'usage des parties communes.
 
-5.4. **Eau et électricité.** Pour un nettoyage, des réparations ou un contrôle électrique, le Bien dispose de l'eau courante et de l'électricité pendant l'intervention, sauf mention contraire au Devis.
+5.4. **Eau et électricité.** Pour un nettoyage ou des réparations, le Bien dispose de l'eau courante et de l'électricité pendant l'intervention, sauf mention contraire au Devis.
 
 5.5. **Sécurité.** Le Client signale tout danger connu : amiante suspectée, matériaux instables, nuisibles, produits dangereux, armes ou animaux. Trousso peut suspendre la Prestation si un danger est découvert ; les articles 4.2 et 4.3 s'appliquent alors.
 
 5.6. Si l'intervention ne peut avoir lieu à la date convenue par le fait du Client, notamment faute d'accès, Trousso peut facturer les frais de déplacement indiqués au Devis et convient d'une nouvelle date avec lui.
-
-5.7. **Options.** Pour un certificat PEB ou un contrôle électrique, le Client donne accès à tout le Bien et aux installations concernées, et remet les documents utiles dont il dispose (plans, factures de travaux, fiches techniques, procès-verbal précédent). Pour un changement de serrure ou de cylindre, il justifie de son droit sur le Bien, en qualité de propriétaire, de locataire ou de mandataire ; Trousso peut demander une pièce justificative et refuser l'intervention si ce droit n'est pas établi ou si le Bien est occupé par une autre personne sans son accord.
 
 ## Article 6. Exécution de la Prestation
 
@@ -86,10 +81,6 @@ version: Version 1, [date]
 6.4. Lorsque plusieurs services sont commandés pour un même Bien, Trousso fixe l'ordre et le calendrier des interventions : en principe le vidage et le débarras, puis les petites réparations et la peinture, puis le nettoyage, puis les extérieurs. Le Devis indique la période d'intervention globale.
 
 6.5. À la fin de la Prestation, Trousso remet au Client un Rapport. Ce Rapport décrit le travail fait et les observations utiles, par exemple un dégât ou une réparation à prévoir. Pour la formule « Logement prêt », il réunit les photos avant et après de chaque service. Il ne constitue ni un état des lieux au sens de la législation sur le bail, ni une expertise technique du Bien.
-
-6.6. **Certificat PEB et contrôle électrique.** Ces prestations sont réalisées par un Professionnel agréé, qui intervient sous son propre agrément. Trousso organise son intervention, lui transmet les informations utiles et remet au Client le certificat ou le procès-verbal ; elle ne délivre elle-même aucun certificat et n'en établit pas le contenu. Le Professionnel agréé effectue ses constats et arrête ses conclusions en toute indépendance, conformément à la réglementation qui lui est applicable, et répond de leur contenu. Trousso répond de l'organisation de la prestation et du respect du délai convenu. Une contestation du contenu est adressée au Professionnel agréé ou à l'autorité compétente selon la procédure prévue par cette réglementation ; Trousso la transmet à la demande du Client. Le contrôle électrique ne comprend aucune réparation ni mise en conformité.
-
-6.7. **Changement de serrure ou de cylindre.** Toutes les clés du nouveau cylindre, ainsi que la carte de propriété ou le code de reproduction lorsqu'il en existe, sont remises au Client ou à la personne qu'il désigne, contre un accusé de réception qui en mentionne le nombre. Ni Trousso ni l'Entreprise partenaire ne conservent de clé ni de code. Trousso conserve la trace de cette remise. L'ancien cylindre est remis au Client ou détruit, selon son choix.
 
 ## Article 7. Réception et réclamations
 
@@ -142,14 +133,13 @@ version: Version 1, [date]
 - des dommages dus à des informations inexactes ou incomplètes du Client, notamment sur les biens à conserver ou les dangers présents ;
 - des défauts, de l'usure et des dégâts existant avant l'intervention, notamment ceux visibles sur les photos de départ ;
 - des taches, traces et dégradations qui ne peuvent être supprimées par un nettoyage sans endommager le support, et que le Rapport signale ;
-- des défauts du Bien et de ses installations qui ne relèvent pas des travaux commandés, notamment ceux que révèle un certificat PEB ou un contrôle électrique ;
-- du contenu d'un certificat PEB ou d'un procès-verbal de contrôle électrique, dont le Professionnel agréé répond conformément à l'article 6.6.
+- des défauts du Bien et de ses installations qui ne relèvent pas des travaux commandés.
 
 11.3. **Professionnels.** Envers un Client professionnel, la responsabilité de Trousso est limitée aux dommages directs et au montant du prix de la Prestation concernée, sauf en cas de faute intentionnelle ou lourde, ou d'atteinte à l'intégrité physique d'une personne.
 
 11.4. **Consommateurs.** Envers un Consommateur, la responsabilité de Trousso s'exerce dans les conditions prévues par la loi. Aucune clause des présentes conditions ne limite les droits que la loi lui reconnaît.
 
-11.5. Trousso est couverte par une assurance de responsabilité civile professionnelle, souscrite auprès de [assureur], police n° [numéro]. Elle exige de chaque Entreprise partenaire une assurance couvrant son activité et les travaux qu'elle exécute, et de chaque Professionnel agréé l'assurance que sa réglementation impose.
+11.5. Trousso est couverte par une assurance de responsabilité civile professionnelle, souscrite auprès de [assureur], police n° [numéro]. Elle exige de chaque Entreprise partenaire une assurance couvrant son activité et les travaux qu'elle exécute.
 
 ## Article 12. Objets trouvés, biens évacués et déchets
 
