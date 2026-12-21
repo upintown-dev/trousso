@@ -1,14 +1,14 @@
 ---
 const situations = [
-  { nom: "Une succession", texte: "Vider avant la vente, souvenirs mis de côté", pour: "particulier" },
-  { nom: "Une fin de bail", texte: "Entre l'état des lieux et le prochain locataire", pour: "particulier" },
-  { nom: "Agences et syndics", texte: "Un devis par bien", pour: "pro" },
+  { nom: "Une succession", texte: "Vider avant la vente, souvenirs mis de côté" },
+  { nom: "Une fin de bail", texte: "Entre l'état des lieux et le prochain locataire" },
+  { nom: "Agences et syndics", texte: "Un devis par bien" },
 ];
 ---
 
 <nav class="pour-qui" aria-label="Vous venez pour">
   {situations.map((s) => (
-    <a href="#offre" data-pour={s.pour}>
+    <a href="#offre">
       <span>
         <strong>{s.nom}</strong>
         <span class="texte">{s.texte}</span>

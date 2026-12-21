@@ -3,8 +3,6 @@ import { formule, ordre, prix, services, tailles, type ServiceId } from "./servi
 
 const noms = Object.fromEntries(services.map((s) => [s.id, s.court])) as Record<ServiceId, string>;
 const cases = [...document.querySelectorAll<HTMLInputElement>("[data-cle]")];
-const interrupteurs = [...document.querySelectorAll<HTMLInputElement>("[data-pro]")];
-let pro = false;
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
 const ecrire = (selecteur: string, texte: string) =>
   document.querySelectorAll(selecteur).forEach((e) => (e.textContent = texte));
@@ -17,7 +15,6 @@ const montant = (s: ServiceId) => prix[s][taille().id];
 const somme = (liste: ServiceId[]) => euros(liste.reduce((t, s) => t + montant(s), 0));
 
 const afficher = () => {
-  interrupteurs.forEach((i) => (i.checked = pro));
   document
     .querySelectorAll<HTMLElement>("[data-prix]")
     .forEach((p) => (p.textContent = euros(montant(p.dataset.prix as ServiceId))));
@@ -32,18 +29,6 @@ const afficher = () => {
 };
 
 cases.forEach((c) => c.addEventListener("change", afficher));
-interrupteurs.forEach((i) =>
-  i.addEventListener("change", () => {
-    pro = i.checked;
-    afficher();
-  }),
-);
-document.querySelectorAll<HTMLAnchorElement>("[data-pour]").forEach((a) =>
-  a.addEventListener("click", () => {
-    pro = a.dataset.pour === "pro";
-    afficher();
-  }),
-);
 document.querySelectorAll("[data-taille]").forEach((t) => t.addEventListener("change", afficher));
 
 const visite = document.querySelector<HTMLInputElement>("[data-visite]")!;

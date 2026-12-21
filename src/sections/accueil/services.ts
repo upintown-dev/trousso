@@ -47,7 +47,7 @@ export const tailles = [
 
 export type Taille = (typeof tailles)[number]["id"];
 
-// Prices with VAT, for a private customer.
+// Starting prices of the mockup.
 export const prix: Record<ServiceId, Record<Taille, number>> = {
   vidage: { studio: 450, deux: 850, maison: 1600 },
   travaux: { studio: 390, deux: 590, maison: 890 },
