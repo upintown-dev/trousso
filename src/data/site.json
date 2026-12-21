@@ -1,7 +1,6 @@
 {
   "version": 1,
   "fake": [
-    "phone",
     "whatsapp",
     "email",
     "nearby",
@@ -10,7 +9,7 @@
     "googleReviewUrl"
   ],
   "name": "Trousso",
-  "phone": "+32400000000",
+  "phone": "+3228861553",
   "whatsapp": "+32400000000",
   "email": "bonjour@trousso.be",
   "address": {
