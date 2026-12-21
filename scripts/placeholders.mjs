@@ -28,6 +28,9 @@ function* files(dir) {
   }
 }
 
+// In the legal texts, any [bracket] still to fill, except the values that come from site.json (its "fake" list covers them).
+const LEGAL_BLANK = /(?<!TVA )\[(?!(?:forme juridique|adresse|BCE|e-mail|téléphone|adresse du site)\])[^\]\n]+\]/;
+
 const found = [];
 for (const root of ["src", "public"]) {
   for (const file of files(root)) {
@@ -35,7 +38,8 @@ for (const root of ["src", "public"]) {
     readFileSync(file, "utf8")
       .split("\n")
       .forEach((line, i) => {
-        if (MARKERS.some((m) => m.test(line)))
+        const legal = file.startsWith(join("src", "legal")) && LEGAL_BLANK.test(line);
+        if (legal || MARKERS.some((m) => m.test(line)))
           found.push(`${relative(".", file)}:${i + 1}  ${line.trim().slice(0, 100)}`);
       });
   }

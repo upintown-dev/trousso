@@ -3,23 +3,30 @@ import "../sections/accueil/accueil.css";
 import Tete from "../sections/accueil/Tete.astro";
 import Entete from "../sections/accueil/Entete.astro";
 import Pied from "../sections/accueil/Pied.astro";
+import Texte from "../sections/legal/Texte.astro";
 import { frenchSpacing } from "../lib/typography";
 
 interface Props {
   title: string;
   description: string;
   chemin: string;
-  misAJour: string;
-  articles: { id: string; titre: string }[];
+  surtitre?: string;
+  /** A dated update ("Mise à jour le …"), or a version line that may still hold a [placeholder]. */
+  misAJour?: string;
+  version?: string;
+  articles: { id: string; numero?: number; titre: string }[];
 }
-const { title, description, chemin, misAJour, articles } = Astro.props;
-const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" }).format(new Date(misAJour));
+const { title, description, chemin, surtitre, misAJour, version, articles } = Astro.props;
+const nombre = articles.filter((a) => a.numero).length;
+const annexes = articles.length - nombre;
+const compte = `${nombre} articles${annexes ? (annexes > 1 ? ` et ${annexes} annexes` : " et une annexe") : ""}`;
+const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" }).format(new Date(misAJour));
 ---
 
 <!doctype html>
 <html lang="fr-BE">
   <head>
-    <Tete title={`${title} | Trousso`} description={description} chemin={chemin} />
+    <Tete title={`${title} | Trousso`} description={description} chemin={chemin} noindex />
   </head>
   <body class="accueil">
     <Entete racine="/" />
@@ -31,19 +38,27 @@ const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" }).format(new 
           </svg>
           Accueil
         </a>
+        {surtitre && <p class="surtitre">{surtitre}</p>}
         <h1>{title}</h1>
-        <p>
-          Mise à jour le <time datetime={misAJour}>{date}</time>
-        </p>
+        {misAJour && (
+          <p>
+            Mise à jour le <time datetime={misAJour}>{date}</time>
+          </p>
+        )}
+        {version && (
+          <p>
+            <Texte texte={version} />
+          </p>
+        )}
       </header>
       <div class="corps">
         <nav class="sommaire large" aria-label="Sommaire">
           <p>Sommaire</p>
           <ol>
-            {articles.map((a, i) => (
+            {articles.map((a) => (
               <li>
                 <a href={`#${a.id}`} data-vers={a.id}>
-                  <span class="n">{i + 1}.</span> {frenchSpacing(a.titre, "fr")}
+                  <span class="n">{a.numero && `${a.numero}.`}</span> {frenchSpacing(a.titre, "fr")}
                 </a>
               </li>
             ))}
@@ -51,13 +66,13 @@ const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" }).format(new 
         </nav>
         <details class="sommaire etroit">
           <summary>
-            Sommaire <span>{articles.length} articles</span>
+            Sommaire <span>{compte}</span>
           </summary>
           <ol>
-            {articles.map((a, i) => (
+            {articles.map((a) => (
               <li>
                 <a href={`#${a.id}`}>
-                  <span class="n">{i + 1}.</span> {frenchSpacing(a.titre, "fr")}
+                  <span class="n">{a.numero && `${a.numero}.`}</span> {frenchSpacing(a.titre, "fr")}
                 </a>
               </li>
             ))}
@@ -139,6 +154,19 @@ const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" }).format(new 
   .titre p {
     color: var(--gris);
   }
+  .titre .surtitre {
+    color: var(--encre);
+    font-weight: 500;
+  }
+  .titre :global(.a-confirmer) {
+    padding: 1px 10px;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--gris);
+    font-size: 0.85em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
   .corps {
     display: grid;
     grid-template-columns: minmax(220px, 280px) minmax(0, 660px);
@@ -195,6 +223,7 @@ const date = new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" }).format(new 
   }
   .texte {
     max-width: 660px;
+    overflow-wrap: anywhere;
     font-size: 18px;
     line-height: 1.65;
   }

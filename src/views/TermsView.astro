@@ -1,43 +1,123 @@
 ---
 import LegalLayout from "../layouts/LegalLayout.astro";
 import Article from "../sections/legal/Article.astro";
-import Provisoire from "../sections/legal/Provisoire.astro";
 import Texte from "../sections/legal/Texte.astro";
-import { conditions } from "../sections/legal/conditions";
+import { lire } from "../sections/legal/document";
+import { remplir } from "../sections/legal/faits";
+import source from "../legal/conditions-generales.md?raw";
 import { site } from "../data/site";
 import { href, type Route } from "../i18n/routes";
 import { frenchSpacing } from "../lib/typography";
 
 const { route } = Astro.props as { route: Route };
+const { meta, sections } = lire(source);
 const confidentialite = await href({ kind: "privacy" }, route.locale);
-const articles = conditions.map(({ id, titre }) => ({ id, titre }));
+const liens = { "adresse du site": { href: confidentialite, texte: new URL(confidentialite, Astro.site).href } };
+const f = (texte: string) => frenchSpacing(remplir(texte), "fr");
+const ancre = (numero: string) => `point-${numero.replace(".", "-")}`;
 ---
 
 <LegalLayout
-  title="Conditions générales"
-  description={`Conditions générales de ${site.name} pour la remise en ordre de logements à Bruxelles.`}
+  title={meta.title}
+  surtitre={meta.kicker}
+  version={meta.version}
+  description={`Conditions générales de service de ${site.name} : devis, prix, exécution, annulation, rétractation, paiement et responsabilité.`}
   chemin={route.path}
-  misAJour={site.legal.termsUpdated}
-  articles={articles}
+  articles={sections.map(({ id, numero, titre }) => ({ id, numero, titre }))}
 >
-  {conditions.map((c, i) => (
-    <Article n={i + 1} id={c.id} titre={frenchSpacing(c.titre, "fr")}>
-      <Provisoire>
-        {c.paragraphes.map((p) => (
-          <p>
-            <Texte texte={frenchSpacing(p, "fr")} />
-          </p>
-        ))}
-        {c.id === "donnees-personnelles" && (
-          <p>
-            Le détail est dans la{" "}
-            <a class="lien" href={confidentialite}>
-              politique de confidentialité
+  {sections.map((s) => (
+    <Article n={s.numero} id={s.id} titre={frenchSpacing(s.titre, "fr")}>
+      {s.blocs.map((b) =>
+        b.type === "point" ? (
+          <p class="point" id={ancre(b.numero)}>
+            <a class="numero" href={`#${ancre(b.numero)}`}>
+              {b.numero}.
             </a>
-            .
+            <span>
+              <Texte texte={f(b.texte)} liens={liens} />
+            </span>
           </p>
-        )}
-      </Provisoire>
+        ) : b.type === "liste" && b.ordonnee ? (
+          <ol>
+            {b.items.map((i) => (
+              <li>
+                <Texte texte={f(i)} />
+              </li>
+            ))}
+          </ol>
+        ) : b.type === "liste" ? (
+          <ul>
+            {b.items.map((i) => (
+              <li>
+                <Texte texte={f(i)} />
+              </li>
+            ))}
+          </ul>
+        ) : b.type === "formulaire" ? (
+          <div class="formulaire">
+            {b.champs.map((c) => (
+              <p>{c}</p>
+            ))}
+          </div>
+        ) : (
+          <p>
+            <Texte texte={f(b.texte)} liens={liens} />
+          </p>
+        ),
+      )}
     </Article>
   ))}
 </LegalLayout>
+
+<style>
+  .point {
+    display: grid;
+    grid-template-columns: 3.4em 1fr;
+    scroll-margin-top: 110px;
+  }
+  .point + .point,
+  :global(ol) + .point,
+  :global(ul) + .point {
+    margin-top: 16px;
+  }
+  .numero {
+    color: #5b3fd6;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  .numero:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  ol,
+  ul {
+    margin: 10px 0 0 3.4em;
+  }
+  .formulaire {
+    display: grid;
+    gap: 22px;
+    margin-top: 20px;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--pale);
+  }
+  .formulaire p {
+    padding-bottom: 10px;
+    border-bottom: 1.5px dashed #8d82ab;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  @media (max-width: 600px) {
+    .point {
+      display: block;
+    }
+    .numero {
+      margin-right: 6px;
+    }
+    ol,
+    ul {
+      margin-left: 0;
+    }
+  }
+</style>

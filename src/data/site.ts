@@ -67,7 +67,7 @@ export const site = {
       address: "Industriestr. 25, 91710 Gunzenhausen, Allemagne",
       url: "https://www.hetzner.com",
     },
-    noticeUpdated: "2026-12-14",
+    noticeUpdated: "2026-12-21",
     privacyUpdated: "2026-12-14",
     termsUpdated: "2026-12-21",
   },

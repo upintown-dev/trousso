@@ -157,6 +157,7 @@ Raphael : Trousso intervient dans les 19 communes, donc ni carte ni champ « vot
 ## Demande de Raphael du 21/12/2026 : « Dans le bon ordre » à repenser, structures en gris
 
 Deux structures sur `/structure-ordre`, avec les vrais textes et la date qui recalcule (`planning.ts`) :
+
 - A, l'agenda : texte à gauche, carte agenda à droite, avec la date de visite en tête et une ligne par moment (date et étape sur la même ligne), du jour 0 (clés) à la visite.
 - B, la phrase et la barre : « Pour une visite le [date], vous nous confiez les clés le … », puis une barre dont chaque étape est aussi large que son nombre de jours.
 

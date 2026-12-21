@@ -1,7 +1,22 @@
 ---
-// A bracketed placeholder in a text, such as a delay still to confirm, becomes a visible mark.
-const { texte } = Astro.props as { texte: string };
-const morceaux = texte.split(/(\[[^\]]+\])/);
+// Renders **bold** and bracketed placeholders (a visible mark, brackets kept); a placeholder named in `liens` becomes a link.
+interface Props {
+  texte: string;
+  liens?: Record<string, { href: string; texte: string }>;
+}
+const { texte, liens = {} } = Astro.props;
+const morceaux = texte.split(/(\*\*[^*]+\*\*|\[[^\]]+\])/).filter(Boolean);
 ---
 
-{morceaux.map((m) => (m.startsWith("[") ? <mark class="a-confirmer">{m.slice(1, -1)}</mark> : m))}
+{morceaux.map((m) => {
+  if (m.startsWith("**")) return <strong>{m.slice(2, -2)}</strong>;
+  if (!m.startsWith("[")) return m;
+  const lien = liens[m.slice(1, -1)];
+  return lien ? (
+    <a class="lien" href={lien.href}>
+      {lien.texte}
+    </a>
+  ) : (
+    <mark class="a-confirmer">{m}</mark>
+  );
+})}

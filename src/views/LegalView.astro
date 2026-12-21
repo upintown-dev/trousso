@@ -1,7 +1,9 @@
 ---
 import LegalLayout from "../layouts/LegalLayout.astro";
 import Article from "../sections/legal/Article.astro";
-import { contactLinks, site, t } from "../data/site";
+import Texte from "../sections/legal/Texte.astro";
+import { faits } from "../sections/legal/faits";
+import { site } from "../data/site";
 import { href, type Route } from "../i18n/routes";
 import { ui } from "../i18n/ui";
 import { frenchSpacing } from "../lib/typography";
@@ -11,40 +13,52 @@ const { locale } = route;
 const s = ui[locale];
 const l = site.legal;
 const f = (text: string) => frenchSpacing(text, locale);
+const conditions = await href({ kind: "terms" }, locale);
 const confidentialite = await href({ kind: "privacy" }, locale);
 const articles = [
-  { id: "editeur", titre: s.legal.publisher },
-  { id: "hebergement", titre: s.legal.host },
-  { id: "propriete", titre: s.legal.ip },
-  { id: "donnees", titre: "Données personnelles" },
+  { id: "editeur", numero: 1, titre: s.legal.publisher },
+  { id: "hebergeur", numero: 2, titre: "Hébergeur" },
+  { id: "propriete", numero: 3, titre: s.legal.ip },
+  { id: "conditions", numero: 4, titre: "Conditions générales et confidentialité" },
 ];
 ---
 
 <LegalLayout
   title={s.legal.title}
-  description={f(`${s.legal.title} du site de ${site.name} : éditeur, hébergement et propriété intellectuelle.`)}
+  description={f(`${s.legal.title} du site de ${site.name} : éditeur, hébergeur et propriété intellectuelle.`)}
   chemin={route.path}
   misAJour={l.noticeUpdated}
   articles={articles}
 >
   <Article n={1} {...articles[0]}>
-    <p>
-      {`${l.owner}, ${t(l.form, locale)}`}
-      <br />
-      {`${site.address.street}, ${site.address.postalCode} ${t(site.address.city, locale)}`}
-      <br />
-      <span class="insecable">{`${s.footer.company} ${l.companyNumber}`}</span> ·{" "}
-      <span class="insecable">{`${s.footer.vat} ${l.vatNumber}`}</span>
-    </p>
-    <p>
-      <a class="lien" href={contactLinks.email}>
-        {site.email}
-      </a>{" "}
-      ·{" "}
-      <a class="lien insecable" href={contactLinks.phone}>
-        {site.phone.display}
-      </a>
-    </p>
+    <dl class="fiche">
+      <dt>Nom</dt>
+      <dd>{site.name}</dd>
+      <dt>Forme juridique</dt>
+      <dd>
+        <Texte texte={faits.forme} />
+      </dd>
+      <dt>Siège</dt>
+      <dd>
+        <Texte texte={faits.siege} />
+      </dd>
+      <dt>BCE</dt>
+      <dd class="insecable">
+        <Texte texte={faits.bce} />
+      </dd>
+      <dt>TVA</dt>
+      <dd class="insecable">
+        <Texte texte={faits.tva} />
+      </dd>
+      <dt>E-mail</dt>
+      <dd>
+        <Texte texte={faits.email} />
+      </dd>
+      <dt>Téléphone</dt>
+      <dd class="insecable">
+        <Texte texte={faits.telephone} />
+      </dd>
+    </dl>
   </Article>
   <Article n={2} {...articles[1]}>
     <p>
@@ -56,11 +70,19 @@ const articles = [
     </p>
   </Article>
   <Article n={3} {...articles[2]}>
-    <p>{f(s.legal.ipText)}</p>
+    <p>
+      {f(
+        `Les textes, le logo et les photos de ce site appartiennent à ${site.name} ou à leurs auteurs. Toute reproduction, même partielle, demande une autorisation écrite.`,
+      )}
+    </p>
   </Article>
   <Article n={4} {...articles[3]}>
     <p>
-      {f("Ce que nous faisons des informations envoyées par le formulaire est expliqué dans la ")}
+      Les prestations de {site.name} sont régies par ses{" "}
+      <a class="lien" href={conditions}>
+        conditions générales
+      </a>
+      . Ce que nous faisons des informations envoyées par le formulaire est expliqué dans la{" "}
       <a class="lien" href={confidentialite}>
         politique de confidentialité
       </a>
@@ -68,3 +90,27 @@ const articles = [
     </p>
   </Article>
 </LegalLayout>
+
+<style>
+  .fiche {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    margin: 0;
+  }
+  dt {
+    color: var(--gris);
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    .fiche {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    dd + dt {
+      margin-top: 12px;
+    }
+  }
+</style>

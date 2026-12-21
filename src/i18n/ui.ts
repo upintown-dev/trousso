@@ -10,7 +10,7 @@ const fr = {
     services: "services",
     blog: "conseils",
     legal: "mentions-legales",
-    privacy: "politique-de-confidentialite",
+    privacy: "confidentialite",
     terms: "conditions-generales",
   },
   skip: "Aller au contenu",
