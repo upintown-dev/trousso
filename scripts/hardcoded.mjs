@@ -5,7 +5,8 @@ import { join, relative } from "node:path";
 
 const facts = JSON.parse(readFileSync("src/data/site.json", "utf8"));
 const TEXT = /\.(astro|ts|mjs|js|md|mdx|json|html)$/;
-const SKIP = [join("src", "data") + "/"];
+// The legal texts in src/legal are published exactly as the lawyer wrote them, identity included.
+const SKIP = [join("src", "data") + "/", join("src", "legal") + "/"];
 
 const digits = (s) => s.replace(/\D/g, "");
 

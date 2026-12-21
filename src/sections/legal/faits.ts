@@ -6,10 +6,11 @@ const ou = (chemin: string, valeur: string, crochets: string) =>
   facts.fake.includes(chemin) ? `[${crochets}]` : valeur;
 
 export const faits = {
+  responsable: ou("legal.owner", site.legal.owner, "responsable"),
   forme: ou("legal.form", t(site.legal.form, "fr"), "forme juridique"),
   siege: ou(
     "address.street",
-    `${site.address.street}, ${site.address.postalCode} ${t(site.address.city, "fr")}`,
+    `${site.address.street}, ${site.address.postalCode} ${t(site.address.city, "fr")}, Belgique`,
     "adresse",
   ),
   bce: ou("legal.companyNumber", site.legal.companyNumber, "BCE"),

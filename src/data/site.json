@@ -4,11 +4,6 @@
     "phone",
     "whatsapp",
     "email",
-    "address.street",
-    "legal.owner",
-    "legal.form",
-    "legal.companyNumber",
-    "legal.vatNumber",
     "nearby",
     "hours",
     "prices",
@@ -19,25 +14,25 @@
   "whatsapp": "+32400000000",
   "email": "bonjour@trousso.be",
   "address": {
-    "street": "Rue de l'Exemple 1",
-    "postalCode": "1000",
+    "street": "Kerkedelle 51 boîte A",
+    "postalCode": "1200",
     "city": {
-      "fr": "Bruxelles",
-      "nl": "Brussel",
-      "en": "Brussels"
+      "fr": "Woluwe-Saint-Lambert",
+      "nl": "Sint-Lambrechts-Woluwe",
+      "en": "Woluwe-Saint-Lambert"
     },
     "country": "BE",
     "public": false
   },
   "legal": {
-    "owner": "Trousso SRL",
+    "owner": "Raphaël Genu",
     "form": {
-      "fr": "Société à responsabilité limitée",
-      "nl": "Besloten vennootschap",
-      "en": "Private limited company"
+      "fr": "Personne physique (indépendant)",
+      "nl": "Natuurlijk persoon (zelfstandige)",
+      "en": "Sole trader"
     },
-    "companyNumber": "0000.000.000",
-    "vatNumber": "BE 0000.000.000"
+    "companyNumber": "1034.448.184",
+    "vatNumber": "BE 1034.448.184"
   },
   "communes": [
     {
