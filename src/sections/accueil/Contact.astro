@@ -569,10 +569,26 @@ const lieux = [
       gap: 18px;
     }
     .choix label {
+      flex: none;
       padding: 0 15px;
+      scroll-snap-align: start;
     }
     form {
       padding: 24px 16px;
+    }
+    /* The row runs to the screen edge (form padding 16 + section padding 8) so a cut chip shows there is more. */
+    .choix {
+      flex-wrap: nowrap;
+      margin: -3px -24px;
+      padding: 7px 44px 7px 24px;
+      overflow-x: auto;
+      scroll-padding-inline: 24px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 40px), transparent);
+    }
+    .choix::-webkit-scrollbar {
+      display: none;
     }
     form .actions .bouton {
       width: 100%;
