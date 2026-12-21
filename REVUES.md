@@ -137,3 +137,12 @@ Raphael : Trousso intervient dans les 19 communes, donc ni carte ni champ « vot
 - Liens : e-mail en `mailto:`, téléphone en `tel:` et WhatsApp en `wa.me` (bloc contact et menu flottant) ; survol sur tous les liens (pied, menu mobile, logo) ; focus blanc sur les fonds sombres (frise, pied).
 
 **Directeur, 21/12/2026 : on montre**, après retouches (même hauteur pour les cartes du planning, zone en corps de titre, survol du pied plus visible). Non suivi : poser la zone en bas de colonne, c'est la version que Raphael a jugée trop vide. Question pour Raphael : le vide restant sous la zone en 1440 (environ 200 px) le gêne-t-il ?
+
+## Retours de Raphael du 21/12/2026 : commune, photos, planning, colonne du contact
+
+- Commune : suggestions pendant la frappe (nom français ou néerlandais, sans accents, ou code postal) parmi les 19 communes et les voisines de `site.json`, choix écrit « 1050 Ixelles ». Combobox au clavier (flèches, Entrée, Échap) et au doigt, même panneau que le sélecteur de date. Commune hors liste permise, avec la note « Hors de notre zone habituelle : nous vous rappelons. »
+- Photos : message puis photos en pleine largeur ; zone de dépôt (icône, « Ajoutez des photos du logement », « 8 photos au plus, 10 Mo chacune ») ; ensuite miniatures avec croix ronde et case « En ajouter ». Doublons ignorés, fichier non image ou trop lourd refusé avec un message visible. Références Mobbin : Midjourney (zone), Booking (croix ronde), Figma (ligne des limites).
+- Planning : chaque carte à la hauteur de son contenu, collée sous la ligne des dates ; l'étiquette « Logement N° 27 » ne fixe plus la hauteur de la rangée. Le trou des étiquettes passe dans le coin en haut à droite pour que le titre monte.
+- Contact en 1440 : colonne de gauche répartie sur la hauteur du formulaire (titre en haut, zone en bas face au bouton) ; « Partout à Bruxelles » un cran plus petit.
+
+**Directeur, 21/12/2026 : on montre**, après retouches : phrase « Glissez-les ici… » retirée de la zone de dépôt, note hors zone raccourcie, trois miniatures par rangée sur téléphone, captures ajoutées (suggestion surlignée au clavier, commune choisie, date ouverte). Question pour Raphael : cartes du planning à hauteurs différentes (bas décalés) ou toutes à la hauteur de la plus remplie ?

@@ -1,8 +1,14 @@
 ---
 import { nationalPhone } from "../../data/format";
+import brussels from "../../data/brussels.json";
 import { contactLinks, site, t } from "../../data/site";
 import Calendrier from "./Calendrier.astro";
 import { services } from "./services";
+
+const lieux = [
+  ...brussels.communes.flatMap((c) => c.postalCodes.map((cp) => ({ cp, fr: c.name.fr, nl: c.name.nl }))),
+  ...site.nearby.map((n) => ({ cp: n.postalCode, fr: t(n.name, "fr"), nl: n.name.nl ?? t(n.name, "fr") })),
+];
 ---
 
 <section id="contact" class="panneau contact">
@@ -87,28 +93,69 @@ import { services } from "./services";
         Téléphone ou e-mail
         <input name="joindre" required />
       </label>
-      <label class="champ">
-        Commune du logement
-        <input name="commune" required autocomplete="address-level2" />
-      </label>
+      <div class="champ commune" data-commune>
+        <label for="commune">Commune du logement</label>
+        <input
+          id="commune"
+          name="commune"
+          required
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="communes-proposees"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="1050 ou Ixelles"
+        />
+        <ul id="communes-proposees" class="propositions" role="listbox" aria-label="Communes proposées" hidden></ul>
+        <p id="commune-hors-zone" class="hors-zone" data-hors-zone hidden>
+          Hors de notre zone habituelle&nbsp;: nous vous rappelons.
+        </p>
+        <script type="application/json" data-lieux set:html={JSON.stringify(lieux)} />
+      </div>
       <Calendrier name="date" label="Visite ou acte le" facultatif aligner="fin" />
     </div>
-    <div class="deux bas">
-      <label class="champ message">
-        <span>
-          Message <small>facultatif</small>
+    <label class="champ message">
+      <span>
+        Message <small>facultatif</small>
+      </span>
+      <textarea name="message" rows="3"></textarea>
+    </label>
+    <div class="champ photos" data-photos>
+      <span id="photos-titre">
+        Photos <small>facultatif</small>
+      </span>
+      <input
+        id="photos"
+        class="hors-ecran"
+        type="file"
+        name="photos"
+        accept="image/*"
+        multiple
+        aria-labelledby="photos-titre"
+        aria-describedby="photos-limites"
+      />
+      <label for="photos" class="depot" data-depot>
+        <span class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26">
+            <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5Z"></path>
+            <circle cx="12" cy="12.5" r="3.5"></circle>
+          </svg>
         </span>
-        <textarea name="message" rows="3"></textarea>
+        <strong>Ajoutez des photos du logement</strong>
+        <small id="photos-limites">8 photos au plus, 10&nbsp;Mo chacune</small>
       </label>
-      <label class="champ photos">
-        <span>
-          Photos <small>facultatif</small>
-        </span>
-        <input type="file" name="photos" accept="image/*" multiple class="fichier" />
-        <span class="joindre" data-fichiers>
-          Choisir des photos
-        </span>
-      </label>
+      <ul class="miniatures" data-miniatures hidden>
+        <li>
+          <label for="photos" class="ajouter" data-ajouter>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            En ajouter
+          </label>
+        </li>
+      </ul>
+      <p class="etat hors-ecran" role="status" data-etat></p>
     </div>
     <p class="erreur" role="alert" hidden></p>
     <p class="cg">
@@ -142,24 +189,26 @@ import { services } from "./services";
     flex-direction: column;
     align-self: stretch;
     gap: 18px;
-    padding: 46px 0 24px;
+    /* Same padding as the form: the title starts with its first line and the area ends with its button. */
+    padding: clamp(22px, 2.9vw, 46px) 0;
   }
+  /* The free height is shared above the contact details and above the area. */
   .joindre-nous {
-    margin-top: 6px;
+    margin-top: auto;
   }
   .communes {
     display: grid;
     gap: 16px;
-    margin-top: 8px;
+    margin-top: auto;
     padding-top: 22px;
     border-top: 1.5px solid rgb(33 24 56 / 0.15);
   }
   .partout {
-    max-width: 18ch;
-    font-size: clamp(30px, 3.1vw, 50px);
+    max-width: 20ch;
+    font-size: clamp(24px, 2.1vw, 32px);
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.07;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
     text-wrap: balance;
   }
   .autour {
@@ -246,15 +295,6 @@ import { services } from "./services";
   .cg a:hover {
     color: var(--encre);
   }
-  .bas {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
-  }
-  .photos {
-    grid-template-rows: auto 1fr;
-  }
-  .photos .joindre {
-    height: 100%;
-  }
   .whatsapp {
     font-size: 22px;
     font-weight: 800;
@@ -303,26 +343,188 @@ import { services } from "./services";
   textarea {
     resize: vertical;
   }
-  .champ .fichier {
+  .commune {
+    position: relative;
+  }
+  .propositions {
     position: absolute;
-    inset: auto 0 0;
-    opacity: 0;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    z-index: 30;
+    max-height: 312px;
+    margin: 0;
+    padding: 8px;
+    overflow-y: auto;
+    border-radius: 20px;
+    background: #fff;
+    list-style: none;
+    box-shadow:
+      0 0 0 1.5px var(--lavande),
+      0 18px 40px rgb(33 24 56 / 0.22);
+  }
+  @media (min-width: 601px) {
+    .propositions {
+      right: auto;
+      width: max(100%, 380px);
+    }
+  }
+  .propositions :global(li) {
+    display: grid;
+    grid-template-columns: 4.5ch 1fr;
+    column-gap: 12px;
+    align-content: center;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 400;
     cursor: pointer;
   }
-  .joindre {
-    display: flex;
+  .propositions :global(li:hover) {
+    background: var(--pale);
+  }
+  .propositions :global(li[aria-selected="true"]) {
+    background: var(--lavande);
+  }
+  .propositions :global(.cp) {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .propositions :global(.nl) {
+    grid-column: 2;
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .etat {
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .hors-zone {
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .hors-ecran {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .depot {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 18px;
     align-items: center;
-    justify-content: center;
-    min-height: 56px;
+    padding: 18px 22px;
+    border: 2px dashed #8d82ab;
+    border-radius: 16px;
+    background: var(--pale);
+    font-weight: 400;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .depot .icone {
+    display: grid;
+    place-items: center;
+    grid-row: span 2;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--lavande);
+  }
+  .depot strong {
+    font-weight: 600;
+  }
+  .depot span:not(.icone) {
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .depot small,
+  .ajouter {
+    color: var(--gris);
+    font-size: 14px;
+  }
+  .photos :global(svg) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .depot:hover,
+  .ajouter:hover,
+  .photos.survol .depot,
+  .photos.survol .ajouter {
+    border-color: var(--violet);
+    background: var(--lavande);
+  }
+  .photos:has(#photos:focus-visible) :is(.depot, .ajouter) {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 3px;
+  }
+  .miniatures {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .miniatures :global(li) {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
     border-radius: 14px;
     background: var(--pale);
   }
-  .champ:has(.fichier:hover) .joindre {
+  .miniatures :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .miniatures :global(.retirer) {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--encre);
+    box-shadow: 0 2px 8px rgb(33 24 56 / 0.25);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .miniatures :global(.retirer:hover) {
     background: var(--lavande);
   }
-  .champ:has(.fichier:focus-visible) .joindre {
-    outline: 3px solid #5b3fd6;
-    outline-offset: 3px;
+  .miniatures :global(.retirer svg) {
+    stroke-width: 2.4;
+  }
+  .ajouter {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+    height: 100%;
+    border: 2px dashed #8d82ab;
+    border-radius: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
   }
   .erreur {
     padding: 14px 18px;
@@ -375,19 +577,26 @@ import { services } from "./services";
     form .actions .bouton {
       width: 100%;
     }
+    .depot {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 6px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .depot .icone {
+      grid-row: auto;
+    }
   }
 </style>
 
 <script>
+  import "./commune";
+  import "./photos";
+
   const form = document.querySelector<HTMLFormElement>("[data-devis]")!;
   const erreur = form.querySelector<HTMLElement>(".erreur")!;
   const merci = document.querySelector<HTMLElement>(".merci")!;
-  const photos = form.querySelector<HTMLInputElement>('[name="photos"]')!;
-  photos.addEventListener("change", () => {
-    const n = photos.files?.length ?? 0;
-    const s = n > 1 ? "s" : "";
-    form.querySelector("[data-fichiers]")!.textContent = n ? `${n} photo${s} choisie${s}` : "Choisir des photos";
-  });
   const messages: Record<string, string> = {
     name: "Indiquez votre nom.",
     joindre: "Indiquez un téléphone ou un e-mail.",
