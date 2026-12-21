@@ -11,7 +11,7 @@ The example business, "Exemple Plomberie", is fake: every value marked FAKE must
 - `npm run dev`: dev server (prefer `astro dev --background`, see AGENTS.md)
 - `npm run build`: production build (`dist/client` static files, `dist/server` Node server). It refuses to build while
   example content remains (`FAKE`, "Texte d'exemple", `example.com`, no `SITE_URL`) unless `PUBLIC_PREVIEW=true`
-- `npm run check:placeholders`: lists that example content without building
+- `npm run check:placeholders`: lists that example content without building, including the `fake` paths of `site.json`
 - `npm run check:a11y` and `npm run check:links`: axe at 390 and 1440, dead links (Docker); against a running server,
   `BASE_URL` to change it (default `http://localhost:4321`)
 - `npm run check`: `astro check` (TypeScript strict, content schemas, missing translations)
@@ -25,8 +25,14 @@ One branch, `main`. A base is a folder (`src/styles/bases/<base>/`), never a bra
 
 ## Structure
 
-- `src/data/site.ts`: the only source of business data (name, trades, phone, WhatsApp, email, address, BCE and VAT,
-  communes served, hours, Google review link, socials, languages, reviews). Never repeat these values elsewhere.
+- `src/data/site.json`: the business facts (name, phone, WhatsApp, email, address, BCE and VAT, communes served and
+  nearby, area, availability, hours, booking link, "from" prices, Google review link and rating, socials). Foundry edits
+  this file from the dashboard through a pull request. `fake` lists the values still invented for the mockup.
+  `src/data/facts.ts` validates it at build (a wrong value stops the build with its path), `src/data/format.ts` writes
+  phone numbers (`0470 12 34 56`) and opening hours (`Du lundi au vendredi, 8 h à 18 h`) from it.
+- `src/data/site.ts`: what pages import. It exposes the facts with the site's own words (tagline, description,
+  headline, intro, trades, schema type, languages, WhatsApp message, reviews). Never repeat a fact anywhere else.
+- `src/data/brussels.json`: outlines of the 19 Brussels communes (UrbIS) for `ZoneMap`.
 - `src/data/redirects.ts`: old URLs of the client's previous site (301). `/review` redirects to the Google review form.
 - `src/content/services/<locale>/<id>.md`: one file per service and language (title, `urlSlug`, summary, description,
   included list, FAQ). The file name is the service id, the same in every language.
@@ -40,7 +46,8 @@ One branch, `main`. A base is a folder (`src/styles/bases/<base>/`), never a bra
 - `src/pages/[...path].astro`: renders every static page from the routes map with a view from `src/views/`.
   `contact.astro`, `[locale]/contact.astro`, `404.astro`, `review.ts` and `api/health.ts` run on the server.
 - `src/components/ui/`: primitives (Button, Card, Field, Icon). `src/components/`: sections (Header, Hero, Services,
-  Reviews, Zone, Process, Faq, Cta, Footer, FloatingContact, LanguageSwitcher, PreviewBanner).
+  Reviews, Zone, Process, Faq, Cta, Footer, FloatingContact, LanguageSwitcher, PreviewBanner) and `ZoneMap` (map of
+  the communes served with a "do you come to my place?" field, restyled through `--zone-*` variables; mockups use it).
 - `src/styles/bases/depannage/`: the dépannage base (urgent home trades), see "Dépannage base" below.
   `src/styles/tokens.css`: the client's overrides of the base tokens only. `src/styles/global.css`: imports, in order.
 - `src/data/media.ts`: logo and hero image (optional, the layout adapts when they are missing).
@@ -52,6 +59,8 @@ One branch, `main`. A base is a folder (`src/styles/bases/<base>/`), never a bra
 ## Rules
 
 - Pages and components read business data from `site.ts`, texts from `src/content` or `ui.ts`. No copy in pages.
+  `npm run check:data` (part of `check` and `build`, mockups included) refuses a phone number, an e-mail, a VAT or BCE
+  number or opening hours typed outside `src/data`.
 - Components use tokens only (Tailwind utilities from `tokens.css`): never a hardcoded colour, font, radius or shadow.
   A new visual pattern used twice becomes a primitive in `src/components/ui/`.
 - Images through `astro:assets` (`<Image>` with width and height), `loading="lazy"` below the fold, meaningful `alt`.

@@ -4,3 +4,5 @@ node_modules
 package-lock.json
 src/assets
 .claude
+src/data/brussels.json
+src/data/site.json

@@ -111,3 +111,13 @@ Corrigé après son avis et le test visiteur (propriétaire bailleur pressé) :
 - violet : petit texte en blanc pour le contraste ; carrousel des cartes atteignable au clavier.
 
 Laissé : la date à l'américaine sur les captures vient du navigateur de capture (champ date natif). Question pour Raphael : « Pour qui » reste-t-il aussi discret ?
+
+## Reprise du 21/12/2026 : zone desservie et coordonnées
+
+Les coordonnées (téléphone, WhatsApp, e-mail, horaires, communes) se lisent dans `src/data/site.json` par `site.ts`. La liste des 19 communes devient la carte `ZoneMap` : communes en encre, commune trouvée en violet, champ « Votre commune ou code postal », « Et aussi » pour les voisines. Visible aussi sur téléphone, après les coordonnées.
+
+**Directeur, 21/12/2026 : on montre.** Corrigé à la suite : réponses du champ moins grasses, heures en gras dans « Du lundi au vendredi, 8 h à 18 h », plus d'air entre la carte et le texte. Noms de commune sur la carte retirés (illisibles en 1440, superposés en 390).
+
+Visiteur (propriétaire à Schaerbeek) : « Oui, nous venons à Schaerbeek », c'est exactement la réponse qu'il voulait.
+
+Laissé : « Rhode-Saint-Genèse » peut se couper au trait d'union et la réponse pour 1930 répète Zaventem au-dessus de « Et aussi » : les deux viennent du composant de la base, qu'on ne modifie pas pour un client. Question pour Raphael : la carte en encre pleine te va ?

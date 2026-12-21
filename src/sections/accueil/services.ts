@@ -44,36 +44,6 @@ export const options = [
   { id: "serrure", nom: "Changement de serrure ou de cylindre" },
 ] as const;
 
-// FAKE: Trousso's numbers, to replace.
-export const telephone = "0400 00 00 00";
-export const whatsapp = "0400 00 00 00";
-
-export const zone =
-  "Les 19 communes de Bruxelles et les communes voisines, comme Zaventem, Dilbeek, Kraainem ou Rhode-Saint-Genèse.";
-
-export const communes = [
-  "Anderlecht",
-  "Auderghem",
-  "Berchem-Sainte-Agathe",
-  "Bruxelles-Ville",
-  "Etterbeek",
-  "Evere",
-  "Forest",
-  "Ganshoren",
-  "Ixelles",
-  "Jette",
-  "Koekelberg",
-  "Molenbeek-Saint-Jean",
-  "Saint-Gilles",
-  "Saint-Josse-ten-Noode",
-  "Schaerbeek",
-  "Uccle",
-  "Watermael-Boitsfort",
-  "Woluwe-Saint-Lambert",
-  "Woluwe-Saint-Pierre",
-];
-export const voisines = "Et les communes voisines, comme Zaventem, Dilbeek, Kraainem ou Rhode-Saint-Genèse.";
-
 export const tailles = [
   { id: "studio", nom: "Studio", pour: "un studio" },
   { id: "deux", nom: "2 chambres", pour: "un deux chambres" },

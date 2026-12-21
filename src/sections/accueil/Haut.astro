@@ -6,7 +6,8 @@ import fauteuil from "../../assets/images/fauteuil-sorti.jpg";
 import travaux from "../../assets/images/petits-travaux.jpg";
 import sejour from "../../assets/images/sejour-vide.jpg";
 import haie from "../../assets/images/taille-haie.jpg";
-import { services, telephone } from "./services";
+import { site } from "../../data/site";
+import { services } from "./services";
 
 const vues = {
   vidage: { couleur: "orange", photo: fauteuil, alt: "Deux personnes sortent un fauteuil d'une maison", x: "42%" },
@@ -28,7 +29,7 @@ const vues = {
         Demander un devis
       </a>
       <a class="bouton blanc" href="#telephone">
-        {telephone}
+        {site.phone.display}
       </a>
     </div>
     <p class="rassure">Devis écrit sous 48&nbsp;h. Partenaires sélectionnés et assurés.</p>

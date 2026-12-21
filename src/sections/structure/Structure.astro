@@ -1,5 +1,7 @@
 ---
-import { formule, options, prix, services, tailles, telephone, whatsapp, zone } from "../accueil/services";
+import { nationalPhone } from "../../data/format";
+import { site, t } from "../../data/site";
+import { formule, options, prix, services, tailles } from "../accueil/services";
 
 const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
@@ -71,7 +73,7 @@ const questions = [
           Demander un devis
         </a>
         <a class="bouton clair" href="#telephone">
-          {telephone}
+          {site.phone.display}
         </a>
       </div>
       <p class="petit">Devis écrit sous 48&nbsp;h. Partenaires sélectionnés et assurés.</p>
@@ -213,17 +215,18 @@ const questions = [
     </div>
     <div class="infos">
       <p class="numero" id="telephone">
-        {telephone}
+        {site.phone.display}
       </p>
-      <p id="whatsapp">WhatsApp&nbsp;: {whatsapp}</p>
-      <dl>
-        <dt>Lundi à vendredi</dt>
-        <dd>8&nbsp;h à 18&nbsp;h</dd>
-        <dt>Samedi</dt>
-        <dd>9&nbsp;h à 13&nbsp;h</dd>
-      </dl>
-      <p>bonjour@trousso.be</p>
-      <p class="petit">{zone}</p>
+      {site.whatsapp && <p id="whatsapp">WhatsApp&nbsp;: {nationalPhone(site.whatsapp.number)}</p>}
+      {site.hours.length > 0 && (
+        <ul class="horaires">
+          {site.hours.map((h) => (
+            <li>{h.label.fr}</li>
+          ))}
+        </ul>
+      )}
+      <p>{site.email}</p>
+      <p class="petit">Nous intervenons {t(site.area, "fr")}.</p>
     </div>
     <form novalidate data-devis>
       <fieldset>

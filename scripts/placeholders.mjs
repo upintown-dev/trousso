@@ -21,6 +21,7 @@ function* files(dir) {
 const found = [];
 for (const root of ["src", "public"]) {
   for (const file of files(root)) {
+    if (file.endsWith("site.json")) continue;
     readFileSync(file, "utf8")
       .split("\n")
       .forEach((line, i) => {
@@ -29,6 +30,10 @@ for (const root of ["src", "public"]) {
       });
   }
 }
+
+const facts = JSON.parse(readFileSync("src/data/site.json", "utf8"));
+for (const path of facts.fake ?? [])
+  found.push(`src/data/site.json  "${path}" est encore une valeur d'exemple (liste "fake")`);
 
 const site = env.SITE_URL ?? "";
 if (!site || /example\.com/i.test(site)) found.unshift(`SITE_URL: "${site}" (the client's domain is required)`);

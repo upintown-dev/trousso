@@ -1,5 +1,6 @@
 ---
 import Symbole from "../../assets/logo/trousso-symbole-blanc.svg";
+import { site } from "../../data/site";
 ---
 
 <footer class="panneau">
@@ -27,7 +28,7 @@ import Symbole from "../../assets/logo/trousso-symbole-blanc.svg";
   <div>
     <a href="#contact">Demander un devis</a>
     <a href="#telephone">Appeler</a>
-    <a href="#whatsapp">WhatsApp</a>
+    {site.whatsapp && <a href="#whatsapp">WhatsApp</a>}
   </div>
 </details>
 

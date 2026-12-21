@@ -1,0 +1,204 @@
+---
+// The area served as a map of the 19 Brussels communes, with a field that answers "do you come to my place?".
+// Everything comes from site.json (communes, nearby). Colours are CSS variables, so a mockup restyles it without
+// touching the markup: --zone-served, --zone-other, --zone-line, --zone-hit, --zone-label.
+import brussels from "../data/brussels.json";
+import { site, t, type Locale } from "../data/site";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  /** Names on the served communes. Turn off when the map is small. */
+  labels?: boolean;
+  class?: string;
+}
+
+const { locale, labels = true, class: className } = Astro.props;
+const s = ui[locale].zone;
+
+const servedIds = new Set(site.communes.map((c) => c.id));
+const onMap = brussels.communes.map((c) => ({ ...c, served: servedIds.has(c.id), label: c.label as [number, number] }));
+const nameOf = (n: { fr: string; nl?: string }) => (locale === "nl" ? (n.nl ?? n.fr) : n.fr);
+
+// Served communes the map cannot show (outside the Region) join the "and also" line.
+const outside = site.communes.filter((c) => !brussels.communes.some((b) => b.id === c.id));
+const also = [...outside.map((c) => t(c.name, locale)), ...site.nearby.map((n) => t(n.name, locale))];
+
+type Entry = { names: string[]; postal: string[]; place: string; answer: "yes" | "nearby" | "no"; id?: string };
+const entries: Entry[] = [
+  ...onMap.map((c) => {
+    const own = site.communes.find((x) => x.id === c.id);
+    return {
+      id: c.id,
+      names: [c.name.fr, c.name.nl],
+      postal: [...new Set([...c.postalCodes, ...(own ? [own.postalCode] : [])])],
+      place: nameOf(c.name),
+      answer: c.served ? ("yes" as const) : ("no" as const),
+    };
+  }),
+  ...outside.map((c) => ({
+    names: Object.values(c.name),
+    postal: [c.postalCode],
+    place: t(c.name, locale),
+    answer: "yes" as const,
+  })),
+  ...site.nearby.map((n) => ({
+    names: Object.values(n.name),
+    postal: [n.postalCode],
+    place: t(n.name, locale),
+    answer: "nearby" as const,
+  })),
+];
+const answers = {
+  yes: s.yes("{place}"),
+  nearby: s.yesNearby("{place}"),
+  no: s.no,
+};
+
+// Long names go on two lines at the hyphen nearest the middle.
+function lines(name: string): string[] {
+  if (name.length <= 11 || !name.includes("-")) return [name];
+  const cuts = [...name.matchAll(/-/g)].map((m) => m.index!);
+  const mid = cuts.reduce((a, b) => (Math.abs(b - name.length / 2) < Math.abs(a - name.length / 2) ? b : a));
+  return [name.slice(0, mid + 1), name.slice(mid + 1)];
+}
+const servedNames = onMap.filter((c) => c.served).map((c) => nameOf(c.name));
+---
+
+<div
+  class:list={["zone-map grid gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-center", className]}
+  data-zone-map
+>
+  <figure class="m-0">
+    <svg
+      viewBox={brussels.viewBox}
+      role="img"
+      aria-label={`${s.map} : ${servedNames.join(", ")}`}
+      class="h-auto w-full"
+    >
+      {onMap.map((c) => (
+        <path d={c.d} data-commune={c.id} class:list={["zone-commune", c.served && "is-served"]} />
+      ))}
+      {labels &&
+        onMap
+          .filter((c) => c.served)
+          .map((c) => (
+            <text x={c.label[0]} y={c.label[1]} class="zone-label" text-anchor="middle" aria-hidden="true">
+              {lines(nameOf(c.name)).map((l, i, all) => (
+                <tspan x={c.label[0]} dy={i === 0 ? `${-(all.length - 1) * 0.55}em` : "1.1em"}>
+                  {l}
+                </tspan>
+              ))}
+            </text>
+          ))}
+    </svg>
+    <figcaption class="sr-only">
+      {s.served} : {servedNames.join(", ")}
+      {also.length > 0 && `. ${s.nearby} : ${also.join(", ")}`}
+    </figcaption>
+  </figure>
+
+  <div class="grid gap-5">
+    <form class="grid gap-2" data-zone-check onsubmit="return false">
+      <label for={`zone-ask-${locale}`} class="font-semibold">
+        {s.ask}
+      </label>
+      <input
+        id={`zone-ask-${locale}`}
+        type="text"
+        inputmode="search"
+        autocomplete="postal-code"
+        placeholder={s.example}
+        class="min-h-12 rounded-control border border-line bg-surface px-4 text-body"
+      />
+      <p class="min-h-12 text-lead font-semibold" aria-live="polite" data-zone-answer></p>
+    </form>
+    {also.length > 0 && (
+      <p class="text-muted">
+        <span class="font-semibold text-ink">{s.nearby} :</span> {also.join(", ")}.
+      </p>
+    )}
+  </div>
+  <script type="application/json" data-zone-entries set:html={JSON.stringify({ entries, answers })} />
+</div>
+
+<style>
+  .zone-map {
+    --zone-served: var(--color-primary);
+    --zone-other: var(--color-line);
+    --zone-line: var(--color-surface);
+    --zone-hit: var(--color-signal);
+    --zone-label: var(--color-on-primary);
+  }
+  .zone-commune {
+    fill: var(--zone-other);
+    stroke: var(--zone-line);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    transition: fill 0.25s ease;
+  }
+  .zone-commune.is-served {
+    fill: var(--zone-served);
+  }
+  .zone-commune.is-hit {
+    fill: var(--zone-hit);
+  }
+  .zone-label {
+    fill: var(--zone-label);
+    font-size: 21px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  @media (max-width: 40rem) {
+    .zone-label {
+      font-size: 36px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .zone-commune {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type Entry = { names: string[]; postal: string[]; place: string; answer: "yes" | "nearby" | "no"; id?: string };
+
+  const norm = (v: string) =>
+    v
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+
+  // An entry, "typing" while the words still fit several places or too few were typed, or null when nothing fits.
+  function find(entries: Entry[], query: string): Entry | "typing" | null {
+    const q = norm(query);
+    if (/^\d{4}$/.test(q)) return entries.find((e) => e.postal.includes(q)) ?? null;
+    if (/^\d{0,3}$/.test(q) || q.length < 3) return "typing";
+    const exact = entries.find((e) => e.names.some((n) => norm(n) === q));
+    if (exact) return exact;
+    const starts = entries.filter((e) => e.names.some((n) => norm(n).startsWith(q)));
+    if (starts.length === 1) return starts[0];
+    return starts.length > 1 ? "typing" : null;
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-zone-map]")) {
+    const data = JSON.parse(root.querySelector("[data-zone-entries]")!.textContent!) as {
+      entries: Entry[];
+      answers: Record<Entry["answer"], string>;
+    };
+    const input = root.querySelector<HTMLInputElement>("[data-zone-check] input")!;
+    const answer = root.querySelector<HTMLElement>("[data-zone-answer]")!;
+    const paths = root.querySelectorAll<SVGPathElement>("[data-commune]");
+
+    input.addEventListener("input", () => {
+      const hit = find(data.entries, input.value);
+      const entry = hit && hit !== "typing" ? hit : null;
+      paths.forEach((p) => p.classList.toggle("is-hit", !!entry?.id && p.dataset.commune === entry.id));
+      if (hit === "typing") answer.textContent = "";
+      else answer.textContent = entry ? data.answers[entry.answer].replace("{place}", entry.place) : data.answers.no;
+    });
+  }
+</script>

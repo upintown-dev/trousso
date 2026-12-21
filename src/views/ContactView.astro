@@ -47,12 +47,14 @@ const fieldError = (name: keyof typeof fields) => errorText(fields[name]?.[0]);
               {site.phone.display}
             </a>
           </li>
-          <li>
-            <a href={contactLinks.whatsapp(locale)} class="inline-flex items-center gap-3 font-semibold">
-              <Icon name="whatsapp" />
-              {s.cta.whatsapp}
-            </a>
-          </li>
+          {site.whatsapp && (
+            <li>
+              <a href={contactLinks.whatsapp(locale)!} class="inline-flex items-center gap-3 font-semibold">
+                <Icon name="whatsapp" />
+                {s.cta.whatsapp}
+              </a>
+            </li>
+          )}
           <li>
             <a href={contactLinks.email} class="inline-flex items-center gap-3 font-semibold">
               <Icon name="mail" />

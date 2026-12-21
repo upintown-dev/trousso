@@ -26,7 +26,7 @@ Une nouvelle section reprend l'étiquette ou ne montre aucun objet. Jamais d'aut
 | Extérieurs       | vert `#35b36b`                       |
 | Focus            | `#5b3fd6`                            |
 
-Une couleur par service, partout (étiquette du haut, carte, frise, case du formulaire). Sur le violet, le petit texte est blanc (encre : 3,7:1). Le panneau du délai et le pied sont en encre.
+Une couleur par service, partout (étiquette du haut, carte, frise, case du formulaire). Sur le violet, le petit texte est blanc (encre : 3,7:1). Le panneau du délai et le pied sont en encre. La carte des communes (`ZoneMap`, restylée par ses variables `--zone-*` dans `Contact.astro`) : communes en encre, limites lavande, commune trouvée en violet, sans noms.
 
 ## Forme et texte
 
