@@ -127,3 +127,13 @@ Laissé : « Rhode-Saint-Genèse » peut se couper au trait d'union et la répon
 Raphael : Trousso intervient dans les 19 communes, donc ni carte ni champ « votre commune ? » (ils répondraient toujours oui). À la place, une ligne forte « Partout à Bruxelles, dans les 19 communes », puis « et autour : » avec les voisines lues dans `site.json`. `communes` garde les 19 communes pour le référencement et les pages locales.
 
 **Directeur, 21/12/2026 : on montre**, après une retouche : sur ordinateur, la ligne descend en bas de la colonne, face au bouton, pour que le vide devienne une respiration entre les coordonnées et la zone. Question pour Raphael : ce placement lui va-t-il ?
+
+## Retours de Raphael du 21/12/2026 : options, formulaire, liens
+
+- Options (PEB, contrôle électrique, serrure) retirées de l'offre, du formulaire et de la page grise.
+- Formulaire : champ « Votre nom » (le message de merci reprend le prénom) ; la date « Visite ou acte » reste vide jusqu'au choix du visiteur (dans le formulaire ou la frise) ; sélecteur de date Trousso (`Calendrier.astro`) pour le formulaire et la frise : jours passés grisés, aujourd'hui entouré, flèches, Page précédente/suivante, Début/Fin, Échap, boutons de 44 px ; « conditions générales » en violet souligné, encre au survol.
+- Bloc contact resserré : message et photos côte à côte sur ordinateur, zone rapprochée des coordonnées.
+- Planning : les cartes de couleur ont une seule hauteur, celle de la plus remplie, et non plus celle du porte-clés.
+- Liens : e-mail en `mailto:`, téléphone en `tel:` et WhatsApp en `wa.me` (bloc contact et menu flottant) ; survol sur tous les liens (pied, menu mobile, logo) ; focus blanc sur les fonds sombres (frise, pied).
+
+**Directeur, 21/12/2026 : on montre**, après retouches (même hauteur pour les cartes du planning, zone en corps de titre, survol du pied plus visible). Non suivi : poser la zone en bas de colonne, c'est la version que Raphael a jugée trop vide. Question pour Raphael : le vide restant sous la zone en 1440 (environ 200 px) le gêne-t-il ?

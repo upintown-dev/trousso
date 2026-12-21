@@ -39,11 +39,6 @@ export const ordre = services.map((s) => s.id) as ServiceId[];
 
 export const formule = { nom: "Logement prêt", page: "/debarras-et-nettoyage" };
 
-export const options = [
-  { id: "peb", nom: "Certificat PEB et contrôle électrique" },
-  { id: "serrure", nom: "Changement de serrure ou de cylindre" },
-] as const;
-
 export const tailles = [
   { id: "studio", nom: "Studio", pour: "un studio" },
   { id: "deux", nom: "2 chambres", pour: "un deux chambres" },

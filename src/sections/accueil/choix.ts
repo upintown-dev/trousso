@@ -121,11 +121,14 @@ function planifier() {
 
 const defaut = new Date(aujourdhui);
 defaut.setDate(defaut.getDate() + 21 + ((6 - defaut.getDay() + 7) % 7));
-visite.min = iso(aujourdhui);
+visite.dataset.min = iso(aujourdhui);
 visite.value = iso(defaut);
-dateDevis.value = visite.value;
+visite.dispatchEvent(new Event("change"));
+// The form's date stays empty until the visitor picks one, here or in the form.
 visite.addEventListener("input", () => {
+  if (!visite.value) return;
   dateDevis.value = visite.value;
+  dateDevis.dispatchEvent(new Event("change"));
   planifier();
 });
 afficher();

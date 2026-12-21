@@ -79,6 +79,23 @@ html:has(.accueil) {
     outline: 3px solid #5b3fd6;
     outline-offset: 3px;
   }
+  .fond-sombre :focus-visible {
+    outline-color: #fff;
+  }
+  .lien {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.2em;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s,
+      text-decoration-thickness 0.2s;
+  }
+  .lien:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.12em;
+  }
   .panneau {
     position: relative;
     overflow: hidden;

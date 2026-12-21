@@ -1,9 +1,9 @@
 ---
 import Symbole from "../../assets/logo/trousso-symbole-blanc.svg";
-import { site } from "../../data/site";
+import { contactLinks, site } from "../../data/site";
 ---
 
-<footer class="panneau">
+<footer class="panneau fond-sombre">
   <div>
     <p class="marque">
       <Symbole class="symbole" aria-hidden="true" />
@@ -11,13 +11,17 @@ import { site } from "../../data/site";
     </p>
     <p>Vide maison, débarras, petits travaux et nettoyage à Bruxelles et dans les communes voisines</p>
   </div>
-  <p>
-    <a href="/mentions-legales">Mentions légales</a>
-    <br />
-    <a href="/politique-de-confidentialite">Confidentialité</a>
-    <br />
-    <a href="/conditions-generales">Conditions générales</a>
-  </p>
+  <nav class="legal" aria-label="Informations légales">
+    <a class="lien" href="/mentions-legales">
+      Mentions légales
+    </a>
+    <a class="lien" href="/politique-de-confidentialite">
+      Confidentialité
+    </a>
+    <a class="lien" href="/conditions-generales">
+      Conditions générales
+    </a>
+  </nav>
 </footer>
 <details class="flottant" data-flottant data-cache>
   <summary aria-label="Nous joindre">
@@ -27,8 +31,12 @@ import { site } from "../../data/site";
   </summary>
   <div>
     <a href="#contact">Demander un devis</a>
-    <a href="#telephone">Appeler</a>
-    {site.whatsapp && <a href="#whatsapp">WhatsApp</a>}
+    <a href={contactLinks.phone}>Appeler</a>
+    {site.whatsapp && (
+      <a href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+    )}
   </div>
 </details>
 
@@ -57,6 +65,17 @@ import { site } from "../../data/site";
     flex: none;
     width: auto;
     height: 44px;
+  }
+  .legal {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+  }
+  .legal a {
+    padding: 4px 0;
+  }
+  .legal a:hover {
+    color: var(--orange);
   }
   .flottant {
     display: none;
@@ -117,6 +136,18 @@ import { site } from "../../data/site";
       text-decoration: none;
       white-space: nowrap;
       box-shadow: 0 6px 20px rgb(33 24 56 / 0.3);
+      transition: background 0.2s;
+    }
+    .flottant div a:hover {
+      background: #3b2f5c;
+    }
+    .flottant div a:focus-visible,
+    summary:focus-visible {
+      outline-color: var(--encre);
+      outline-offset: 2px;
+      box-shadow:
+        0 0 0 6px #fff,
+        0 6px 20px rgb(33 24 56 / 0.3);
     }
   }
 </style>

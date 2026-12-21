@@ -1,5 +1,6 @@
 ---
 import Etiquette from "../../components/trousseau/Etiquette.astro";
+import Calendrier from "./Calendrier.astro";
 import { jours, services } from "./services";
 
 let debut = 2;
@@ -10,7 +11,7 @@ const places = services.map((s) => {
 });
 ---
 
-<section id="ordre" class="panneau ordre">
+<section id="ordre" class="panneau ordre fond-sombre">
   <div class="tete">
     <div class="dire">
       <h2 data-reveal="titre">Dans le bon ordre, jusqu'à votre visite</h2>
@@ -19,10 +20,7 @@ const places = services.map((s) => {
         Donnez la date de votre première visite ou de l'acte, nous plaçons chaque étape à rebours.
       </p>
     </div>
-    <label>
-      Première visite, ou l'acte
-      <input type="date" data-visite />
-    </label>
+    <Calendrier label="Première visite, ou l'acte" aligner="fin" sombre data-visite />
   </div>
   <div class="frise" data-frise style={`--n:${debut}`}>
     <div class="jours" data-jours aria-hidden="true"></div>
@@ -84,21 +82,9 @@ const places = services.map((s) => {
   .dire p {
     color: #cfc7e6;
   }
-  label {
-    display: grid;
-    gap: 10px;
-    font-weight: 500;
-  }
-  input {
-    width: 320px;
+  .tete :global(.calendrier) {
+    width: 340px;
     max-width: 100%;
-    min-height: 58px;
-    padding: 0 18px;
-    border: 0;
-    border-radius: 14px;
-    background: #fff;
-    color: var(--encre);
-    font-weight: 500;
   }
   .frise {
     display: grid;
@@ -134,6 +120,10 @@ const places = services.map((s) => {
   .acces {
     transform-origin: 50% 4%;
   }
+  /* The key tag spans a second row, so the first row is as tall as the fullest coloured tag: every tag shares it. */
+  .frise ol > li.acces {
+    grid-row: 2 / span 2;
+  }
   .papier-acces {
     display: grid;
     align-content: start;
@@ -166,8 +156,8 @@ const places = services.map((s) => {
     flex-direction: column;
     gap: 6px;
     min-width: 0;
-    /* Same body as the clear tag beside it: its ring takes the top 21.5% of the image. */
-    margin: calc(var(--j0) * 2.06 * 0.215) 0 calc(var(--j0) * 2.06 * 0.03);
+    /* Starts level with the clear tag's body: its ring takes the top 21.5% of the image. */
+    margin-top: calc(var(--j0) * 2.06 * 0.215);
     padding: 62px 18px 18px;
     border-radius: 20px;
     color: var(--encre);
@@ -212,11 +202,10 @@ const places = services.map((s) => {
     overflow-wrap: anywhere;
   }
   .visite strong {
-    margin-top: auto;
     font-size: 24px;
   }
   .pourquoi {
-    margin-top: auto;
+    margin-top: 4px;
     font-size: 15px;
     line-height: 1.35;
   }
@@ -262,8 +251,7 @@ const places = services.map((s) => {
     .tete {
       margin-bottom: 28px;
     }
-    label,
-    input {
+    .tete :global(.calendrier) {
       width: 100%;
     }
     .frise {
@@ -279,7 +267,8 @@ const places = services.map((s) => {
       border: 0;
       white-space: normal;
     }
-    .frise ol > li {
+    .frise ol > li,
+    .frise ol > li.acces {
       grid-row: var(--debut) / span var(--duree);
       grid-column: 2;
     }
@@ -299,6 +288,7 @@ const places = services.map((s) => {
     }
     .tag {
       flex-direction: row;
+      align-self: stretch;
       align-items: center;
       gap: 12px;
       margin: 0;

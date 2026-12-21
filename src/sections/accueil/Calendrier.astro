@@ -1,0 +1,393 @@
+---
+interface Props {
+  name?: string;
+  label: string;
+  facultatif?: boolean;
+  aligner?: "debut" | "fin";
+  sombre?: boolean;
+  [attr: `data-${string}`]: string | boolean;
+}
+const { name, label, facultatif = false, aligner = "debut", sombre = false, ...data } = Astro.props;
+const id = `cal-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class:list={["calendrier", aligner === "fin" && "fin", sombre && "sombre"]} data-calendrier>
+  <span class="etiquette" id={`${id}-label`}>
+    {label}
+    {facultatif && <small>facultatif</small>}
+  </span>
+  <input type="hidden" name={name} {...data} />
+  <button
+    type="button"
+    class="ouvrir"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls={`${id}-mois`}
+    aria-labelledby={`${id}-label ${id}-valeur`}
+  >
+    <span class="valeur" id={`${id}-valeur`} data-valeur>
+      Choisir une date
+    </span>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect>
+      <path d="M3.5 10h17M8 3v4M16 3v4"></path>
+    </svg>
+  </button>
+  <div class="mois" id={`${id}-mois`} role="dialog" aria-label={`${label} : choisir une date`} hidden>
+    <div class="tete">
+      <button type="button" class="fleche" data-precedent aria-label="Mois précédent">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+      </button>
+      <p class="titre" aria-live="polite" data-titre></p>
+      <button type="button" class="fleche" data-suivant aria-label="Mois suivant">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+    <table role="grid" data-grille>
+      <thead>
+        <tr>
+          {["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"].map((j) => (
+            <th scope="col" abbr={j}>
+              {j[0].toUpperCase()}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody data-jours></tbody>
+    </table>
+    <div class="pied">
+      {facultatif && (
+        <button type="button" class="texte" data-effacer>
+          Effacer
+        </button>
+      )}
+      <button type="button" class="texte" data-fermer>
+        Fermer
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .calendrier {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    font-weight: 500;
+  }
+  .etiquette small {
+    margin-left: 4px;
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .sombre .etiquette small {
+    color: #cfc7e6;
+  }
+  .ouvrir {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 56px;
+    padding: 0 16px;
+    border: 1.5px solid #8d82ab;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--encre);
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .sombre .ouvrir {
+    min-height: 58px;
+    padding: 0 18px;
+    border: 0;
+    font-weight: 500;
+  }
+  .ouvrir:hover {
+    border-color: var(--encre);
+  }
+  .ouvrir[aria-expanded="true"] {
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px var(--lavande);
+  }
+  .valeur[data-vide] {
+    color: var(--gris);
+  }
+  svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mois {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 30;
+    width: min(352px, calc(100vw - 32px));
+    padding: 16px;
+    border-radius: 20px;
+    background: #fff;
+    color: var(--encre);
+    box-shadow:
+      0 0 0 1.5px var(--lavande),
+      0 18px 40px rgb(33 24 56 / 0.22);
+  }
+  .fin .mois {
+    right: 0;
+    left: auto;
+  }
+  .tete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .titre {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .titre::first-letter {
+    text-transform: uppercase;
+  }
+  .fleche,
+  .texte {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--pale);
+    color: var(--encre);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .fleche:hover,
+  .texte:hover {
+    background: var(--lavande);
+  }
+  .fleche:disabled {
+    background: transparent;
+    color: #b9b1d1;
+    cursor: default;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th {
+    padding: 4px 0 8px;
+    color: var(--gris);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  tbody :global(td) {
+    padding: 1px;
+    text-align: center;
+  }
+  tbody :global(td button) {
+    width: 100%;
+    max-width: 44px;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--encre);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  tbody :global(td button:hover:not(:disabled)) {
+    background: var(--lavande);
+  }
+  tbody :global(td button[aria-current="date"]) {
+    box-shadow: inset 0 0 0 2px var(--violet);
+  }
+  tbody :global(td button[aria-selected="true"]) {
+    background: var(--orange);
+    font-weight: 800;
+  }
+  tbody :global(td button:disabled) {
+    color: #b9b1d1;
+    cursor: default;
+  }
+  tbody :global(td button:focus-visible) {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 1px;
+  }
+  .pied {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+  .texte {
+    padding: 0 16px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .sombre .ouvrir:focus-visible {
+    outline-color: #fff;
+  }
+  .mois :focus-visible {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 1px;
+  }
+  @media (max-width: 600px) {
+    .mois {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const iso = (d: Date) =>
+    [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  const lire = (v: string) => (v ? new Date(`${v}T12:00`) : null);
+  const long = (d: Date) =>
+    d.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const court = (d: Date) => d.toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric" });
+  const ajouter = (d: Date, n: number) => {
+    const r = new Date(d);
+    r.setDate(r.getDate() + n);
+    return r;
+  };
+
+  for (const racine of document.querySelectorAll<HTMLElement>("[data-calendrier]")) {
+    const champ = racine.querySelector<HTMLInputElement>("input[type=hidden]")!;
+    const ouvrir = racine.querySelector<HTMLButtonElement>(".ouvrir")!;
+    const valeur = racine.querySelector<HTMLElement>("[data-valeur]")!;
+    const mois = racine.querySelector<HTMLElement>(".mois")!;
+    const titre = racine.querySelector<HTMLElement>("[data-titre]")!;
+    const corps = racine.querySelector<HTMLElement>("[data-jours]")!;
+    const precedent = racine.querySelector<HTMLButtonElement>("[data-precedent]")!;
+    let actif = new Date();
+    actif.setHours(12, 0, 0, 0);
+
+    const minimum = () => {
+      const min = lire(champ.dataset.min ?? "") ?? new Date();
+      min.setHours(12, 0, 0, 0);
+      return min;
+    };
+    const afficherValeur = () => {
+      const d = lire(champ.value);
+      valeur.textContent = d ? court(d) : "Choisir une date";
+      valeur.toggleAttribute("data-vide", !d);
+    };
+
+    function dessiner(focaliser: boolean) {
+      const min = minimum();
+      if (min && actif < min) actif = new Date(min);
+      const premier = new Date(actif.getFullYear(), actif.getMonth(), 1, 12);
+      titre.textContent = premier.toLocaleDateString("fr-BE", { month: "long", year: "numeric" });
+      precedent.disabled = !!min && premier <= min;
+      const debut = ajouter(premier, -((premier.getDay() + 6) % 7));
+      const choisi = champ.value;
+      const aujourdhui = iso(new Date());
+      const lignes: HTMLTableRowElement[] = [];
+      for (let semaine = 0; semaine < 6; semaine++) {
+        const tr = document.createElement("tr");
+        for (let j = 0; j < 7; j++) {
+          const d = ajouter(debut, semaine * 7 + j);
+          const td = document.createElement("td");
+          if (d.getMonth() === actif.getMonth()) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = String(d.getDate());
+            b.dataset.jour = iso(d);
+            b.setAttribute("aria-label", long(d));
+            b.tabIndex = iso(d) === iso(actif) ? 0 : -1;
+            b.disabled = !!min && d < min;
+            if (iso(d) === choisi) b.setAttribute("aria-selected", "true");
+            if (iso(d) === aujourdhui) b.setAttribute("aria-current", "date");
+            td.append(b);
+          }
+          tr.append(td);
+        }
+        if (semaine < 5 || tr.querySelector("button")) lignes.push(tr);
+      }
+      corps.replaceChildren(...lignes);
+      if (focaliser) corps.querySelector<HTMLButtonElement>(`[data-jour="${iso(actif)}"]`)?.focus();
+    }
+
+    const fermer = (rendreFocus: boolean) => {
+      if (mois.hidden) return;
+      mois.hidden = true;
+      ouvrir.setAttribute("aria-expanded", "false");
+      if (rendreFocus) ouvrir.focus();
+    };
+    const choisir = (v: string) => {
+      champ.value = v;
+      afficherValeur();
+      champ.dispatchEvent(new Event("input", { bubbles: true }));
+      fermer(true);
+    };
+
+    ouvrir.addEventListener("click", () => {
+      if (!mois.hidden) return fermer(false);
+      actif = lire(champ.value) ?? minimum() ?? new Date();
+      actif.setHours(12, 0, 0, 0);
+      mois.hidden = false;
+      ouvrir.setAttribute("aria-expanded", "true");
+      dessiner(true);
+    });
+    precedent.addEventListener("click", () => {
+      actif = new Date(actif.getFullYear(), actif.getMonth() - 1, 1, 12);
+      dessiner(false);
+    });
+    racine.querySelector("[data-suivant]")!.addEventListener("click", () => {
+      actif = new Date(actif.getFullYear(), actif.getMonth() + 1, 1, 12);
+      dessiner(false);
+    });
+    racine.querySelector("[data-fermer]")!.addEventListener("click", () => fermer(true));
+    racine.querySelector("[data-effacer]")?.addEventListener("click", () => choisir(""));
+    corps.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>("button[data-jour]");
+      if (b && !b.disabled) choisir(b.dataset.jour!);
+    });
+    corps.addEventListener("keydown", (e) => {
+      const pas: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+      let suivant: Date | null = null;
+      if (e.key in pas) suivant = ajouter(actif, pas[e.key]);
+      else if (e.key === "Home") suivant = ajouter(actif, -((actif.getDay() + 6) % 7));
+      else if (e.key === "End") suivant = ajouter(actif, 6 - ((actif.getDay() + 6) % 7));
+      else if (e.key === "PageUp" || e.key === "PageDown") {
+        suivant = new Date(actif);
+        suivant.setMonth(actif.getMonth() + (e.key === "PageUp" ? -1 : 1));
+      }
+      if (!suivant) return;
+      e.preventDefault();
+      const min = minimum();
+      actif = min && suivant < min ? new Date(min) : suivant;
+      dessiner(true);
+    });
+    mois.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        fermer(true);
+      }
+    });
+    racine.addEventListener("focusout", (e) => {
+      if (!racine.contains(e.relatedTarget as Node | null) && e.relatedTarget) fermer(false);
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (!racine.contains(e.target as Node)) fermer(false);
+    });
+    champ.addEventListener("change", afficherValeur);
+    afficherValeur();
+  }
+</script>

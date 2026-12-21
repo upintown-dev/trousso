@@ -1,7 +1,7 @@
 ---
 import { nationalPhone } from "../../data/format";
 import { site, t } from "../../data/site";
-import { formule, options, prix, services, tailles } from "../accueil/services";
+import { formule, prix, services, tailles } from "../accueil/services";
 
 const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
@@ -143,10 +143,6 @@ const questions = [
         </li>
       ))}
     </ul>
-    <p class="options">
-      <strong>En option, par des partenaires agréés&nbsp;:</strong>{" "}
-      {options.map((o) => o.nom[0].toLowerCase() + o.nom.slice(1)).join(", ")}.
-    </p>
   </section>
 
   <section id="deroulement" class="fond deroulement">
@@ -246,17 +242,6 @@ const questions = [
           <input type="checkbox" role="switch" data-pro-form />
           Agence ou syndic&nbsp;: prix hors TVA
         </label>
-      </fieldset>
-      <fieldset>
-        <legend>En option, par des partenaires agréés</legend>
-        <div class="choix">
-          {options.map((o) => (
-            <label>
-              <input type="checkbox" name="options" value={o.id} />
-              {o.nom}
-            </label>
-          ))}
-        </div>
       </fieldset>
       <div class="deux">
         <label>
@@ -648,14 +633,6 @@ const questions = [
   .prix strong {
     font-size: 26px;
   }
-  .options {
-    margin-top: 28px;
-    color: var(--g5);
-  }
-  .options strong {
-    color: var(--g9);
-    font-weight: 600;
-  }
   .date {
     display: grid;
     gap: 8px;
@@ -933,9 +910,6 @@ const questions = [
     }
     .pied {
       padding-bottom: 110px;
-    }
-    .options {
-      padding-right: 150px;
     }
     .flottant {
       display: grid;
