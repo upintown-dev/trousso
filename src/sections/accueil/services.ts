@@ -62,5 +62,3 @@ export const jours: Record<ServiceId, Record<Taille, number>> = {
   nettoyage: { studio: 1, deux: 1, maison: 2 },
   jardin: { studio: 1, deux: 1, maison: 1 },
 };
-
-export const horsTva = (n: number) => Math.round(n / 1.21 / 5) * 5;

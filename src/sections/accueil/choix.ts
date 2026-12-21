@@ -1,5 +1,5 @@
 import { aRebours, long, periode } from "./planning";
-import { formule, horsTva, ordre, prix, services, tailles, type ServiceId } from "./services";
+import { formule, ordre, prix, services, tailles, type ServiceId } from "./services";
 
 const noms = Object.fromEntries(services.map((s) => [s.id, s.court])) as Record<ServiceId, string>;
 const cases = [...document.querySelectorAll<HTMLInputElement>("[data-cle]")];
@@ -13,10 +13,7 @@ const taille = () => {
   const id = document.querySelector<HTMLInputElement>("[data-taille]:checked")!.value;
   return tailles.find((t) => t.id === id)!;
 };
-const montant = (s: ServiceId) => {
-  const n = prix[s][taille().id];
-  return pro ? horsTva(n) : n;
-};
+const montant = (s: ServiceId) => prix[s][taille().id];
 const somme = (liste: ServiceId[]) => euros(liste.reduce((t, s) => t + montant(s), 0));
 
 const afficher = () => {
@@ -31,9 +28,6 @@ const afficher = () => {
   const quoi = liste.length === ordre.length ? formule.nom : liste.map((s) => noms[s]).join(" + ");
   ecrire("[data-quoi]", liste.length ? `${quoi}, pour ${taille().pour}` : "Choisissez au moins un service");
   ecrire("[data-somme]", liste.length ? `dès ${somme(liste)}` : "");
-  document
-    .querySelectorAll("[data-tva]")
-    .forEach((e) => (e.textContent = e.closest("form") && !liste.length ? "" : pro ? "hors TVA" : "TVA comprise"));
   planifier();
 };
 

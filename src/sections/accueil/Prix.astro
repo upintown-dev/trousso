@@ -40,12 +40,7 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
     <p class="total" aria-live="polite">
       <span data-offre-quoi>{formule.nom}, pour un deux-chambres</span>
       <strong data-offre-somme>dès {euros(total)}</strong>
-      <small data-tva>TVA comprise</small>
     </p>
-    <label class="interrupteur">
-      <input type="checkbox" role="switch" data-pro />
-      Agence ou syndic&nbsp;: prix hors TVA
-    </label>
   </div>
   <ol class="rang" data-reveal-group tabindex="0" aria-label="Les quatre métiers">
     {services.map((s, i) => (
@@ -131,10 +126,6 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
     letter-spacing: -0.03em;
     line-height: 1.05;
     white-space: nowrap;
-  }
-  .total small {
-    color: #cfc7e6;
-    font-size: 16px;
   }
   .rang {
     display: grid;

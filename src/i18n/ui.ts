@@ -38,7 +38,7 @@ const fr = {
   hero: { eyebrow: "Plombier à Bruxelles" },
   services: {
     title: "Nos services",
-    from: (price: string) => `À partir de ${price} TVAC`,
+    from: (price: string) => `À partir de ${price}`,
     intro: "Ce que nous faisons, expliqué simplement.",
     more: "En savoir plus",
     all: "Tous nos services",
@@ -187,7 +187,7 @@ const nl: Dictionary = {
   hero: { eyebrow: "Loodgieter in Brussel" },
   services: {
     title: "Onze diensten",
-    from: (price: string) => `Vanaf ${price} incl. btw`,
+    from: (price: string) => `Vanaf ${price}`,
     intro: "Wat we doen, eenvoudig uitgelegd.",
     more: "Meer weten",
     all: "Al onze diensten",
@@ -327,7 +327,7 @@ const en: Dictionary = {
   hero: { eyebrow: "Plumber in Brussels" },
   services: {
     title: "Our services",
-    from: (price: string) => `From ${price} incl. VAT`,
+    from: (price: string) => `From ${price}`,
     intro: "What we do, explained simply.",
     more: "Learn more",
     all: "All our services",
