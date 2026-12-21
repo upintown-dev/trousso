@@ -4,15 +4,16 @@ import orange from "../../assets/images/etiquette-orange.png";
 import violet from "../../assets/images/etiquette-violet.png";
 import claire from "../../assets/images/etiquette-claire.png";
 import vert from "../../assets/images/etiquette-vert.png";
+import bleu from "../../assets/images/etiquette-bleu.png";
 
 interface Props {
-  couleur: "orange" | "violet" | "vert" | "claire";
+  couleur: "orange" | "violet" | "vert" | "bleu" | "claire";
   sizes?: string;
   class?: string;
   eager?: boolean;
 }
 const { couleur, sizes = "340px", class: classe, eager = false } = Astro.props;
-const images = { orange, violet, vert, claire };
+const images = { orange, violet, vert, bleu, claire };
 ---
 
 <div class:list={["etiquette-cle", classe]}>
