@@ -16,7 +16,8 @@ export type PageRef =
   | { kind: "post"; post: string }
   | { kind: "contact" }
   | { kind: "legal" }
-  | { kind: "privacy" };
+  | { kind: "privacy" }
+  | { kind: "terms" };
 
 export type Alternates = Partial<Record<Locale, string>>;
 
@@ -105,6 +106,8 @@ function pathFor(ref: PageRef, locale: Locale, services: Service[], posts: Post[
       return `${prefix}/${slugs.legal}`;
     case "privacy":
       return `${prefix}/${slugs.privacy}`;
+    case "terms":
+      return `${prefix}/${slugs.terms}`;
   }
 }
 
@@ -142,6 +145,7 @@ async function build(): Promise<Route[]> {
       { kind: "contact" },
       { kind: "legal" },
       { kind: "privacy" },
+      { kind: "terms" },
     ];
     for (const ref of refs) all.push({ key: keyOf(ref), locale, path: pathFor(ref, locale, services, posts), ref });
   }

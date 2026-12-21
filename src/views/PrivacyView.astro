@@ -1,29 +1,87 @@
 ---
-import TextLayout from "../layouts/TextLayout.astro";
-import { site } from "../data/site";
-import { ui } from "../i18n/ui";
+import LegalLayout from "../layouts/LegalLayout.astro";
+import Article from "../sections/legal/Article.astro";
+import Provisoire from "../sections/legal/Provisoire.astro";
+import Texte from "../sections/legal/Texte.astro";
+import { contactLinks, site, t } from "../data/site";
 import type { Route } from "../i18n/routes";
+import { ui } from "../i18n/ui";
 import { umami } from "../lib/env";
 import { frenchSpacing } from "../lib/typography";
 
 const { route } = Astro.props as { route: Route };
 const { locale } = route;
 const s = ui[locale].privacy;
+const l = site.legal;
 const f = (text: string) => frenchSpacing(text, locale);
+const articles = [
+  { id: "responsable", titre: "Responsable du traitement" },
+  { id: "formulaire", titre: s.form },
+  ...(umami ? [{ id: "statistiques", titre: s.stats }] : []),
+  { id: "conservation", titre: "Durée de conservation" },
+  { id: "droits", titre: s.rights },
+];
+const droits = s.rightsText("\u0000").split("\u0000");
+const n = (id: string) => articles.findIndex((a) => a.id === id) + 1;
+const article = (id: string) => ({ n: n(id), ...articles[n(id) - 1] });
 ---
 
-<TextLayout
-  locale={locale}
+<LegalLayout
   title={s.title}
   description={f(s.intro)}
-  alternates={route.alternates}
-  updated={{ label: ui[locale].legal.updated, date: site.legal.privacyUpdated }}
+  chemin={route.path}
+  misAJour={l.privacyUpdated}
+  articles={articles}
 >
-  <p>{f(s.intro)}</p>
-  <h2>{s.form}</h2>
-  <p>{f(s.formText)}</p>
-  {umami && <h2>{s.stats}</h2>}
-  {umami && <p>{f(s.statsText)}</p>}
-  <h2>{s.rights}</h2>
-  <p>{f(s.rightsText(site.email))}</p>
-</TextLayout>
+  <p class="intro">{f(s.intro)}</p>
+  <Article {...article("responsable")}>
+    <p>
+      {`${l.owner}, ${site.address.street}, ${site.address.postalCode} ${t(site.address.city, locale)}.`}
+      <br />
+      <a class="lien" href={contactLinks.email}>
+        {site.email}
+      </a>
+    </p>
+  </Article>
+  <Article {...article("formulaire")}>
+    <p>{f(s.formText)}</p>
+  </Article>
+  {umami && (
+    <Article {...article("statistiques")}>
+      <p>{f(s.statsText)}</p>
+    </Article>
+  )}
+  <Article {...article("conservation")}>
+    <Provisoire>
+      <p>
+        <Texte
+          texte={f(
+            "Une demande sans suite est effacée après [durée à confirmer]. Pour un client, les échanges et le rapport photo sont gardés [durée à confirmer], puis effacés.",
+          )}
+        />
+      </p>
+    </Provisoire>
+  </Article>
+  <Article {...article("droits")}>
+    <p>
+      {f(droits[0])}
+      <a class="lien" href={contactLinks.email}>
+        {site.email}
+      </a>
+      {droits[1]}
+    </p>
+    <p>
+      {f(
+        "Si notre réponse ne vous convient pas, vous pouvez vous adresser à l'Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles.",
+      )}
+    </p>
+  </Article>
+</LegalLayout>
+
+<style>
+  .intro {
+    margin-bottom: 48px;
+    font-size: 21px;
+    line-height: 1.5;
+  }
+</style>

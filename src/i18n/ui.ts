@@ -6,7 +6,13 @@
 import type { Locale } from "../data/site";
 
 const fr = {
-  slugs: { services: "services", blog: "conseils", legal: "mentions-legales", privacy: "politique-de-confidentialite" },
+  slugs: {
+    services: "services",
+    blog: "conseils",
+    legal: "mentions-legales",
+    privacy: "politique-de-confidentialite",
+    terms: "conditions-generales",
+  },
   skip: "Aller au contenu",
   nav: {
     home: "Accueil",
@@ -137,7 +143,7 @@ const fr = {
     intro: "Ce site collecte le moins de données possible.",
     form: "Formulaire de contact",
     formText:
-      "Les informations envoyées par le formulaire (nom, e-mail, téléphone, message) servent uniquement à répondre à votre demande. Elles sont transmises par e-mail via Resend et conservées le temps nécessaire au suivi de votre demande.",
+      "Les informations envoyées par le formulaire (nom, téléphone ou e-mail, commune, date, message et photos) servent uniquement à répondre à votre demande. Elles sont transmises par e-mail via Resend et conservées le temps nécessaire au suivi de votre demande.",
     stats: "Statistiques de visite",
     statsText: "Nous mesurons la fréquentation avec Umami, sans cookie et sans donnée personnelle.",
     rights: "Vos droits",
@@ -149,7 +155,13 @@ const fr = {
 type Dictionary = typeof fr;
 
 const nl: Dictionary = {
-  slugs: { services: "diensten", blog: "advies", legal: "juridische-informatie", privacy: "privacybeleid" },
+  slugs: {
+    services: "diensten",
+    blog: "advies",
+    legal: "juridische-informatie",
+    privacy: "privacybeleid",
+    terms: "algemene-voorwaarden",
+  },
   skip: "Naar de inhoud",
   nav: {
     home: "Home",
@@ -289,7 +301,7 @@ const nl: Dictionary = {
 };
 
 const en: Dictionary = {
-  slugs: { services: "services", blog: "advice", legal: "legal-notice", privacy: "privacy-policy" },
+  slugs: { services: "services", blog: "advice", legal: "legal-notice", privacy: "privacy-policy", terms: "terms" },
   skip: "Skip to content",
   nav: {
     home: "Home",

@@ -7,7 +7,17 @@ import { loadEnv } from "vite";
 const env = loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), "");
 if (env.PUBLIC_PREVIEW === "true") process.exit(0);
 
-const MARKERS = [/\bFAKE\b/, /Texte d'exemple/i, /Voorbeeldtekst/i, /Example text/i, /Sample text/i, /example\.com/i];
+// <Provisoire> wraps an invented passage, "[… à confirmer]" an invented figure: both wait for the client.
+const MARKERS = [
+  /\bFAKE\b/,
+  /<Provisoire\b/,
+  /\[[^\]\n]*à confirmer\]/,
+  /Texte d'exemple/i,
+  /Voorbeeldtekst/i,
+  /Example text/i,
+  /Sample text/i,
+  /example\.com/i,
+];
 const TEXT = /\.(astro|ts|mjs|js|md|mdx|json|css|svg|txt|html)$/;
 
 function* files(dir) {

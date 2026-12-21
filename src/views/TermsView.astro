@@ -1,0 +1,43 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import Article from "../sections/legal/Article.astro";
+import Provisoire from "../sections/legal/Provisoire.astro";
+import Texte from "../sections/legal/Texte.astro";
+import { conditions } from "../sections/legal/conditions";
+import { site } from "../data/site";
+import { href, type Route } from "../i18n/routes";
+import { frenchSpacing } from "../lib/typography";
+
+const { route } = Astro.props as { route: Route };
+const confidentialite = await href({ kind: "privacy" }, route.locale);
+const articles = conditions.map(({ id, titre }) => ({ id, titre }));
+---
+
+<LegalLayout
+  title="Conditions générales"
+  description={`Conditions générales de ${site.name} pour la remise en ordre de logements à Bruxelles.`}
+  chemin={route.path}
+  misAJour={site.legal.termsUpdated}
+  articles={articles}
+>
+  {conditions.map((c, i) => (
+    <Article n={i + 1} id={c.id} titre={frenchSpacing(c.titre, "fr")}>
+      <Provisoire>
+        {c.paragraphes.map((p) => (
+          <p>
+            <Texte texte={frenchSpacing(p, "fr")} />
+          </p>
+        ))}
+        {c.id === "donnees-personnelles" && (
+          <p>
+            Le détail est dans la{" "}
+            <a class="lien" href={confidentialite}>
+              politique de confidentialité
+            </a>
+            .
+          </p>
+        )}
+      </Provisoire>
+    </Article>
+  ))}
+</LegalLayout>

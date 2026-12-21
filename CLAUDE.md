@@ -10,7 +10,7 @@ The example business, "Exemple Plomberie", is fake: every value marked FAKE must
 
 - `npm run dev`: dev server (prefer `astro dev --background`, see AGENTS.md)
 - `npm run build`: production build (`dist/client` static files, `dist/server` Node server). It refuses to build while
-  example content remains (`FAKE`, "Texte d'exemple", `example.com`, no `SITE_URL`) unless `PUBLIC_PREVIEW=true`
+  example content remains (`FAKE`, "Texte d'exemple", `example.com`, `<Provisoire>`, "[… à confirmer]", no `SITE_URL`) unless `PUBLIC_PREVIEW=true`
 - `npm run check:placeholders`: lists that example content without building, including the `fake` paths of `site.json`
 - `npm run check:a11y` and `npm run check:links`: axe at 390 and 1440, dead links (Docker); against a running server,
   `BASE_URL` to change it (default `http://localhost:4321`)

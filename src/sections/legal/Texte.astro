@@ -1,0 +1,7 @@
+---
+// A bracketed placeholder in a text, such as a delay still to confirm, becomes a visible mark.
+const { texte } = Astro.props as { texte: string };
+const morceaux = texte.split(/(\[[^\]]+\])/);
+---
+
+{morceaux.map((m) => (m.startsWith("[") ? <mark class="a-confirmer">{m.slice(1, -1)}</mark> : m))}

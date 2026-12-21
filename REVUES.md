@@ -146,3 +146,10 @@ Raphael : Trousso intervient dans les 19 communes, donc ni carte ni champ « vot
 - Contact en 1440 : colonne de gauche répartie sur la hauteur du formulaire (titre en haut, zone en bas face au bouton) ; « Partout à Bruxelles » un cran plus petit.
 
 **Directeur, 21/12/2026 : on montre**, après retouches : phrase « Glissez-les ici… » retirée de la zone de dépôt, note hors zone raccourcie, trois miniatures par rangée sur téléphone, captures ajoutées (suggestion surlignée au clavier, commune choisie, date ouverte). Question pour Raphael : cartes du planning à hauteurs différentes (bas décalés) ou toutes à la hauteur de la plus remplie ?
+
+## Retours de Raphael du 21/12/2026 : puces sur téléphone, pages légales
+
+- Formulaire, téléphone : la rangée « À faire » tient sur une ligne qui défile (sans barre, accroche légère, fondu à droite, le focus clavier fait défiler). Les autres rangées de puces tenaient déjà sur une ligne. Rien ne change sur ordinateur.
+- Pages légales (mentions, confidentialité, conditions générales) dans le style Trousso, une mise en page commune (`LegalLayout`) : en-tête et pied du site, bandeau lavande avec retour à l'accueil, titre et date, sommaire collant (article en cours surligné) sur ordinateur et replié en haut sur téléphone, titres numérotés avec ancre, colonne de lecture de 660 px. Mentions et confidentialité lisent `site.json` ; les conditions générales sont des textes de remplissage. Chaque passage inventé porte « Texte provisoire, à valider » en aperçu, chaque chiffre est un repère « durée à confirmer », et la construction de production refuse `<Provisoire>` et « [… à confirmer] ». Le bouton flottant n'apparaît pas sur ces pages (il cachait du texte).
+
+**Directeur, 21/12/2026 : on montre**, après retouches : numéros sur une seule ligne, repères « à confirmer » en badge gris et non plus en violet (on les prenait pour des liens), bouton flottant retiré des pages de lecture, « Allemagne » au lieu de « Germany ». Question pour Raphael : un seul avertissement en haut des conditions générales suffirait-il, à la place d'un badge par article ?

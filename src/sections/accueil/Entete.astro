@@ -1,6 +1,9 @@
 ---
 import Symbole from "../../assets/logo/trousso-symbole.svg";
 
+// Off the home page, the menu points back to the home sections.
+const { racine = "" } = Astro.props as { racine?: string };
+
 const liens = [
   { texte: "Logement prêt", vers: "#offre" },
   { texte: "Déroulement", vers: "#ordre" },
@@ -10,25 +13,25 @@ const liens = [
 ---
 
 <header class="entete">
-  <a href="#haut" class="marque">
+  <a href={racine || "#haut"} class="marque">
     <Symbole class="symbole" aria-hidden="true" />
     trousso
   </a>
   <nav aria-label="Menu principal">
     {liens.map((l) => (
-      <a href={l.vers}>{l.texte}</a>
+      <a href={racine + l.vers}>{l.texte}</a>
     ))}
   </nav>
-  <a href="#contact" class="bouton devis">
+  <a href={racine + "#contact"} class="bouton devis">
     Demander un devis
   </a>
   <details>
     <summary>Menu</summary>
     <div>
       {liens.map((l) => (
-        <a href={l.vers}>{l.texte}</a>
+        <a href={racine + l.vers}>{l.texte}</a>
       ))}
-      <a href="#contact">Demander un devis</a>
+      <a href={racine + "#contact"}>Demander un devis</a>
     </div>
   </details>
 </header>

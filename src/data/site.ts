@@ -64,11 +64,12 @@ export const site = {
     ...facts.legal,
     host: {
       name: "Hetzner Online GmbH",
-      address: "Industriestr. 25, 91710 Gunzenhausen, Germany",
+      address: "Industriestr. 25, 91710 Gunzenhausen, Allemagne",
       url: "https://www.hetzner.com",
     },
     noticeUpdated: "2026-12-14",
     privacyUpdated: "2026-12-14",
+    termsUpdated: "2026-12-21",
   },
   communes: facts.communes,
   nearby: facts.nearby,

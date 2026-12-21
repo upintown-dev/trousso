@@ -1,8 +1,9 @@
 ---
-import TextLayout from "../layouts/TextLayout.astro";
-import { site, t } from "../data/site";
+import LegalLayout from "../layouts/LegalLayout.astro";
+import Article from "../sections/legal/Article.astro";
+import { contactLinks, site, t } from "../data/site";
+import { href, type Route } from "../i18n/routes";
 import { ui } from "../i18n/ui";
-import type { Route } from "../i18n/routes";
 import { frenchSpacing } from "../lib/typography";
 
 const { route } = Astro.props as { route: Route };
@@ -10,29 +11,60 @@ const { locale } = route;
 const s = ui[locale];
 const l = site.legal;
 const f = (text: string) => frenchSpacing(text, locale);
+const confidentialite = await href({ kind: "privacy" }, locale);
+const articles = [
+  { id: "editeur", titre: s.legal.publisher },
+  { id: "hebergement", titre: s.legal.host },
+  { id: "propriete", titre: s.legal.ip },
+  { id: "donnees", titre: "Données personnelles" },
+];
 ---
 
-<TextLayout
-  locale={locale}
+<LegalLayout
   title={s.legal.title}
-  description={`${s.legal.title}, ${site.name}`}
-  alternates={route.alternates}
-  updated={{ label: s.legal.updated, date: l.noticeUpdated }}
+  description={f(`${s.legal.title} du site de ${site.name} : éditeur, hébergement et propriété intellectuelle.`)}
+  chemin={route.path}
+  misAJour={l.noticeUpdated}
+  articles={articles}
 >
-  <h2>{s.legal.publisher}</h2>
-  <p>
-    {l.owner}, {t(l.form, locale)}
-    <br />
-    {site.address.street}, {site.address.postalCode} {t(site.address.city, locale)}
-    <br />
-    {s.footer.company} {l.companyNumber} · {s.footer.vat} {l.vatNumber}
-    <br />
-    <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`tel:${site.phone.e164}`}>{site.phone.display}</a>
-  </p>
-  <h2>{s.legal.host}</h2>
-  <p>
-    {l.host.name}, {l.host.address}, <a href={l.host.url}>{l.host.url}</a>
-  </p>
-  <h2>{s.legal.ip}</h2>
-  <p>{f(s.legal.ipText)}</p>
-</TextLayout>
+  <Article n={1} {...articles[0]}>
+    <p>
+      {`${l.owner}, ${t(l.form, locale)}`}
+      <br />
+      {`${site.address.street}, ${site.address.postalCode} ${t(site.address.city, locale)}`}
+      <br />
+      <span class="insecable">{`${s.footer.company} ${l.companyNumber}`}</span> ·{" "}
+      <span class="insecable">{`${s.footer.vat} ${l.vatNumber}`}</span>
+    </p>
+    <p>
+      <a class="lien" href={contactLinks.email}>
+        {site.email}
+      </a>{" "}
+      ·{" "}
+      <a class="lien insecable" href={contactLinks.phone}>
+        {site.phone.display}
+      </a>
+    </p>
+  </Article>
+  <Article n={2} {...articles[1]}>
+    <p>
+      {l.host.name}, {l.host.address}
+      <br />
+      <a class="lien" href={l.host.url}>
+        {l.host.url.replace("https://", "")}
+      </a>
+    </p>
+  </Article>
+  <Article n={3} {...articles[2]}>
+    <p>{f(s.legal.ipText)}</p>
+  </Article>
+  <Article n={4} {...articles[3]}>
+    <p>
+      {f("Ce que nous faisons des informations envoyées par le formulaire est expliqué dans la ")}
+      <a class="lien" href={confidentialite}>
+        politique de confidentialité
+      </a>
+      .
+    </p>
+  </Article>
+</LegalLayout>

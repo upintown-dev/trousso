@@ -1,0 +1,67 @@
+---
+interface Props {
+  n: number;
+  id: string;
+  titre: string;
+}
+const { n, id, titre } = Astro.props;
+---
+
+<section class="article" id={id} aria-labelledby={`${id}-titre`}>
+  <h2 id={`${id}-titre`}>
+    <a href={`#${id}`} class="ancre">
+      <span class="n">{n}.</span> {titre}
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path>
+      </svg>
+    </a>
+  </h2>
+  <slot />
+</section>
+
+<style>
+  .article {
+    scroll-margin-top: 110px;
+  }
+  .article + :global(.article) {
+    margin-top: 56px;
+  }
+  h2 {
+    margin-bottom: 12px;
+    font-size: clamp(24px, 2vw, 30px);
+    line-height: 1.2;
+  }
+  .ancre {
+    text-decoration: none;
+  }
+  .n {
+    color: var(--violet);
+    font-variant-numeric: tabular-nums;
+  }
+  svg {
+    width: 0.7em;
+    height: 0.7em;
+    margin-left: 0.25em;
+    vertical-align: -0.05em;
+    fill: none;
+    stroke: var(--gris);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .ancre:hover svg,
+  .ancre:focus-visible svg {
+    opacity: 1;
+  }
+  .ancre:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.2em;
+  }
+  @media (hover: none) {
+    svg {
+      opacity: 0.6;
+    }
+  }
+</style>
