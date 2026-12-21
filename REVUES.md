@@ -93,3 +93,5 @@ Corrigé après son avis et le test visiteur :
 - place laissée sous le bouton flottant sur téléphone.
 
 Question laissée à Raphael : garder « Pour qui ».
+
+**Raphael, 21/12/2026 :** structure validée sur le fond, avec des retouches. « Soit on tranche sur whatsapp ou soit sur le numéro ». Faites : deux boutons seulement en haut (devis et téléphone, sur une ligne) et une ligne discrète dessous ; énumération « vidé, réparé, nettoyé » une seule fois ; numéro d'étape et couleur sur l'étiquette des cartes, repris dans la frise ; « Pour qui » en trois entrées sous le haut (Agences et syndics active les prix hors TVA) ; noms courts dans le formulaire, date de la frise reportée ; réparations en une étiquette étalée sur deux jours.

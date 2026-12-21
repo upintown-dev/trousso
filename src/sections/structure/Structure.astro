@@ -3,27 +3,17 @@ import { formule, options, prix, services, tailles, telephone, whatsapp, zone } 
 
 const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardin: "vert" } as const;
 const liens = [
   { texte: "Logement prêt", vers: "#offre" },
   { texte: "Déroulement", vers: "#deroulement" },
-  { texte: "Pour qui", vers: "#pour-qui" },
+  { texte: "Rapport photo", vers: "#rapport" },
   { texte: "Questions", vers: "#questions" },
 ];
 const situations = [
-  {
-    nom: "Une succession",
-    texte:
-      "Une maison à vider avant la vente, des héritiers parfois loin. Nous mettons de côté papiers, photos et bijoux, et vous décidez de la suite.",
-  },
-  {
-    nom: "Une fin de bail",
-    texte:
-      "Le locataire est parti, le suivant arrive bientôt. Nous remettons le logement en état entre l'état des lieux de sortie et la première visite.",
-  },
-  {
-    nom: "Agences et syndics",
-    texte: "Plusieurs biens, un seul contact. Prix hors TVA et un devis par bien, à transmettre au propriétaire.",
-  },
+  { nom: "Une succession", texte: "Vider avant la vente, souvenirs mis de côté", pro: false },
+  { nom: "Une fin de bail", texte: "Entre l'état des lieux et le prochain locataire", pro: false },
+  { nom: "Agences et syndics", texte: "Prix hors TVA, un devis par bien", pro: true },
 ];
 const questions = [
   [
@@ -75,22 +65,16 @@ const questions = [
         <span class="zone">Bruxelles et communes voisines</span>
         <span class="gros">Vide maison, débarras et nettoyage en un seul devis</span>
       </h1>
-      <p class="intro">
-        Votre logement vidé, réparé, nettoyé, prêt à louer ou à vendre. Un seul contact du début à la fin.
-      </p>
+      <p class="intro">Votre logement vidé, réparé et nettoyé, prêt à louer ou à vendre.</p>
       <div class="actions">
         <a class="bouton" href="#contact">
           Demander un devis
         </a>
-        <span class="joindre">
-          <a class="bouton clair" href="#telephone">
-            {telephone}
-          </a>
-          <a class="whatsapp" href="#whatsapp">
-            ou WhatsApp
-          </a>
-        </span>
+        <a class="bouton clair" href="#telephone">
+          {telephone}
+        </a>
       </div>
+      <p class="petit">Devis écrit sous 48&nbsp;h. Partenaires sélectionnés et assurés.</p>
     </div>
     <div class="cadre objet">
       <span>
@@ -100,13 +84,22 @@ const questions = [
     </div>
   </section>
 
+  <nav class="pour-qui" aria-label="Vous venez pour">
+    {situations.map((x) => (
+      <a href="#offre" data-pour={x.pro ? "pro" : "particulier"}>
+        <strong>{x.nom}</strong>
+        <span>{x.texte}</span>
+      </a>
+    ))}
+  </nav>
+
   <section id="offre" class="offre">
     <div class="tete">
       <p class="sur">Notre offre</p>
-      <h2>{formule.nom}&nbsp;: vidé, réparé, nettoyé, jardin fait</h2>
+      <h2>{formule.nom}&nbsp;: quatre métiers, un seul contact</h2>
       <p>
-        Nous enchaînons les quatre métiers avec des partenaires sélectionnés et assurés. Le prix final se fixe sur
-        photos ou après une visite, selon ce qu'il reste dans le logement.
+        Vous choisissez la taille du logement, nous coordonnons le reste. Le prix final se fixe sur photos ou après une
+        visite, selon ce qu'il reste dans le logement.
       </p>
     </div>
     <div class="bandeau">
@@ -131,11 +124,13 @@ const questions = [
       </label>
     </div>
     <ul class="cartes">
-      {services.map((s) => (
+      {services.map((s, i) => (
         <li>
           <div class="cadre photo">
             <span>Photo 4:3, même format pour les quatre</span>
-            <span class="etiquette">{s.court}</span>
+            <span class="etiquette" title={`Étiquette ${couleurs[s.id]}`}>
+              {i + 1} <small>{couleurs[s.id]}</small>
+            </span>
           </div>
           <h3>{s.nom}</h3>
           <p>{s.texte}</p>
@@ -164,20 +159,17 @@ const questions = [
         <input type="date" data-visite />
       </label>
     </div>
-    <ol class="frise" data-frise aria-live="polite"></ol>
+    <div class="frise" data-frise aria-live="polite"></div>
     <template data-acces>
-      <li class="jour acces">
-        <span class="quand" data-quand></span>
-        <div class="cadre transparente">
-          <span>Étiquette transparente de vos clés</span>
-          <strong>Logement N°&nbsp;27</strong>
-          <span>
-            Accès le <b data-limite></b>
-          </span>
-          <span>Vos clés portent un numéro, jamais votre adresse.</span>
-          <span>Clés confiées, vous ouvrez, ou boîte à clés.</span>
-        </div>
-      </li>
+      <div class="cadre transparente">
+        <span>Étiquette transparente de vos clés</span>
+        <strong>Logement N°&nbsp;27</strong>
+        <span>
+          Accès le <b data-limite></b>
+        </span>
+        <span>Vos clés portent un numéro, jamais votre adresse.</span>
+        <span>Clés confiées, vous ouvrez, ou boîte à clés.</span>
+      </div>
     </template>
   </section>
 
@@ -200,18 +192,6 @@ const questions = [
     <div class="cadre vues">
       <span>Avant-après à glisser : la même pièce, du même endroit. « Exemple de rapport »</span>
     </div>
-  </section>
-
-  <section id="pour-qui" class="fond pour-qui">
-    <h2>Pour qui&nbsp;?</h2>
-    <ul>
-      {situations.map((s) => (
-        <li>
-          <h3>{s.nom}</h3>
-          <p>{s.texte}</p>
-        </li>
-      ))}
-    </ul>
   </section>
 
   <section id="questions" class="questions">
@@ -252,7 +232,7 @@ const questions = [
           {services.map((s) => (
             <label>
               <input type="checkbox" name="services" value={s.id} data-service checked />
-              {s.nom}
+              {s.court}
             </label>
           ))}
         </div>
@@ -373,9 +353,16 @@ const questions = [
   };
   const jour = (d: Date) => d.toLocaleDateString("fr-BE", { weekday: "short", day: "numeric", month: "short" });
 
+  const couleurs: Record<ServiceId, string> = {
+    vidage: "orange",
+    travaux: "bleu",
+    nettoyage: "violet",
+    jardin: "vert",
+  };
+
   function frise() {
-    const ol = document.querySelector<HTMLOListElement>("[data-frise]")!;
-    ol.replaceChildren();
+    const zone = document.querySelector<HTMLElement>("[data-frise]")!;
+    zone.replaceChildren();
     if (!visite.value) return;
     const visiteLe = new Date(`${visite.value}T12:00`);
     const etapes: { s: ServiceId; jours: Date[] }[] = [];
@@ -388,35 +375,45 @@ const questions = [
       }
       etapes.unshift({ s, jours: j });
     }
-    const acces = document
-      .querySelector<HTMLTemplateElement>("[data-acces]")!
-      .content.cloneNode(true) as DocumentFragment;
-    acces.querySelector("[data-quand]")!.textContent = `Jour 0 · ${jour(d)}`;
+    const dates = [d, ...etapes.flatMap((e) => e.jours), visiteLe];
+    zone.style.setProperty("--n", String(dates.length));
+    dates.forEach((x, i) => {
+      const t = document.createElement("span");
+      t.className = "quand";
+      t.style.setProperty("--debut", String(i + 1));
+      t.textContent = i === 0 ? `Jour 0 · ${jour(x)}` : jour(x);
+      t.setAttribute("aria-hidden", "true");
+      zone.append(t);
+    });
+    const ol = document.createElement("ol");
+    const place = (li: HTMLElement, debut: number, duree: number) => {
+      li.style.setProperty("--debut", String(debut));
+      li.style.setProperty("--duree", String(duree));
+      ol.append(li);
+    };
+    const acces = document.createElement("li");
+    acces.className = "acces";
+    acces.append(document.querySelector<HTMLTemplateElement>("[data-acces]")!.content.cloneNode(true));
     acces.querySelector("[data-limite]")!.textContent = d.toLocaleDateString("fr-BE", {
       weekday: "long",
       day: "numeric",
       month: "long",
     });
-    ol.append(acces);
-    for (const e of etapes) {
-      for (const [i, j] of e.jours.entries()) {
-        const li = document.createElement("li");
-        li.className = "jour";
-        li.innerHTML = `<span class="quand">${jour(j)}</span>`;
-        const tag = document.createElement("div");
-        tag.className = "cadre tag";
-        tag.innerHTML =
-          i === 0
-            ? `<span>Étiquette de couleur</span><strong>${services.find((s) => s.id === e.s)!.court}</strong>`
-            : `<strong>${services.find((s) => s.id === e.s)!.court}</strong><span>jour ${i + 1}</span>`;
-        li.append(tag);
-        ol.append(li);
-      }
-    }
+    place(acces, 1, 1);
+    let debut = 2;
+    etapes.forEach((e, i) => {
+      const li = document.createElement("li");
+      const nom = services.find((s) => s.id === e.s)!.court;
+      const quand = e.jours.length > 1 ? `${jour(e.jours[0])} au ${jour(e.jours.at(-1)!)}` : jour(e.jours[0]);
+      li.innerHTML = `<div class="cadre tag"><b>${i + 1}</b><strong>${nom}</strong><span class="visuel">${couleurs[e.s]}</span><span class="sr">${quand}</span></div>`;
+      place(li, debut, e.jours.length);
+      debut += e.jours.length;
+    });
     const fin = document.createElement("li");
-    fin.className = "jour visite";
-    fin.innerHTML = `<span class="quand">${jour(visiteLe)}</span><div class="cadre tag"><strong>Votre visite</strong></div>`;
-    ol.append(fin);
+    fin.className = "visite";
+    fin.innerHTML = `<div class="cadre tag"><strong>Votre visite</strong><span class="sr">${jour(visiteLe)}</span></div>`;
+    place(fin, debut, 1);
+    zone.append(ol);
   }
 
   const iso = (x: Date) =>
@@ -426,10 +423,18 @@ const questions = [
   defaut.setDate(defaut.getDate() + 21 + ((6 - defaut.getDay() + 7) % 7));
   visite.min = iso(auj);
   visite.value = iso(defaut);
+  const reporter = () => (document.querySelector<HTMLInputElement>('[name="date"]')!.value = visite.value);
+  reporter();
   visite.addEventListener("input", () => {
-    document.querySelector<HTMLInputElement>('[name="date"]')!.value = visite.value;
+    reporter();
     frise();
   });
+  document.querySelectorAll<HTMLAnchorElement>("[data-pour]").forEach((a) =>
+    a.addEventListener("click", () => {
+      pro.checked = a.dataset.pour === "pro";
+      afficher();
+    }),
+  );
   afficher();
 
   const form = document.querySelector<HTMLFormElement>("[data-devis]")!;
@@ -522,13 +527,11 @@ const questions = [
     max-width: 44ch;
     font-size: 19px;
   }
-  .joindre {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
+  .haut .actions {
+    flex-wrap: nowrap;
   }
-  .whatsapp {
-    font-size: 15px;
+  .haut .petit {
+    margin-top: -8px;
   }
   .objet {
     min-height: 520px;
@@ -625,6 +628,10 @@ const questions = [
     aspect-ratio: 4 / 3;
     margin-bottom: 8px;
   }
+  .etiquette small {
+    font-size: 12px;
+    font-weight: 400;
+  }
   .etiquette {
     position: absolute;
     left: 12px;
@@ -653,35 +660,48 @@ const questions = [
     font-weight: 600;
   }
   .frise {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(280px, 2.4fr) repeat(calc(var(--n, 2) - 1), minmax(112px, 1fr));
     gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
     overflow-x: auto;
   }
-  .frise :global(.jour) {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 10px;
-    flex: 1 0 118px;
-  }
-  .frise :global(.acces) {
-    flex: 2.4 0 280px;
-  }
   .frise :global(.quand) {
+    grid-row: 1;
+    grid-column: var(--debut);
     font-size: 15px;
     font-weight: 600;
     padding-bottom: 6px;
     border-bottom: 2px solid var(--g9);
   }
+  .frise :global(ol) {
+    display: contents;
+  }
+  .frise :global(li) {
+    grid-row: 2;
+    grid-column: var(--debut) / span var(--duree);
+    display: grid;
+  }
   .frise :global(.tag) {
     min-height: 150px;
     display: grid;
     align-content: center;
-    gap: 4px;
+    gap: 2px;
     padding: 14px;
     background: var(--g3);
+  }
+  .frise :global(.tag b) {
+    font-size: 28px;
+    line-height: 1;
+  }
+  .frise :global(.visuel) {
+    font-size: 13px;
+  }
+  .frise :global(.sr) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .frise :global(.transparente) {
     display: grid;
@@ -713,23 +733,22 @@ const questions = [
   }
   .pour-qui {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    gap: 32px;
-  }
-  .pour-qui ul {
-    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: 12px;
+    padding: 20px var(--marge);
+    background: var(--g1);
   }
-  .pour-qui li {
+  .pour-qui a {
     display: grid;
-    align-content: start;
-    gap: 10px;
-    padding-top: 16px;
-    border-top: 2px solid var(--g9);
+    gap: 2px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #fff;
+    text-decoration: none;
+  }
+  .pour-qui span {
+    font-size: 15px;
+    color: var(--g5);
   }
   .questions {
     display: grid;
@@ -871,7 +890,6 @@ const questions = [
     .haut,
     .rapport,
     .pour-qui,
-    .pour-qui ul,
     .questions,
     .contact {
       grid-template-columns: 1fr;
@@ -883,20 +901,25 @@ const questions = [
       min-height: 360px;
     }
     .frise {
-      flex-direction: column;
+      grid-template-columns: 7.5em minmax(0, 1fr);
+      grid-template-rows: repeat(var(--n, 2), minmax(48px, auto));
       overflow: visible;
     }
-    .frise :global(.jour) {
-      grid-template-columns: 7.5em 1fr;
-      grid-template-rows: none;
-      flex: none;
-    }
     .frise :global(.quand) {
+      grid-column: 1;
+      grid-row: var(--debut);
       border: 0;
+    }
+    .frise :global(li) {
+      grid-column: 2;
+      grid-row: var(--debut) / span var(--duree);
     }
     .frise :global(.tag) {
       min-height: 0;
       padding: 10px 14px;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
     }
     .contact {
       grid-template-areas: "tete" "form" "infos";
@@ -940,14 +963,24 @@ const questions = [
       grid-template-columns: 1fr;
       padding: 20px;
     }
-    .actions .bouton:first-child {
-      width: 100%;
+    .haut .bouton {
+      flex: 1 1 auto;
+      padding: 0 14px;
+      font-size: 15px;
+    }
+    .pour-qui a {
+      padding: 12px 16px;
     }
     .deux {
       grid-template-columns: 1fr;
     }
     form {
       padding: 22px 16px;
+    }
+  }
+  @media (max-width: 359px) {
+    .haut .actions {
+      flex-wrap: wrap;
     }
   }
 </style>
