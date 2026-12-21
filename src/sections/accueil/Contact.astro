@@ -1,7 +1,6 @@
 ---
-import ZoneMap from "../../components/ZoneMap.astro";
 import { nationalPhone } from "../../data/format";
-import { site } from "../../data/site";
+import { site, t } from "../../data/site";
 import { options, services } from "./services";
 ---
 
@@ -36,9 +35,18 @@ import { options, services } from "./services";
       <p>{site.email}</p>
     </div>
     <div class="communes">
-      <h3>Où nous intervenons</h3>
-      <p class="petit">Les {site.communes.length} communes de Bruxelles.</p>
-      <ZoneMap locale="fr" labels={false} />
+      <p class="partout">Partout à Bruxelles, dans les {site.communes.length} communes</p>
+      {site.nearby.length > 0 && (
+        <p class="autour">
+          et autour&nbsp;:{" "}
+          {site.nearby.map((n, i) => (
+            <>
+              <span>{t(n.name, "fr")}</span>
+              {i < site.nearby.length - 1 ? ", " : ""}
+            </>
+          ))}
+        </p>
+      )}
     </div>
   </div>
   <form novalidate data-devis data-reveal="carte">
@@ -128,7 +136,7 @@ import { options, services } from "./services";
   .infos {
     display: flex;
     flex-direction: column;
-    align-self: start;
+    align-self: stretch;
     gap: 18px;
     padding: 46px 0 24px;
   }
@@ -138,72 +146,23 @@ import { options, services } from "./services";
   .communes {
     display: grid;
     gap: 16px;
-    margin-top: 22px;
+    margin-top: auto;
     padding-top: 22px;
     border-top: 1.5px solid rgb(33 24 56 / 0.15);
   }
-  .communes h3 {
-    font-size: 20px;
+  .partout {
+    max-width: 18ch;
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 800;
+    line-height: 1.12;
+    text-wrap: balance;
   }
-  .communes :global(.zone-map) {
-    --zone-served: var(--encre);
-    --zone-other: var(--pale);
-    --zone-line: var(--lavande);
-    --zone-hit: var(--violet);
-    --zone-label: #fff;
-    display: grid;
-    gap: 18px 36px;
-  }
-  .communes :global(.zone-map figure) {
-    margin: 0;
-  }
-  .communes :global(.zone-map svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .communes :global(.zone-label) {
-    font-weight: 600;
-  }
-  .communes :global(.sr-only) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .communes :global([data-zone-check]) {
-    display: grid;
-    gap: 8px;
-  }
-  .communes :global([data-zone-check] label) {
-    font-weight: 600;
-  }
-  .communes :global([data-zone-check] input) {
-    width: 100%;
-    min-height: 56px;
-    padding: 12px 16px;
-    border: 1.5px solid #8d82ab;
-    border-radius: 14px;
-    background: #fff;
-  }
-  .communes :global([data-zone-answer]) {
-    min-height: 1.5em;
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  .communes :global([data-zone-answer]:empty) {
-    display: none;
-  }
-  .communes :global(.zone-map > div > p) {
+  .autour {
     color: var(--gris);
-    font-size: 16px;
+    font-size: 18px;
   }
-  .communes :global(.zone-map > div > p span) {
-    color: var(--encre);
-    font-weight: 600;
+  .autour span {
+    white-space: nowrap;
   }
   .total {
     margin-bottom: 14px;
@@ -356,9 +315,6 @@ import { options, services } from "./services";
       margin-top: 0;
       padding: 0 0 24px;
       border-top: 0;
-    }
-    .communes :global(.zone-map figure) {
-      max-width: 300px;
     }
     .contact {
       grid-template-columns: 1fr;

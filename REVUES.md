@@ -121,3 +121,9 @@ Les coordonnées (téléphone, WhatsApp, e-mail, horaires, communes) se lisent d
 Visiteur (propriétaire à Schaerbeek) : « Oui, nous venons à Schaerbeek », c'est exactement la réponse qu'il voulait.
 
 Laissé : « Rhode-Saint-Genèse » peut se couper au trait d'union et la réponse pour 1930 répète Zaventem au-dessus de « Et aussi » : les deux viennent du composant de la base, qu'on ne modifie pas pour un client. Question pour Raphael : la carte en encre pleine te va ?
+
+## Correction du 21/12/2026 : zone sans carte
+
+Raphael : Trousso intervient dans les 19 communes, donc ni carte ni champ « votre commune ? » (ils répondraient toujours oui). À la place, une ligne forte « Partout à Bruxelles, dans les 19 communes », puis « et autour : » avec les voisines lues dans `site.json`. `communes` garde les 19 communes pour le référencement et les pages locales.
+
+**Directeur, 21/12/2026 : on montre**, après une retouche : sur ordinateur, la ligne descend en bas de la colonne, face au bouton, pour que le vide devienne une respiration entre les coordonnées et la zone. Question pour Raphael : ce placement lui va-t-il ?
