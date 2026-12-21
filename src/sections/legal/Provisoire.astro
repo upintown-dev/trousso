@@ -1,10 +1,12 @@
 ---
 import { preview } from "../../lib/env";
+
+const { repere = "Texte provisoire, à valider" } = Astro.props as { repere?: string };
 ---
 
 {preview ? (
   <div class="provisoire">
-    <p class="repere">Texte provisoire, à valider</p>
+    <p class="repere">{repere}</p>
     <slot />
   </div>
 ) : (

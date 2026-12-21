@@ -15,11 +15,12 @@ interface Props {
   misAJour?: string;
   version?: string;
   articles: { id: string; numero?: number; titre: string }[];
+  unite?: string;
 }
-const { title, description, chemin, surtitre, misAJour, version, articles } = Astro.props;
+const { title, description, chemin, surtitre, misAJour, version, articles, unite = "articles" } = Astro.props;
 const nombre = articles.filter((a) => a.numero).length;
 const annexes = articles.length - nombre;
-const compte = `${nombre} articles${annexes ? (annexes > 1 ? ` et ${annexes} annexes` : " et une annexe") : ""}`;
+const compte = `${nombre} ${unite}${annexes ? (annexes > 1 ? ` et ${annexes} annexes` : " et une annexe") : ""}`;
 const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" }).format(new Date(misAJour));
 ---
 
