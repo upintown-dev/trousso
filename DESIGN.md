@@ -6,11 +6,12 @@ Maquette validée par Raphael le 20/12/2026 (couches dans `REVUES.md`, visiteur 
 
 Le trousseau de clés. L'étiquette de porte-clés (carton blanc derrière une fenêtre, trou en haut, case à cocher) est l'objet de toute la page :
 
-- haut : trois étiquettes pendues à l'anneau, une par service, qu'on coche ;
-- prix : chaque service est une étiquette qui s'ouvre ;
-- confiance : « Logement N° 27 » sur une étiquette transparente avec sa clé ;
-- délai : la date limite écrite sur une étiquette ;
+- haut : quatre étiquettes pendues à l'anneau, une par service, qu'on coche ; les quatre ensemble, c'est la formule « Logement prêt » ;
+- services : chaque service est une étiquette numérotée dans l'ordre d'exécution, qui s'ouvre ;
+- déroulement : la date d'accès écrite sur une étiquette transparente, à côté du planning à rebours ;
 - formulaire : le trousseau des services choisis, avec leur prix.
+
+Le trousseau place ses étiquettes en éventail d'après leur rang (`--k`, `--pas`, `--angle`), pour un à quatre services.
 
 Une nouvelle section reprend l'étiquette ou ne montre aucun objet. Jamais d'autre objet décoratif.
 
@@ -22,7 +23,8 @@ Une nouvelle section reprend l'étiquette ou ne montre aucun objet. Jamais d'aut
 | Texte            | encre `#211838`, gris `#574d70`      |
 | Bouton et vidage | orange `#ff7a2b`, texte encre dessus |
 | Nettoyage        | violet `#7a5cf0`                     |
-| Jardin           | vert `#35b36b`                       |
+| Réparations      | bleu `#5e99f2`                       |
+| Extérieurs       | vert `#35b36b`                       |
 | Focus            | `#5b3fd6`                            |
 
 Une couleur par service, partout (étiquette, chip du formulaire, trousseau). Le panneau du délai et le pied sont en encre.
@@ -41,12 +43,12 @@ Réglage `naturel`. 35 mm, lumière du jour claire, quelqu'un au travail dans un
 
 Une seule courbe (`--ease-out`).
 
-- Arrivée : les étiquettes tombent sur l'anneau et se balancent (1,7 s), une fois leurs images prêtes ; puis la case vide « Jardin » s'entoure deux fois d'orange.
-- Cocher une étiquette la fait balancer. Le N° 27 et la date limite balancent une fois en entrant.
+- Arrivée : les étiquettes tombent sur l'anneau et se balancent (1,7 s), une fois leurs images prêtes ; puis leurs cases s'entourent deux fois d'orange, l'une après l'autre.
+- Cocher une étiquette la fait balancer. L'étiquette de la date d'accès balance une fois en entrant.
 - La poignée de l'avant-après fait un aller-retour une fois, sauf si on l'a touchée.
 - Le reste apparaît simplement au défilement.
 - Mouvement réduit : tout visible, rien ne bouge.
 
 ## Téléphone
 
-Le formulaire passe avant les coordonnées. Pas de barre fixe : un bouton rond orange flottant, caché tant que le bouton du haut, le contact ou le pied sont visibles.
+Le formulaire passe avant les coordonnées. Les services s'affichent sans photo (elles sont dans le haut), la date d'accès en texte au lieu de l'étiquette, et le trousseau du formulaire disparaît. Pas de barre fixe : un bouton rond orange flottant, caché tant que le bouton du haut, le contact ou le pied sont visibles.
