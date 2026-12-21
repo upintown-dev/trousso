@@ -34,7 +34,12 @@ const loading = eager ? "eager" : "lazy";
 
 <style is:global>
   .trousseau {
+    /* One light for the whole bunch, above and a little to the left. */
+    --lumiere: 10deg;
+    --ombre: 5px;
     position: absolute;
+    /* One shadow on the wall for the whole bunch: where pieces overlap, it does not get darker. */
+    filter: drop-shadow(calc(sin(var(--lumiere)) * 16px) calc(cos(var(--lumiere)) * 16px) 16px rgb(33 24 56 / 0.2));
     width: 0;
     transform-origin: 0 0;
   }
@@ -52,12 +57,12 @@ const loading = eager ? "eager" : "lazy";
     width: 318px;
     margin-left: -159px;
     transform-origin: 50% 4%;
-    transition: rotate 0.38s var(--ease-out);
     /* --k: the tag's place from the middle of the ring (-1.5, -0.5, 0, 0.5…), --k2: its absolute value. */
     top: calc(96px - var(--k2, 0) * 36px);
     left: calc(var(--k, 0) * var(--pas, 100px));
     z-index: calc(10 - var(--k2, 0) * 2);
-    rotate: calc(1.5deg - var(--k, 0) * var(--angle, 17deg));
+    --tourne: calc(1.5deg - var(--k, 0) * var(--angle, 17deg));
+    rotate: calc(var(--tourne) + var(--chute, 0deg));
   }
   .trousseau .anneau.devant {
     z-index: 20;
@@ -71,8 +76,12 @@ const loading = eager ? "eager" : "lazy";
     max-width: none;
     transform-origin: 50% 14%;
     z-index: 20;
-    rotate: -62deg;
-    filter: drop-shadow(0 12px 14px rgb(33 24 56 / 0.22));
+    --tourne-cle: -62deg;
+    rotate: var(--tourne-cle);
+    filter: drop-shadow(
+      calc(sin(var(--lumiere) + var(--tourne-cle)) * var(--ombre))
+        calc(cos(var(--lumiere) + var(--tourne-cle)) * var(--ombre)) var(--ombre) rgb(33 24 56 / 0.2)
+    );
     pointer-events: none;
   }
 </style>

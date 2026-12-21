@@ -45,6 +45,7 @@ Une seule courbe (`--ease-out`).
 - Arrivée : les étiquettes tombent sur l'anneau et se balancent (1,7 s), une fois leurs images prêtes.
 - Au survol, une étiquette du haut se balance : l'animation tourne sur l'étiquette, jamais sur son crochet, pour ne pas relancer la chute. L'étiquette de la date d'accès balance une fois en entrant.
 - La poignée de l'avant-après fait un aller-retour une fois, sauf si on l'a touchée.
+- Ombres : une seule lumière, en haut un peu à gauche (`--lumiere`, 10°). Le trousseau entier porte l'ombre sur le mur (une seule, pas de taches où les pièces se recouvrent) ; chaque étiquette et la clé gardent une ombre courte, compensée par leur angle (`--tourne`, `--chute`, `--balance`, `--tourne-cle`), pour tomber toujours dans la même direction, y compris pendant la chute et le balancement. Les animations font varier ces angles, jamais `transform`.
 - Le reste apparaît simplement au défilement.
 - Mouvement réduit : tout visible, rien ne bouge.
 

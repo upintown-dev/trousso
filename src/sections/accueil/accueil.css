@@ -1,4 +1,15 @@
 /* Every view shares one stylesheet: these rules stay on the home page. */
+/* Angles the swing and the fall animate: registered so they interpolate, and so shadows can read them. */
+@property --chute {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --balance {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
 html:has(.accueil) {
   scroll-behavior: smooth;
   scroll-padding-top: 92px;
@@ -267,6 +278,7 @@ html:has(.accueil) {
 
   /* The key tags swing on their ring: on arrival, on hover, when they enter the screen. */
   html.motion .balance {
+    rotate: var(--balance);
     animation: balance 1.5s var(--ease-out);
   }
   html.motion #haut:not(.pret) .trousseau {
@@ -291,57 +303,56 @@ html:has(.accueil) {
   html.motion #haut .dire > :nth-child(3) {
     animation-delay: 180ms;
   }
-  html.motion [data-recap] .pend {
-    animation: balance 1.4s var(--ease-out);
-  }
 }
 @keyframes balance {
   0% {
-    transform: rotate(0);
+    --balance: 0deg;
   }
   14% {
-    transform: rotate(7deg);
+    --balance: 7deg;
   }
   36% {
-    transform: rotate(-4.5deg);
+    --balance: -4.5deg;
   }
   58% {
-    transform: rotate(2.4deg);
+    --balance: 2.4deg;
   }
   78% {
-    transform: rotate(-1deg);
+    --balance: -1deg;
   }
   100% {
-    transform: rotate(0);
+    --balance: 0deg;
   }
 }
 @keyframes tombe {
   0% {
     opacity: 0;
-    transform: translateY(-160px) rotate(6deg);
+    translate: 0 -160px;
+    --chute: 6deg;
     animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
   }
   6% {
     opacity: 1;
   }
   24% {
-    transform: translateY(0) rotate(-9deg);
+    translate: 0 0;
+    --chute: -9deg;
     animation-timing-function: ease-in-out;
   }
   44% {
-    transform: rotate(5.5deg);
+    --chute: 5.5deg;
     animation-timing-function: ease-in-out;
   }
   63% {
-    transform: rotate(-3deg);
+    --chute: -3deg;
     animation-timing-function: ease-in-out;
   }
   81% {
-    transform: rotate(1.2deg);
+    --chute: 1.2deg;
     animation-timing-function: ease-in-out;
   }
   100% {
-    transform: none;
+    --chute: 0deg;
   }
 }
 @keyframes arrive {
