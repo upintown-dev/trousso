@@ -1,14 +1,16 @@
 ---
-import { telephone } from "./services";
+import { telephone, whatsapp } from "./services";
 ---
 
 <footer class="panneau">
   <div>
     <p class="marque">Trousso</p>
-    <p>Remise en état de logements à Bruxelles et en Brabant wallon</p>
+    <p>Vide maison, débarras, petits travaux et nettoyage à Bruxelles et dans les communes voisines</p>
   </div>
   <p>
     {telephone}
+    <br />
+    WhatsApp&nbsp;: {whatsapp}
     <br />
     bonjour@trousso.be
   </p>
@@ -27,6 +29,7 @@ import { telephone } from "./services";
   <div>
     <a href="#contact">Demander un devis</a>
     <a href="#telephone">Appeler</a>
+    <a href="#whatsapp">WhatsApp</a>
   </div>
 </details>
 

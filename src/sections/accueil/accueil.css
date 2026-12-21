@@ -17,6 +17,7 @@ html:has(.accueil) {
     --orange: #ff7a2b;
     --violet: #7a5cf0;
     --vert: #35b36b;
+    --bleu: #5e99f2;
     --coin: 28px;
     --bord: 16px;
     --marge: clamp(22px, 3.6vw, 60px);
@@ -252,8 +253,8 @@ html:has(.accueil) {
     animation: tombe 1.7s linear both;
     animation-delay: calc(var(--rang) * 90ms + 120ms);
   }
-  html.motion #haut .pend:not(:has(:checked)) .coche {
-    animation: appel 1.2s var(--ease-out) 2.1s 2;
+  html.motion #haut .pend .coche {
+    animation: appel 1.2s var(--ease-out) calc(2.1s + var(--rang) * 120ms) 2;
   }
   html.motion #haut:not(.pret) * {
     animation-play-state: paused;

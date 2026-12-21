@@ -1,0 +1,86 @@
+---
+import Lien from "./Lien.astro";
+
+const situations = [
+  {
+    nom: "Une succession",
+    texte:
+      "Une maison à vider avant la vente, des héritiers parfois loin. Nous mettons de côté papiers, photos et bijoux, et vous décidez de la suite.",
+  },
+  {
+    nom: "Une fin de bail",
+    texte:
+      "Le locataire est parti, le suivant arrive bientôt. Nous remettons le logement en état entre l'état des lieux de sortie et la première visite.",
+  },
+  {
+    nom: "Agences et syndics",
+    texte: "Plusieurs biens, un seul contact. Prix hors TVA, un devis par bien et un rapport photo à transmettre.",
+    page: "/agences",
+  },
+];
+---
+
+<section id="pour-qui" class="panneau pour-qui">
+  <h2 data-reveal="titre">Pour qui&nbsp;?</h2>
+  <ul data-reveal-group>
+    {situations.map((s) => (
+      <li data-reveal>
+        <h3>{s.nom}</h3>
+        <p>{s.texte}</p>
+        {s.page && (
+          <Lien vers={s.page} class="detail">
+            Notre offre pour les professionnels
+          </Lien>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .pour-qui {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 28px clamp(32px, 4vw, 68px);
+    padding: clamp(48px, 5vw, 80px) var(--marge);
+    background: var(--pale);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 2px solid var(--encre);
+  }
+  li :global(.detail) {
+    font-weight: 500;
+  }
+  li :global(.detail.bientot) {
+    display: none;
+  }
+  @media (max-width: 1100px) {
+    .pour-qui {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .pour-qui {
+      padding: 34px 22px;
+    }
+    ul {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    h3 {
+      font-size: 22px;
+    }
+  }
+</style>

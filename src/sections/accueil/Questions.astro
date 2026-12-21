@@ -5,20 +5,16 @@ const questions = [
     "Appelez-nous avant pour réserver la date, mais nous commençons après. Une fois le logement vidé et nettoyé, certains dégâts ne peuvent plus être constatés. Notre rapport photo ne remplace pas l'état des lieux.",
   ],
   [
-    "Le locataire a laissé ses meubles. Pouvez-vous les enlever ?",
-    "Oui, dès que vous avez le droit d'en disposer. Nous vous demandons de le confirmer par écrit. Si ce n'est pas clair, voyez d'abord la situation avec un avocat ou un huissier.",
+    "Faites-vous de la rénovation ?",
+    "Non. Nous rebouchons, repeignons, refaisons des joints et remplaçons une poignée ou une prise. Une cuisine ou une salle de bain à refaire, nous vous le disons dans le devis.",
   ],
   [
-    "La maison vient d'une succession. Comment faire ?",
-    "Nous demandons l'accord écrit de tous les héritiers avant de vider. Dites-nous ce que vous cherchez, un testament, des photos ou un bijou, et l'équipe y fera attention.",
+    "Le locataire a laissé ses meubles, ou c'est une succession. Pouvez-vous vider ?",
+    "Oui, dès que vous avez le droit d'en disposer, confirmé par écrit. Pour une succession, nous demandons l'accord écrit de tous les héritiers avant de commencer.",
   ],
   [
     "Le prix peut-il changer en cours de route ?",
     "Pas sans votre accord. Si nous découvrons quelque chose d'imprévu, comme une cave pleine que personne n'avait vue, nous vous envoyons des photos et un prix avant de continuer.",
-  ],
-  [
-    "Faites-vous aussi la peinture ou les réparations ?",
-    "Non. Nous nous occupons du vidage, du nettoyage et du jardin. Si nous voyons une fuite ou une vitre cassée, nous la signalons dans le rapport.",
   ],
 ];
 ---
@@ -128,6 +124,11 @@ const questions = [
     }
     details p {
       padding: 0 18px 20px;
+    }
+  }
+  @media (max-width: 700px) {
+    .dire > :not(h2) {
+      display: none;
     }
   }
 </style>

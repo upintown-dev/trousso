@@ -3,48 +3,30 @@ import { Image } from "astro:assets";
 import Trousseau from "../../components/trousseau/Trousseau.astro";
 import Etiquette from "../../components/trousseau/Etiquette.astro";
 import fauteuil from "../../assets/images/fauteuil-sorti.jpg";
-import haie from "../../assets/images/taille-haie.jpg";
+import travaux from "../../assets/images/petits-travaux.jpg";
 import sejour from "../../assets/images/sejour-vide.jpg";
-import { telephone } from "./services";
+import haie from "../../assets/images/taille-haie.jpg";
+import { services, telephone } from "./services";
 
-const cles = [
-  {
-    id: "vidage",
-    nom: "Vidage",
-    couleur: "orange",
-    place: "gauche",
-    photo: fauteuil,
-    alt: "Deux personnes sortent un fauteuil d'une maison",
-    x: "42%",
-  },
-  {
-    id: "jardin",
-    nom: "Jardin",
-    couleur: "vert",
-    place: "droite",
-    photo: haie,
-    alt: "Une personne taille une haie",
-    x: "48%",
-  },
-  {
-    id: "nettoyage",
-    nom: "Nettoyage",
-    couleur: "violet",
-    place: "centre",
-    photo: sejour,
-    alt: "Séjour vide et propre, fenêtre ouverte",
-    x: "32%",
-  },
-] as const;
+const vues = {
+  vidage: { couleur: "orange", photo: fauteuil, alt: "Deux personnes sortent un fauteuil d'une maison", x: "42%" },
+  travaux: { couleur: "bleu", photo: travaux, alt: "Une personne rebouche des trous dans un mur", x: "30%" },
+  nettoyage: { couleur: "violet", photo: sejour, alt: "Séjour vide et propre, fenêtre ouverte", x: "32%" },
+  jardin: { couleur: "vert", photo: haie, alt: "Une personne taille une haie", x: "48%" },
+} as const;
+const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et assurés", "Rapport photo à la fin"];
 ---
 
 <section id="haut" class="panneau haut">
   <div class="dire">
     <h1>
-      <span class="zone">Remise en état de logements à Bruxelles et en Brabant wallon</span>
-      <span class="gros">Votre logement vidé, nettoyé, prêt à louer ou à vendre.</span>
+      <span class="zone">Bruxelles et communes voisines</span>
+      <span class="gros">Vide maison, débarras et nettoyage en un seul devis</span>
     </h1>
-    <p class="intro">Confiez-nous les clés. Vous avez un seul contact, un seul devis et un rapport photo à la fin.</p>
+    <p class="intro">
+      Vidage, petites réparations, nettoyage et extérieurs, dans le bon ordre. Votre logement est prêt à louer ou à
+      vendre, avec un seul contact du devis au rapport photo.
+    </p>
     <div class="actions" data-bouton-haut>
       <a class="bouton" href="#contact">
         Demander un devis
@@ -52,26 +34,34 @@ const cles = [
       <a class="bouton blanc" href="#telephone">
         {telephone}
       </a>
+      <a class="bouton blanc" href="#whatsapp">
+        WhatsApp
+      </a>
     </div>
+    <ul class="garanties">
+      {garanties.map((g) => (
+        <li>{g}</li>
+      ))}
+    </ul>
   </div>
   <div class="place">
     <Trousseau eager>
-      {cles.map((c) => (
-        <label class="pend" data-place={c.place} style={`--rang:${["vidage", "nettoyage", "jardin"].indexOf(c.id)}`}>
-          <input class="cache" type="checkbox" data-cle={c.id} checked={c.id !== "jardin"} />
-          <Etiquette couleur={c.couleur} eager>
+      {services.map((s, i) => (
+        <label class="pend" style={`--k:${i - 1.5};--k2:${Math.abs(i - 1.5)};--rang:${i}`}>
+          <input class="cache" type="checkbox" data-cle={s.id} checked />
+          <Etiquette couleur={vues[s.id].couleur} eager>
             <Image
               class="vue"
-              src={c.photo}
-              alt={c.alt}
+              src={vues[s.id].photo}
+              alt={vues[s.id].alt}
               widths={[400, 800]}
               sizes="400px"
-              style={`object-position:${c.x} 50%`}
+              style={`object-position:${vues[s.id].x} 50%`}
               loading="eager"
             />
             <span class="nom">
               <span class="coche" />
-              {c.nom}
+              {s.court}
             </span>
           </Etiquette>
         </label>
@@ -100,8 +90,8 @@ const cles = [
     inset: 0 auto 0 var(--marge);
     display: grid;
     align-content: center;
-    gap: 26px;
-    width: 43%;
+    gap: 24px;
+    width: 45%;
   }
   .zone {
     display: block;
@@ -114,22 +104,48 @@ const cles = [
   }
   .gros {
     display: block;
-    font-size: clamp(42px, 4.75vw, 80px);
+    font-size: clamp(40px, 4.2vw, 74px);
     line-height: 1.02;
   }
   .intro {
     max-width: 42ch;
     font-size: 20px;
   }
+  .garanties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .garanties li {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+  .garanties li::before {
+    content: "";
+    width: 7px;
+    height: 12px;
+    margin: -4px 4px 0 3px;
+    border: solid var(--encre);
+    border-width: 0 2.5px 2.5px 0;
+    rotate: 42deg;
+  }
   .place {
     position: absolute;
-    top: 10px;
-    left: 69.5%;
+    top: 64px;
+    left: 71%;
   }
   .place :global(.trousseau) {
-    scale: var(--e, 0.98);
+    scale: var(--e, 0.86);
   }
   .pend {
+    --pas: 92px;
+    --angle: 14deg;
     cursor: pointer;
   }
   .pend:has(:focus-visible) :global(.papier) {
@@ -159,11 +175,11 @@ const cles = [
   }
   @media (max-width: 1500px) {
     .haut {
-      height: 700px;
+      height: 720px;
     }
     .place {
-      --e: 0.84;
-      left: 71%;
+      --e: 0.72;
+      left: 72%;
     }
     .intro {
       max-width: 29ch;
@@ -171,10 +187,10 @@ const cles = [
   }
   @media (max-width: 1200px) {
     .haut {
-      height: 560px;
+      height: 700px;
     }
     .place {
-      --e: 0.64;
+      --e: 0.56;
     }
     .intro {
       font-size: 18px;
@@ -212,8 +228,12 @@ const cles = [
       padding: 0 11px;
       font-size: 14px;
     }
+    .pend {
+      --pas: 76px;
+      --angle: 21deg;
+    }
     .place {
-      --e: 0.66;
+      --e: 0.62;
       position: relative;
       inset: auto;
       order: 1;
@@ -229,23 +249,34 @@ const cles = [
       max-width: none;
       font-size: 17px;
     }
+    .garanties {
+      order: 3;
+      margin-top: 14px;
+      flex-direction: column;
+    }
   }
   @media (max-width: 600px) {
     .place {
-      --e: 0.42;
-      height: 430px;
+      --e: 0.36;
+      height: 400px;
       margin-top: 0;
     }
     .place :global(.trousseau) {
       top: 94px;
     }
     .nom {
+      justify-content: center;
       gap: 12px;
       font-size: 34px;
     }
     .coche {
       width: 34px;
       height: 34px;
+    }
+  }
+  @media (max-width: 380px) {
+    .place {
+      --e: 0.33;
     }
   }
 </style>

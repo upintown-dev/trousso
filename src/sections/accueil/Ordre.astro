@@ -1,0 +1,203 @@
+---
+import Etiquette from "../../components/trousseau/Etiquette.astro";
+import { services } from "./services";
+
+const acces = ["vous nous confiez les clés", "vous ouvrez le premier jour", "vous laissez une boîte à clés"];
+---
+
+<section id="ordre" class="panneau ordre">
+  <div class="dire">
+    <h2 data-reveal="titre">Dans le bon ordre, sans que vous ayez à suivre</h2>
+    <p>
+      Repeindre avant de nettoyer, nettoyer avant le jardin. Donnez la date de votre première visite ou de l'acte&nbsp;:
+      nous plaçons chaque partenaire à rebours.
+    </p>
+    <label>
+      Votre première visite, ou l'acte
+      <input type="date" data-visite />
+    </label>
+    <p class="limite">
+      Il nous faut l'accès le <strong data-limite></strong>
+    </p>
+    <ol class="plan" aria-live="polite">
+      {services.map((s) => (
+        <li data-etape={s.id}>
+          <span class="quand" data-quand />
+          <span>
+            <strong>{s.nom}</strong>
+            <span class="pourquoi">{s.etape}</span>
+          </span>
+        </li>
+      ))}
+      <li data-etape="rapport">
+        <span class="quand" data-quand />
+        <span>
+          <strong>Rapport photo</strong>
+          <span class="pourquoi">Chaque pièce, avant et après, le soir même.</span>
+        </span>
+      </li>
+    </ol>
+    <p class="acces">
+      <strong>Pour entrer&nbsp;:</strong> {acces.join(", ").replace(/, ([^,]*)$/, " ou $1")}.
+    </p>
+  </div>
+  <div class="objet" data-balance>
+    <Etiquette couleur="claire" sizes="460px">
+      <p class="date">
+        Il nous faut l'accès le
+        <strong data-limite></strong>
+      </p>
+    </Etiquette>
+  </div>
+</section>
+
+<style>
+  .ordre {
+    background: var(--encre);
+    color: #fff;
+  }
+  .dire {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 22px;
+    width: 52%;
+    min-height: 700px;
+    padding: 64px 0 64px var(--marge);
+  }
+  .dire > p {
+    max-width: 54ch;
+  }
+  label {
+    display: grid;
+    gap: 10px;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  input {
+    width: 320px;
+    max-width: 100%;
+    min-height: 58px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--encre);
+    font-weight: 500;
+  }
+  .plan {
+    display: grid;
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plan li {
+    display: grid;
+    grid-template-columns: 9.5em 1fr;
+    gap: 18px;
+    padding: 12px 0;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .quand {
+    font-weight: 500;
+    color: #cfc7e6;
+  }
+  .plan strong {
+    font-weight: 800;
+  }
+  .pourquoi {
+    display: block;
+    color: #cfc7e6;
+    font-size: 16px;
+  }
+  .acces {
+    color: #cfc7e6;
+  }
+  .acces strong {
+    color: #fff;
+    font-weight: 500;
+  }
+  .limite {
+    display: none;
+  }
+  .objet {
+    position: absolute;
+    top: -54px;
+    right: 13%;
+    width: 330px;
+    rotate: -5deg;
+    transform-origin: 50% 8%;
+  }
+  .date {
+    display: grid;
+    align-content: center;
+    gap: 14px;
+    height: 100%;
+    padding: 0 24px;
+    color: var(--encre);
+    font-size: 20px;
+    line-height: 1.35;
+  }
+  .date strong {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+  @media (max-width: 1200px) {
+    .objet {
+      top: -40px;
+      right: 6%;
+      width: 270px;
+    }
+    .date {
+      padding: 0 20px;
+      font-size: 17px;
+    }
+    .date strong {
+      font-size: 36px;
+    }
+  }
+  @media (max-width: 900px) {
+    .dire {
+      width: auto;
+      min-height: 0;
+      padding: 34px 22px 0;
+      gap: 18px;
+    }
+    label,
+    input {
+      width: 100%;
+    }
+    .plan li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .objet {
+      display: none;
+    }
+    .limite {
+      display: block;
+      margin-top: -6px;
+    }
+    .dire {
+      padding-bottom: 34px;
+    }
+    .pourquoi {
+      font-size: 15px;
+    }
+    .plan li {
+      padding: 9px 0;
+    }
+    .date {
+      padding: 0 16px 40px;
+      font-size: 16px;
+      gap: 8px;
+    }
+    .date strong {
+      font-size: 32px;
+    }
+  }
+</style>

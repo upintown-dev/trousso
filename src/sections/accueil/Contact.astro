@@ -1,13 +1,10 @@
 ---
 import Trousseau from "../../components/trousseau/Trousseau.astro";
 import Etiquette from "../../components/trousseau/Etiquette.astro";
-import { prix, services, telephone, zone } from "./services";
+import Lien from "./Lien.astro";
+import { options, prix, services, telephone, whatsapp, zone } from "./services";
 
-const etiquettes = [
-  { id: "vidage", nom: "Vidage", couleur: "orange", place: "gauche" },
-  { id: "jardin", nom: "Jardin", couleur: "vert", place: "droite" },
-  { id: "nettoyage", nom: "Nettoyage", couleur: "violet", place: "centre" },
-] as const;
+const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardin: "vert" } as const;
 ---
 
 <section id="contact" class="panneau contact">
@@ -17,15 +14,15 @@ const etiquettes = [
       Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir,
       gratuitement.
     </p>
-    <div class="place" data-recap>
+    <div class="place" data-recap data-nombre="4">
       <Trousseau>
-        {etiquettes.map((e) => (
-          <div class="pend" data-pend={e.id} data-place={e.place} data-origine={e.place} hidden={e.id === "jardin"}>
-            <Etiquette couleur={e.couleur}>
+        {services.map((e, i) => (
+          <div class="pend" data-pend={e.id} style={`--k:${i - 1.5};--k2:${Math.abs(i - 1.5)}`}>
+            <Etiquette couleur={couleurs[e.id]}>
               <p class="recu">
-                {e.nom}
+                {e.court}
                 <span>
-                  dès <strong data-prix={e.id}>{prix[e.id].deux} €</strong>
+                  dès <strong data-prix={e.id}>{prix[e.id].deux}&nbsp;€</strong>
                 </span>
               </p>
             </Etiquette>
@@ -36,6 +33,9 @@ const etiquettes = [
     <div class="joindre-nous">
       <p class="numero" id="telephone">
         {telephone}
+      </p>
+      <p id="whatsapp" class="whatsapp">
+        WhatsApp&nbsp;: {whatsapp}
       </p>
       <dl>
         <dt>Lundi à vendredi</dt>
@@ -53,25 +53,36 @@ const etiquettes = [
       <div class="choix">
         {services.map((s) => (
           <label class={s.id}>
-            <input type="checkbox" name="services" value={s.id} data-cle={s.id} checked={s.id !== "jardin"} />
+            <input type="checkbox" name="services" value={s.id} data-cle={s.id} checked />
             {s.nom}
           </label>
         ))}
       </div>
       <p class="total" aria-live="polite">
-        <span data-quoi></span> <strong data-somme></strong>
+        <span data-quoi></span> <strong data-somme></strong> <span data-tva></span>
       </p>
+    </fieldset>
+    <fieldset>
+      <legend>En option, par des partenaires agréés</legend>
+      <div class="choix">
+        {options.map((o) => (
+          <label>
+            <input type="checkbox" name="options" value={o.id} />
+            {o.nom}
+          </label>
+        ))}
+      </div>
     </fieldset>
     <fieldset>
       <legend>Vous êtes</legend>
       <div class="choix">
         <label>
-          <input type="radio" name="profil" value="agence" checked />
-          Agence ou gestionnaire
+          <input type="radio" name="profil" value="particulier" data-profil checked />
+          Particulier
         </label>
         <label>
-          <input type="radio" name="profil" value="proprietaire" />
-          Propriétaire
+          <input type="radio" name="profil" value="pro" data-profil />
+          Agence, syndic ou professionnel
         </label>
       </div>
     </fieldset>
@@ -107,6 +118,9 @@ const etiquettes = [
       <textarea name="message" rows="3"></textarea>
     </label>
     <p class="erreur" role="alert" hidden></p>
+    <p class="cg">
+      En envoyant votre demande, vous acceptez nos <Lien vers="/conditions-generales">conditions générales</Lien>.
+    </p>
     <div class="actions">
       <button class="bouton">Demander un devis</button>
       <span>Devis gratuit, écrit sous 48&nbsp;h.</span>
@@ -114,7 +128,7 @@ const etiquettes = [
   </form>
   <div class="merci" role="status" tabindex="-1" hidden>
     <h3>Voici ce que verra votre client.</h3>
-    <p>Ceci est une maquette : rien n'a été envoyé.</p>
+    <p>Ceci est une maquette&nbsp;: rien n'a été envoyé.</p>
   </div>
 </section>
 
@@ -171,17 +185,18 @@ const etiquettes = [
     line-height: 1;
     white-space: nowrap;
   }
-  [data-nombre="3"] .recu strong {
-    font-size: 58px;
+  .place[data-recap] :global(.pend) {
+    --angle: 24deg;
   }
-  [data-nombre="3"] [data-place="gauche"] .recu {
-    padding: 0 78px 0 10px;
-  }
-  [data-nombre="3"] [data-place="droite"] .recu {
-    padding: 0 10px 0 78px;
-  }
-  [data-nombre="3"] .recu {
+  [data-nombre="3"] .recu,
+  [data-nombre="4"] .recu {
+    align-content: end;
+    padding-bottom: 34px;
     font-size: 34px;
+  }
+  [data-nombre="3"] .recu strong,
+  [data-nombre="4"] .recu strong {
+    font-size: 54px;
   }
   dl {
     display: grid;
@@ -242,6 +257,20 @@ const etiquettes = [
   .jardin:has(:checked) {
     background: var(--vert);
     color: var(--encre);
+  }
+  .travaux:has(:checked) {
+    background: var(--bleu);
+    color: var(--encre);
+  }
+  .cg {
+    margin-bottom: -8px;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .whatsapp {
+    font-size: 22px;
+    font-weight: 800;
+    scroll-margin-top: 140px;
   }
   .total {
     margin-top: 14px;
@@ -334,14 +363,7 @@ const etiquettes = [
       padding: 10px 0 24px;
     }
     .place {
-      flex: none;
-      min-height: 0;
-      height: 296px;
-      margin: 0 auto;
-    }
-    .place :global(.trousseau) {
-      top: 72px;
-      scale: 0.34;
+      display: none;
     }
   }
   @media (max-width: 600px) {
@@ -349,7 +371,11 @@ const etiquettes = [
       padding: 0 8px 8px;
     }
     .deux {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px 10px;
+    }
+    .champ small {
+      display: block;
     }
     .choix label {
       padding: 0 15px;

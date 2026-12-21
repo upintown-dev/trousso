@@ -6,8 +6,14 @@ import cle from "../../assets/images/cle-nickel.png";
 interface Props {
   class?: string;
   eager?: boolean;
+  /** Where the ring passes in front of the tags' own rings, in the ring image's pixels. */
+  croisements?: [number, number][];
 }
-const { class: classe, eager = false } = Astro.props;
+const { class: classe, eager = false, croisements = [] } = Astro.props;
+const masque = [
+  ...croisements.map(([x, y]) => `radial-gradient(circle 29px at ${x}px ${y}px, #000 97%, transparent) no-repeat`),
+  "linear-gradient(#000 82%, transparent) 280px 120px / 88px 147px no-repeat",
+].join(", ");
 const loading = eager ? "eager" : "lazy";
 ---
 
@@ -15,7 +21,15 @@ const loading = eager ? "eager" : "lazy";
   <Image class="anneau" src={anneau} alt="" width={420} densities={[1, 2]} loading={loading} />
   <slot />
   <Image class="cle" src={cle} alt="" width={263} densities={[1, 2]} loading={loading} />
-  <Image class="anneau devant" src={anneau} alt="" width={420} densities={[1, 2]} loading={loading} />
+  <Image
+    class="anneau devant"
+    src={anneau}
+    alt=""
+    width={420}
+    densities={[1, 2]}
+    loading={loading}
+    style={`mask:${masque}`}
+  />
 </div>
 
 <style is:global>
@@ -39,21 +53,14 @@ const loading = eager ? "eager" : "lazy";
     margin-left: -159px;
     transform-origin: 50% 4%;
     transition: rotate 0.38s var(--ease-out);
+    /* --k: the tag's place from the middle of the ring (-1.5, -0.5, 0, 0.5…), --k2: its absolute value. */
+    top: calc(96px - var(--k2, 0) * 36px);
+    left: calc(var(--k, 0) * var(--pas, 100px));
+    z-index: calc(10 - var(--k2, 0) * 2);
+    rotate: calc(1.5deg - var(--k, 0) * var(--angle, 17deg));
   }
-  .pend[data-place="gauche"] {
-    top: 60px;
-    left: -100px;
-    rotate: 17deg;
-  }
-  .pend[data-place="droite"] {
-    top: 60px;
-    left: 100px;
-    rotate: -17deg;
-  }
-  .pend[data-place="centre"] {
-    top: 96px;
-    left: 0;
-    rotate: 1.5deg;
+  .trousseau .anneau.devant {
+    z-index: 20;
   }
   .trousseau .cle {
     position: absolute;
@@ -63,15 +70,9 @@ const loading = eager ? "eager" : "lazy";
     height: auto;
     max-width: none;
     transform-origin: 50% 14%;
+    z-index: 20;
     rotate: -62deg;
     filter: drop-shadow(0 12px 14px rgb(33 24 56 / 0.22));
     pointer-events: none;
-  }
-  /* The ring again, masked to the crossings, so that it passes through the tags' rings and the key. */
-  .trousseau .anneau.devant {
-    mask:
-      radial-gradient(circle 29px at 42px 268px, #000 97%, transparent) no-repeat,
-      radial-gradient(circle 29px at 246px 336px, #000 97%, transparent) no-repeat,
-      linear-gradient(#000 82%, transparent) 280px 120px / 88px 147px no-repeat;
   }
 </style>

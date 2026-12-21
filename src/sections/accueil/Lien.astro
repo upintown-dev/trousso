@@ -1,0 +1,21 @@
+---
+import { routes } from "../../i18n/routes";
+
+interface Props {
+  vers: string;
+  class?: string;
+}
+const { vers, class: classe } = Astro.props;
+// A page that does not exist yet shows its text without a link.
+const existe = (await routes()).some((r) => r.path === vers);
+---
+
+{existe ? (
+  <a href={vers} class={classe}>
+    <slot />
+  </a>
+) : (
+  <span class:list={[classe, "bientot"]}>
+    <slot />
+  </span>
+)}
