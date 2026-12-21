@@ -1,4 +1,6 @@
 ---
+import Symbole from "../../assets/logo/trousso-symbole.svg";
+
 const liens = [
   { texte: "Logement prêt", vers: "#offre" },
   { texte: "Déroulement", vers: "#ordre" },
@@ -9,7 +11,8 @@ const liens = [
 
 <header class="entete">
   <a href="#haut" class="marque">
-    Trousso
+    <Symbole class="symbole" aria-hidden="true" />
+    trousso
   </a>
   <nav aria-label="Menu principal">
     {liens.map((l) => (
@@ -45,11 +48,19 @@ const liens = [
     background: #fff;
   }
   .marque {
+    display: flex;
+    gap: 10px;
+    align-items: center;
     margin-right: auto;
     font-size: 30px;
     font-weight: 800;
     letter-spacing: -0.03em;
     text-decoration: none;
+  }
+  .symbole {
+    flex: none;
+    width: auto;
+    height: 40px;
   }
   nav {
     display: flex;
@@ -73,8 +84,11 @@ const liens = [
     display: none;
   }
   @media (max-width: 1100px) {
-    nav {
+    .entete {
       gap: 20px;
+    }
+    nav {
+      gap: 18px;
     }
   }
   @media (max-width: 900px) {
@@ -83,7 +97,11 @@ const liens = [
       padding: 0 var(--bord) 0 calc(var(--bord) + 18px);
     }
     .marque {
+      gap: 8px;
       font-size: 26px;
+    }
+    .symbole {
+      height: 34px;
     }
     nav,
     .devis {

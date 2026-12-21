@@ -1,6 +1,13 @@
+---
+import Symbole from "../../assets/logo/trousso-symbole-blanc.svg";
+---
+
 <footer class="panneau">
   <div>
-    <p class="marque">Trousso</p>
+    <p class="marque">
+      <Symbole class="symbole" aria-hidden="true" />
+      trousso
+    </p>
     <p>Vide maison, débarras, petits travaux et nettoyage à Bruxelles et dans les communes voisines</p>
   </div>
   <p>
@@ -36,11 +43,19 @@
     color: #fff;
   }
   .marque {
+    display: flex;
+    gap: 12px;
+    align-items: center;
     margin-bottom: 6px;
     font-size: 34px;
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.1;
+  }
+  .symbole {
+    flex: none;
+    width: auto;
+    height: 44px;
   }
   .flottant {
     display: none;

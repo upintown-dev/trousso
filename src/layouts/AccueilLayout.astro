@@ -23,6 +23,9 @@ const { title, description } = Astro.props;
     <meta name="robots" content={preview ? "noindex, nofollow" : "index, follow"} />
     <link rel="canonical" href={Astro.site!.href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#211838" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
