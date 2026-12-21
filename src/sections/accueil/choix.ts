@@ -1,4 +1,5 @@
-import { formule, horsTva, jours, ordre, prix, services, tailles, type ServiceId } from "./services";
+import { aRebours, long, periode } from "./planning";
+import { formule, horsTva, ordre, prix, services, tailles, type ServiceId } from "./services";
 
 const noms = Object.fromEntries(services.map((s) => [s.id, s.court])) as Record<ServiceId, string>;
 const cases = [...document.querySelectorAll<HTMLInputElement>("[data-cle]")];
@@ -53,70 +54,23 @@ document.querySelectorAll("[data-taille]").forEach((t) => t.addEventListener("ch
 
 const visite = document.querySelector<HTMLInputElement>("[data-visite]")!;
 const dateDevis = document.querySelector<HTMLInputElement>('[name="date"]')!;
-const frise = document.querySelector<HTMLElement>("[data-frise]")!;
 const iso = (d: Date) =>
   [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-const ouvrable = (d: Date) => d.getDay() % 6 !== 0;
-const veille = (d: Date) => {
-  const r = new Date(d);
-  do r.setDate(r.getDate() - 1);
-  while (!ouvrable(r));
-  return r;
-};
-const jour = (d: Date) => d.toLocaleDateString("fr-BE", { weekday: "short", day: "numeric", month: "short" });
 const aujourdhui = new Date();
 aujourdhui.setHours(12, 0, 0, 0);
 
-const placer = (selecteur: string, debut: number, duree: number, quand: string) => {
-  const li = frise.querySelector<HTMLElement>(selecteur)!;
-  li.style.setProperty("--debut", String(debut));
-  li.style.setProperty("--duree", String(duree));
-  const sr = li.querySelector("[data-quand]");
-  if (sr) sr.textContent = quand;
-};
-
-// Planned backwards from the visit: the last step ends on the working day before it.
 function planifier() {
   if (!visite.value) return;
-  const visiteLe = new Date(`${visite.value}T12:00`);
-  const etapes: { s: ServiceId; jours: Date[] }[] = [];
-  let d = veille(visiteLe);
-  for (const s of [...ordre].reverse()) {
-    const j: Date[] = [];
-    for (let n = jours[s][taille().id]; n > 0; n--) {
-      j.unshift(d);
-      d = veille(d);
-    }
-    etapes.unshift({ s, jours: j });
-  }
-  const dates = [d, ...etapes.flatMap((e) => e.jours), visiteLe];
-  frise.style.setProperty("--n", String(dates.length));
-  frise.querySelector("[data-jours]")!.replaceChildren(
-    ...dates.map((x, i) => {
-      const t = document.createElement("span");
-      t.style.setProperty("--debut", String(i + 1));
-      t.textContent = i === 0 ? `Jour 0 · ${jour(x)}` : jour(x);
-      return t;
-    }),
-  );
-  let debut = 2;
-  for (const e of etapes) {
-    const fin = e.jours.at(-1)!;
-    placer(
-      `[data-etape=${e.s}]`,
-      debut,
-      e.jours.length,
-      e.jours.length > 1 ? `${jour(e.jours[0])} au ${jour(fin)}` : jour(fin),
-    );
-    debut += e.jours.length;
-  }
-  placer("[data-etape=visite]", debut, 1, jour(visiteLe));
-  ecrire(
-    "[data-limite]",
-    d < aujourdhui
-      ? "c'est court, appelez-nous"
-      : d.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" }),
-  );
+  const plan = aRebours(new Date(`${visite.value}T12:00`), taille().id);
+  ecrire('[data-quand="acces"]', periode([plan.acces]));
+  plan.etapes.forEach((e) => {
+    ecrire(`[data-quand="${e.id}"]`, periode(e.jours));
+    ecrire(`[data-duree="${e.id}"]`, e.jours.length > 1 ? `${e.jours.length} jours` : "");
+    document.querySelector<HTMLElement>(`[data-etape="${e.id}"]`)?.style.setProperty("--jours", String(e.jours.length));
+  });
+  ecrire('[data-quand="visite"]', periode([plan.visite]));
+  ecrire("[data-long=acces]", plan.acces < aujourdhui ? "trop tôt : appelez-nous" : long(plan.acces));
+  ecrire("[data-taille-texte]", taille().pour);
 }
 
 const defaut = new Date(aujourdhui);

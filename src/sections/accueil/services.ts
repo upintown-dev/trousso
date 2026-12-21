@@ -41,7 +41,7 @@ export const formule = { nom: "Logement prêt", page: "/debarras-et-nettoyage" }
 
 export const tailles = [
   { id: "studio", nom: "Studio", pour: "un studio" },
-  { id: "deux", nom: "2 chambres", pour: "un deux chambres" },
+  { id: "deux", nom: "2 chambres", pour: "un deux-chambres" },
   { id: "maison", nom: "Maison", pour: "une maison trois chambres" },
 ] as const;
 

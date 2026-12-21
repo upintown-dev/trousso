@@ -164,3 +164,9 @@ Deux structures sur `/structure-ordre`, avec les vrais textes et la date qui rec
 **Directeur, 21/12/2026 : on montre ; il choisit A**, avec la phrase de B. Corrigé : la phrase « Vous nous confiez les clés le … » entre dans A (dans le vide de gauche sur ordinateur, sous le champ sur téléphone) ; période de deux jours sur une ligne ; « répare et repeint », « deux-chambres », clés remises « la veille des travaux ». Pour l'habillage : éviter l'air de tableau, la couleur et l'étiquette de chaque service portent les lignes.
 
 Visiteur (agente immobilière, téléphone) : préfère A sur téléphone (« se lit comme un agenda »), B sur ordinateur (la barre montre l'ordre et la durée). Il lui manque le prix et la taille dans la section.
+
+## « Dans le bon ordre » refait (21/12/2026)
+
+Raphael laisse le choix de la structure. Retenue : A, l'agenda, avec la phrase de B, parce que la date et l'étape sont sur la même ligne, que le téléphone garde la même forme et que le champ de date est en tête de ce qu'il calcule. Habillage : chaque moment est une étiquette de la couleur de son service, coins coupés côté trou, trou percé où passe le fil lavande qui les enfile ; la hauteur suit le nombre de jours (« 2 jours ») et la taille choisie dans l'offre ; sur téléphone la date entre dans l'étiquette. Le site ne dit plus rien de la remise des clés : le jour 0 est « Accès au logement ».
+
+**Directeur, 1er passage : on corrige d'abord** (on lisait une liste de barres, pas des étiquettes enfilées ; la durée ne se voyait pas ; note mal placée sur téléphone ; « rien à coordonner » dit deux fois). Corrigé. **2e passage : on montre.** Reste : l'œillet peut encore se lire comme une icône au premier coup d'œil.

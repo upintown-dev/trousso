@@ -1,60 +1,62 @@
 ---
-import Etiquette from "../../components/trousseau/Etiquette.astro";
 import Calendrier from "./Calendrier.astro";
 import { jours, services } from "./services";
-
-let debut = 2;
-const places = services.map((s) => {
-  const place = { debut, duree: jours[s.id].deux };
-  debut += place.duree;
-  return place;
-});
 ---
 
 <section id="ordre" class="panneau ordre fond-sombre">
-  <div class="tete">
-    <div class="dire">
-      <h2 data-reveal="titre">Dans le bon ordre, jusqu'à votre visite</h2>
-      <p>
-        On repeint avant de nettoyer, et on nettoie avant le jardin&nbsp;: la poussière des travaux ne revient pas.
-        Donnez la date de votre première visite ou de l'acte, nous plaçons chaque étape à rebours.
-      </p>
-    </div>
-    <Calendrier label="Première visite, ou l'acte" aligner="fin" sombre data-visite />
+  <div class="dire">
+    <h2 data-reveal="titre">Dans le bon ordre, jusqu'à votre visite</h2>
+    <p>
+      On répare et on repeint avant de nettoyer, et on nettoie avant le jardin&nbsp;: la poussière des travaux ne
+      revient pas.
+    </p>
+    <p>Donnez la date de votre visite ou de l'acte&nbsp;: nous plaçons chaque étape à rebours.</p>
+    <p class="phrase large">
+      Accès au logement le <strong data-long="acces"></strong>. Le reste s'enchaîne sans vous.
+    </p>
+    <p class="note large">
+      Durées pour <span data-taille-texte></span>&nbsp;: elles suivent la taille choisie dans l'offre.
+    </p>
   </div>
-  <div class="frise" data-frise style={`--n:${debut}`}>
-    <div class="jours" data-jours aria-hidden="true"></div>
-    <ol aria-live="polite">
-      <li class="acces" style="--debut:1;--duree:1" data-balance>
-        <Etiquette couleur="claire" sizes="260px">
-          <div class="papier-acces">
-            <p class="numero">Logement N°&nbsp;27</p>
-            <p class="date">
-              Accès le <strong data-limite></strong>
-            </p>
-            <p>Clés confiées, vous ouvrez le premier jour ou boîte à clés.</p>
-            <p class="discret">Vos clés portent un numéro, jamais votre adresse.</p>
-          </div>
-        </Etiquette>
+  <div class="agenda">
+    <Calendrier label="Votre visite ou l'acte" aligner="fin" sombre data-visite />
+    <p class="phrase etroit">
+      Accès au logement le <strong data-long="acces"></strong>. Le reste s'enchaîne sans vous.
+    </p>
+    <p class="note etroit">
+      Durées pour <span data-taille-texte></span>&nbsp;: elles suivent la taille choisie dans l'offre.
+    </p>
+    <ol aria-live="polite" data-reveal-group>
+      <li class="acces" data-reveal="carte">
+        <span class="date" data-quand="acces"></span>
+        <div class="tag">
+          <span class="trou" aria-hidden="true"></span>
+          <strong>Jour 0 · Accès au logement</strong>
+          <span>Nous commençons le jour ouvrable suivant.</span>
+        </div>
       </li>
       {services.map((s, i) => (
-        <li
-          class:list={["tag", s.id]}
-          data-etape={s.id}
-          style={`--debut:${places[i].debut};--duree:${places[i].duree}`}
-        >
-          <span class="trou" aria-hidden="true" />
-          <span class="n">{i + 1}</span>
-          <strong>{s.court}</strong>
-          <span class="pourquoi">{s.etape}</span>
-          <span class="sr" data-quand />
+        <li class={s.id} data-etape={s.id} style={`--jours:${jours[s.id].deux}`} data-reveal="carte">
+          <span class="date" data-quand={s.id} />
+          <div class="tag">
+            <span class="trou" aria-hidden="true" />
+            <strong>
+              {i + 1}. {s.court}
+            </strong>
+            <span>{s.etape}</span>
+            <span class="duree" data-duree={s.id}>
+              {jours[s.id].deux > 1 && `${jours[s.id].deux} jours`}
+            </span>
+          </div>
         </li>
       ))}
-      <li class="tag visite" data-etape="visite" style={`--debut:${debut};--duree:1`}>
-        <span class="trou" aria-hidden="true" />
-        <strong>Votre visite</strong>
-        <span class="pourquoi">Le logement est prêt.</span>
-        <span class="sr" data-quand />
+      <li class="visite" data-reveal="carte">
+        <span class="date" data-quand="visite"></span>
+        <div class="tag">
+          <span class="trou" aria-hidden="true"></span>
+          <strong>Votre visite</strong>
+          <span>Le logement est prêt.</span>
+        </div>
       </li>
     </ol>
   </div>
@@ -62,258 +64,211 @@ const places = services.map((s) => {
 
 <style>
   .ordre {
+    --col-date: 220px;
+    --ecart: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(36px, 5vw, 96px);
+    align-items: start;
     padding: clamp(56px, 5.6vw, 92px) var(--marge);
     background: var(--encre);
     color: #fff;
   }
-  .tete {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 48px;
-    align-items: end;
-    justify-content: space-between;
-    margin-bottom: 44px;
-  }
   .dire {
     display: grid;
     gap: 16px;
-    max-width: 700px;
   }
-  .dire p {
-    color: #cfc7e6;
+  .dire > p:not(.phrase, .note) {
+    color: rgb(255 255 255 / 0.82);
   }
-  .tete :global(.calendrier) {
-    width: 340px;
-    max-width: 100%;
+  .phrase {
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
-  .frise {
+  .phrase strong {
+    color: var(--lavande);
+    font-weight: 800;
+  }
+  .phrase.large {
+    margin-top: 20px;
+    padding-top: 26px;
+    border-top: 1.5px solid rgb(255 255 255 / 0.18);
+  }
+  .phrase.etroit,
+  .note.etroit {
+    display: none;
+  }
+  .note {
+    color: rgb(255 255 255 / 0.66);
+    font-size: 15px;
+  }
+  .agenda {
     display: grid;
-    --j0: 260px;
-    grid-template-columns: var(--j0) repeat(calc(var(--n) - 1), minmax(0, 1fr));
-    /* The key tag spans rows 2 and 3: the flexible last row takes its extra height, so it never stretches the tags. */
-    grid-template-rows: auto auto 1fr;
-    column-gap: 10px;
-    row-gap: 14px;
+    gap: 22px;
   }
-  .jours,
-  .frise ol {
-    display: contents;
+  .agenda :global(.calendrier) {
+    margin-left: calc(var(--col-date) + var(--ecart));
   }
-  .frise ol {
+  ol {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
     list-style: none;
   }
-  .jours :global(span) {
-    grid-row: 1;
-    grid-column: var(--debut);
-    padding-bottom: 8px;
-    border-bottom: 2px solid rgb(255 255 255 / 0.3);
-    color: #cfc7e6;
-    font-size: 15px;
+  /* The cable every tag is threaded on: it runs behind the tags and shows through their punched holes. */
+  ol::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: calc(var(--col-date) + var(--ecart) + 26.5px);
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #8d82ab, #d9cffb 50%, #8d82ab);
+  }
+  li {
+    display: grid;
+    grid-template-columns: var(--col-date) 1fr;
+    gap: var(--ecart);
+    align-items: start;
+  }
+  .date {
+    padding-top: 15px;
     font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    text-align: right;
     white-space: nowrap;
   }
-  .jours :global(span:first-child) {
-    color: #fff;
-  }
-  .frise ol > li {
-    grid-row: 2;
-    grid-column: var(--debut) / span var(--duree);
-  }
-  .acces {
-    transform-origin: 50% 4%;
-  }
-  .frise ol > li.acces {
-    grid-row: 2 / span 2;
-  }
-  .papier-acces {
-    display: grid;
-    align-content: start;
-    gap: 10px;
-    height: 100%;
-    padding: 18px 18px 0;
-    background: #fff;
-    color: var(--encre);
-    font-size: 15px;
-    line-height: 1.3;
-  }
-  .numero {
-    font-size: 26px;
+  .acces .date,
+  .visite .date {
+    color: var(--lavande);
     font-weight: 800;
-    letter-spacing: -0.02em;
   }
-  .date strong {
-    display: block;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .discret {
-    color: var(--gris);
-  }
+  /* A luggage tag: corners cut on the hole side, the hole punched through (the cable shows in it), one day = one height step. */
   .tag {
+    --bec: 18px;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-    align-self: start;
-    padding: 16px 18px 18px;
-    border-radius: 20px;
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 2px;
+    min-height: calc(var(--jours, 1) * 62px + (var(--jours, 1) - 1) * 8px);
+    padding: 13px 18px 14px 60px;
+    border-radius: 0 12px 12px 0;
+    background: var(--pale);
     color: var(--encre);
+    clip-path: polygon(var(--bec) 0, 100% 0, 100% 100%, var(--bec) 100%, 0 calc(100% - var(--bec)), 0 var(--bec));
+    mask: radial-gradient(circle 8px at 28px 27px, transparent 7.5px, #000 8px);
   }
-  .tag .trou {
+  .tag strong {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .tag span:not(.trou) {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .tag .duree {
+    align-self: end;
+    justify-self: end;
+    font-size: 14px !important;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+  .tag .duree:empty {
+    display: none;
+  }
+  /* The eyelet around the hole. */
+  .trou {
     position: absolute;
     top: 16px;
-    right: 16px;
-    width: 24px;
-    height: 24px;
+    left: 17px;
+    width: 22px;
+    height: 22px;
+    border: 3px solid rgb(33 24 56 / 0.22);
     border-radius: 50%;
-    background: var(--encre);
-    box-shadow: inset 0 3px 4px rgb(0 0 0 / 0.4);
   }
-  .vidage {
+  .vidage .tag {
     background: var(--orange);
   }
-  .travaux {
+  .travaux .tag {
     background: var(--bleu);
   }
-  .nettoyage {
+  .nettoyage .tag {
     background: var(--violet);
     color: #fff;
   }
-  .jardin {
+  .jardin .tag {
     background: var(--vert);
   }
-  .visite {
+  .visite .tag {
     background: #fff;
   }
-  .n {
-    font-size: 38px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-  .tag strong {
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.15;
-    overflow-wrap: anywhere;
-  }
-  .visite strong {
-    margin-right: 30px;
-    font-size: 24px;
-  }
-  .pourquoi {
-    margin-top: 4px;
-    font-size: 15px;
-    line-height: 1.35;
-  }
-  .visite .pourquoi {
-    margin-top: 0;
-    color: var(--gris);
-  }
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  @media (max-width: 1300px) {
-    .frise {
-      --j0: 230px;
-    }
-    .papier-acces {
-      gap: 6px;
-      padding: 14px 14px 0;
-      font-size: 14px;
-    }
-    .numero {
-      font-size: 22px;
-    }
-    .date strong {
-      font-size: 20px;
-    }
-    .tag {
-      padding: 14px 14px 16px;
-    }
-    .jours :global(span) {
-      font-size: 14px;
-      white-space: normal;
-    }
-  }
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     .ordre {
-      padding: 34px 20px;
+      grid-template-columns: 1fr;
     }
-    .tete {
-      margin-bottom: 28px;
-    }
-    .tete :global(.calendrier) {
-      width: 100%;
-    }
-    .frise {
-      grid-template-columns: 6.2em minmax(0, 1fr);
-      grid-template-rows: repeat(var(--n), auto);
-      row-gap: 8px;
-    }
-    .jours :global(span) {
-      grid-row: var(--debut);
-      grid-column: 1;
-      align-self: center;
-      padding: 0;
-      border: 0;
-      white-space: normal;
-    }
-    .frise ol > li,
-    .frise ol > li.acces {
-      grid-row: var(--debut) / span var(--duree);
-      grid-column: 2;
-    }
-    .acces :global(.etiquette-cle) {
-      aspect-ratio: auto;
-    }
-    .acces :global(.etiquette-cle > img) {
+    .phrase.large {
       display: none;
     }
-    .acces :global(.papier) {
-      position: static;
-      border-radius: 16px;
+    .phrase.etroit,
+    .note.etroit {
+      display: block;
     }
-    .papier-acces {
-      padding: 16px 18px;
-      font-size: 15px;
+    .phrase.etroit {
+      font-size: 21px;
+    }
+    .note.large {
+      display: none;
+    }
+  }
+  /* On a phone the date moves into its tag, as its first line: still read with the step. */
+  @media (max-width: 600px) {
+    .agenda :global(.calendrier) {
+      margin-left: 0;
+    }
+    li {
+      grid-template-columns: 1fr;
+    }
+    .date {
+      position: relative;
+      z-index: 1;
+      grid-area: 1 / 1;
+      padding: 12px 14px 0 52px;
+      color: var(--encre);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .acces .date,
+    .visite .date {
+      color: #5b3fd6;
+    }
+    .nettoyage .date {
+      color: #fff;
     }
     .tag {
-      flex-direction: row;
-      align-self: stretch;
-      align-items: center;
-      gap: 12px;
-      margin: 0;
-      min-height: 52px;
-      padding: 8px 16px 8px 48px;
-      border-radius: 14px;
+      grid-area: 1 / 1;
+      padding: 32px 14px 13px 52px;
+      mask: radial-gradient(circle 8px at 25px 25px, transparent 7.5px, #000 8px);
     }
-    .tag .trou {
-      top: calc(50% - 10px);
-      right: auto;
-      left: 16px;
-      width: 20px;
-      height: 20px;
+    .trou {
+      top: 14px;
+      left: 14px;
     }
-    .n {
-      font-size: 26px;
+    ol::before {
+      left: 23.5px;
     }
-    .tag strong,
-    .visite strong {
-      margin: 0;
-      font-size: 18px;
+    .tag strong {
+      font-size: 17px;
     }
-    .pourquoi {
-      display: none;
+    .tag span:not(.trou) {
+      font-size: 15px;
     }
   }
 </style>
