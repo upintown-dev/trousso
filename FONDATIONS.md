@@ -46,3 +46,11 @@ Trousso, c'est le trousseau de clés. Une clé par service : le visiteur accroch
 - Une couleur par service : orange (vidage), violet (nettoyage), vert (jardin). L'orange sert aussi au bouton, qui a le trou rond de l'étiquette.
 - Lavande pour les grands panneaux, encre pour le texte, blanc pour le fond. Police : Paloma, trois graisses.
 - Photos : 35 mm, lumière du jour claire, quelqu'un au travail, jamais présenté comme l'équipe de Trousso.
+
+## Page /services (21/12/2026)
+
+- **Qui arrive** : le visiteur qui a vu l'accueil et clique sur « Services », ou celui qui cherche « vide maison Bruxelles prix » et tombe ici. Sa question : « Qu'est-ce qui est compris exactement, et combien pour mon logement ? »
+- **Ce qui le fait hésiter** : ne pas savoir ce qui est hors du prix, devoir tout prendre, un prix qui change sur place.
+- **Compris en cinq secondes** : quatre services, chacun se commande seul, un prix de départ selon la taille du logement.
+- **L'action attendue** : demander un devis, pour un service ou les quatre.
+- **Le parcours** : ce que vous faites et pour combien (haut, taille du logement) ; chaque service, ce qui est compris et ce qui ne l'est pas ; les quatre ensemble ; les questions avant le devis ; la demande.

@@ -170,3 +170,15 @@ Visiteur (agente immobilière, téléphone) : préfère A sur téléphone (« se
 Raphael laisse le choix de la structure. Retenue : A, l'agenda, avec la phrase de B, parce que la date et l'étape sont sur la même ligne, que le téléphone garde la même forme et que le champ de date est en tête de ce qu'il calcule. Habillage : chaque moment est une étiquette de la couleur de son service, coins coupés côté trou, trou percé où passe le fil lavande qui les enfile ; la hauteur suit le nombre de jours (« 2 jours ») et la taille choisie dans l'offre ; sur téléphone la date entre dans l'étiquette. Le site ne dit plus rien de la remise des clés : le jour 0 est « Accès au logement ».
 
 **Directeur, 1er passage : on corrige d'abord** (on lisait une liste de barres, pas des étiquettes enfilées ; la durée ne se voyait pas ; note mal placée sur téléphone ; « rien à coordonner » dit deux fois). Corrigé. **2e passage : on montre.** Reste : l'œillet peut encore se lire comme une icône au premier coup d'œil.
+
+## Page /services, couche 2 : structure (21/12/2026)
+
+Avant : la page du gabarit de départ (liste à filets, carte orange, encadré « problème de plomberie »), hors du design Trousso.
+
+Deux structures grises : A, une fiche par service ; B, une liste à cocher avec un panneau « Votre demande » collant.
+
+- Revue visiteur (agente immobilière sur téléphone) : préfère B pour le total immédiat ; A trop longue, cinq boutons de devis, veut un exemple de rapport et la durée totale.
+- Directeur, premier passage : « on corrige d'abord ». A plutôt que B, mais le haut recopiait l'offre de l'accueil (taille, quatre étiquettes, prix) et les quatre services avaient le même gabarit photo et liste en alternance ; « Étape 1 sur 4 » contredisait « chacun se commande seul » ; le choix de taille disparaissait.
+- Corrigé : haut en texte avec un sommaire, sans prix ; fiches compactes (étiquette étroite, compris, encadré prix avec ce qui fait varier le prix et ce qui n'est pas compris) ; plus d'« Étape » ; barre de taille collante jusqu'à la formule ; durée totale et lien vers l'exemple de rapport dans la formule ; un seul bouton de devis par endroit.
+- Directeur, second passage : « on montre ». Pour l'habillage : le haut n'a pas encore d'objet, les fiches doivent être portées par l'étiquette et la couleur de chaque service, sinon elles virent à la ligne de tableau.
+- Laissé : la formule coûte la somme des quatre services, sans remise. C'est au client d'en décider.

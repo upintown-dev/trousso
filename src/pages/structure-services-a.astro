@@ -1,0 +1,392 @@
+---
+import Gris from "../sections/services/Gris.astro";
+import { details, questions } from "../sections/services/contenu";
+import { formule, jours, ordre, prix, services, tailles } from "../sections/accueil/services";
+import { frenchSpacing as f } from "../lib/typography";
+
+const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+const duree = (n: number) => (n > 1 ? `${n} jours` : "1 jour");
+const total = Object.fromEntries(tailles.map((t) => [t.id, ordre.reduce((s, id) => s + prix[id][t.id], 0)]));
+const pour = Object.fromEntries(tailles.map((t) => [t.id, t.pour]));
+const dureeTotale = Object.fromEntries(tailles.map((t) => [t.id, ordre.reduce((s, id) => s + jours[id][t.id], 0)]));
+const bas = (t: string) => `${t.charAt(0).toLowerCase()}${t.slice(1)}`;
+---
+
+<Gris titre="Structure A : services">
+  <section class="panneau haut" id="services">
+    <div class="dire">
+      <p class="surtitre">Bruxelles et communes voisines</p>
+      <h1>Vidage, réparations, nettoyage et extérieurs</h1>
+      <p class="intro">
+        {f(
+          "Chaque service se commande seul, ou les quatre ensemble. Un seul devis, des entreprises partenaires choisies, un rapport photo à la fin.",
+        )}
+      </p>
+    </div>
+    <ol class="index" aria-label="Les quatre services">
+      {services.map((s, i) => (
+        <li>
+          <a href={`#${s.id}`}>
+            <span class="num">{i + 1}</span>
+            <strong>{s.nom}</strong>
+            <span>{f(details[s.id].promesse)}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="offre">
+    <div class="reglage">
+      <p id="taille-label">Prix et durées pour&nbsp;:</p>
+      <div class="choix-taille" role="radiogroup" aria-labelledby="taille-label">
+        {tailles.map((t) => (
+          <label>
+            <input type="radio" name="taille" value={t.id} checked={t.id === "deux"} />
+            {t.nom}
+          </label>
+        ))}
+      </div>
+    </div>
+
+    {services.map((s, i) => {
+      const d = details[s.id];
+      return (
+        <section class="fiche" id={s.id} aria-labelledby={`${s.id}-titre`}>
+          <div class="cadre photo">
+            étiquette {i + 1}, couleur du service : {d.photo}
+          </div>
+          <div class="texte">
+            <h2 id={`${s.id}-titre`}>{s.nom}</h2>
+            <p class="promesse">{f(d.promesse)}</p>
+            <p class="etiquette-liste">Compris</p>
+            <ul class="compris">
+              {d.compris.map((c) => (
+                <li>{f(c)}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="prix">
+            <p class="montant">
+              <strong data-prix={JSON.stringify(prix[s.id])}>dès {euros(prix[s.id].deux)}</strong>
+              <span>
+                <span data-pour={JSON.stringify(pour)}>pour {pour.deux}</span>,{" "}
+                <span data-duree={JSON.stringify(jours[s.id])}>{duree(jours[s.id].deux)}</span> sur place
+              </span>
+            </p>
+            <p class="note">{f(`Ce qui fait varier le prix : ${bas(d.prixDepend)}`)}</p>
+            {d.horsCadre && <p class="note">{f(`Pas compris : ${bas(d.horsCadre)}.`)}</p>}
+          </div>
+        </section>
+      );
+    })}
+
+    <section class="panneau fonce formule" aria-labelledby="formule-titre">
+      <div class="dire">
+        <p class="surtitre">La formule</p>
+        <h2 id="formule-titre">{formule.nom} : les quatre, dans le bon ordre</h2>
+        <p>
+          {f(
+            "On vide, on répare, on nettoie, puis le jardin : la poussière des travaux ne revient pas. Une seule intervention coordonnée, un rapport photo pièce par pièce.",
+          )}
+        </p>
+        <ol class="suite" aria-label="L'ordre des interventions">
+          {services.map((s, i) => (
+            <li>
+              {i + 1}. {s.court}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="resume">
+        <p class="total">
+          <strong data-prix={JSON.stringify(total)}>dès {euros(total.deux)}</strong>
+          <span data-pour={JSON.stringify(pour)}>pour {pour.deux}</span>
+        </p>
+        <p>
+          <span data-duree={JSON.stringify(dureeTotale)}>{duree(dureeTotale.deux)}</span> sur place, placés à rebours de
+          votre visite
+        </p>
+        <a class="bouton" href="/#contact">
+          Demander un devis
+        </a>
+        <p class="liens-formule">
+          <a href="/#ordre">Voir le calendrier</a>
+          <a href="/#rapport">Voir un exemple de rapport</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <section class="questions" id="questions" aria-labelledby="questions-titre">
+    <h2 id="questions-titre">Avant de demander un devis</h2>
+    <div class="liste">
+      {questions.map((x) => (
+        <details>
+          <summary>{f(x.q)}</summary>
+          <p>{f(x.r)}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="panneau fin" aria-labelledby="fin-titre">
+    <h2 id="fin-titre">Dites-nous ce qu'il y a à faire</h2>
+    <p>{f("Quelques photos suffisent souvent. Devis gratuit, écrit sous 48 h.")}</p>
+    <div class="actions">
+      <a class="bouton" href="/#contact">
+        Demander un devis
+      </a>
+      <a class="bouton clair" href="/#telephone">
+        Appeler
+      </a>
+    </div>
+  </section>
+</Gris>
+
+<script>
+  const fmt = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+  const regler = (taille: string) => {
+    document.querySelectorAll<HTMLElement>("[data-prix]").forEach((e) => {
+      e.textContent = `dès ${fmt(JSON.parse(e.dataset.prix!)[taille])}`;
+    });
+    document.querySelectorAll<HTMLElement>("[data-pour]").forEach((e) => {
+      e.textContent = `pour ${JSON.parse(e.dataset.pour!)[taille]}`;
+    });
+    document.querySelectorAll<HTMLElement>("[data-duree]").forEach((e) => {
+      const n = JSON.parse(e.dataset.duree!)[taille];
+      e.textContent = n > 1 ? `${n} jours` : "1 jour";
+    });
+  };
+  document
+    .querySelectorAll<HTMLInputElement>('[name="taille"]')
+    .forEach((r) => r.addEventListener("change", () => regler(r.value)));
+</script>
+
+<style>
+  .haut {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .dire {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+  }
+  .intro {
+    max-width: 32em;
+    font-size: 20px;
+  }
+  .index {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .index a {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 2px 14px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: #fff;
+    text-decoration: none;
+  }
+  .index .num {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--g2);
+    font-weight: 800;
+  }
+  .index a > span:last-child {
+    color: var(--second);
+  }
+  .reglage {
+    position: sticky;
+    top: 77px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 12px;
+    padding: 10px var(--marge);
+    background: #fff;
+    border-bottom: 1px solid var(--g2);
+  }
+  .fiche {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr) 320px;
+    gap: clamp(24px, 3vw, 48px);
+    align-items: start;
+    margin: 12px;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: 28px;
+    background: var(--g1);
+    scroll-margin-top: 150px;
+  }
+  .photo {
+    aspect-ratio: 4 / 5;
+  }
+  .texte {
+    display: grid;
+    gap: 12px;
+  }
+  .promesse {
+    font-size: 20px;
+  }
+  .etiquette-liste {
+    margin-top: 6px;
+    color: var(--second);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .compris {
+    display: grid;
+    gap: 8px;
+    padding-left: 1.2em;
+  }
+  .prix {
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #fff;
+  }
+  .montant {
+    display: grid;
+    gap: 2px;
+  }
+  .montant strong {
+    font-size: 30px;
+  }
+  .note {
+    color: var(--second);
+    font-size: 15px;
+  }
+  .formule {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .suite {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .suite li {
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #fff;
+    font-weight: 600;
+  }
+  .resume {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    padding: 28px;
+    border-radius: 24px;
+    background: #fff;
+  }
+  .total strong {
+    display: block;
+    font-size: 38px;
+  }
+  .liens-formule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+  .questions {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 40px;
+    padding: clamp(40px, 6vw, 88px) var(--marge);
+  }
+  .liste details {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--g3);
+  }
+  .liste summary {
+    font-weight: 600;
+    font-size: 19px;
+    cursor: pointer;
+  }
+  .liste details p {
+    margin-top: 10px;
+    color: var(--second);
+  }
+  .fin {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    align-items: center;
+  }
+  @media (max-width: 1100px) {
+    .fiche {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+    .prix {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 820px) {
+    .haut,
+    .formule,
+    .questions {
+      grid-template-columns: 1fr;
+    }
+    .reglage {
+      top: 69px;
+      margin: 0;
+      justify-content: space-between;
+      padding: 8px 12px;
+    }
+    .reglage p {
+      display: none;
+    }
+    .fiche {
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 16px;
+      margin: 8px;
+      padding: 18px;
+    }
+    .photo {
+      aspect-ratio: 4 / 5;
+      font-size: 11px;
+      padding: 6px;
+    }
+    .texte {
+      display: contents;
+    }
+    .texte h2 {
+      grid-column: 2;
+      align-self: center;
+    }
+    .promesse,
+    .etiquette-liste,
+    .compris,
+    .prix {
+      grid-column: 1 / -1;
+    }
+    .promesse {
+      font-size: 18px;
+    }
+  }
+</style>
