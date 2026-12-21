@@ -6,12 +6,11 @@ Maquette validée par Raphael le 20/12/2026 (couches dans `REVUES.md`, visiteur 
 
 Le trousseau de clés. L'étiquette de porte-clés (carton blanc derrière une fenêtre, trou en haut, case à cocher) est l'objet de toute la page :
 
-- haut : quatre étiquettes pendues à l'anneau, une par service, qu'on coche ; les quatre ensemble, c'est la formule « Logement prêt » ;
-- services : chaque service est une étiquette numérotée dans l'ordre d'exécution, qui s'ouvre ;
-- déroulement : la date d'accès écrite sur une étiquette transparente, à côté du planning à rebours ;
-- formulaire : le trousseau des services choisis, avec leur prix.
+- haut : quatre étiquettes photo pendues à l'anneau, une par service. C'est une image : rien ne se coche ;
+- Logement prêt : quatre cartes identiques, chacune une étiquette de la couleur du service, avec son trou et le numéro de l'étape ;
+- déroulement : une frise par jour à partir de la date de visite. Au jour 0, l'étiquette transparente des clés (N° 27, date d'accès, façons d'entrer) ; puis les étiquettes de couleur numérotées, étalées sur leurs jours, jusqu'à « Votre visite ».
 
-Le trousseau place ses étiquettes en éventail d'après leur rang (`--k`, `--pas`, `--angle`), pour un à quatre services.
+Le trousseau place ses étiquettes en éventail d'après leur rang (`--k`, `--pas`, `--angle`). Un numéro et une couleur par service, les mêmes sur les cartes et dans la frise.
 
 Une nouvelle section reprend l'étiquette ou ne montre aucun objet. Jamais d'autre objet décoratif.
 
@@ -27,7 +26,7 @@ Une nouvelle section reprend l'étiquette ou ne montre aucun objet. Jamais d'aut
 | Extérieurs       | vert `#35b36b`                       |
 | Focus            | `#5b3fd6`                            |
 
-Une couleur par service, partout (étiquette, chip du formulaire, trousseau). Le panneau du délai et le pied sont en encre.
+Une couleur par service, partout (étiquette du haut, carte, frise, case du formulaire). Sur le violet, le petit texte est blanc (encre : 3,7:1). Le panneau du délai et le pied sont en encre.
 
 ## Forme et texte
 
@@ -43,12 +42,12 @@ Réglage `naturel`. 35 mm, lumière du jour claire, quelqu'un au travail dans un
 
 Une seule courbe (`--ease-out`).
 
-- Arrivée : les étiquettes tombent sur l'anneau et se balancent (1,7 s), une fois leurs images prêtes ; puis leurs cases s'entourent deux fois d'orange, l'une après l'autre.
-- Cocher une étiquette la fait balancer. L'étiquette de la date d'accès balance une fois en entrant.
+- Arrivée : les étiquettes tombent sur l'anneau et se balancent (1,7 s), une fois leurs images prêtes.
+- Au survol, une étiquette du haut se balance : l'animation tourne sur l'étiquette, jamais sur son crochet, pour ne pas relancer la chute. L'étiquette de la date d'accès balance une fois en entrant.
 - La poignée de l'avant-après fait un aller-retour une fois, sauf si on l'a touchée.
 - Le reste apparaît simplement au défilement.
 - Mouvement réduit : tout visible, rien ne bouge.
 
 ## Téléphone
 
-Le formulaire passe avant les coordonnées. Les services s'affichent sans photo (elles sont dans le haut), la date d'accès en texte au lieu de l'étiquette, et le trousseau du formulaire disparaît. Pas de barre fixe : un bouton rond orange flottant, caché tant que le bouton du haut, le contact ou le pied sont visibles.
+Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement dans le bouton rond et le contact). Les cartes défilent de côté. La frise devient verticale, un jour par ligne, et l'étiquette transparente devient une carte blanche. Le formulaire passe avant les coordonnées, en une colonne ; la liste des communes laisse place à une phrase. Pas de barre fixe : un bouton rond orange flottant, caché tant que le bouton du haut, le contact ou le pied sont visibles.

@@ -14,7 +14,6 @@ const vues = {
   nettoyage: { couleur: "violet", photo: sejour, alt: "Séjour vide et propre, fenêtre ouverte", x: "32%" },
   jardin: { couleur: "vert", photo: haie, alt: "Une personne taille une haie", x: "48%" },
 } as const;
-const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et assurés", "Rapport photo à la fin"];
 ---
 
 <section id="haut" class="panneau haut">
@@ -23,10 +22,7 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
       <span class="zone">Bruxelles et communes voisines</span>
       <span class="gros">Vide maison, débarras et nettoyage en un seul devis</span>
     </h1>
-    <p class="intro">
-      Vidage, petites réparations, nettoyage et extérieurs, dans le bon ordre. Votre logement est prêt à louer ou à
-      vendre, avec un seul contact du devis au rapport photo.
-    </p>
+    <p class="intro">Votre logement prêt à louer ou à vendre, sans rien coordonner vous-même.</p>
     <div class="actions" data-bouton-haut>
       <a class="bouton" href="#contact">
         Demander un devis
@@ -34,21 +30,13 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
       <a class="bouton blanc" href="#telephone">
         {telephone}
       </a>
-      <a class="bouton blanc" href="#whatsapp">
-        WhatsApp
-      </a>
     </div>
-    <ul class="garanties">
-      {garanties.map((g) => (
-        <li>{g}</li>
-      ))}
-    </ul>
+    <p class="rassure">Devis écrit sous 48&nbsp;h. Partenaires sélectionnés et assurés.</p>
   </div>
   <div class="place">
     <Trousseau eager>
       {services.map((s, i) => (
-        <label class="pend" style={`--k:${i - 1.5};--k2:${Math.abs(i - 1.5)};--rang:${i}`}>
-          <input class="cache" type="checkbox" data-cle={s.id} checked />
+        <div class="pend" style={`--k:${i - 1.5};--k2:${Math.abs(i - 1.5)};--rang:${i}`}>
           <Etiquette couleur={vues[s.id].couleur} eager>
             <Image
               class="vue"
@@ -59,12 +47,9 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
               style={`object-position:${vues[s.id].x} 50%`}
               loading="eager"
             />
-            <span class="nom">
-              <span class="coche" />
-              {s.court}
-            </span>
+            <span class="nom">{s.court}</span>
           </Etiquette>
-        </label>
+        </div>
       ))}
     </Trousseau>
   </div>
@@ -111,29 +96,13 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
     max-width: 42ch;
     font-size: 20px;
   }
-  .garanties {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 22px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .rassure {
+    margin-top: -6px;
+    color: var(--gris);
     font-size: 16px;
-    font-weight: 500;
   }
-  .garanties li {
-    display: flex;
-    gap: 9px;
-    align-items: center;
-  }
-  .garanties li::before {
-    content: "";
-    width: 7px;
-    height: 12px;
-    margin: -4px 4px 0 3px;
-    border: solid var(--encre);
-    border-width: 0 2.5px 2.5px 0;
-    rotate: 42deg;
+  .actions {
+    flex-wrap: nowrap;
   }
   .place {
     position: absolute;
@@ -146,10 +115,9 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
   .pend {
     --pas: 92px;
     --angle: 14deg;
-    cursor: pointer;
   }
-  .pend:has(:focus-visible) :global(.papier) {
-    outline: 4px solid var(--encre);
+  .pend > :global(.etiquette-cle) {
+    transform-origin: 50% 4%;
   }
   .pend:hover :global(.vue) {
     scale: 1.04;
@@ -165,6 +133,7 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
     position: relative;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
     padding: 13px 14px 12px;
     background: #fff;
@@ -215,7 +184,13 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
     }
     .actions {
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 18px;
+      order: 3;
+    }
+    .rassure {
+      order: 4;
+      margin-top: 12px;
+      font-size: 15px;
     }
     h1,
     .actions {
@@ -223,10 +198,15 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
       z-index: 1;
     }
     .actions .bouton {
+      flex: 1 1 auto;
       gap: 8px;
-      min-height: 52px;
-      padding: 0 11px;
-      font-size: 14px;
+      min-height: 54px;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+    .actions .bouton::before {
+      width: 12px;
+      height: 12px;
     }
     .pend {
       --pas: 76px;
@@ -236,7 +216,7 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
       --e: 0.62;
       position: relative;
       inset: auto;
-      order: 1;
+      order: 5;
       width: 0;
       height: 640px;
       margin: 0 auto;
@@ -247,12 +227,8 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
     .intro {
       order: 2;
       max-width: none;
-      font-size: 17px;
-    }
-    .garanties {
-      order: 3;
       margin-top: 14px;
-      flex-direction: column;
+      font-size: 17px;
     }
   }
   @media (max-width: 600px) {
@@ -265,18 +241,27 @@ const garanties = ["Devis écrit sous 48\u00a0h", "Partenaires sélectionnés et
       top: 94px;
     }
     .nom {
-      justify-content: center;
-      gap: 12px;
       font-size: 34px;
     }
-    .coche {
-      width: 34px;
-      height: 34px;
+  }
+  @media (max-width: 420px) {
+    .haut {
+      padding-inline: 14px;
+    }
+    .actions .bouton {
+      gap: 7px;
+      padding: 0 10px;
+      font-size: 14px;
     }
   }
   @media (max-width: 380px) {
     .place {
       --e: 0.33;
+    }
+  }
+  @media (max-width: 349px) {
+    .actions {
+      flex-wrap: wrap;
     }
   }
 </style>

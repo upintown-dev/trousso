@@ -22,10 +22,6 @@ const questions = [
 <section id="questions" class="questions">
   <div class="dire">
     <h2 data-reveal="titre">Avant de nous confier un logement</h2>
-    <p>Un autre cas&nbsp;? Décrivez-le, vous aurez une réponse claire.</p>
-    <a href="#contact" class="bouton">
-      Poser une question
-    </a>
   </div>
   <div data-reveal-group>
     {questions.map(([q, r], i) => (
@@ -127,8 +123,5 @@ const questions = [
     }
   }
   @media (max-width: 700px) {
-    .dire > :not(h2) {
-      display: none;
-    }
   }
 </style>

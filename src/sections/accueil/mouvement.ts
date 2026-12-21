@@ -6,9 +6,11 @@ const balancer = (el: Element) => {
   el.classList.add("balance");
 };
 
-document.querySelectorAll("#haut [data-cle]").forEach((c) =>
-  c.addEventListener("change", () => {
-    if (!calme.matches) balancer(c.closest(".pend")!);
+// The swing runs on the tag inside, so it never restarts the fall of its hanger.
+document.querySelectorAll("#haut .pend").forEach((p) =>
+  p.addEventListener("pointerenter", () => {
+    const etiquette = p.firstElementChild!;
+    if (!calme.matches && !etiquette.classList.contains("balance")) balancer(etiquette);
   }),
 );
 document.addEventListener("animationend", (e) => (e.target as Element).classList.remove("balance"));

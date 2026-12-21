@@ -95,3 +95,19 @@ Corrigé après son avis et le test visiteur :
 Question laissée à Raphael : garder « Pour qui ».
 
 **Raphael, 21/12/2026 :** structure validée sur le fond, avec des retouches. « Soit on tranche sur whatsapp ou soit sur le numéro ». Faites : deux boutons seulement en haut (devis et téléphone, sur une ligne) et une ligne discrète dessous ; énumération « vidé, réparé, nettoyé » une seule fois ; numéro d'étape et couleur sur l'étiquette des cartes, repris dans la frise ; « Pour qui » en trois entrées sous le haut (Agences et syndics active les prix hors TVA) ; noms courts dans le formulaire, date de la frise reportée ; réparations en une étiquette étalée sur deux jours.
+
+## Reprise du 21/12/2026 : habillage
+
+La structure grise validée, habillée dans le style de la maquette. Le trousseau du haut redevient une image (plus de cases), il se balance au survol sans relancer sa chute.
+
+**Directeur, 21/12/2026 : on corrige d'abord**, puis **on montre** au second passage.
+
+Corrigé après son avis et le test visiteur (propriétaire bailleur pressé) :
+
+- frise sur ordinateur : les étiquettes de couleur ont le même corps que l'étiquette transparente, plus de vide dessous ; les accès en une phrase ;
+- formulaire en une colonne sur téléphone ;
+- le vide à gauche du formulaire : « Où nous intervenons », les 19 communes (le visiteur cherchait la sienne) ;
+- la phrase du haut ne répète plus « vidé, réparé, nettoyé » ;
+- violet : petit texte en blanc pour le contraste ; carrousel des cartes atteignable au clavier.
+
+Laissé : la date à l'américaine sur les captures vient du navigateur de capture (champ date natif). Question pour Raphael : « Pour qui » reste-t-il aussi discret ?

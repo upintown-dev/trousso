@@ -1,86 +1,86 @@
 ---
-import Lien from "./Lien.astro";
-
 const situations = [
-  {
-    nom: "Une succession",
-    texte:
-      "Une maison à vider avant la vente, des héritiers parfois loin. Nous mettons de côté papiers, photos et bijoux, et vous décidez de la suite.",
-  },
-  {
-    nom: "Une fin de bail",
-    texte:
-      "Le locataire est parti, le suivant arrive bientôt. Nous remettons le logement en état entre l'état des lieux de sortie et la première visite.",
-  },
-  {
-    nom: "Agences et syndics",
-    texte: "Plusieurs biens, un seul contact. Prix hors TVA, un devis par bien et un rapport photo à transmettre.",
-    page: "/agences",
-  },
+  { nom: "Une succession", texte: "Vider avant la vente, souvenirs mis de côté", pour: "particulier" },
+  { nom: "Une fin de bail", texte: "Entre l'état des lieux et le prochain locataire", pour: "particulier" },
+  { nom: "Agences et syndics", texte: "Prix hors TVA, un devis par bien", pour: "pro" },
 ];
 ---
 
-<section id="pour-qui" class="panneau pour-qui">
-  <h2 data-reveal="titre">Pour qui&nbsp;?</h2>
-  <ul data-reveal-group>
-    {situations.map((s) => (
-      <li data-reveal>
-        <h3>{s.nom}</h3>
-        <p>{s.texte}</p>
-        {s.page && (
-          <Lien vers={s.page} class="detail">
-            Notre offre pour les professionnels
-          </Lien>
-        )}
-      </li>
-    ))}
-  </ul>
-</section>
+<nav class="pour-qui" aria-label="Vous venez pour">
+  {situations.map((s) => (
+    <a href="#offre" data-pour={s.pour}>
+      <span>
+        <strong>{s.nom}</strong>
+        <span class="texte">{s.texte}</span>
+      </span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M12 5v14m0 0-6-6m6 6 6-6"></path>
+      </svg>
+    </a>
+  ))}
+</nav>
 
 <style>
   .pour-qui {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    gap: 28px clamp(32px, 4vw, 68px);
-    padding: clamp(48px, 5vw, 80px) var(--marge);
-    background: var(--pale);
-  }
-  ul {
-    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: 12px;
+    margin-top: 12px;
   }
-  li {
-    display: grid;
-    align-content: start;
-    gap: 10px;
-    padding-top: 18px;
-    border-top: 2px solid var(--encre);
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 92px;
+    padding: 18px 24px;
+    border-radius: 20px;
+    background: var(--pale);
+    text-decoration: none;
+    transition: background 0.2s;
   }
-  li :global(.detail) {
-    font-weight: 500;
+  a:hover {
+    background: var(--lavande);
   }
-  li :global(.detail.bientot) {
-    display: none;
+  strong {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
   }
-  @media (max-width: 1100px) {
+  .texte {
+    color: var(--gris);
+    font-size: 16px;
+  }
+  svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: translate 0.3s var(--ease-out);
+  }
+  a:hover svg {
+    translate: 0 3px;
+  }
+  @media (max-width: 900px) {
     .pour-qui {
       grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
     }
-  }
-  @media (max-width: 700px) {
-    .pour-qui {
-      padding: 34px 22px;
+    a {
+      min-height: 0;
+      padding: 14px 18px;
+      border-radius: 16px;
     }
-    ul {
-      grid-template-columns: 1fr;
-      gap: 22px;
+    strong {
+      font-size: 18px;
     }
-    h3 {
-      font-size: 22px;
+    .texte {
+      font-size: 15px;
     }
   }
 </style>

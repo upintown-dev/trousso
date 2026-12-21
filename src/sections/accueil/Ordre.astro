@@ -1,77 +1,92 @@
 ---
 import Etiquette from "../../components/trousseau/Etiquette.astro";
-import { services } from "./services";
+import { jours, services } from "./services";
 
-const acces = ["vous nous confiez les clés", "vous ouvrez le premier jour", "vous laissez une boîte à clés"];
+let debut = 2;
+const places = services.map((s) => {
+  const place = { debut, duree: jours[s.id].deux };
+  debut += place.duree;
+  return place;
+});
 ---
 
 <section id="ordre" class="panneau ordre">
-  <div class="dire">
-    <h2 data-reveal="titre">Dans le bon ordre, sans que vous ayez à suivre</h2>
-    <p>
-      Repeindre avant de nettoyer, nettoyer avant le jardin. Donnez la date de votre première visite ou de l'acte&nbsp;:
-      nous plaçons chaque partenaire à rebours.
-    </p>
+  <div class="tete">
+    <div class="dire">
+      <h2 data-reveal="titre">Dans le bon ordre, jusqu'à votre visite</h2>
+      <p>
+        On repeint avant de nettoyer, et on nettoie avant le jardin&nbsp;: la poussière des travaux ne revient pas.
+        Donnez la date de votre première visite ou de l'acte, nous plaçons chaque étape à rebours.
+      </p>
+    </div>
     <label>
-      Votre première visite, ou l'acte
+      Première visite, ou l'acte
       <input type="date" data-visite />
     </label>
-    <p class="limite">
-      Il nous faut l'accès le <strong data-limite></strong>
-    </p>
-    <ol class="plan" aria-live="polite">
-      {services.map((s) => (
-        <li data-etape={s.id}>
-          <span class="quand" data-quand />
-          <span>
-            <strong>{s.nom}</strong>
-            <span class="pourquoi">{s.etape}</span>
-          </span>
+  </div>
+  <div class="frise" data-frise style={`--n:${debut}`}>
+    <div class="jours" data-jours aria-hidden="true"></div>
+    <ol aria-live="polite">
+      <li class="acces" style="--debut:1;--duree:1" data-balance>
+        <Etiquette couleur="claire" sizes="260px">
+          <div class="papier-acces">
+            <p class="numero">Logement N°&nbsp;27</p>
+            <p class="date">
+              Accès le <strong data-limite></strong>
+            </p>
+            <p>Clés confiées, vous ouvrez le premier jour ou boîte à clés.</p>
+            <p class="discret">Vos clés portent un numéro, jamais votre adresse.</p>
+          </div>
+        </Etiquette>
+      </li>
+      {services.map((s, i) => (
+        <li
+          class:list={["tag", s.id]}
+          data-etape={s.id}
+          style={`--debut:${places[i].debut};--duree:${places[i].duree}`}
+        >
+          <span class="trou" aria-hidden="true" />
+          <span class="n">{i + 1}</span>
+          <strong>{s.court}</strong>
+          <span class="pourquoi">{s.etape}</span>
+          <span class="sr" data-quand />
         </li>
       ))}
-      <li data-etape="rapport">
-        <span class="quand" data-quand />
-        <span>
-          <strong>Rapport photo</strong>
-          <span class="pourquoi">Chaque pièce, avant et après, le soir même.</span>
-        </span>
+      <li class="tag visite" data-etape="visite" style={`--debut:${debut};--duree:1`}>
+        <span class="trou" aria-hidden="true" />
+        <strong>Votre visite</strong>
+        <span class="pourquoi">Le logement est prêt.</span>
+        <span class="sr" data-quand />
       </li>
     </ol>
-    <p class="acces">
-      <strong>Pour entrer&nbsp;:</strong> {acces.join(", ").replace(/, ([^,]*)$/, " ou $1")}.
-    </p>
-  </div>
-  <div class="objet" data-balance>
-    <Etiquette couleur="claire" sizes="460px">
-      <p class="date">
-        Il nous faut l'accès le
-        <strong data-limite></strong>
-      </p>
-    </Etiquette>
   </div>
 </section>
 
 <style>
   .ordre {
+    padding: clamp(56px, 5.6vw, 92px) var(--marge);
     background: var(--encre);
     color: #fff;
   }
+  .tete {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 44px;
+  }
   .dire {
     display: grid;
-    align-content: center;
-    justify-items: start;
-    gap: 22px;
-    width: 52%;
-    min-height: 700px;
-    padding: 64px 0 64px var(--marge);
+    gap: 16px;
+    max-width: 700px;
   }
-  .dire > p {
-    max-width: 54ch;
+  .dire p {
+    color: #cfc7e6;
   }
   label {
     display: grid;
     gap: 10px;
-    margin-top: 6px;
     font-weight: 500;
   }
   input {
@@ -85,119 +100,228 @@ const acces = ["vous nous confiez les clés", "vous ouvrez le premier jour", "vo
     color: var(--encre);
     font-weight: 500;
   }
-  .plan {
+  .frise {
     display: grid;
-    gap: 0;
-    width: 100%;
-    margin: 0;
-    padding: 0;
+    --j0: 260px;
+    grid-template-columns: var(--j0) repeat(calc(var(--n) - 1), minmax(0, 1fr));
+    column-gap: 10px;
+    row-gap: 14px;
+  }
+  .jours,
+  .frise ol {
+    display: contents;
+  }
+  .frise ol {
     list-style: none;
   }
-  .plan li {
-    display: grid;
-    grid-template-columns: 9.5em 1fr;
-    gap: 18px;
-    padding: 12px 0;
-    border-top: 1px solid rgb(255 255 255 / 0.18);
-  }
-  .quand {
+  .jours :global(span) {
+    grid-row: 1;
+    grid-column: var(--debut);
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgb(255 255 255 / 0.3);
+    color: #cfc7e6;
+    font-size: 15px;
     font-weight: 500;
-    color: #cfc7e6;
+    white-space: nowrap;
   }
-  .plan strong {
-    font-weight: 800;
+  .jours :global(span:first-child) {
+    color: #fff;
   }
-  .pourquoi {
-    display: block;
-    color: #cfc7e6;
-    font-size: 16px;
+  .frise ol > li {
+    grid-row: 2;
+    grid-column: var(--debut) / span var(--duree);
   }
   .acces {
-    color: #cfc7e6;
+    transform-origin: 50% 4%;
   }
-  .acces strong {
-    color: #fff;
-    font-weight: 500;
-  }
-  .limite {
-    display: none;
-  }
-  .objet {
-    position: absolute;
-    top: -54px;
-    right: 13%;
-    width: 330px;
-    rotate: -5deg;
-    transform-origin: 50% 8%;
-  }
-  .date {
+  .papier-acces {
     display: grid;
-    align-content: center;
-    gap: 14px;
+    align-content: start;
+    gap: 10px;
     height: 100%;
-    padding: 0 24px;
+    padding: 18px 18px 0;
+    background: #fff;
     color: var(--encre);
-    font-size: 20px;
-    line-height: 1.35;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .numero {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
   .date strong {
-    font-size: 46px;
+    display: block;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .discret {
+    color: var(--gris);
+  }
+  .tag {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    /* Same body as the clear tag beside it: its ring takes the top 21.5% of the image. */
+    margin: calc(var(--j0) * 2.06 * 0.215) 0 calc(var(--j0) * 2.06 * 0.03);
+    padding: 62px 18px 18px;
+    border-radius: 20px;
+    color: var(--encre);
+  }
+  .tag .trou {
+    position: absolute;
+    top: 16px;
+    left: calc(50% - 15px);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--encre);
+    box-shadow: inset 0 3px 4px rgb(0 0 0 / 0.4);
+  }
+  .vidage {
+    background: var(--orange);
+  }
+  .travaux {
+    background: var(--bleu);
+  }
+  .nettoyage {
+    background: var(--violet);
+    color: #fff;
+  }
+  .jardin {
+    background: var(--vert);
+  }
+  .visite {
+    background: #fff;
+  }
+  .n {
+    font-size: 44px;
     font-weight: 800;
     letter-spacing: -0.04em;
-    line-height: 0.98;
+    line-height: 1;
   }
-  @media (max-width: 1200px) {
-    .objet {
-      top: -40px;
-      right: 6%;
-      width: 270px;
+  .tag strong {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .visite strong {
+    margin-top: auto;
+    font-size: 24px;
+  }
+  .pourquoi {
+    margin-top: auto;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .visite .pourquoi {
+    margin-top: 0;
+    color: var(--gris);
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 1300px) {
+    .frise {
+      --j0: 230px;
     }
-    .date {
-      padding: 0 20px;
-      font-size: 17px;
+    .papier-acces {
+      gap: 6px;
+      padding: 14px 14px 0;
+      font-size: 14px;
+    }
+    .numero {
+      font-size: 22px;
     }
     .date strong {
-      font-size: 36px;
+      font-size: 20px;
+    }
+    .tag {
+      padding: 56px 14px 14px;
+    }
+    .jours :global(span) {
+      font-size: 14px;
+      white-space: normal;
     }
   }
   @media (max-width: 900px) {
-    .dire {
-      width: auto;
-      min-height: 0;
-      padding: 34px 22px 0;
-      gap: 18px;
+    .ordre {
+      padding: 34px 20px;
+    }
+    .tete {
+      margin-bottom: 28px;
     }
     label,
     input {
       width: 100%;
     }
-    .plan li {
-      grid-template-columns: 1fr;
-      gap: 2px;
+    .frise {
+      grid-template-columns: 6.2em minmax(0, 1fr);
+      grid-template-rows: repeat(var(--n), auto);
+      row-gap: 8px;
     }
-    .objet {
+    .jours :global(span) {
+      grid-row: var(--debut);
+      grid-column: 1;
+      align-self: center;
+      padding: 0;
+      border: 0;
+      white-space: normal;
+    }
+    .frise ol > li {
+      grid-row: var(--debut) / span var(--duree);
+      grid-column: 2;
+    }
+    .acces :global(.etiquette-cle) {
+      aspect-ratio: auto;
+    }
+    .acces :global(.etiquette-cle > img) {
       display: none;
     }
-    .limite {
-      display: block;
-      margin-top: -6px;
+    .acces :global(.papier) {
+      position: static;
+      border-radius: 16px;
     }
-    .dire {
-      padding-bottom: 34px;
-    }
-    .pourquoi {
+    .papier-acces {
+      padding: 16px 18px;
       font-size: 15px;
     }
-    .plan li {
-      padding: 9px 0;
+    .tag {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      min-height: 52px;
+      padding: 8px 16px 8px 48px;
+      border-radius: 14px;
     }
-    .date {
-      padding: 0 16px 40px;
-      font-size: 16px;
-      gap: 8px;
+    .tag .trou {
+      top: calc(50% - 10px);
+      left: 16px;
+      width: 20px;
+      height: 20px;
     }
-    .date strong {
-      font-size: 32px;
+    .n {
+      font-size: 26px;
+    }
+    .tag strong,
+    .visite strong {
+      margin: 0;
+      font-size: 18px;
+    }
+    .pourquoi {
+      display: none;
     }
   }
 </style>

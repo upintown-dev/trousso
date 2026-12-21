@@ -1,9 +1,5 @@
 ---
-import Trousseau from "../../components/trousseau/Trousseau.astro";
-import Etiquette from "../../components/trousseau/Etiquette.astro";
-import { options, prix, services, telephone, whatsapp, zone } from "./services";
-
-const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardin: "vert" } as const;
+import { communes, options, services, telephone, voisines, whatsapp, zone } from "./services";
 ---
 
 <section id="contact" class="panneau contact">
@@ -13,22 +9,6 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
       Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir,
       gratuitement.
     </p>
-    <div class="place" data-recap data-nombre="4">
-      <Trousseau>
-        {services.map((e, i) => (
-          <div class="pend" data-pend={e.id} style={`--k:${i - 1.5};--k2:${Math.abs(i - 1.5)}`}>
-            <Etiquette couleur={couleurs[e.id]}>
-              <p class="recu">
-                {e.court}
-                <span>
-                  dès <strong data-prix={e.id}>{prix[e.id].deux}&nbsp;€</strong>
-                </span>
-              </p>
-            </Etiquette>
-          </div>
-        ))}
-      </Trousseau>
-    </div>
     <div class="joindre-nous">
       <p class="numero" id="telephone">
         {telephone}
@@ -43,7 +23,16 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
         <dd>9&nbsp;h à 13&nbsp;h</dd>
       </dl>
       <p>bonjour@trousso.be</p>
-      <p class="petit">{zone}</p>
+      <p class="petit zone-courte">{zone}</p>
+    </div>
+    <div class="communes">
+      <h3>Où nous intervenons</h3>
+      <ul>
+        {communes.map((c) => (
+          <li>{c}</li>
+        ))}
+      </ul>
+      <p>{voisines}</p>
     </div>
   </div>
   <form novalidate data-devis data-reveal="carte">
@@ -53,13 +42,17 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
         {services.map((s) => (
           <label class={s.id}>
             <input type="checkbox" name="services" value={s.id} data-cle={s.id} checked />
-            {s.nom}
+            {s.court}
           </label>
         ))}
       </div>
       <p class="total" aria-live="polite">
         <span data-quoi></span> <strong data-somme></strong> <span data-tva></span>
       </p>
+      <label class="interrupteur">
+        <input type="checkbox" role="switch" name="pro" data-pro />
+        Agence ou syndic&nbsp;: prix hors TVA
+      </label>
     </fieldset>
     <fieldset>
       <legend>En option, par des partenaires agréés</legend>
@@ -70,19 +63,6 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
             {o.nom}
           </label>
         ))}
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Vous êtes</legend>
-      <div class="choix">
-        <label>
-          <input type="radio" name="profil" value="particulier" data-profil checked />
-          Particulier
-        </label>
-        <label>
-          <input type="radio" name="profil" value="pro" data-profil />
-          Agence, syndic ou professionnel
-        </label>
       </div>
     </fieldset>
     <div class="deux">
@@ -126,7 +106,7 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
     </div>
   </form>
   <div class="merci" role="status" tabindex="-1" hidden>
-    <h3>Voici ce que verra votre client.</h3>
+    <h3>Merci, nous vous répondons sous 48&nbsp;h.</h3>
     <p>Ceci est une maquette&nbsp;: rien n'a été envoyé.</p>
   </div>
 </section>
@@ -142,60 +122,44 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
   .infos {
     display: flex;
     flex-direction: column;
+    align-self: start;
     gap: 18px;
     padding: 46px 0 24px;
   }
+  .joindre-nous {
+    margin-top: 18px;
+  }
+  .zone-courte {
+    display: none;
+  }
+  .communes {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1.5px solid rgb(33 24 56 / 0.15);
+  }
+  .communes h3 {
+    font-size: 20px;
+  }
+  .communes ul {
+    columns: 2;
+    column-gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .communes p {
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .total {
+    margin-bottom: 14px;
+  }
   .infos > p {
     max-width: 46ch;
-  }
-  .place {
-    position: relative;
-    flex: 1;
-    width: 0;
-    min-height: 520px;
-    margin: 0 auto;
-  }
-  .place :global(.trousseau) {
-    top: 114px;
-    scale: 0.53;
-  }
-  .recu {
-    display: grid;
-    align-content: center;
-    gap: 10px;
-    height: 100%;
-    padding: 0 18px;
-    font-size: 40px;
-    text-align: center;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-  }
-  .recu span {
-    font-size: 26px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .recu strong {
-    display: block;
-    font-size: 72px;
-    font-weight: 800;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .place[data-recap] :global(.pend) {
-    --angle: 24deg;
-  }
-  [data-nombre="3"] .recu,
-  [data-nombre="4"] .recu {
-    align-content: end;
-    padding-bottom: 34px;
-    font-size: 34px;
-  }
-  [data-nombre="3"] .recu strong,
-  [data-nombre="4"] .recu strong {
-    font-size: 54px;
   }
   dl {
     display: grid;
@@ -342,6 +306,12 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
     font-weight: 500;
   }
   @media (max-width: 1000px) {
+    .communes {
+      display: none;
+    }
+    .zone-courte {
+      display: block;
+    }
     .contact {
       grid-template-columns: 1fr;
       gap: 24px;
@@ -350,7 +320,7 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
     .infos {
       display: contents;
     }
-    .infos > :not(.place) {
+    .infos > * {
       margin-right: 10px;
       margin-left: 10px;
     }
@@ -361,20 +331,14 @@ const couleurs = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardi
       order: 1;
       padding: 10px 0 24px;
     }
-    .place {
-      display: none;
-    }
   }
   @media (max-width: 600px) {
     .contact {
       padding: 0 8px 8px;
     }
     .deux {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 18px 10px;
-    }
-    .champ small {
-      display: block;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
     .choix label {
       padding: 0 15px;

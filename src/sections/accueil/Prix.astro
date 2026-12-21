@@ -13,90 +13,68 @@ const photos = {
   nettoyage: { src: nettoyage, alt: "Une personne nettoie l'intérieur d'un four dans une cuisine vide", x: "62%" },
   jardin: { src: jardin, alt: "Une personne ratisse des déchets verts dans un jardin de ville", x: "40%" },
 };
+const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
 const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
 ---
 
-<section id="services" class="prix">
+<section id="offre" class="offre">
   <div class="tete">
-    <div class="titre">
-      <h2 data-reveal="titre">Quatre métiers, dans l'ordre où ils passent</h2>
-      <p>Cochez ce qu'il vous faut. Ce sont des prix de départ&nbsp;; le montant exact est écrit dans votre devis.</p>
-    </div>
-    <div class="reglages">
-      <div class="choix" role="group" aria-label="Taille du logement">
-        {tailles.map((t) => (
-          <label>
-            <input type="radio" name="taille" value={t.id} data-taille checked={t.id === "deux"} />
-            {t.nom}
-          </label>
-        ))}
-      </div>
-      <div class="choix" role="group" aria-label="Vous êtes">
-        <label>
-          <input type="radio" name="tva" value="particulier" data-profil checked />
-          Particulier
-        </label>
-        <label>
-          <input type="radio" name="tva" value="pro" data-profil />
-          Professionnel, HTVA
-        </label>
-      </div>
-    </div>
-  </div>
-  <div class="rang" data-reveal-group>
-    {services.map((s, i) => (
-      <div class:list={["volet", s.id]} data-reveal="carte">
-        <label class="carton">
-          <input class="cache" type="checkbox" data-cle={s.id} checked />
-          <span class="fenetre">
-            <Image
-              src={photos[s.id].src}
-              alt={photos[s.id].alt}
-              widths={[480, 900, 1400]}
-              sizes="(max-width: 900px) 92vw, 30vw"
-              style={`object-position:${photos[s.id].x} 50%`}
-            />
-            <span class="rang-n" aria-hidden="true">
-              {i + 1}
-            </span>
-          </span>
-          <span class="dit">
-            <span class="coche" />
-            <span class="nom">{s.nom}</span>
-            <span class="montant">
-              <small>dès</small> <span data-prix={s.id}>{prix[s.id].deux}&nbsp;€</span>
-            </span>
-          </span>
-          <span class="texte">{s.texte}</span>
-        </label>
-        <Lien vers={s.page} class="detail">
-          {s.nom} en détail
-        </Lien>
-      </div>
-    ))}
+    <h2 data-reveal="titre">{formule.nom}&nbsp;: quatre métiers, un seul contact</h2>
+    <p>
+      Vous choisissez la taille du logement, nous coordonnons le reste. Le prix final se fixe sur photos ou après une
+      visite, selon ce qu'il reste dans le logement.
+    </p>
+    <Lien vers={formule.page} class="detail">
+      La formule en détail
+    </Lien>
   </div>
   <div class="formule">
-    <div class="quoi">
-      <h3>{formule.nom}</h3>
-      <p>Les quatre en un seul devis, enchaînés dans le bon ordre, avec le rapport photo à la fin.</p>
-      <Lien vers={formule.page} class="detail">
-        La formule en détail
-      </Lien>
+    <div class="choix" role="group" aria-label="Taille du logement">
+      {tailles.map((t) => (
+        <label>
+          <input type="radio" name="taille" value={t.id} data-taille checked={t.id === "deux"} />
+          {t.nom}
+        </label>
+      ))}
     </div>
     <p class="total" aria-live="polite">
-      <span data-quoi>{formule.nom}, pour un deux chambres</span>
-      <strong data-somme>dès {total.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}&nbsp;€</strong>
+      <span data-offre-quoi>{formule.nom}, pour un deux chambres</span>
+      <strong data-offre-somme>dès {euros(total)}</strong>
       <small data-tva>TVA comprise</small>
     </p>
-    <div class="actions">
-      <button type="button" class="bouton blanc" data-tout hidden>
-        Prendre les quatre
-      </button>
-      <a href="#contact" class="bouton">
-        Demander un devis
-      </a>
-    </div>
+    <label class="interrupteur">
+      <input type="checkbox" role="switch" data-pro />
+      Agence ou syndic&nbsp;: prix hors TVA
+    </label>
   </div>
+  <ol class="rang" data-reveal-group tabindex="0" aria-label="Les quatre métiers">
+    {services.map((s, i) => (
+      <li class:list={["volet", s.id]} data-reveal="carte">
+        <span class="trou" aria-hidden="true">
+          {i + 1}
+        </span>
+        <div class="carton">
+          <Image
+            src={photos[s.id].src}
+            alt={photos[s.id].alt}
+            widths={[400, 800]}
+            sizes="(max-width: 600px) 80vw, (max-width: 1100px) 46vw, 24vw"
+            style={`object-position:${photos[s.id].x} 50%`}
+          />
+          <div class="dit">
+            <h3>{s.nom}</h3>
+            <p>{s.texte}</p>
+            <p class="montant">
+              <small>dès</small> <span data-prix={s.id}>{euros(prix[s.id].deux)}</span>
+            </p>
+            <Lien vers={s.page} class="detail">
+              {s.nom} en détail
+            </Lien>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
   <p class="options">
     <strong>En option, par des partenaires agréés&nbsp;:</strong>{" "}
     {options.map((o) => o.nom[0].toLowerCase() + o.nom.slice(1)).join(", ")}.
@@ -104,53 +82,77 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
 </section>
 
 <style>
-  .prix {
+  .offre {
     padding: clamp(64px, 6.4vw, 104px) 0;
   }
   .tete {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px 40px;
-    align-items: end;
-    justify-content: space-between;
-    margin-bottom: 36px;
-    padding: 0 var(--marge);
-  }
-  .titre {
     display: grid;
     gap: 14px;
-    max-width: 640px;
+    max-width: 760px;
+    margin-bottom: 32px;
+    padding: 0 var(--marge);
   }
-  .titre p {
+  .tete p {
     color: var(--gris);
   }
-  .reglages {
+  .offre :global(.detail) {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  :global(.detail.bientot) {
+    display: none;
+  }
+  .formule {
     display: grid;
-    gap: 8px;
-    justify-items: end;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px 40px;
+    align-items: center;
+    padding: 26px 34px;
+    border-radius: var(--coin);
+    background: var(--encre);
+    color: #fff;
+  }
+  .formule .choix label {
+    background: rgb(255 255 255 / 0.1);
+  }
+  .formule .choix label:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .formule .choix label:has(:checked) {
+    background: #fff;
+    color: var(--encre);
+  }
+  .total {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    font-size: 17px;
+    text-align: center;
+  }
+  .total strong {
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .total small {
+    color: #cfc7e6;
+    font-size: 16px;
   }
   .rang {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
-    height: 600px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
   }
   .volet {
-    position: relative;
     display: flex;
-    flex: 1 1 0;
     flex-direction: column;
-    min-width: 0;
-    padding: 16px;
-    overflow: hidden;
+    padding: 0 12px 12px;
     border-radius: var(--coin);
-    transition: flex-grow 0.5s var(--ease-out);
-  }
-  .volet:has(:checked) {
-    flex-grow: 3;
-  }
-  .carton:has(:focus-visible) {
-    outline: 3px solid var(--encre);
-    outline-offset: 3px;
   }
   .vidage {
     background: var(--orange);
@@ -164,12 +166,23 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
   .jardin {
     background: var(--vert);
   }
-  .volet::before {
+  .trou {
+    position: relative;
+    height: 62px;
+    padding-left: 8px;
+    color: var(--encre);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 62px;
+  }
+  .trou::after {
     content: "";
-    flex: none;
-    width: 38px;
-    height: 38px;
-    margin: 4px auto 18px;
+    position: absolute;
+    top: 13px;
+    left: calc(50% - 18px);
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     background: #fff;
     box-shadow:
@@ -180,121 +193,45 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
     display: flex;
     flex: 1;
     flex-direction: column;
-    min-height: 0;
     overflow: hidden;
     border-radius: 16px;
     background: #fff;
-    cursor: pointer;
   }
-  .fenetre {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-  }
-  .fenetre :global(img) {
+  .carton :global(img) {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-  }
-  .rang-n {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #fff;
-    font-size: 20px;
-    font-weight: 800;
   }
   .dit {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    align-items: center;
-    padding: 16px 18px 0;
-  }
-  .nom {
     flex: 1;
-    min-width: 0;
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px 20px;
+  }
+  h3 {
+    min-height: 2.4em;
+    font-size: 23px;
+  }
+  .dit p:not(.montant) {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.45;
   }
   .montant {
-    flex-basis: 100%;
-    font-size: 26px;
+    margin-top: 6px;
+    font-size: 30px;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-  }
-  .volet:has(:checked) .montant {
-    font-size: clamp(28px, 2.4vw, 40px);
     letter-spacing: -0.03em;
     line-height: 1.1;
+    white-space: nowrap;
   }
   .montant small {
     font-size: 17px;
     font-weight: 500;
     letter-spacing: 0;
-  }
-  .texte {
-    padding: 6px 18px 18px;
-    font-size: 16px;
-    line-height: 1.4;
-  }
-  .prix :global(.detail) {
-    margin: 12px 4px 0;
-    font-size: 16px;
-    font-weight: 500;
-  }
-  .volet :global(.detail) {
-    color: var(--encre);
-  }
-  :global(.detail.bientot) {
-    display: none;
-  }
-  .formule {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
-    gap: 22px 40px;
-    align-items: center;
-    margin-top: 12px;
-    padding: 34px var(--marge);
-    border-radius: var(--coin);
-    background: var(--encre);
-    color: #fff;
-  }
-  .quoi {
-    display: grid;
-    gap: 8px;
-  }
-  .formule h3 {
-    font-size: clamp(28px, 2.6vw, 40px);
-    line-height: 1.05;
-  }
-  .total {
-    display: grid;
-    gap: 2px;
-    font-size: 18px;
-  }
-  .total strong {
-    font-size: clamp(30px, 2.8vw, 44px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-  .total small {
-    color: #cfc7e6;
-    font-size: 16px;
-  }
-  .formule .actions {
-    flex-wrap: nowrap;
   }
   .options {
     margin-top: 22px;
@@ -307,62 +244,22 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
   }
   @media (max-width: 1200px) {
     .formule {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr auto;
     }
-    .formule .actions {
+    .formule .choix {
       grid-column: 1 / -1;
     }
-  }
-  @media (max-width: 900px) {
-    .reglages {
+    .total {
       justify-items: start;
+      text-align: left;
     }
+  }
+  @media (max-width: 1100px) {
     .rang {
-      flex-direction: column;
-      height: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .volet {
-      flex: none;
-      padding: 12px;
-    }
-    .rang {
-      gap: 8px;
-    }
-    .volet {
-      padding: 6px;
-      border-radius: 20px;
-    }
-    .volet::before,
-    .fenetre {
-      display: none;
-    }
-    .carton {
-      border-radius: 15px;
-    }
-    .dit {
-      flex-wrap: nowrap;
-      padding: 14px 14px 0;
-    }
-    .nom {
-      font-size: 20px;
-    }
-    .montant,
-    .volet:has(:checked) .montant {
-      flex-basis: auto;
-      font-size: 22px;
-    }
-    .montant small {
-      font-size: 15px;
-    }
-    .volet:not(:has(:checked)) .dit {
-      padding-bottom: 14px;
-    }
-    .volet:not(:has(:checked)) .texte {
-      display: none;
-    }
-    .texte {
-      padding: 4px 14px 14px;
-      font-size: 16px;
+    h3 {
+      min-height: 0;
     }
   }
   @media (max-width: 700px) {
@@ -370,32 +267,63 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
       margin-bottom: 24px;
       padding: 0 12px;
     }
-    .tete .choix {
-      gap: 6px;
-    }
-    .tete .choix label {
-      min-height: 46px;
-      padding: 0 13px;
-      font-size: 16px;
-    }
     .formule {
       grid-template-columns: 1fr;
       gap: 16px;
-      margin-top: 8px;
-      padding: 24px 20px;
+      padding: 22px 20px;
       border-radius: 20px;
     }
-    .formule .actions {
-      flex-wrap: wrap;
+    .formule .choix {
+      gap: 6px;
     }
-    .formule .bouton {
-      flex: 1;
+    .formule .choix label {
+      min-height: 46px;
+      padding: 0 14px;
+      font-size: 16px;
     }
-    .reglages .choix:last-child label {
-      min-height: 42px;
+    .rang {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      gap: 8px;
+      margin-inline: calc(var(--bord) * -1);
+      padding-inline: var(--bord);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--bord);
+      scrollbar-width: none;
+    }
+    .volet {
+      padding: 0 8px 8px;
+      border-radius: 20px;
+      scroll-snap-align: start;
+    }
+    .trou {
+      height: 52px;
+      font-size: 28px;
+      line-height: 52px;
+    }
+    .trou::after {
+      top: 11px;
+      width: 30px;
+      height: 30px;
+      left: calc(50% - 15px);
+    }
+    .carton {
+      border-radius: 13px;
+    }
+    .dit {
+      padding: 14px 16px 16px;
+    }
+    h3 {
+      font-size: 20px;
+    }
+    .montant {
+      font-size: 26px;
     }
     .options {
       padding: 0 12px;
+      padding-right: 86px;
       font-size: 16px;
     }
   }

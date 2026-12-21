@@ -1,13 +1,12 @@
 import { formule, horsTva, jours, ordre, prix, services, tailles, type ServiceId } from "./services";
 
-const noms = Object.fromEntries(services.map((s) => [s.id, s.nom.toLowerCase()])) as Record<ServiceId, string>;
-
+const noms = Object.fromEntries(services.map((s) => [s.id, s.court])) as Record<ServiceId, string>;
 const cases = [...document.querySelectorAll<HTMLInputElement>("[data-cle]")];
-const choisis = new Set(cases.filter((c) => c.checked).map((c) => c.dataset.cle as ServiceId));
-const profils = [...document.querySelectorAll<HTMLInputElement>("[data-profil]")];
+const interrupteurs = [...document.querySelectorAll<HTMLInputElement>("[data-pro]")];
 let pro = false;
-const recap = document.querySelector<HTMLElement>("[data-recap]")!;
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+const ecrire = (selecteur: string, texte: string) =>
+  document.querySelectorAll(selecteur).forEach((e) => (e.textContent = texte));
 
 const taille = () => {
   const id = document.querySelector<HTMLInputElement>("[data-taille]:checked")!.value;
@@ -17,69 +16,44 @@ const montant = (s: ServiceId) => {
   const n = prix[s][taille().id];
   return pro ? horsTva(n) : n;
 };
+const somme = (liste: ServiceId[]) => euros(liste.reduce((t, s) => t + montant(s), 0));
 
 const afficher = () => {
-  cases.forEach((c) => (c.checked = choisis.has(c.dataset.cle as ServiceId)));
-  profils.forEach((p) => (p.checked = (p.value === "pro") === pro));
+  interrupteurs.forEach((i) => (i.checked = pro));
   document
     .querySelectorAll<HTMLElement>("[data-prix]")
     .forEach((p) => (p.textContent = euros(montant(p.dataset.prix as ServiceId))));
+  ecrire("[data-offre-quoi]", `${formule.nom}, pour ${taille().pour}`);
+  ecrire("[data-offre-somme]", `dès ${somme(ordre)}`);
 
-  const liste = ordre.filter((s) => choisis.has(s));
-  const tout = liste.length === ordre.length;
-  const phrase = tout ? formule.nom : liste.map((s) => noms[s]).join(" + ");
-  document
-    .querySelectorAll("[data-quoi]")
-    .forEach(
-      (e) =>
-        (e.textContent = liste.length
-          ? `${phrase[0].toUpperCase()}${phrase.slice(1)}, pour ${taille().pour}`
-          : "Choisissez un service pour voir le prix de départ"),
-    );
-  const somme = liste.reduce((t, s) => t + montant(s), 0);
-  document.querySelectorAll("[data-somme]").forEach((e) => (e.textContent = liste.length ? `dès ${euros(somme)}` : ""));
+  const liste = ordre.filter((s) => cases.find((c) => c.dataset.cle === s)?.checked);
+  const quoi = liste.length === ordre.length ? formule.nom : liste.map((s) => noms[s]).join(" + ");
+  ecrire("[data-quoi]", liste.length ? `${quoi}, pour ${taille().pour}` : "Choisissez au moins un service");
+  ecrire("[data-somme]", liste.length ? `dès ${somme(liste)}` : "");
   document
     .querySelectorAll("[data-tva]")
-    .forEach((e) => (e.textContent = liste.length ? (pro ? "hors TVA" : "TVA comprise") : ""));
-  document.querySelectorAll<HTMLElement>("[data-tout]").forEach((b) => (b.hidden = tout));
-
-  recap.dataset.nombre = String(liste.length);
-  recap.querySelectorAll<HTMLElement>("[data-pend]").forEach((p) => {
-    const rang = liste.indexOf(p.dataset.pend as ServiceId);
-    p.hidden = rang < 0;
-    const k = rang - (liste.length - 1) / 2;
-    p.style.setProperty("--k", String(k));
-    p.style.setProperty("--k2", String(Math.abs(k)));
-  });
+    .forEach((e) => (e.textContent = e.closest("form") && !liste.length ? "" : pro ? "hors TVA" : "TVA comprise"));
   planifier();
 };
 
-cases.forEach((c) =>
-  c.addEventListener("change", () => {
-    const cle = c.dataset.cle as ServiceId;
-    if (c.checked) choisis.add(cle);
-    else choisis.delete(cle);
+cases.forEach((c) => c.addEventListener("change", afficher));
+interrupteurs.forEach((i) =>
+  i.addEventListener("change", () => {
+    pro = i.checked;
     afficher();
   }),
 );
-profils.forEach((p) =>
-  p.addEventListener("change", () => {
-    pro = p.value === "pro";
+document.querySelectorAll<HTMLAnchorElement>("[data-pour]").forEach((a) =>
+  a.addEventListener("click", () => {
+    pro = a.dataset.pour === "pro";
     afficher();
   }),
 );
 document.querySelectorAll("[data-taille]").forEach((t) => t.addEventListener("change", afficher));
-document.querySelectorAll("[data-tout]").forEach((b) =>
-  b.addEventListener("click", () => {
-    ordre.forEach((s) => choisis.add(s));
-    afficher();
-  }),
-);
 
 const visite = document.querySelector<HTMLInputElement>("[data-visite]")!;
 const dateDevis = document.querySelector<HTMLInputElement>('[name="date"]')!;
-const limites = [...document.querySelectorAll<HTMLElement>("[data-limite]")];
-const ecrire = (texte: string) => limites.forEach((l) => (l.textContent = texte));
+const frise = document.querySelector<HTMLElement>("[data-frise]")!;
 const iso = (d: Date) =>
   [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
 const ouvrable = (d: Date) => d.getDay() % 6 !== 0;
@@ -93,28 +67,55 @@ const jour = (d: Date) => d.toLocaleDateString("fr-BE", { weekday: "short", day:
 const aujourdhui = new Date();
 aujourdhui.setHours(12, 0, 0, 0);
 
+const placer = (selecteur: string, debut: number, duree: number, quand: string) => {
+  const li = frise.querySelector<HTMLElement>(selecteur)!;
+  li.style.setProperty("--debut", String(debut));
+  li.style.setProperty("--duree", String(duree));
+  const sr = li.querySelector("[data-quand]");
+  if (sr) sr.textContent = quand;
+};
+
 // Planned backwards from the visit: the last step ends on the working day before it.
 function planifier() {
-  const liste = ordre.filter((s) => choisis.has(s));
-  document
-    .querySelectorAll<HTMLElement>("[data-etape]")
-    .forEach((e) => (e.hidden = e.dataset.etape !== "rapport" && !choisis.has(e.dataset.etape as ServiceId)));
-  if (!visite.value || !liste.length) return void ecrire("choisissez une date");
-  let fin = veille(new Date(`${visite.value}T12:00`));
-  document.querySelector("[data-etape=rapport] [data-quand]")!.textContent = jour(fin);
-  let debut = fin;
-  for (const s of [...liste].reverse()) {
-    debut = fin;
-    for (let n = jours[s][taille().id]; n > 1; n--) debut = veille(debut);
-    const quand = document.querySelector(`[data-etape=${s}] [data-quand]`)!;
-    const court = debut.toLocaleDateString("fr-BE", { weekday: "short", day: "numeric" });
-    quand.textContent = debut.getTime() === fin.getTime() ? jour(fin) : `${court} au ${jour(fin)}`;
-    fin = veille(debut);
+  if (!visite.value) return;
+  const visiteLe = new Date(`${visite.value}T12:00`);
+  const etapes: { s: ServiceId; jours: Date[] }[] = [];
+  let d = veille(visiteLe);
+  for (const s of [...ordre].reverse()) {
+    const j: Date[] = [];
+    for (let n = jours[s][taille().id]; n > 0; n--) {
+      j.unshift(d);
+      d = veille(d);
+    }
+    etapes.unshift({ s, jours: j });
   }
+  const dates = [d, ...etapes.flatMap((e) => e.jours), visiteLe];
+  frise.style.setProperty("--n", String(dates.length));
+  frise.querySelector("[data-jours]")!.replaceChildren(
+    ...dates.map((x, i) => {
+      const t = document.createElement("span");
+      t.style.setProperty("--debut", String(i + 1));
+      t.textContent = i === 0 ? `Jour 0 · ${jour(x)}` : jour(x);
+      return t;
+    }),
+  );
+  let debut = 2;
+  for (const e of etapes) {
+    const fin = e.jours.at(-1)!;
+    placer(
+      `[data-etape=${e.s}]`,
+      debut,
+      e.jours.length,
+      e.jours.length > 1 ? `${jour(e.jours[0])} au ${jour(fin)}` : jour(fin),
+    );
+    debut += e.jours.length;
+  }
+  placer("[data-etape=visite]", debut, 1, jour(visiteLe));
   ecrire(
-    debut < aujourdhui
+    "[data-limite]",
+    d < aujourdhui
       ? "c'est court, appelez-nous"
-      : debut.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" }),
+      : d.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" }),
   );
 }
 
@@ -122,6 +123,7 @@ const defaut = new Date(aujourdhui);
 defaut.setDate(defaut.getDate() + 21 + ((6 - defaut.getDay() + 7) % 7));
 visite.min = iso(aujourdhui);
 visite.value = iso(defaut);
+dateDevis.value = visite.value;
 visite.addEventListener("input", () => {
   dateDevis.value = visite.value;
   planifier();

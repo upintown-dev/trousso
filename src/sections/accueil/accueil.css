@@ -172,36 +172,42 @@ html:has(.accueil) {
     opacity: 0;
     cursor: pointer;
   }
-  .coche {
-    display: grid;
-    place-items: center;
+  .interrupteur {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .interrupteur input {
+    position: relative;
     flex: none;
-    width: 26px;
-    height: 26px;
-    border: 2px solid currentColor;
-    border-radius: 8px;
-  }
-  :checked ~ .coche,
-  :checked ~ * .coche {
-    border-color: var(--encre);
-    background: var(--encre);
-  }
-  :checked ~ .coche::after,
-  :checked ~ * .coche::after {
-    content: "";
-    width: 6px;
-    height: 12px;
-    margin-top: -3px;
-    border: solid #fff;
-    border-width: 0 2.5px 2.5px 0;
-    rotate: 42deg;
-  }
-  .cache {
-    position: absolute;
-    width: 1px;
-    height: 1px;
+    width: 48px;
+    height: 28px;
     margin: 0;
-    opacity: 0;
+    border-radius: 99px;
+    background: #8d82ab;
+    appearance: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .interrupteur input::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    transition: translate 0.25s var(--ease-out);
+  }
+  .interrupteur input:checked {
+    background: var(--orange);
+  }
+  .interrupteur input:checked::after {
+    translate: 20px 0;
   }
   @media (max-width: 1200px) {
     .bouton {
@@ -242,7 +248,7 @@ html:has(.accueil) {
     transform: translateY(2.25rem) scale(0.98);
   }
 
-  /* The key tags swing on their ring: on arrival, when picked, when they enter the screen. */
+  /* The key tags swing on their ring: on arrival, on hover, when they enter the screen. */
   html.motion .balance {
     animation: balance 1.5s var(--ease-out);
   }
@@ -253,14 +259,8 @@ html:has(.accueil) {
     animation: tombe 1.7s linear both;
     animation-delay: calc(var(--rang) * 90ms + 120ms);
   }
-  html.motion #haut .pend .coche {
-    animation: appel 1.2s var(--ease-out) calc(2.1s + var(--rang) * 120ms) 2;
-  }
   html.motion #haut:not(.pret) * {
     animation-play-state: paused;
-  }
-  html.motion #haut .pend.balance {
-    animation: balance 1.5s var(--ease-out);
   }
   html.motion #haut .trousseau > img {
     animation: arrive 0.7s var(--ease-out) both;
@@ -325,14 +325,6 @@ html:has(.accueil) {
   }
   100% {
     transform: none;
-  }
-}
-@keyframes appel {
-  0% {
-    box-shadow: 0 0 0 0 rgb(255 122 43 / 0.9);
-  }
-  100% {
-    box-shadow: 0 0 0 14px rgb(255 122 43 / 0);
   }
 }
 @keyframes arrive {
