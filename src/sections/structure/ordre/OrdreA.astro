@@ -1,0 +1,154 @@
+---
+import { services } from "../../accueil/services";
+---
+
+<section class="ordre-a fond" data-plan>
+  <p class="nom-structure">Structure A · L'agenda</p>
+  <div class="grille">
+    <div class="dire">
+      <h2>Dans le bon ordre, jusqu'à votre visite</h2>
+      <p>
+        On répare et on repeint avant de nettoyer, et on nettoie avant le jardin&nbsp;: la poussière des travaux ne
+        revient pas.
+      </p>
+      <p>
+        Donnez la date de votre visite ou de l'acte. Nous plaçons chaque étape à rebours, vous n'avez rien à coordonner.
+      </p>
+      <p class="phrase large">
+        Vous nous confiez les clés le <strong data-long="acces"></strong>. Le reste s'enchaîne sans vous.
+      </p>
+      <p class="petit">Durées pour un deux-chambres : elles suivent la taille choisie dans l'offre.</p>
+    </div>
+    <div class="agenda">
+      <label class="quand">
+        Votre visite ou l'acte
+        <input type="date" data-plan-visite />
+      </label>
+      <p class="phrase etroit">
+        Vous nous confiez les clés le <strong data-long="acces"></strong>. Le reste s'enchaîne sans vous.
+      </p>
+      <ol>
+        <li class="fort">
+          <span class="date" data-quand="acces"></span>
+          <div>
+            <strong>Jour 0 · Vous nous confiez les clés</strong>
+            <span>
+              La veille des travaux, en main propre ou dans une boîte à clés. Elles portent un numéro, jamais votre
+              adresse.
+            </span>
+          </div>
+        </li>
+        {services.map((s, i) => (
+          <li>
+            <span class="date" data-quand={s.id} />
+            <div>
+              <strong>
+                {i + 1}. {s.court}
+              </strong>
+              <span>{s.etape}</span>
+            </div>
+          </li>
+        ))}
+        <li class="fort">
+          <span class="date" data-quand="visite"></span>
+          <div>
+            <strong>Votre visite</strong>
+            <span>Le logement est prêt.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grille {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 88px);
+    align-items: start;
+  }
+  .dire {
+    display: grid;
+    gap: 16px;
+  }
+  .phrase.large {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--g3);
+    font-size: clamp(22px, 2vw, 30px);
+    line-height: 1.35;
+  }
+  .phrase.etroit {
+    display: none;
+  }
+  .agenda {
+    border-radius: var(--coin);
+    background: var(--g0);
+    overflow: hidden;
+  }
+  .quand {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 240px);
+    gap: 16px;
+    align-items: center;
+    padding: 20px 24px;
+    background: var(--g2);
+    font-weight: 650;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--g2);
+  }
+  li div {
+    display: grid;
+    gap: 2px;
+  }
+  li span:not(.date) {
+    color: var(--g5);
+    font-size: 15px;
+  }
+  .date {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .fort {
+    background: var(--g1);
+  }
+  @media (max-width: 800px) {
+    .grille {
+      grid-template-columns: 1fr;
+    }
+    .phrase.large {
+      display: none;
+    }
+    .phrase.etroit {
+      display: block;
+      padding: 16px;
+      background: var(--g1);
+      font-size: 19px;
+      line-height: 1.4;
+    }
+    .quand {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 16px;
+    }
+    li {
+      grid-template-columns: 104px 1fr;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .date {
+      font-size: 15px;
+    }
+  }
+</style>

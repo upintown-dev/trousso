@@ -153,3 +153,13 @@ Raphael : Trousso intervient dans les 19 communes, donc ni carte ni champ « vot
 - Pages légales (mentions, confidentialité, conditions générales) dans le style Trousso, une mise en page commune (`LegalLayout`) : en-tête et pied du site, bandeau lavande avec retour à l'accueil, titre et date, sommaire collant (article en cours surligné) sur ordinateur et replié en haut sur téléphone, titres numérotés avec ancre, colonne de lecture de 660 px. Mentions et confidentialité lisent `site.json` ; les conditions générales sont des textes de remplissage. Chaque passage inventé porte « Texte provisoire, à valider » en aperçu, chaque chiffre est un repère « durée à confirmer », et la construction de production refuse `<Provisoire>` et « [… à confirmer] ». Le bouton flottant n'apparaît pas sur ces pages (il cachait du texte).
 
 **Directeur, 21/12/2026 : on montre**, après retouches : numéros sur une seule ligne, repères « à confirmer » en badge gris et non plus en violet (on les prenait pour des liens), bouton flottant retiré des pages de lecture, « Allemagne » au lieu de « Germany ». Question pour Raphael : un seul avertissement en haut des conditions générales suffirait-il, à la place d'un badge par article ?
+
+## Demande de Raphael du 21/12/2026 : « Dans le bon ordre » à repenser, structures en gris
+
+Deux structures sur `/structure-ordre`, avec les vrais textes et la date qui recalcule (`planning.ts`) :
+- A, l'agenda : texte à gauche, carte agenda à droite, avec la date de visite en tête et une ligne par moment (date et étape sur la même ligne), du jour 0 (clés) à la visite.
+- B, la phrase et la barre : « Pour une visite le [date], vous nous confiez les clés le … », puis une barre dont chaque étape est aussi large que son nombre de jours.
+
+**Directeur, 21/12/2026 : on montre ; il choisit A**, avec la phrase de B. Corrigé : la phrase « Vous nous confiez les clés le … » entre dans A (dans le vide de gauche sur ordinateur, sous le champ sur téléphone) ; période de deux jours sur une ligne ; « répare et repeint », « deux-chambres », clés remises « la veille des travaux ». Pour l'habillage : éviter l'air de tableau, la couleur et l'étiquette de chaque service portent les lignes.
+
+Visiteur (agente immobilière, téléphone) : préfère A sur téléphone (« se lit comme un agenda »), B sur ordinateur (la barre montre l'ordre et la durée). Il lui manque le prix et la taille dans la section.

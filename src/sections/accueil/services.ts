@@ -45,7 +45,7 @@ export const tailles = [
   { id: "maison", nom: "Maison", pour: "une maison trois chambres" },
 ] as const;
 
-type Taille = (typeof tailles)[number]["id"];
+export type Taille = (typeof tailles)[number]["id"];
 
 // Prices with VAT, for a private customer.
 export const prix: Record<ServiceId, Record<Taille, number>> = {
