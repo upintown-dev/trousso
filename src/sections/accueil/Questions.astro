@@ -1,5 +1,5 @@
 ---
-const questions = [
+const parDefaut = [
   [
     "Faut-il vous appeler avant ou après l'état des lieux de sortie ?",
     "Appelez-nous avant pour réserver la date, mais nous commençons après. Une fois le logement vidé et nettoyé, certains dégâts ne peuvent plus être constatés. Notre rapport photo ne remplace pas l'état des lieux.",
@@ -17,11 +17,15 @@ const questions = [
     "Pas sans votre accord. Si nous découvrons quelque chose d'imprévu, comme une cave pleine que personne n'avait vue, nous vous envoyons des photos et un prix avant de continuer.",
   ],
 ];
+const { titre = "Avant de nous confier un logement", questions = parDefaut } = Astro.props as {
+  titre?: string;
+  questions?: string[][];
+};
 ---
 
 <section id="questions" class="questions">
   <div class="dire">
-    <h2 data-reveal="titre">Avant de nous confier un logement</h2>
+    <h2 data-reveal="titre">{titre}</h2>
   </div>
   <div data-reveal-group>
     {questions.map(([q, r], i) => (

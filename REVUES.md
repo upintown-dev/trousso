@@ -182,3 +182,16 @@ Deux structures grises : A, une fiche par service ; B, une liste à cocher avec 
 - Corrigé : haut en texte avec un sommaire, sans prix ; fiches compactes (étiquette étroite, compris, encadré prix avec ce qui fait varier le prix et ce qui n'est pas compris) ; plus d'« Étape » ; barre de taille collante jusqu'à la formule ; durée totale et lien vers l'exemple de rapport dans la formule ; un seul bouton de devis par endroit.
 - Directeur, second passage : « on montre ». Pour l'habillage : le haut n'a pas encore d'objet, les fiches doivent être portées par l'étiquette et la couleur de chaque service, sinon elles virent à la ligne de tableau.
 - Laissé : la formule coûte la somme des quatre services, sans remise. C'est au client d'en décider.
+
+Réponse de Raphael (22/12/2026) : « structure b »
+
+## Page /services, couche 4 : habillage (22/12/2026)
+
+Structure B habillée dans le style de l'accueil, sur la vraie adresse `/services` (les pages de structure grises sont retirées). Haut lavande avec le choix « Votre logement » et quatre étiquettes penchées qui servent de sommaire ; chaque service est une étiquette horizontale de sa couleur (trou et numéro dans la bande, carton blanc, photo, prix avec bouton « Ajouter / Ajouté », ce qui est compris) ; panneau encre « Votre demande » collant sur ordinateur (pastilles des services choisis, total, jours, bouton qui ouvre le formulaire de l'accueil déjà rempli) ; questions ; bloc de fin avec devis et téléphone.
+
+- Revue visiteur (bailleur, 58 ans, téléphone) : « je continue, mais je ne réserve pas ». Ne comprenait pas pourquoi tout était déjà ajouté ; « Ce qui est compris » trop discret (sa question n°1) ; petit texte du panneau pâle ; « à rebours » obscur ; la barre du bas gêne ; cherche qui est derrière, des avis, une assurance.
+- Directeur, premier passage : « on corrige d'abord ». Tout ajouté d'office ; taille du logement à l'écran 5 sur téléphone ; barre fixe en bas (refusée par Raphael) qui cachait les titres ; panneau trop étroit ; plus de moyen de demander le devis en bas de page.
+- Corrigé : rien d'ajouté à l'arrivée ; taille dans le haut ; barre retirée ; panneau à 400 px ; compris affiché d'office ; bloc de fin ; petits textes du panneau plus grands ; « placés avant votre date de visite ».
+- Grille de prix du 21/12 annulée par Raphael : la page affiche les prix de départ actuels de la maquette, la formule est la somme des quatre services.
+- Laissé : les photos des services sont celles de l'accueil (même offre) ; avis, assurance et identité attendent des informations réelles du client.
+- Directeur, second passage : « on montre ». Le bouton rond cachait du texte dans les étiquettes sur téléphone : retiré, comme sur les pages légales (le menu, le panneau et le bloc de fin gardent le devis). Laissé pour Raphael : sur téléphone le total n'apparaît qu'après les quatre services.

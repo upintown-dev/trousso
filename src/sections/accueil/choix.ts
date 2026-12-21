@@ -64,4 +64,11 @@ visite.addEventListener("input", () => {
   dateDevis.dispatchEvent(new Event("change"));
   planifier();
 });
+// A request prepared on /services arrives as ?taille=…&metiers=… and fills the form.
+const demande = new URLSearchParams(location.search);
+const tailleDemandee = demande.get("taille");
+if (tailles.some((t) => t.id === tailleDemandee))
+  document.querySelectorAll<HTMLInputElement>("[data-taille]").forEach((r) => (r.checked = r.value === tailleDemandee));
+const metiersDemandes = demande.get("metiers")?.split(",");
+if (metiersDemandes) cases.forEach((c) => (c.checked = metiersDemandes.includes(c.dataset.cle!)));
 afficher();
