@@ -33,7 +33,7 @@ Une couleur par service, partout (étiquette du haut, carte, frise, case du form
 - Police Paloma : 400 pour le texte, 500 pour les libellés, 800 pour les titres. Un seul titre géant, en haut.
 - Coins 28 px pour les panneaux, 14 px pour les boutons. Le bouton orange porte le trou blanc de l'étiquette.
 - Pas de tableau : prix en étiquettes, horaires en liste par jour.
-- Le planning (« Dans le bon ordre ») : des étiquettes à coins coupés côté trou, enfilées sur un fil lavande qui se voit dans leurs trous ; hauteur proportionnelle aux jours.
+- Le planning (« Dans le bon ordre ») : des étiquettes à coins coupés côté trou et percées d'un œillet ; hauteur proportionnelle aux jours.
 - Listes qui s'ouvrent (date, communes) : panneau blanc, coins 20 px, anneau lavande et ombre, lignes de 48 px au moins, survol pâle, choix en lavande. Zones de dépôt et cases « ajouter » : bordure pointillée, fond pâle.
 
 ## Photos

@@ -119,17 +119,6 @@ import { jours, services } from "./services";
     padding: 0;
     list-style: none;
   }
-  /* The cable every tag is threaded on: it runs behind the tags and shows through their punched holes. */
-  ol::before {
-    content: "";
-    position: absolute;
-    top: 20px;
-    bottom: 20px;
-    left: calc(var(--col-date) + var(--ecart) + 26.5px);
-    width: 3px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, #8d82ab, #d9cffb 50%, #8d82ab);
-  }
   li {
     display: grid;
     grid-template-columns: var(--col-date) 1fr;
@@ -149,7 +138,7 @@ import { jours, services } from "./services";
     color: var(--lavande);
     font-weight: 800;
   }
-  /* A luggage tag: corners cut on the hole side, the hole punched through (the cable shows in it), one day = one height step. */
+  /* A luggage tag: corners cut on the hole side, the hole punched through, one day = one height step. */
   .tag {
     --bec: 18px;
     position: relative;
@@ -260,9 +249,6 @@ import { jours, services } from "./services";
     .trou {
       top: 14px;
       left: 14px;
-    }
-    ol::before {
-      left: 23.5px;
     }
     .tag strong {
       font-size: 17px;
