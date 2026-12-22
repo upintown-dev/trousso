@@ -61,6 +61,19 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
             </label>
           </div>
         </fieldset>
+        <script is:inline>
+          {
+            // A link from another page opens a situation before the first paint: /services?cas=succession.
+            const cas = new URLSearchParams(location.search).get("cas");
+            const choix = cas && document.querySelector(`.choisir input[value="${CSS.escape(cas)}"]`);
+            if (choix) {
+              choix.checked = true;
+              const rangee = choix.closest(".choix");
+              const gauche = choix.parentElement.getBoundingClientRect().left - rangee.getBoundingClientRect().left;
+              rangee.scrollLeft = gauche - 24;
+            }
+          }
+        </script>
 
         <div class="place" aria-hidden="true">
           <Trousseau eager>
