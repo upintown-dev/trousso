@@ -44,7 +44,7 @@ export const situations: {
     titre: "Votre locataire s'en va",
     contexte: "Entre l'état des lieux de sortie et le prochain locataire.",
     etapes: [
-      { id: "vidage", fait: "Ce qu'il a laissé est sorti." },
+      { id: "vidage", fait: "Tout ce que le locataire a laissé est évacué." },
       { id: "travaux", fait: "Trous rebouchés, joints refaits, retouches de peinture où il faut." },
       { id: "nettoyage", fait: "Tout est nettoyé, cuisine et salle de bain comprises." },
     ],
