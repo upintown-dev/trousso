@@ -77,8 +77,8 @@ const questions = [
         <p class="petit">{f(mentionTarifs)}</p>
       </div>
       <p class="note">
-        L'étiquette orange devient la fiche du service : elle reste à côté du texte pendant la lecture (ordinateur), et
-        devient une barre en bas d'écran sur téléphone.
+        L'étiquette orange devient la fiche du service, posée à côté du texte. Sur téléphone, elle vient après « Ce qui
+        est fait ».
       </p>
     </aside>
 
@@ -116,16 +116,7 @@ const questions = [
             </li>
           ))}
         </ol>
-      </section>
-
-      <section>
-        <h2>Ce que vous recevez</h2>
-        <p>
-          {f(
-            "Le rapport photo de chaque pièce vide, et la liste de ce qui a été mis de côté pour vous : papiers, photos, bijoux, clés.",
-          )}
-        </p>
-        <span class="cadre document">rapport photo : pièces avant / après, liste des objets remis contre reçu</span>
+        <span class="cadre document">rapport photo reçu à l'étape 4 : pièces vides, objets mis de côté</span>
       </section>
 
       <section>
@@ -157,15 +148,6 @@ const questions = [
     <h2>Parlez-nous du logement</h2>
     <p>Le panneau d'appel de l'accueil, prérempli avec « Vidage ».</p>
   </section>
-
-  <div class="barre">
-    <span>
-      <strong>Vidage</strong> dès {euros(t.des)}
-    </span>
-    <a class="bouton" href={devis}>
-      Devis
-    </a>
-  </div>
 </Gris>
 
 <style>
@@ -194,15 +176,13 @@ const questions = [
   .dossier {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 56px;
-    padding: 56px var(--marge);
+    gap: 40px;
+    padding: 48px var(--marge);
   }
   .fiche {
     grid-column: 2;
     grid-row: 1;
     align-self: start;
-    position: sticky;
-    top: 96px;
     display: grid;
     gap: 12px;
   }
@@ -325,9 +305,6 @@ const questions = [
     display: grid;
     gap: 10px;
   }
-  .barre {
-    display: none;
-  }
   @media (max-width: 900px) {
     .photo-large {
       height: 220px;
@@ -335,26 +312,22 @@ const questions = [
     .dossier {
       grid-template-columns: 1fr;
       gap: 40px;
-      padding: 32px var(--marge) 96px;
+      padding: 32px var(--marge);
+    }
+    .texte {
+      display: contents;
     }
     .fiche,
-    .texte {
+    .texte section {
       grid-column: 1;
       grid-row: auto;
-      position: static;
+      order: 3;
     }
-    .barre {
-      position: fixed;
-      inset: auto 8px 8px;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 10px 10px 18px;
-      border-radius: 18px;
-      background: #fff;
-      border: 2px solid var(--g4);
+    .texte section:first-child {
+      order: 1;
+    }
+    .fiche {
+      order: 2;
     }
   }
 </style>

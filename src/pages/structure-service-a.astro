@@ -8,7 +8,7 @@ import { frenchSpacing as f } from "../lib/typography";
 const d = details.vidage;
 const t = tarifs.vidage;
 const euros = (n: number) => `${n.toLocaleString("fr-BE")}\u00a0€`;
-const paliers = [3, 6, 10, 15].map((v) => ({ v, prix: t.des + Math.max(0, v - 3) * 45 }));
+const paliers = [6, 10, 15].map((v) => ({ v, prix: t.des + Math.max(0, v - 3) * 45 }));
 const devis = devisPour(["vidage"]);
 
 const etapes = [
@@ -45,21 +45,15 @@ const questions = [
 <Gris titre="Structure A : l'étiquette du service, puis tout ce qu'elle promet">
   <section class="panneau haut">
     <div class="dire">
-      <p class="surtitre">Vidage à Bruxelles et dans les communes voisines</p>
-      <h1>Vidage de logement</h1>
-      <p class="promesse">{f(d.promesse)}</p>
-      <p>
-        {f("Meubles, électroménager, cave et grenier : tout sort, ce qui peut servir est donné, le reste est évacué.")}
+      <p class="fil">
+        <a href="/services">Services</a> / Vidage
       </p>
-      <div class="actions">
-        <a class="bouton" href={devis}>
-          Demander un devis
-        </a>
-        <a class="bouton clair" href={devis}>
-          Envoyer des photos
-        </a>
-      </div>
-      <p class="petit">Devis gratuit, écrit.</p>
+      <h1>Vidage de logement à Bruxelles</h1>
+      <p class="promesse">{f(d.promesse)}</p>
+      <a class="bouton" href={devis}>
+        Demander un devis
+      </a>
+      <p class="petit">{f("Devis gratuit, écrit, sur quelques photos.")}</p>
     </div>
     <div class="objet">
       <span class="anneau cadre">anneau</span>
@@ -105,7 +99,7 @@ const questions = [
       </p>
     </div>
     <table class="paliers">
-      <caption>Quelques volumes, prix finaux</caption>
+      <caption>Au-delà de 3 m³, par exemple</caption>
       <tbody>
         {paliers.map((p) => (
           <tr>
@@ -115,32 +109,33 @@ const questions = [
         ))}
       </tbody>
     </table>
-    <p class="mention">{f(mentionTarifs)}</p>
+    <div class="fin-prix">
+      <a class="bouton" href={devis}>
+        Demander un devis pour ce vidage
+      </a>
+      <p class="mention">{f(mentionTarifs)}</p>
+    </div>
   </section>
 
-  <section class="bloc">
+  <section class="bloc deroule">
     <h2>Comment ça se passe</h2>
-    <ol class="etapes">
+    <ol class="fil-etapes">
       {etapes.map(([titre, texte], i) => (
-        <li class="carte">
+        <li>
           <span class="num">{i + 1}</span>
-          <h3>{f(titre)}</h3>
-          <p>{f(texte)}</p>
+          <div>
+            <h3>{f(titre)}</h3>
+            <p>{f(texte)}</p>
+          </div>
         </li>
       ))}
     </ol>
-  </section>
-
-  <section class="bloc recu">
-    <div>
-      <h2>Ce que vous recevez</h2>
-      <p>
-        {f(
-          "Le rapport photo de chaque pièce vide, et la liste de ce qui a été mis de côté pour vous : papiers, photos, bijoux, clés. Vous voyez le résultat sans vous déplacer.",
-        )}
-      </p>
-    </div>
-    <span class="cadre document">rapport photo : pièces avant / après, liste des objets remis contre reçu</span>
+    <span class="cadre document">
+      rapport photo reçu à l'étape 4 : chaque pièce vide, et la liste des objets mis de côté, remis contre reçu
+    </span>
+    <p class="note">
+      Une seule idée : le fil des quatre étapes, comme l'agenda de l'accueil, qui aboutit au rapport photo posé à côté.
+    </p>
   </section>
 
   <section class="panneau autres">
@@ -199,6 +194,7 @@ const questions = [
     flex-wrap: wrap;
     gap: 10px;
   }
+  .fil,
   .petit,
   .gris-texte,
   .mention,
@@ -246,7 +242,7 @@ const questions = [
   .bloc {
     display: grid;
     gap: 24px;
-    padding: clamp(40px, 6vw, 80px) var(--marge);
+    padding: clamp(32px, 4vw, 56px) var(--marge);
   }
   .carte {
     padding: 20px;
@@ -317,23 +313,16 @@ const questions = [
     text-align: right;
     font-weight: 700;
   }
-  .mention {
+  .fin-prix {
     grid-column: 1 / -1;
-  }
-  .etapes {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    padding: 0;
-    list-style: none;
-  }
-  .etapes li {
-    display: grid;
-    align-content: start;
-    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
   }
   .num {
     display: grid;
+    flex: none;
     place-items: center;
     width: 32px;
     height: 32px;
@@ -342,16 +331,41 @@ const questions = [
     color: #fff;
     font-weight: 700;
   }
-  .recu {
+  .deroule {
     grid-template-columns: 1fr 1fr;
-    align-items: center;
+    grid-template-areas:
+      "titre titre"
+      "etapes rapport"
+      "note note";
+    gap: 24px 48px;
+    align-items: end;
   }
-  .recu > div {
+  .deroule h2 {
+    grid-area: titre;
+  }
+  .deroule .note {
+    grid-area: note;
+  }
+  .fil-etapes {
+    grid-area: etapes;
     display: grid;
-    gap: 12px;
+    gap: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid var(--g3);
+  }
+  .fil-etapes li {
+    display: flex;
+    gap: 16px;
+    padding: 0 0 22px;
+    margin-left: -17px;
+  }
+  .fil-etapes li:last-child {
+    padding-bottom: 0;
   }
   .document {
-    min-height: 320px;
+    grid-area: rapport;
+    min-height: 300px;
   }
   .autres {
     display: grid;
@@ -400,15 +414,21 @@ const questions = [
   @media (max-width: 900px) {
     .haut,
     .prix,
-    .recu,
     .questions {
       grid-template-columns: 1fr;
+    }
+    .deroule {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "titre"
+        "etapes"
+        "rapport"
+        "note";
     }
     .etiquette .photo {
       height: 200px;
     }
     .compris,
-    .etapes,
     .trousseau {
       grid-template-columns: 1fr;
     }

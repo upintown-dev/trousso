@@ -292,3 +292,14 @@ Fait :
 À faire au prochain tour, pas dans celui-ci : l'accueil doit suivre la même logique de prix (prix d'entrée avec unité, prix finaux) ; ses montants (dès 850, 590, 420, 320 €) contredisent ceux de /services en attendant. Le bouton professionnel (prix ÷ 1,21) disparaîtra : même prix pour tous.
 
 Laissé : WhatsApp encore faux à côté du vrai numéro ; « Signalez-le dans les 48 h » (question à Raphael).
+
+## Page d'un service : structure en gris (22/12/2026)
+
+**Raphael :** « Ensuite on pourra passer à la page de détails de services qui sera une template réutilisable pour les autres services du site ».
+
+Deux structures sur l'exemple du vidage (`/structure-service-a`, `/structure-service-b`) :
+
+- A, l'étiquette du service : haut lavande avec l'étiquette seule en grand (nom, photo, prix d'entrée) ; ce qui est fait ; le prix avec son bouton ; le fil des quatre étapes qui aboutit au rapport photo ; les trois autres étiquettes ; questions ; panneau d'appel.
+- B, le dossier : haut court avec grande photo ; texte à gauche, étiquette devenue fiche de prix à droite ; autres services en pastilles ; panneau d'appel.
+
+- Directeur : « on corrige d'abord », il prend A. Corrigé : barre fixe en bas et fiche collante retirées de B (refusées deux fois) ; fil d'Ariane et bouton de devis sous le prix ajoutés à A ; étapes et rapport photo réunis en une seule section ; haut de A allégé (une phrase, un bouton) ; 190 € plus répété dans le tableau ; vides entre sections réduits ; dans B sur téléphone, la fiche de prix arrive après « Ce qui est fait ».
