@@ -6,7 +6,7 @@ export const tarifs: Record<ServiceId, { des: number; unite: string; suite?: str
   vidage: {
     des: 190,
     unite: "jusqu'à 3 m³",
-    suite: "Puis 45 € par m³. Une pièce meublée fait environ 4 à 5 m³.",
+    suite: "Puis 45 € par m³.",
   },
   travaux: {
     des: 130,
