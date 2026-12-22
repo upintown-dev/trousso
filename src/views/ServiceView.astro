@@ -36,6 +36,12 @@ const devis = devisPour([id]);
 const faq = [...(local?.data.faq ?? []), ...entry.data.faq];
 const autres = metiers.filter((m) => m.id !== id);
 const court = Object.fromEntries(services.map((s) => [s.id, s.court])) as Record<ServiceId, string>;
+const noms = (liste: { name: { fr: string } }[]) => liste.map((c) => c.name.fr);
+const communes = noms(site.communes);
+const autour = noms(site.nearby);
+const zone = `Nous intervenons dans les ${communes.length} communes de Bruxelles, d'${communes[0]} à ${communes.at(-1)}${
+  autour.length ? `, et autour : ${autour.slice(0, -1).join(", ")} et ${autour.at(-1)}` : ""
+}.`;
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
 
 const base = Astro.site!;
@@ -171,6 +177,22 @@ const schema = [
           </ol>
         </section>
       </div>
+
+      {entry.data.textes.length > 0 && (
+        <section class="panneau lecture" aria-label={`${entry.data.title} en détail`}>
+          {entry.data.textes.map((bloc, i, tout) => (
+            <div class="bloc">
+              <h2>{f(bloc.titre)}</h2>
+              <div class="paragraphes">
+                {bloc.paragraphes.map((para) => (
+                  <p>{f(para)}</p>
+                ))}
+                {i === tout.length - 1 && <p class="zone">{f(zone)}</p>}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
 
       <Questions titre="Avant de demander un devis" questions={faq.map((x) => [f(x.question), f(x.answer)])}>
         <p class="autre" data-bouton-haut>
@@ -458,6 +480,35 @@ const schema = [
     font-weight: 500;
   }
 
+  .lecture {
+    display: grid;
+    gap: clamp(40px, 4vw, 64px);
+    padding: clamp(48px, 5vw, 88px) var(--marge);
+    background: var(--pale);
+  }
+  .bloc {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 20px clamp(32px, 4vw, 72px);
+    align-items: start;
+  }
+  .bloc h2 {
+    font-size: clamp(28px, 2.4vw, 40px);
+  }
+  .paragraphes {
+    display: grid;
+    gap: 16px;
+    max-width: 38em;
+  }
+  .paragraphes p:first-child {
+    font-size: 21px;
+    line-height: 1.45;
+  }
+  .zone {
+    margin-top: 12px;
+    color: var(--gris);
+    font-size: 17px;
+  }
   .autre {
     color: var(--gris);
     font-size: 17px;
@@ -575,6 +626,15 @@ const schema = [
     }
     .fiche .porte {
       width: 210px;
+    }
+    .lecture {
+      padding: 32px 18px;
+    }
+    .bloc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .paragraphes p:first-child {
+      font-size: 19px;
     }
     .autres .nom {
       gap: 4px;
