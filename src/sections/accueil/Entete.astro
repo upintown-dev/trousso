@@ -2,8 +2,9 @@
 import Symbole from "../../assets/logo/trousso-symbole.svg";
 import { contactLinks, site } from "../../data/site";
 
-// Only what a visitor looks for: the services, the prices, the answers. Every page with this header has its own questions.
-const { racine = "" } = Astro.props as { racine?: string };
+// Only what a visitor looks for: the services, the prices, the answers.
+// `questions`: the page has its own questions; otherwise the link goes to those of the home page.
+const { racine = "", questions = true } = Astro.props as { racine?: string; questions?: boolean };
 const ici = Astro.url.pathname.replace(/\/$/, "");
 // A service page keeps "Services" marked in the menu.
 const actuel = (vers: string) => (vers === ici ? "page" : ici.startsWith(vers + "/") ? "true" : undefined);
@@ -11,7 +12,7 @@ const actuel = (vers: string) => (vers === ici ? "page" : ici.startsWith(vers + 
 const liens = [
   { texte: "Services", vers: "/services" },
   { texte: "Tarifs", vers: racine + "#offre" },
-  { texte: "Questions", vers: "#questions" },
+  { texte: "Questions", vers: questions ? "#questions" : racine + "#questions" },
 ];
 ---
 

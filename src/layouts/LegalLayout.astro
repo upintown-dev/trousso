@@ -30,7 +30,7 @@ const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" })
     <Tete title={`${title} | Trousso`} description={description} chemin={chemin} noindex />
   </head>
   <body class="accueil">
-    <Entete racine="/" />
+    <Entete racine="/" questions={false} />
     <main class="legal">
       <header class="panneau titre">
         <a href="/" class="retour lien">

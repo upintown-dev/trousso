@@ -330,6 +330,7 @@ Fait : les cartes de l'offre sur l'accueil pointaient vers des adresses inexista
 **Raphael :** « Sur mobile quand on arrive sur la landing page le trousseau de clé a une certaine position puis quelques secondes après il change… » ; « on aurait pu juste les intégrer directement avec le titre du service au lieu de faire "[nom_du_service] en détails" » ; « cleanup les liens dans le menu pour n'avoir que ce qui est essentiel pour un client » ; « Les faq devraient être élargi et adapté en fonction du service » ; téléphone +3228861553.
 
 Fait :
+
 - Trousseau : la police arrive après l'affichage et allonge l'intro et la ligne de réassurance d'une ligne sur téléphone : le trousseau descendait de 26 px une fois tombé. Il attend maintenant la police (et les images) avant de tomber, au plus 3 s.
 - Le titre de chaque service est le lien, avec une flèche (`.titre-lien`) ; sur l'accueil toute la carte répond au clic (`.carte-lien`). Les liens « … en détail » sont retirés.
 - Menu : Services, Tarifs, Questions, le numéro, Demander un devis. « Questions » mène aux questions de la page où l'on est. Le menu tient en entier jusqu'à 1040 px.
