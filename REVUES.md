@@ -207,3 +207,24 @@ Deux structures grises : A, titre à gauche et les quatre métiers en liste à d
 - Habillage : fond blanc en haut avec une photo, sommaire à filet de couleur et numéro, situations sur panneau pâle avec étapes numérotées dans la couleur du métier et un lien « Demander un devis pour ce cas » qui préremplit le formulaire de l'accueil ; questions avec le bloc « Dites-nous ce qu'il y a à faire ». Sur téléphone, les cas défilent de côté.
 - Directeur, second passage : « on montre ». Corrigé : questions dans la grille, ordre téléphone (questions puis demande), bouton du menu trop près du bord (corrigé aussi sur l'accueil). Laissé pour Raphael : « Petites réparations et peinture » n'a pas encore de page, donc pas de lien.
 - Revue visiteur (héritière, téléphone) : « je continue », « Vous héritez d'un logement » lui parle. N'a pas vu tout de suite que les cas défilent ; voulait une idée de prix, un délai, Ixelles confirmé, des avis, un nom ; le numéro de téléphone factice se voit.
+
+## Page /services, troisième version : structure grise (22/12/2026)
+
+Les deux versions précédentes sont refusées (1a79cbe : « actuellement je déteste » ; 26dcbe0 : « le design est toujours horrible. On perd tout notre potentiel qu'on avait avant »). Cette fois la page se déduit de l'accueil : le trousseau et l'étiquette reviennent avec un rôle. Références ouvertes pour la structure : proviso-domaines, kinship-services, aldmere-services, arcline-services.
+
+Deux structures grises, `/structure-services-a` et `/structure-services-b` :
+
+- A, votre cas d'abord : dans le haut, le visiteur choisit son cas (fin de bail, succession, vente ou location, je ne sais pas encore). Le trousseau ne garde que les étiquettes utiles, à côté de ce qui est fait, dans l'ordre, avec un devis prérempli. Puis une étiquette couchée par service : ce qui est compris, ce qui ne l'est pas, ce qui fait varier le prix, puis le prix. Les questions, le panneau de contact de l'accueil.
+- B, les quatre étiquettes d'abord : l'éventail de l'accueil sert de sommaire, puis un chapitre par service (grande étiquette penchée en alternance), puis les trois cas en colonnes.
+
+**Directeur, premier passage : on corrige d'abord**, avec A. B recopiait l'éventail comme simple sommaire, alternait avec de grands vides et reprenait tels quels les cas de la version refusée. Dans A : étiquettes et texte qui se chevauchaient dans le haut, rangées en trois colonnes égales qui faisaient tableau, cas oublié plus bas, choix coupés sur téléphone, colonne vide à côté des questions.
+
+Corrigé : le trousseau prend sa largeur et le texte passe dessous quand la place manque ; chaque service est une étiquette entière (bout de couleur avec trou et numéro, grande fenêtre photo, carton blanc, bande pâle avec le prix en dernier) ; les étiquettes du cas choisi portent « Dans votre cas » ; les quatre choix visibles sur téléphone ; questions sur deux colonnes sous leur titre. Les quatre cas sont capturés au clic.
+
+**Directeur, second passage : on montre.** Retouches faites : la pastille « Dans votre cas » reste à côté du titre, les noms ne débordent plus des petites étiquettes grises.
+
+Laissé :
+
+- en 1280 et moins, le haut n'a pas la même hauteur d'un cas à l'autre : à régler avant la couche animations pour que rien ne saute au clic ;
+- la section des services est la plus longue (399 mots sur 591) : c'est ce que le visiteur vient chercher, rien n'est coupé ;
+- la place du prix est un cadre vide : la présentation des prix est en refonte, aucun montant n'est inventé.

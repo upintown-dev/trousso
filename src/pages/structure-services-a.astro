@@ -90,7 +90,7 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
             {tous.map(() => (
               <span class="etiquette cadre vide">
                 <span class="trou">?</span>
-                étiquette blanche
+                <span>blanche</span>
               </span>
             ))}
           </div>
@@ -118,43 +118,48 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
     <ol class="liste-fiches">
       {metiers.map((m) => {
         const d = details[m.id];
+        const cas = situations.filter((s) => s.etapes.some((e) => e.id === m.id)).map((s) => s.id);
         return (
-          <li class:list={["fiche", couleur[m.id]]} id={m.id}>
-            <div class="bande">
+          <li class:list={["fiche", couleur[m.id]]} id={m.id} data-cas={cas.join(" ")}>
+            <div class="bout">
               <span class="trou">{numero[m.id]}</span>
-              <span class="cadre photo">photo : {d.photo}</span>
+              <span class="couleur">bord {couleur[m.id]}</span>
             </div>
+            <span class="cadre fenetre">photo dans la fenêtre de l'étiquette : {d.photo}</span>
             <div class="carton">
               <div class="nom">
                 <h3>{m.nom}</h3>
-                <p>{f(d.promesse)}</p>
+                <p class="promesse">{f(d.promesse)}</p>
+                <p class="dans-cas">Dans votre cas</p>
               </div>
               <div class="compris">
-                <p class="etiq">Compris</p>
+                <p class="etiq">Ce qui est compris</p>
                 <ul>
                   {d.compris.map((c) => (
                     <li>{f(c)}</li>
                   ))}
                 </ul>
               </div>
-              <div class="aussi">
+              <div class="bas">
                 {d.horsCadre && (
                   <p>
-                    <span class="etiq">Pas compris</span> {f(d.horsCadre)}
+                    <span class="etiq">Pas compris&nbsp;:</span> {f(d.horsCadre)}
                   </p>
                 )}
                 <p>
-                  <span class="etiq">Le prix dépend de</span>{" "}
+                  <span class="etiq">Le prix dépend de&nbsp;:</span>{" "}
                   {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
                 </p>
-                <p class="cadre prix">prix de départ (présentation en refonte)</p>
-                {pages.has(m.page) ? (
-                  <a class="lien" href={m.page}>
-                    {m.nom} en détail
-                  </a>
-                ) : (
-                  <span class="lien bientot">Page à venir</span>
-                )}
+                <div class="prix-lien">
+                  <p class="cadre prix">prix de départ (présentation en refonte)</p>
+                  {pages.has(m.page) ? (
+                    <a class="lien" href={m.page}>
+                      {m.nom} en détail
+                    </a>
+                  ) : (
+                    <span class="lien bientot">Page à venir</span>
+                  )}
+                </div>
               </div>
             </div>
           </li>
@@ -164,7 +169,12 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
   </section>
 
   <section class="questions" aria-labelledby="questions-titre">
-    <h2 id="questions-titre">Avant de demander un devis</h2>
+    <div class="tete">
+      <h2 id="questions-titre">Avant de demander un devis</h2>
+      <a class="lien" href="/#contact">
+        Poser une autre question
+      </a>
+    </div>
     <div class="liste">
       {questions.map((x) => (
         <details>
@@ -187,7 +197,7 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
 <style>
   .haut {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: 48px;
     align-items: center;
   }
@@ -216,6 +226,7 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
     gap: 10px;
   }
   .votre-cas {
+    container-type: inline-size;
     display: grid;
     gap: 18px;
     padding: 24px;
@@ -258,7 +269,7 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
   }
   .cas {
     display: none;
-    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 28px;
     align-items: start;
   }
@@ -287,12 +298,13 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
     align-content: start;
     justify-items: center;
     gap: 8px;
-    width: 92px;
+    width: 78px;
     height: 170px;
     padding: 8px 4px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1.2;
+    letter-spacing: -0.02em;
   }
   .trou {
     display: inline-grid;
@@ -356,74 +368,121 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
   }
   .liste-fiches {
     display: grid;
-    gap: 14px;
+    gap: 16px;
     padding: 0;
     list-style: none;
   }
   .fiche {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 84px minmax(0, 0.8fr) minmax(0, 1.4fr);
     gap: 12px;
-    padding: 12px;
-    border-radius: 28px;
+    padding: 12px 12px 12px 0;
+    border-radius: 28px 28px 28px 28px;
     background: var(--g3);
   }
-  .bande {
+  .bout {
     display: grid;
-    grid-template-rows: auto 1fr;
+    align-content: center;
     justify-items: center;
-    gap: 12px;
-    padding-top: 8px;
+    gap: 10px;
+    font-size: 12px;
   }
-  .bande .photo {
-    width: 100%;
-    min-height: 150px;
+  .bout .trou {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+  .fenetre {
+    min-height: 300px;
+    border-radius: 18px;
   }
   .carton {
     display: grid;
-    grid-template-columns: 1fr 1.25fr 1fr;
-    gap: 32px;
-    padding: 26px 28px;
+    grid-template-rows: auto 1fr auto;
+    gap: 18px;
+    padding: 26px 28px 0;
+    overflow: hidden;
     border-radius: 18px;
     background: #fff;
   }
   .nom {
     display: grid;
-    align-content: start;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 6px 16px;
+  }
+  .promesse {
+    grid-column: 1 / -1;
   }
   .nom h3 {
-    font-size: 24px;
+    font-size: 26px;
+  }
+  .promesse {
+    font-size: 18px;
+  }
+  .dans-cas {
+    display: none;
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--g4);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  :global(body):has([value="fin-de-bail"]:checked) .fiche[data-cas~="fin-de-bail"] .dans-cas,
+  :global(body):has([value="succession"]:checked) .fiche[data-cas~="succession"] .dans-cas,
+  :global(body):has([value="vente"]:checked) .fiche[data-cas~="vente"] .dans-cas {
+    display: block;
   }
   .etiq {
     font-weight: 700;
   }
   .compris ul {
-    display: grid;
-    gap: 6px;
+    columns: 2;
+    column-gap: 32px;
     margin-top: 8px;
     padding-left: 20px;
   }
-  .aussi {
+  .compris li {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+  .bas {
     display: grid;
-    align-content: start;
-    gap: 10px;
+    gap: 6px;
+    margin: 0 -28px;
+    padding: 16px 28px 18px;
+    background: var(--g1);
+    color: var(--second);
+  }
+  .prix-lien {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    margin-top: 6px;
   }
   .prix {
-    min-height: 56px;
+    min-width: 280px;
+    min-height: 48px;
   }
   .bientot {
     color: var(--second);
     font-weight: 500;
   }
   .questions {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 40px;
     padding: 0 var(--marge) clamp(48px, 6vw, 96px);
+  }
+  .questions .tete {
+    margin-bottom: 22px;
   }
   .liste {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: 8px;
   }
   details:not(.menu) {
@@ -446,6 +505,23 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
   .fin .cadre {
     min-height: 260px;
   }
+  @container (max-width: 620px) {
+    .cas {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+  }
+  @media (max-width: 1100px) {
+    .fiche {
+      grid-template-columns: 72px minmax(0, 1fr);
+    }
+    .fenetre {
+      display: none;
+    }
+    .compris ul {
+      columns: 1;
+    }
+  }
   @media (max-width: 900px) {
     .haut {
       grid-template-columns: minmax(0, 1fr);
@@ -464,47 +540,48 @@ const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
       margin: 0 calc(var(--marge) * -0.5);
       padding: 18px 16px;
     }
-    .choix {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
     .choix label {
-      white-space: nowrap;
+      padding: 8px 12px;
     }
     .cas {
       grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
     .etiquette {
-      width: 92px;
+      width: 74px;
       height: 130px;
+      font-size: 11px;
     }
     .tete {
       display: grid;
     }
     .fiche {
-      grid-template-columns: 1fr;
-      padding: 8px;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0 8px 8px;
       border-radius: 22px;
     }
-    .bande {
-      grid-template-columns: auto 1fr;
-      grid-template-rows: none;
-      align-items: center;
-      padding: 4px 4px 0;
+    .bout {
+      grid-auto-flow: column;
+      justify-content: start;
+      padding: 8px 4px;
     }
-    .bande .photo {
-      min-height: 110px;
+    .fenetre {
+      display: grid;
+      min-height: 170px;
     }
     .carton {
-      grid-template-columns: 1fr;
-      gap: 18px;
-      padding: 20px 18px;
+      padding: 20px 18px 0;
     }
-    .questions {
-      grid-template-columns: 1fr;
-      gap: 20px;
+    .bas {
+      margin: 0 -18px;
+      padding: 14px 18px 16px;
+    }
+    .prix {
+      min-width: 0;
+      width: 100%;
+    }
+    .liste {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>
