@@ -67,7 +67,7 @@ const unite = {
           <p class="intro">{f("Un service ou les quatre, dans le bon ordre, avec un seul devis.")}</p>
         </div>
 
-        <fieldset class="choisir">
+        <fieldset class="choisir" data-bouton-haut>
           <legend>Vous préparez le logement pour</legend>
           <div class="choix">
             {situations.map((s, i) => (
@@ -169,7 +169,7 @@ const unite = {
             return (
               <li class:list={["rangee", m.id]} id={m.id} data-reveal="carte">
                 <div class="porte">
-                  <Etiquette couleur={couleur[m.id]} sizes="220px">
+                  <Etiquette couleur={couleur[m.id]} sizes="220px" eager>
                     <Photo
                       class="vue"
                       src={rangees[m.id].src}
@@ -177,6 +177,7 @@ const unite = {
                       widths={[400, 800]}
                       sizes="220px"
                       style={`object-position:${rangees[m.id].x} 50%`}
+                      loading="eager"
                     />
                     <span class="nom">
                       <span class="n">{numero[m.id]}</span>
@@ -705,6 +706,9 @@ const unite = {
   .autre {
     color: var(--gris);
     font-size: 17px;
+  }
+  .autre a {
+    white-space: nowrap;
   }
 
   .appel {
