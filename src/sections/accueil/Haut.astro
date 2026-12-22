@@ -172,6 +172,7 @@ const vues = {
       display: flex;
       flex-direction: column;
       height: auto;
+      min-height: var(--ecran);
       padding: 22px 18px 26px;
     }
     .dire {
@@ -220,11 +221,11 @@ const vues = {
       inset: auto;
       order: 5;
       width: 0;
-      height: 640px;
-      margin: 0 auto;
+      height: 610px;
+      margin: auto auto 0;
     }
     .place :global(.trousseau) {
-      top: 96px;
+      top: 136px;
     }
     .intro {
       order: 2;
@@ -237,7 +238,6 @@ const vues = {
     .place {
       --e: 0.36;
       height: 400px;
-      margin-top: 0;
     }
     .place :global(.trousseau) {
       top: 94px;

@@ -598,7 +598,7 @@ const schema = [
     }
     .grande {
       min-height: 0;
-      height: 260px;
+      height: clamp(220px, 34svh, 320px);
       border-radius: 18px;
     }
     .dossier {
@@ -642,9 +642,6 @@ const schema = [
     }
     .deroule ol {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .grande {
-      height: 260px;
     }
   }
 </style>
