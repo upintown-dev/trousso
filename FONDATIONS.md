@@ -64,3 +64,13 @@ Raphael n'a pas voulu de la version habillée : prix d'abord, panier, grands cad
 - **L'action attendue** : demander un devis pour son cas, ou aller voir le détail d'un service.
 - **Le parcours** : une phrase et le sommaire des quatre métiers ; trois situations avec ce qui est fait, dans l'ordre ; les questions avant le devis avec la demande.
 - **Mesure** : une à deux hauteurs d'écran sur ordinateur, aucun montant, une photo.
+
+## Page /services, troisième version (22/12/2026)
+
+Les deux versions précédentes sont refusées : la première vendait un panier, la seconde ne ressemblait plus à Trousso. Cette page se déduit de l'accueil : l'étiquette et le trousseau y reviennent avec un rôle.
+
+- **Qui arrive** : quelqu'un qui doit rendre ou préparer un logement à Bruxelles (fin de bail, succession, vente ou mise en location). Il vient du menu « Services » de l'accueil, ou de Google (« vider appartement fin de bail Bruxelles », « vider maison succession »).
+- **Sa question** : « De quoi mon logement a-t-il besoin, et qu'est-ce que j'achète exactement ? » Souvent il ne sait pas quel service demander.
+- **Ce qui le fait hésiter** : payer pour un service inutile, ne pas savoir ce qui est compris, devoir tout prendre.
+- **Ce qu'il fait en partant** : il sait quels services demander pour son cas et ce que chacun comprend, et il demande un devis (le formulaire de l'accueil, prérempli).
+- **Prix** : leur présentation est en refonte. Sur cette page, le prix vient toujours après ce qui est compris ; aucun nouveau montant. Pas de panier ni de calculateur.
