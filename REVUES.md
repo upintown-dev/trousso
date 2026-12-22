@@ -240,7 +240,8 @@ Le haut reprend le panneau lavande et le trousseau de l'accueil : le visiteur ch
 
 Laissé :
 
-- la photo des petits travaux sert deux fois (haut et rangée) : les douze images sont utilisées, question posée à Raphael ;
 - les quatre rangées ont la même forme : affaire de goût, pour Raphael ;
 - le bouton d'appel flottant passe sur le texte en défilant, comme sur l'accueil ;
 - « pour un studio », durée, avis, communes : à voir avec la cliente, comme les prix en refonte.
+
+**Raphael, 22/12/2026 :** « Oui tu peux générer une image sans soucis ». Treizième image générée pour la rangée Réparations (joint silicone d'une baignoire, réglage `naturel`) ; l'accueil garde la sienne.

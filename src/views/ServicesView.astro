@@ -11,6 +11,7 @@ import fauteuil from "../assets/images/fauteuil-sorti.jpg";
 import travaux from "../assets/images/petits-travaux.jpg";
 import sejour from "../assets/images/sejour-vide.jpg";
 import haie from "../assets/images/taille-haie.jpg";
+import joints from "../assets/images/joints-silicone-baignoire.jpg";
 import { photosServices } from "../sections/accueil/images";
 import { services } from "../sections/accueil/services";
 import { details, questions } from "../sections/services/contenu";
@@ -31,6 +32,11 @@ const vues = {
   nettoyage: { photo: sejour, alt: "Séjour vide et propre, fenêtre ouverte", x: "32%" },
   jardin: { photo: haie, alt: "Une personne taille une haie", x: "48%" },
 } as const;
+// The hero tag already shows the wall repair photo, so the row gets its own.
+const rangees = {
+  ...photosServices,
+  travaux: { src: joints, alt: "Une personne refait le joint en silicone d'une baignoire", x: "44%" },
+};
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
 const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession", vente: "votre vente ou location" };
 ---
@@ -163,11 +169,11 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
                   <Etiquette couleur={couleur[m.id]} sizes="220px">
                     <Photo
                       class="vue"
-                      src={photosServices[m.id].src}
-                      alt={photosServices[m.id].alt}
+                      src={rangees[m.id].src}
+                      alt={rangees[m.id].alt}
                       widths={[400, 800]}
                       sizes="220px"
-                      style={`object-position:${photosServices[m.id].x} 50%`}
+                      style={`object-position:${rangees[m.id].x} 50%`}
                     />
                     <span class="nom">
                       <span class="n">{numero[m.id]}</span>
