@@ -3,6 +3,7 @@ import { nationalPhone } from "../../data/format";
 import brussels from "../../data/brussels.json";
 import { contactLinks, site, t } from "../../data/site";
 import Calendrier from "./Calendrier.astro";
+import LogoWhatsApp from "./LogoWhatsApp.astro";
 import { services } from "./services";
 
 const lieux = [
@@ -25,12 +26,19 @@ const lieux = [
         </a>
       </p>
       {site.whatsapp && (
-        <p id="whatsapp" class="whatsapp">
-          WhatsApp&nbsp;:{" "}
-          <a class="lien" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
-            {nationalPhone(site.whatsapp.number)}
-          </a>
-        </p>
+        <a id="whatsapp" class="whatsapp" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
+          <span class="logo">
+            <LogoWhatsApp />
+          </span>
+          <span>
+            <strong>Écrire sur WhatsApp</strong>
+            <span class="sous">
+              {site.whatsapp.number === site.phone.e164
+                ? "Même numéro, photos bienvenues."
+                : `${nationalPhone(site.whatsapp.number)}, photos bienvenues.`}
+            </span>
+          </span>
+        </a>
       )}
       {site.hours.length > 0 && (
         <ul class="horaires">
@@ -291,10 +299,46 @@ const lieux = [
   .cg a:hover {
     color: var(--encre);
   }
+  /* WhatsApp in its own green, with its logo: the way to send photos from the phone. */
   .whatsapp {
-    font-size: 22px;
-    font-weight: 800;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-self: start;
+    margin: 6px 0 4px;
+    padding: 10px 22px 10px 10px;
+    border-radius: 18px;
+    background: var(--whatsapp);
+    color: var(--encre);
+    line-height: 1.25;
+    text-decoration: none;
     scroll-margin-top: 140px;
+    transition: background 0.2s;
+  }
+  .whatsapp:hover {
+    background: color-mix(in srgb, var(--whatsapp) 88%, #000);
+  }
+  .whatsapp .logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--whatsapp-fonce);
+  }
+  .whatsapp .logo :global(svg) {
+    width: 34px;
+    height: 34px;
+  }
+  .whatsapp strong {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .whatsapp .sous {
+    font-size: 15px;
   }
   .total {
     margin-top: 14px;

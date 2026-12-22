@@ -2,6 +2,7 @@
 import Symbole from "../../assets/logo/trousso-symbole-blanc.svg";
 import { contactLinks, site } from "../../data/site";
 import Lien from "./Lien.astro";
+import LogoWhatsApp from "./LogoWhatsApp.astro";
 import { services } from "./services";
 
 // Reading pages drop the floating contact button: it would sit on the text.
@@ -49,7 +50,8 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
       <a href={racine + "#contact"}>Demander un devis</a>
       <a href={contactLinks.phone}>Appeler</a>
       {site.whatsapp && (
-        <a href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
+        <a class="wa" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
+          <LogoWhatsApp />
           WhatsApp
         </a>
       )}
@@ -163,6 +165,22 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
     }
     .flottant div a:hover {
       background: #3b2f5c;
+    }
+    .flottant div a.wa {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      background: var(--whatsapp);
+      color: var(--encre);
+      font-weight: 800;
+    }
+    .flottant div a.wa:hover {
+      background: color-mix(in srgb, var(--whatsapp) 88%, #000);
+    }
+    .flottant div a.wa :global(svg) {
+      width: 22px;
+      height: 22px;
     }
     .flottant div a:focus-visible,
     summary:focus-visible {
