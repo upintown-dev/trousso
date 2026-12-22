@@ -73,7 +73,7 @@ const schema = [
           </nav>
           <h1 id="titre-page">{f(titre)}</h1>
           <p class="promesse">{f(entry.data.summary)}</p>
-          <div class="actions">
+          <div class="actions" data-bouton-haut>
             <a class="bouton" href={devis} data-zone="haut">
               Demander un devis
             </a>
@@ -133,7 +133,7 @@ const schema = [
               </p>
             </Etiquette>
           </div>
-          <div class="prix">
+          <div class="prix" data-bouton-haut>
             <h2 id="prix-titre" class="sr-only">
               Prix
             </h2>
@@ -154,24 +154,26 @@ const schema = [
         <section class="deroule" aria-labelledby="deroule-titre">
           <h2 id="deroule-titre">Comment ça se passe</h2>
           <ol>
-            {entry.data.etapes.map((e, i) => (
-              <li>
-                <span class="num">{i + 1}</span>
-                <div>
-                  <h3>{f(e.titre)}</h3>
-                  <p>{f(e.texte)}</p>
-                </div>
+            {entry.data.etapes.map((e, i, tout) => (
+              <li class:list={{ fin: i === tout.length - 1 }}>
+                <span class="trou" aria-hidden="true" />
+                <h3>
+                  {i + 1}. {f(e.titre)}
+                </h3>
+                <p>{f(e.texte)}</p>
+                {i === tout.length - 1 && (
+                  <a class="lien" href="/#rapport">
+                    Voir un exemple
+                  </a>
+                )}
               </li>
             ))}
           </ol>
-          <a class="lien" href="/#rapport">
-            Voir un exemple de rapport photo
-          </a>
         </section>
       </div>
 
       <Questions titre="Avant de demander un devis" questions={faq.map((x) => [f(x.question), f(x.answer)])}>
-        <p class="autre">
+        <p class="autre" data-bouton-haut>
           {f("Une autre question ? Appelez-nous au")}{" "}
           <a class="lien" href={contactLinks.phone}>
             {site.phone.display}
@@ -203,6 +205,7 @@ const schema = [
                     {court[m.id]}
                   </span>
                 </Etiquette>
+                <span class="voir">Voir le service</span>
               </a>
             </li>
           ))}
@@ -266,9 +269,7 @@ const schema = [
     font-size: 16px;
   }
   .grande {
-    height: 100%;
-    min-height: 460px;
-    max-height: 560px;
+    height: clamp(420px, 34vw, 540px);
     overflow: hidden;
     border-radius: 22px;
   }
@@ -285,7 +286,7 @@ const schema = [
       "compris fiche"
       "deroule fiche";
     grid-template-rows: auto 1fr;
-    gap: 56px clamp(40px, 6vw, 120px);
+    gap: 56px clamp(40px, 5vw, 88px);
     align-items: start;
     padding: clamp(48px, 5vw, 88px) var(--marge);
   }
@@ -304,7 +305,6 @@ const schema = [
   .deroule {
     display: grid;
     gap: 22px;
-    max-width: 44em;
   }
   .compris ul {
     display: grid;
@@ -411,50 +411,50 @@ const schema = [
     font-size: 14px;
   }
 
+  /* The steps are the paper tags of the home agenda: eyelet, cut corners, the last one in the trade colour. */
   .deroule ol {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     padding: 0;
     list-style: none;
   }
   .deroule li {
+    --bec: 18px;
     position: relative;
-    display: flex;
-    gap: 18px;
-    padding-bottom: 26px;
-  }
-  .deroule li:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    top: 34px;
-    bottom: 4px;
-    left: 16px;
-    width: 2px;
-    border-radius: 2px;
-    background: var(--lavande);
-  }
-  .deroule li:last-child {
-    padding-bottom: 0;
-  }
-  .num {
     display: grid;
-    flex: none;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+    align-content: start;
+    gap: 4px;
+    padding: 15px 18px 16px 58px;
+    border-radius: 0 14px 14px 0;
+    background: var(--pale);
+    clip-path: polygon(var(--bec) 0, 100% 0, 100% 100%, var(--bec) 100%, 0 calc(100% - var(--bec)), 0 var(--bec));
+    mask: radial-gradient(circle 8px at 28px 28px, transparent 7.5px, #000 8px);
+  }
+  .deroule li.fin {
     background: var(--c);
-    color: #fff;
-    font-weight: 800;
+  }
+  .trou {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    width: 22px;
+    height: 22px;
+    border: 3px solid rgb(33 24 56 / 0.22);
+    border-radius: 50%;
   }
   .deroule h3 {
-    font-size: 21px;
-    margin-bottom: 4px;
+    font-size: 19px;
+    line-height: 1.25;
   }
   .deroule p {
-    color: var(--gris);
+    font-size: 16px;
+    line-height: 1.4;
   }
-  .deroule > .lien {
+  .deroule .lien {
     justify-self: start;
+    margin-top: 6px;
+    font-size: 16px;
     font-weight: 500;
   }
 
@@ -509,6 +509,19 @@ const schema = [
     outline-offset: 6px;
     border-radius: 12px;
   }
+  .voir {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgb(33 24 56 / 0.35);
+    text-underline-offset: 0.2em;
+  }
+  .autres .porte a:hover .voir {
+    text-decoration-color: currentColor;
+  }
   .autres .nom {
     gap: 5px;
     padding: 8px 4px 7px;
@@ -562,6 +575,16 @@ const schema = [
     }
     .fiche .porte {
       width: 210px;
+    }
+    .autres .nom {
+      gap: 4px;
+      font-size: 13px;
+    }
+    .deroule ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .grande {
+      height: 260px;
     }
   }
 </style>
