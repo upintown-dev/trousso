@@ -4,6 +4,8 @@ import Symbole from "../../assets/logo/trousso-symbole.svg";
 // Off the home page, the section links point back to the home page.
 const { racine = "" } = Astro.props as { racine?: string };
 const ici = Astro.url.pathname.replace(/\/$/, "");
+// A service page keeps "Services" marked in the menu.
+const actuel = (vers: string) => (vers === ici ? "page" : ici.startsWith(vers + "/") ? "true" : undefined);
 
 const liens = [
   { texte: "Services", vers: "/services" },
@@ -21,7 +23,7 @@ const liens = [
   </a>
   <nav aria-label="Menu principal">
     {liens.map((l) => (
-      <a href={l.vers} aria-current={l.vers === ici ? "page" : undefined}>
+      <a href={l.vers} aria-current={actuel(l.vers)}>
         {l.texte}
       </a>
     ))}
@@ -33,7 +35,7 @@ const liens = [
     <summary>Menu</summary>
     <div>
       {liens.map((l) => (
-        <a href={l.vers} aria-current={l.vers === ici ? "page" : undefined}>
+        <a href={l.vers} aria-current={actuel(l.vers)}>
           {l.texte}
         </a>
       ))}
@@ -87,7 +89,7 @@ const liens = [
     transition: background-size 0.2s var(--ease-out);
   }
   nav a:hover,
-  nav a[aria-current="page"] {
+  nav a[aria-current] {
     background-size: 100% 2px;
   }
   .devis {
@@ -142,7 +144,7 @@ const liens = [
       transition: color 0.2s;
     }
     details div a:hover,
-    details div a[aria-current="page"] {
+    details div a[aria-current] {
       color: #5b3fd6;
     }
   }
