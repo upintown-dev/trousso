@@ -59,6 +59,7 @@ Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement da
 
 - Haut : la version courte de celui de l'accueil. Le visiteur choisit son cas (fin de bail, succession, vente ou location, je ne sais pas) ; le trousseau ne garde que les étiquettes utiles. Sous les choix, seulement les étapes numérotées dans la couleur de chaque service et un bouton, sur le lavande, sans carte. Les étiquettes sont agrandies autour de leur trou (`--taille`) : l'anneau reste petit à côté d'elles.
 - Une fiche par service, sur fond pâle : l'étiquette penchée à gauche (photo, numéro, couleur), puis dans cet ordre le titre (lien vers la page du service quand elle existe), la promesse, ce qui est compris, les conditions en gris, et un pied avec « À partir de », le prix en grand, son unité et « Devis pour ce service ». Le prix vient toujours après ce qu'on achète.
-- Unité du prix : « pour un studio », « pour un petit jardin de ville » pour Extérieurs.
+- Prix d'entrée avec leur unité, tous dans `src/data/tarifs.ts` : « jusqu'à 3 m³ », « pour 2 heures », « minimum », « jusqu'à 50 m² », et dessous une ligne grise qui explique le calcul. Prix finaux : jamais « TVAC » ni « HTVA », le même prix pour un particulier et un professionnel. Une seule ligne après les fiches : « Prix finaux, TVA non applicable. Le prix exact est fixé dans le devis, sur photos. »
+- Libellés des étiquettes sur une ligne : « Petits travaux » est le plus long, il fixe la taille du texte.
 - Fin de page : questions, panneau d'appel et pied de l'accueil.
 - Pas de ligne de séparation sur les pages de services : l'espace et les fonds pâles séparent.

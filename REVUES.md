@@ -275,3 +275,20 @@ Fait :
 - Revue visiteur (propriétaire à Ixelles, locataire qui part, téléphone) : « je continue », comprend tout de suite son cas et prendrait le devis fin de bail. Cherche un prix pour un deux-pièces ou pour son cas entier, un délai, des avis, ce qui se passe après le devis, et si le travail suffit pour la caution.
 
 Laissé : le bouton d'appel flottant passe sur le texte pendant le défilement, comme sur l'accueil ; prix par taille, délai, avis : avec la cliente.
+
+## Page /services : prix, Petits travaux, téléphone, délais (22/12/2026)
+
+**Raphael :** prix d'entrée avec leur unité, provisoires, dans un seul fichier ; prix finaux, jamais « TVAC » ni « HTVA », le même pour un particulier et un professionnel ; « Petites réparations et peinture » devient « Petits travaux » et « murs repeints » devient « retouches de peinture » ; téléphone 0456 97 28 48 ; « sous 48 h » retiré tant qu'il n'est pas confirmé ; sans changer la mise en page.
+
+Fait :
+
+- Prix dans `src/data/tarifs.ts` : Vidage 190 € jusqu'à 3 m³ puis 45 € par m³ ; Petits travaux 130 € pour 2 heures (65 € de l'heure, petit matériel compris) ; Nettoyage environ 7 € par m², 190 € minimum ; Extérieurs 150 € jusqu'à 50 m², 320 € de 50 à 200 m², au-delà sur devis. Une ligne sous les fiches : « Prix finaux, TVA non applicable. Le prix exact est fixé dans le devis, sur photos. » Les anciens montants de `site.json` sont vidés pour que les pages /services/* ne les montrent plus.
+- Petits travaux partout : fiches, situations, accueil, ordre des étapes, textes des pages, conditions générales. Les libellés des étiquettes rétrécissent un peu pour que « Petits travaux » tienne sur une ligne sans passer sous l'étiquette voisine.
+- Téléphone réel dans `site.json`. WhatsApp reste le faux numéro.
+- « sous 48 h » retiré du haut de l'accueil, du contact, du message de remerciement et de /services. « Devis gratuit, écrit » reste. Gardés : les 48 heures des conditions générales et « Signalez-le dans les 48 h » du rapport photo (délai demandé au client, pas une promesse).
+
+- Directeur : « on montre ». Corrigé : « Petits travaux » touchait encore l'étiquette violette en haut de l'accueil ; « Déchets verts évacués » répété sous le prix d'Extérieurs.
+
+À faire au prochain tour, pas dans celui-ci : l'accueil doit suivre la même logique de prix (prix d'entrée avec unité, prix finaux) ; ses montants (dès 850, 590, 420, 320 €) contredisent ceux de /services en attendant. Le bouton professionnel (prix ÷ 1,21) disparaîtra : même prix pour tous.
+
+Laissé : WhatsApp encore faux à côté du vrai numéro ; « Signalez-le dans les 48 h » (question à Raphael).
