@@ -303,3 +303,18 @@ Deux structures sur l'exemple du vidage (`/structure-service-a`, `/structure-ser
 - B, le dossier : haut court avec grande photo ; texte à gauche, étiquette devenue fiche de prix à droite ; autres services en pastilles ; panneau d'appel.
 
 - Directeur : « on corrige d'abord », il prend A. Corrigé : barre fixe en bas et fiche collante retirées de B (refusées deux fois) ; fil d'Ariane et bouton de devis sous le prix ajoutés à A ; étapes et rapport photo réunis en une seule section ; haut de A allégé (une phrase, un bouton) ; 190 € plus répété dans le tableau ; vides entre sections réduits ; dans B sur téléphone, la fiche de prix arrive après « Ce qui est fait ».
+
+**Raphael :** « OK, j'ai une préférence pour la structure B. »
+
+## Page d'un service : habillage (22/12/2026)
+
+Un gabarit pour les quatre services (`src/views/ServiceView.astro`), textes dans `src/content/services/fr/` (étapes et questions par service), prix dans `src/data/tarifs.ts`, ce qui est compris dans `src/sections/services/contenu.ts`.
+
+- Haut lavande : fil d'Ariane, titre, promesse, un bouton, grande photo.
+- Gauche : ce qui est compris (coches dans la couleur du service), puis les étapes en étiquettes papier de l'agenda de l'accueil, la dernière (rapport photo) dans la couleur du service. Droite : l'étiquette du service (autre photo que le haut) et la fiche de prix avec son bouton.
+- Questions du service, « Souvent demandé en même temps » avec les trois autres étiquettes, panneau d'appel, pied.
+
+- Directeur, premier passage : « on corrige d'abord ». Corrigé : frise d'étapes générique remplacée par les étiquettes, colonnes rééquilibrées, « Voir le service » sous les étiquettes, bouton d'appel caché près des boutons de devis. Second passage : « on montre ».
+- Revue visiteur (fils qui vide l'appartement de sa mère, Forest, téléphone) : « je continue », rassuré par le prix affiché, « sans que vous soyez là » et les papiers remis contre reçu. Il cherche un ordre de prix pour un deux-chambres, des avis, une garantie, le délai, et si Forest est couverte.
+
+Laissé : un reste de blanc sous les étapes pendant que la fiche de prix continue à droite ; le bouton d'appel passe encore sur du texte pendant le défilement, comme ailleurs. À valider avec la cliente : les étapes et les questions de chaque service.
