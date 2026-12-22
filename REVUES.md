@@ -195,3 +195,15 @@ Structure B habillée dans le style de l'accueil, sur la vraie adresse `/service
 - Grille de prix du 21/12 annulée par Raphael : la page affiche les prix de départ actuels de la maquette, la formule est la somme des quatre services.
 - Laissé : les photos des services sont celles de l'accueil (même offre) ; avis, assurance et identité attendent des informations réelles du client.
 - Directeur, second passage : « on montre ». Le bouton rond cachait du texte dans les étiquettes sur téléphone : retiré, comme sur les pages légales (le menu, le panneau et le bloc de fin gardent le devis). Laissé pour Raphael : sur téléphone le total n'apparaît qu'après les quatre services.
+
+## Page /services refaite (22/12/2026)
+
+Raphael n'aime pas la version du 22/12 (1a79cbe) et valide une page courte qui oriente : une phrase, les quatre métiers en sommaire avec lien vers leur page, deux ou trois situations concrètes, pas de montant, pas de panier, une couleur par métier en simple repère.
+
+Deux structures grises : A, titre à gauche et les quatre métiers en liste à droite, puis les trois situations côte à côte ; B, les quatre métiers en rangée sous le titre, puis « Qu'est-ce qu'il vous faut ? » avec un cas à la fois (choix à gauche, détail et photo à droite).
+
+- Directeur, premier passage : A. Les situations en disaient trop (pastilles et note en concurrence), le titre répétait le sommaire, vide sous les questions, liens de devis pas alignés, téléphone simplement empilé.
+- Choix : A, parce que les trois cas se lisent d'un coup d'œil et que le visiteur se reconnaît sans rien cliquer ; dans B, deux cas sur trois restent cachés derrière un choix. Du B, on garde le sommaire en rangée, qui laisse la photo à côté du titre.
+- Habillage : fond blanc en haut avec une photo, sommaire à filet de couleur et numéro, situations sur panneau pâle avec étapes numérotées dans la couleur du métier et un lien « Demander un devis pour ce cas » qui préremplit le formulaire de l'accueil ; questions avec le bloc « Dites-nous ce qu'il y a à faire ». Sur téléphone, les cas défilent de côté.
+- Directeur, second passage : « on montre ». Corrigé : questions dans la grille, ordre téléphone (questions puis demande), bouton du menu trop près du bord (corrigé aussi sur l'accueil). Laissé pour Raphael : « Petites réparations et peinture » n'a pas encore de page, donc pas de lien.
+- Revue visiteur (héritière, téléphone) : « je continue », « Vous héritez d'un logement » lui parle. N'a pas vu tout de suite que les cas défilent ; voulait une idée de prix, un délai, Ixelles confirmé, des avis, un nom ; le numéro de téléphone factice se voit.

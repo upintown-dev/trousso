@@ -34,45 +34,45 @@ export const situations: {
   id: string;
   titre: string;
   contexte: string;
-  faits: string[];
-  metiers: ServiceId[];
-  note: string;
+  etapes: { id: ServiceId; fait: string }[];
+  note?: string;
 }[] = [
   {
     id: "fin-de-bail",
     titre: "Votre locataire s'en va",
     contexte: "Entre l'état des lieux de sortie et le prochain locataire.",
-    faits: [
-      "Nous sortons ce qu'il a laissé.",
-      "Nous rebouchons, refaisons les joints et repeignons ce qui doit l'être.",
-      "Nous nettoyons tout, cuisine et salle de bain comprises.",
+    etapes: [
+      { id: "vidage", fait: "Ce qu'il a laissé est sorti." },
+      { id: "travaux", fait: "Trous rebouchés, joints refaits, murs repeints où il faut." },
+      { id: "nettoyage", fait: "Tout est nettoyé, cuisine et salle de bain comprises." },
     ],
-    metiers: ["vidage", "travaux", "nettoyage"],
-    note: "Nous commençons après l'état des lieux de sortie, pour que les dégâts restent constatables.",
+    note: "Nous commençons après l'état des lieux de sortie.",
   },
   {
     id: "succession",
     titre: "Vous héritez d'un logement",
     contexte: "Une maison ou un appartement à vider avant de le vendre.",
-    faits: [
-      "Papiers, photos et bijoux sont mis de côté et vous sont remis contre reçu.",
-      "Ce qui peut servir part au réemploi, le reste est évacué.",
-      "Le logement est nettoyé, et le jardin remis en ordre s'il y en a un.",
+    etapes: [
+      {
+        id: "vidage",
+        fait: "Papiers, photos et bijoux vous sont remis contre reçu, le reste part au réemploi ou est évacué.",
+      },
+      { id: "nettoyage", fait: "Le logement est nettoyé de fond en comble." },
+      { id: "jardin", fait: "Le jardin est remis en ordre, s'il y en a un." },
     ],
-    metiers: ["vidage", "nettoyage", "jardin"],
-    note: "Nous demandons l'accord écrit de tous les héritiers avant de commencer.",
+    note: "Avec l'accord écrit de tous les héritiers.",
   },
   {
     id: "vente",
     titre: "Vous vendez ou vous relouez",
     contexte: "Le logement doit plaire dès les photos et la première visite.",
-    faits: [
-      "Les pièces sont dégagées et les petits défauts réparés.",
-      "Tout est nettoyé, vitres comprises.",
-      "Le jardin et la terrasse sont présentables.",
+    etapes: [
+      { id: "vidage", fait: "Les pièces sont dégagées." },
+      { id: "travaux", fait: "Les petits défauts sont réparés." },
+      { id: "nettoyage", fait: "Tout brille, vitres comprises." },
+      { id: "jardin", fait: "Jardin et terrasse sont présentables." },
     ],
-    metiers: ["vidage", "travaux", "nettoyage", "jardin"],
-    note: "Les quatre ensemble, dans le bon ordre : c'est la formule Logement prêt.",
+    note: "Les quatre ensemble : la formule Logement prêt.",
   },
 ];
 

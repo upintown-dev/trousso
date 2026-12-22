@@ -1,6 +1,6 @@
 import type { ServiceId } from "../accueil/services";
 
-// What each service includes, from the terms (articles 1.2, 1.4, 4.1, 12) and CONTENU.md.
+// What each service includes, from the terms (articles 1.2, 1.4, 4.1, 12) and CONTENU.md. For the service pages.
 export const details: Record<
   ServiceId,
   { promesse: string; photo: string; compris: string[]; horsCadre?: string; prixDepend: string }

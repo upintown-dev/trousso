@@ -54,3 +54,13 @@ Trousso, c'est le trousseau de clés. Une clé par service : le visiteur accroch
 - **Compris en cinq secondes** : quatre services, chacun se commande seul, un prix de départ selon la taille du logement.
 - **L'action attendue** : demander un devis, pour un service ou les quatre.
 - **Le parcours** : ce que vous faites et pour combien (haut, taille du logement) ; chaque service, ce qui est compris et ce qui ne l'est pas ; les quatre ensemble ; les questions avant le devis ; la demande.
+
+## Page /services refaite (22/12/2026)
+
+Raphael n'a pas voulu de la version habillée : prix d'abord, panier, grands cadres colorés identiques, haut qui recopie l'accueil.
+
+- **Sa question** : « Est-ce que vous faites ce dont j'ai besoin dans ma situation ? » Le prix et le détail vont sur la page de chaque service.
+- **Compris en cinq secondes** : quatre métiers, une ligne chacun, et les cas où on fait appel à Trousso (fin de bail, succession, vente ou relocation).
+- **L'action attendue** : demander un devis pour son cas, ou aller voir le détail d'un service.
+- **Le parcours** : une phrase et le sommaire des quatre métiers ; trois situations avec ce qui est fait, dans l'ordre ; les questions avant le devis avec la demande.
+- **Mesure** : une à deux hauteurs d'écran sur ordinateur, aucun montant, une photo.

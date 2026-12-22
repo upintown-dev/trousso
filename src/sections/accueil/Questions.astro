@@ -26,6 +26,7 @@ const { titre = "Avant de nous confier un logement", questions = parDefaut } = A
 <section id="questions" class="questions">
   <div class="dire">
     <h2 data-reveal="titre">{titre}</h2>
+    <slot />
   </div>
   <div data-reveal-group>
     {questions.map(([q, r], i) => (

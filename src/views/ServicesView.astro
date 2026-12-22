@@ -5,16 +5,17 @@ import Entete from "../sections/accueil/Entete.astro";
 import Questions from "../sections/accueil/Questions.astro";
 import Pied from "../sections/accueil/Pied.astro";
 import Photo from "../components/ui/Photo.astro";
-import { photosServices as photos } from "../sections/accueil/images";
-import { details, questions } from "../sections/services/contenu";
-import { prix, services, tailles } from "../sections/accueil/services";
+import sejour from "../assets/images/sejour-vide-grand.jpg";
+import { questions } from "../sections/services/contenu";
+import { devisPour, mentionPrix, metiers, situations } from "../sections/services/orientation";
 import { frenchSpacing as f } from "../lib/typography";
 import { contactLinks, site } from "../data/site";
-import type { Route } from "../i18n/routes";
+import { routes, type Route } from "../i18n/routes";
 
 const { route } = Astro.props as { route: Route };
-const bas = (t: string) => `${t.charAt(0).toLowerCase()}${t.slice(1)}`;
-const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+// A trade whose page is not built yet shows its line without a link.
+const pages = new Set((await routes()).map((r) => r.path));
+const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
 ---
 
 <!doctype html>
@@ -22,165 +23,155 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
   <head>
     <Tete
       title="Vidage, réparations, nettoyage et extérieurs à Bruxelles | Trousso"
-      description="Ce qui est compris dans chaque service de Trousso, et le prix de départ selon la taille du logement. Un service seul ou plusieurs, un seul devis."
+      description="Fin de bail, succession, vente : ce que Trousso fait pour remettre un logement en ordre à Bruxelles. Vidage, petites réparations, nettoyage et extérieurs, avec un seul devis."
       chemin={route.path}
     />
   </head>
   <body class="accueil">
     <Entete racine="/" />
     <main>
-      <section class="panneau haut">
+      <section class="haut">
         <div class="dire">
           <h1>
-            <span class="zone">Bruxelles et communes voisines</span>
-            <span class="gros">Vidage, réparations, nettoyage et extérieurs</span>
+            <span class="zone">Vidage, réparations, nettoyage et extérieurs à Bruxelles</span>
+            <span class="gros">Du vidage au jardin, votre logement remis en ordre</span>
           </h1>
           <p class="intro">
-            {f(
-              "Prenez un service ou plusieurs : vous voyez le prix de départ pour votre logement, puis vous demandez le devis.",
-            )}
+            {f("Un seul métier ou les quatre : nous les faisons passer dans le bon ordre, avec un seul devis.")}
           </p>
-          <div class="taille" data-bouton-haut>
-            <p id="taille-titre">Votre logement</p>
-            <div class="choix" role="radiogroup" aria-labelledby="taille-titre">
-              {tailles.map((t) => (
-                <label>
-                  <input type="radio" name="taille" value={t.id} data-taille checked={t.id === "deux"} />
-                  {t.nom}
-                </label>
-              ))}
-            </div>
+          <div class="actions">
+            <a class="bouton" href="/#contact">
+              Demander un devis
+            </a>
+            <p class="mention">{f(mentionPrix)}</p>
           </div>
         </div>
-        <ol class="sommaire" aria-label="Les quatre services">
-          {services.map((s, i) => (
-            <li class={s.id}>
-              <a href={`#${s.id}`}>
-                <span class="trou" aria-hidden="true" />
-                <span class="num">{i + 1}</span>
-                <span class="nom">{s.court}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <div class="composer">
-        <ol class="services" aria-label="Choisissez vos services">
-          {services.map((s, i) => {
-            const d = details[s.id];
-            return (
-              <li class:list={["service", s.id]} id={s.id} data-service={s.id} data-reveal="carte">
-                <span class="oeil" aria-hidden="true">
-                  <span class="trou" />
+        <div class="photo">
+          <Photo
+            src={sejour}
+            alt="Un séjour vidé et propre, parquet ciré et fenêtre ouverte"
+            widths={[800, 1200, 1600]}
+            sizes="(max-width: 900px) 100vw, 48vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <ol class="sommaire" aria-label="Les quatre métiers">
+          {metiers.map((m, i) => {
+            const contenu = (
+              <>
+                <span class="num" aria-hidden="true">
                   {i + 1}
                 </span>
-                <div class="carton">
-                  <div class="photo">
-                    <Photo
-                      src={photos[s.id].src}
-                      alt={photos[s.id].alt}
-                      widths={[300, 600]}
-                      sizes="(max-width: 700px) 30vw, 240px"
-                      style={`object-position:${photos[s.id].x} 50%`}
-                    />
-                  </div>
-                  <div class="corps">
-                    <h2>{s.nom}</h2>
-                    <p class="promesse">{f(d.promesse)}</p>
-                    <div class="ajout">
-                      <p class="montant">
-                        <small>dès</small> <span data-prix={s.id}>{euros(prix[s.id].deux)}</span>
-                      </p>
-                      <label class="cocher">
-                        <input
-                          type="checkbox"
-                          value={s.id}
-                          data-cle={s.id}
-                          aria-label={`${s.nom} : ajouter à ma demande`}
-                        />
-                        <span class="dit-ajouter">Ajouter</span>
-                        <span class="dit-ajoute">Ajouté</span>
-                      </label>
-                    </div>
-                    <div class="compris">
-                      <p class="etiquette-liste">Ce qui est compris</p>
-                      <ul>
-                        {d.compris.map((c) => (
-                          <li>{f(c)}</li>
-                        ))}
-                      </ul>
-                      {d.horsCadre && <p class="note">{f(`Pas compris : ${bas(d.horsCadre)}.`)}</p>}
-                      <p class="note">{f(`Ce qui fait varier le prix : ${bas(d.prixDepend)}`)}</p>
-                    </div>
-                  </div>
-                </div>
+                <strong>{m.nom}</strong>
+                <span class="regle">{f(m.regle)}</span>
+              </>
+            );
+            return (
+              <li class={m.id}>
+                {pages.has(m.page) ? (
+                  <a href={m.page}>
+                    {contenu}
+                    <span class="voir">En détail</span>
+                  </a>
+                ) : (
+                  <div>{contenu}</div>
+                )}
               </li>
             );
           })}
         </ol>
+      </section>
 
-        <aside class="demande fond-sombre" id="demande" aria-labelledby="demande-titre">
-          <h2 id="demande-titre">Votre demande</h2>
-          <ul class="choisis" data-choisis aria-live="polite">
-            {services.map((s) => (
-              <li class={s.id} hidden>
-                {s.court}
-              </li>
-            ))}
-          </ul>
-          <p class="total" aria-live="polite">
-            <span data-quoi>Rien d'ajouté pour l'instant, pour un deux-chambres</span>
-            <strong data-somme />
-          </p>
-          <p class="jours" data-jours>
-            Ajoutez un service ou plusieurs : le prix de départ s'affiche ici.
-          </p>
-          <a class="bouton" href="/#contact" data-devis>
-            Continuer vers le devis
-          </a>
-          <p class="note">{f("Devis gratuit, écrit sous 48 h.")}</p>
-        </aside>
-      </div>
-
-      <Questions titre="Avant de demander un devis" questions={questions.map((x) => [f(x.q), f(x.r)])} />
-      <section class="panneau fin" aria-labelledby="fin-titre">
-        <h2 id="fin-titre">Dites-nous ce qu'il y a à faire</h2>
-        <p>{f("Quelques photos suffisent souvent. Devis gratuit, écrit sous 48 h.")}</p>
-        <div class="actions" data-bouton-haut>
-          <a class="bouton" href="/#contact" data-devis>
-            Demander un devis
-          </a>
-          <a class="bouton blanc" href={contactLinks.phone}>
-            {site.phone.display}
-          </a>
+      <section class="panneau situations" aria-labelledby="situations-titre">
+        <h2 id="situations-titre" data-reveal="titre">
+          Vous êtes dans l'un de ces cas&nbsp;?
+        </h2>
+        <div class="cas-liste" data-reveal-group>
+          {situations.map((s) => (
+            <article class="cas" aria-labelledby={`${s.id}-titre`} data-reveal>
+              <h3 id={`${s.id}-titre`}>{f(s.titre)}</h3>
+              <p class="contexte">{f(s.contexte)}</p>
+              <ol class="etapes">
+                {s.etapes.map((e) => (
+                  <li class={e.id}>
+                    <span class="num" aria-hidden="true">
+                      {numero[e.id]}
+                    </span>
+                    {f(e.fait)}
+                  </li>
+                ))}
+              </ol>
+              {s.note && <p class="note">{f(s.note)}</p>}
+              <a class="lien devis" href={devisPour(s.etapes.map((e) => e.id))}>
+                Demander un devis pour ce cas
+              </a>
+            </article>
+          ))}
         </div>
       </section>
+
+      <Questions titre="Avant de demander un devis" questions={questions.map((x) => [f(x.q), f(x.r)])}>
+        <div class="fin">
+          <p class="fin-titre">Dites-nous ce qu'il y a à faire</p>
+          <p>{f("Quelques photos suffisent souvent. Devis gratuit, écrit sous 48 h.")}</p>
+          <div class="actions">
+            <a class="bouton" href="/#contact">
+              Demander un devis
+            </a>
+            <a class="bouton blanc" href={contactLinks.phone}>
+              {site.phone.display}
+            </a>
+          </div>
+        </div>
+      </Questions>
     </main>
     <Pied racine="/" flottant={false} />
-
-    <script>
-      import "../sections/services/choix";
-    </script>
   </body>
 </html>
 
 <style>
+  .vidage {
+    --c: var(--orange);
+  }
+  .travaux {
+    --c: var(--bleu);
+  }
+  .nettoyage {
+    --c: var(--violet);
+    --sur: #fff;
+  }
+  .jardin {
+    --c: var(--vert);
+  }
+  .num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--sur, var(--encre));
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
   .haut {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 32px clamp(32px, 4vw, 64px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px clamp(32px, 4vw, 72px);
     align-items: center;
-    padding: clamp(40px, 5vw, 80px) var(--marge);
-    background: var(--lavande);
+    padding: clamp(32px, 4vw, 64px) var(--marge) clamp(40px, 4vw, 64px);
   }
   .dire {
     display: grid;
+    justify-items: start;
     gap: 24px;
   }
   .zone {
     display: block;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
+    color: var(--gris);
     font-size: 18px;
     font-weight: 500;
     letter-spacing: 0;
@@ -188,377 +179,225 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
   }
   .gros {
     display: block;
-    font-size: clamp(40px, 4.2vw, 74px);
-    line-height: 1.02;
+    font-size: clamp(40px, 4.2vw, 70px);
+    line-height: 1.04;
   }
   .intro {
-    max-width: 36ch;
+    max-width: 30em;
     font-size: 20px;
   }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+  }
+  .mention {
+    max-width: 20em;
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .photo {
+    overflow: hidden;
+    border-radius: var(--coin);
+  }
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 40% 50%;
+  }
   .sommaire {
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .sommaire li {
-    --tourne: 0deg;
-    rotate: var(--tourne);
-    transition: rotate 0.3s var(--ease-out);
+    border-top: 4px solid var(--c);
   }
-  .sommaire li:nth-child(1) {
-    --tourne: -4deg;
-  }
-  .sommaire li:nth-child(2) {
-    --tourne: 2deg;
-    margin-top: 18px;
-  }
-  .sommaire li:nth-child(3) {
-    --tourne: -2deg;
-    margin-top: 6px;
-  }
-  .sommaire li:nth-child(4) {
-    --tourne: 3deg;
-    margin-top: 24px;
-  }
-  .sommaire li:hover {
-    rotate: 0deg;
-  }
-  .sommaire a {
-    display: grid;
-    justify-items: center;
-    gap: 8px;
-    padding: 18px 10px 22px;
-    border-radius: 18px;
-    font-weight: 500;
-    text-decoration: none;
-    box-shadow: 4px 8px 18px rgb(33 24 56 / 0.16);
-  }
-  .sommaire .trou {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--lavande);
-    box-shadow: inset 0 2px 3px rgb(33 24 56 / 0.3);
-  }
-  .sommaire .num {
-    font-size: clamp(40px, 4vw, 64px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .sommaire .nom {
-    font-size: 16px;
-  }
-  .vidage {
-    --fond: var(--orange);
-  }
-  .travaux {
-    --fond: var(--bleu);
-  }
-  .nettoyage {
-    --fond: var(--violet);
-    --sur: #fff;
-  }
-  .jardin {
-    --fond: var(--vert);
+  .sommaire li + li {
+    border-left: 1px solid #e4def5;
   }
   .sommaire a,
-  .service,
-  .choisis li {
-    background: var(--fond);
-    color: var(--sur, var(--encre));
+  .sommaire div {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 10px;
+    height: 100%;
+    padding: 22px clamp(16px, 2vw, 28px) 24px;
+    text-decoration: none;
+    transition: background 0.2s;
   }
-  .service {
-    color: var(--encre);
+  .sommaire a:hover {
+    background: var(--pale);
+  }
+  .sommaire .num {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+  .sommaire strong {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .regle {
+    color: var(--gris);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .voir {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .voir::after {
+    content: "→";
+    transition: translate 0.2s var(--ease-out);
+  }
+  .sommaire a:hover .voir::after {
+    translate: 4px 0;
   }
 
-  .composer {
+  .situations {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 400px;
-    gap: 12px;
-    align-items: start;
-    margin-top: 12px;
+    gap: 32px;
+    padding: clamp(40px, 4.4vw, 72px) var(--marge);
+    background: var(--pale);
   }
-  .services {
+  .situations h2 {
+    font-size: clamp(28px, 2.6vw, 42px);
+  }
+  .cas-liste {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
+  }
+  .cas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 2px solid var(--encre);
+  }
+  .cas h3 {
+    font-size: 24px;
+  }
+  .contexte {
+    min-height: 2.9em;
+    color: var(--gris);
+    font-size: 17px;
+  }
+  .etapes {
     display: grid;
     gap: 12px;
-    margin: 0;
+    margin: 6px 0 0;
     padding: 0;
     list-style: none;
   }
-  .service {
-    display: grid;
-    grid-template-columns: 62px minmax(0, 1fr);
-    padding: 12px 12px 12px 0;
-    border-radius: var(--coin);
-    scroll-margin-top: 96px;
-  }
-  .oeil {
-    display: grid;
-    align-content: start;
-    justify-items: center;
-    gap: 10px;
-    padding-top: 14px;
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .oeil .trou {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow:
-      inset 0 3px 4px rgb(33 24 56 / 0.3),
-      0 0 0 6px rgb(33 24 56 / 0.12);
-  }
-  .carton {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    overflow: hidden;
-    border-radius: 16px;
-    background: #fff;
-  }
-  .photo :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 220px;
-    object-fit: cover;
-  }
-  .corps {
-    display: grid;
-    align-content: start;
-    gap: 10px;
-    padding: 22px 24px 16px;
-  }
-  .corps h2 {
-    font-size: 28px;
-  }
-  .promesse {
-    color: var(--gris);
-  }
-  .ajout {
+  .etapes li {
     display: flex;
-    margin-top: 6px;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 12px 12px 18px;
-    border-radius: 16px;
-    background: var(--pale);
-  }
-  .montant {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-  .montant small {
+    gap: 12px;
+    align-items: start;
     font-size: 17px;
-    font-weight: 500;
-    letter-spacing: 0;
+    line-height: 1.45;
   }
-  .cocher {
-    position: relative;
-    display: inline-flex;
-    gap: 10px;
-    align-items: center;
-    min-height: 50px;
-    padding: 0 18px 0 14px;
-    border: 2px dashed #8d82a8;
-    border-radius: 12px;
-    background: #fff;
-    font-weight: 500;
-    cursor: pointer;
-    transition:
-      background 0.2s,
-      border-color 0.2s,
-      scale 0.16s var(--ease-out);
-  }
-  .cocher::before {
-    content: "+";
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--pale);
-    font-weight: 800;
-    line-height: 1;
-  }
-  .cocher:hover {
-    background: var(--lavande);
-  }
-  .cocher:active {
-    scale: 0.97;
-  }
-  .cocher input {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-  .cocher:has(:focus-visible) {
-    outline: 3px solid #5b3fd6;
-    outline-offset: 3px;
-  }
-  .dit-ajoute,
-  .cocher:has(:checked) .dit-ajouter {
-    display: none;
-  }
-  .cocher:has(:checked) .dit-ajoute {
-    display: inline;
-  }
-  .cocher:has(:checked) {
-    border: 2px solid var(--fond);
-    background: var(--fond);
-    color: var(--sur, var(--encre));
-  }
-  .cocher:has(:checked)::before {
-    content: "";
-    background: #fff
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23211838' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
-      center / 16px no-repeat;
-  }
-  .ajout:has(.cocher :checked) {
-    background: color-mix(in srgb, var(--fond) 16%, #fff);
-  }
-  .compris {
-    display: grid;
-    gap: 6px;
-    margin-top: 6px;
-  }
-  .etiquette-liste {
-    font-size: 16px;
-    font-weight: 500;
-  }
-  .compris ul {
-    display: grid;
-    gap: 4px;
-    margin: 0 0 6px;
-    padding-left: 1.2em;
-    font-size: 16px;
+  .etapes .num {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
   }
   .note {
     color: var(--gris);
     font-size: 15px;
   }
-  .compris li::marker {
-    color: var(--fond);
-  }
-
-  .demande {
-    position: sticky;
-    top: 92px;
-    display: grid;
-    gap: 16px;
-    justify-items: start;
-    padding: 28px;
-    border-radius: var(--coin);
-    background: var(--encre);
-    color: #fff;
-  }
-  .demande h2 {
-    font-size: 26px;
-  }
-  .taille {
-    display: grid;
-    gap: 10px;
-  }
-  .taille p {
+  .devis {
+    margin-top: auto;
+    padding-top: 6px;
     font-weight: 500;
   }
-  .taille .choix label {
-    background: #fff;
-  }
-  .taille .choix label:hover {
-    background: var(--pale);
-  }
-  .taille .choix label:has(:checked) {
-    background: var(--encre);
-    color: #fff;
-  }
-  .choisis {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .choisis li {
-    padding: 4px 12px;
-    border-radius: 9px;
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .total {
-    display: grid;
-    gap: 2px;
-    font-size: 17px;
-  }
-  .total strong {
-    font-size: 44px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    white-space: nowrap;
-  }
-  .demande .note,
-  .jours {
-    color: #e4def5;
-    font-size: 16px;
-  }
-  .demande .bouton {
-    width: 100%;
-  }
 
+  :global(#questions) {
+    padding-right: var(--marge);
+  }
   .fin {
     display: grid;
-    gap: 18px;
     justify-items: start;
-    margin-bottom: 12px;
-    padding: clamp(36px, 5vw, 72px) var(--marge);
+    gap: 14px;
+    margin-top: 12px;
+    padding: 28px;
+    border-radius: var(--coin);
     background: var(--lavande);
   }
-  .fin p {
-    font-size: 20px;
+  .fin-titre {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
 
-  @media (max-width: 1200px) {
-    .carton {
-      grid-template-columns: 170px minmax(0, 1fr);
+  @media (max-width: 1000px) {
+    :global(#questions) {
+      padding-right: 0;
     }
-    .composer {
-      grid-template-columns: minmax(0, 1fr) 340px;
+    :global(#questions .dire) {
+      display: contents;
+    }
+    :global(#questions .dire h2) {
+      padding: 0 12px;
+    }
+    .fin {
+      order: 1;
+      margin-top: 0;
     }
   }
-  @media (max-width: 1000px) {
+  @media (max-width: 1100px) {
+    .sommaire {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sommaire li:nth-child(3) {
+      border-left: 0;
+    }
+  }
+  @media (max-width: 900px) {
     .haut {
       grid-template-columns: 1fr;
+      gap: 28px;
     }
-    .sommaire {
-      max-width: 520px;
+    .cas-liste {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 82%;
+      gap: 10px;
+      margin-inline: calc(var(--marge) * -1);
+      padding-inline: var(--marge);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--marge);
+      scrollbar-width: none;
     }
-    .composer {
-      grid-template-columns: 1fr;
+    .contexte {
+      min-height: 0;
     }
-    .demande {
-      position: static;
+    .cas {
+      padding: 22px 20px 24px;
+      border-top: 0;
+      border-radius: 20px;
+      background: #fff;
+      scroll-snap-align: start;
     }
   }
   @media (max-width: 700px) {
     .haut {
-      gap: 28px;
-      padding: 28px 18px 32px;
+      padding: 20px 8px 32px;
     }
     .zone {
       margin-bottom: 10px;
@@ -570,85 +409,39 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
     .intro {
       font-size: 18px;
     }
+    .photo {
+      border-radius: 20px;
+    }
     .sommaire {
-      gap: 6px;
+      grid-template-columns: 1fr;
     }
-    .taille .choix {
-      gap: 6px;
+    .sommaire li + li {
+      border-left: 0;
     }
-    .taille .choix label {
-      min-height: 46px;
-      padding: 0 14px;
-      font-size: 16px;
+    .sommaire li {
+      border-top-width: 3px;
     }
-    .sommaire a {
-      gap: 4px;
-      padding: 12px 4px 14px;
-      border-radius: 14px;
-    }
-    .sommaire .trou {
-      width: 18px;
-      height: 18px;
+    .sommaire a,
+    .sommaire div {
+      grid-template-columns: 40px 1fr;
+      grid-template-rows: none;
+      gap: 4px 14px;
+      padding: 16px 4px;
     }
     .sommaire .num {
-      font-size: 34px;
+      grid-row: span 3;
+      width: 40px;
+      height: 40px;
+      font-size: 19px;
     }
-    .sommaire .nom {
-      font-size: 13px;
+    .sommaire strong {
+      font-size: 19px;
     }
-    .composer {
-      margin-top: 8px;
-      gap: 8px;
+    .situations {
+      padding: 32px 18px;
     }
-    .services {
-      gap: 8px;
-    }
-    .service {
-      grid-template-columns: 1fr;
-      padding: 0 8px 8px;
-      border-radius: 20px;
-      scroll-margin-top: 76px;
-    }
-    .oeil {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 52px;
-      padding: 0 calc(50% - 15px) 0 8px;
-      font-size: 28px;
-    }
-    .oeil .trou {
-      order: 2;
-      width: 30px;
-      height: 30px;
-    }
-    .carton {
-      grid-template-columns: 1fr;
-      border-radius: 13px;
-    }
-    .photo :global(img) {
-      height: auto;
-      min-height: 0;
-      aspect-ratio: 16 / 9;
-    }
-    .corps {
-      padding: 16px 14px 8px;
-    }
-    .corps h2 {
-      font-size: 23px;
-    }
-    .ajout {
-      padding: 12px;
-    }
-    .montant {
-      font-size: 26px;
-    }
-    .demande {
+    .fin {
       padding: 22px 18px;
-      border-radius: 20px;
-    }
-    .total strong {
-      font-size: 38px;
     }
   }
 </style>
