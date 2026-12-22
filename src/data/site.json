@@ -5,7 +5,6 @@
     "whatsapp",
     "nearby",
     "hours",
-    "prices",
     "googleReviewUrl"
   ],
   "name": "Trousso",
@@ -244,12 +243,7 @@
     }
   ],
   "booking": null,
-  "prices": {
-    "vidage": 450,
-    "travaux": 390,
-    "nettoyage": 290,
-    "jardin": 320
-  },
+  "prices": {},
   "googleReviewUrl": "https://g.page/r/EXEMPLE/review",
   "rating": null,
   "socials": {

@@ -18,6 +18,7 @@ import { details, questions } from "../sections/services/contenu";
 import { devisPour, metiers, situations } from "../sections/services/orientation";
 import { frenchSpacing as f } from "../lib/typography";
 import { contactLinks, site } from "../data/site";
+import { mentionTarifs, tarifs } from "../data/tarifs";
 import { routes, type Route } from "../i18n/routes";
 
 const { route } = Astro.props as { route: Route };
@@ -38,12 +39,6 @@ const rangees = {
   travaux: { src: joints, alt: "Une personne refait le joint en silicone d'une baignoire", x: "44%" },
 };
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
-const unite = {
-  vidage: "pour un studio",
-  travaux: "pour un studio",
-  nettoyage: "pour un studio",
-  jardin: "pour un petit jardin de ville",
-};
 ---
 
 <!doctype html>
@@ -190,11 +185,14 @@ const unite = {
                     </p>
                   </div>
                   <div class="pied">
-                    <p class="prix">
-                      <span class="des">À partir de</span>
-                      <strong>{euros(site.prices[m.id])}</strong>
-                      <span class="unite">{unite[m.id]}</span>
-                    </p>
+                    <div class="tarif">
+                      <p class="prix">
+                        <span class="des">À partir de</span>
+                        <strong>{euros(tarifs[m.id].des)}</strong>
+                        <span class="unite">{f(tarifs[m.id].unite)}</span>
+                      </p>
+                      {tarifs[m.id].suite && <p class="suite">{f(tarifs[m.id].suite!)}</p>}
+                    </div>
                     <a class="bouton blanc" href={devisPour([m.id])}>
                       Devis pour ce service
                     </a>
@@ -204,6 +202,7 @@ const unite = {
             );
           })}
         </ol>
+        <p class="mention">{f(mentionTarifs)}</p>
       </section>
 
       <Questions titre="Avant de demander un devis" questions={questions.map((x) => [f(x.q), f(x.r)])}>
@@ -649,6 +648,21 @@ const unite = {
     letter-spacing: -0.02em;
     line-height: 1;
   }
+  .tarif {
+    display: grid;
+    gap: 6px;
+  }
+  .suite {
+    max-width: 34em;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .mention {
+    margin-top: 18px;
+    padding: 0 var(--marge);
+    color: var(--gris);
+    font-size: 15px;
+  }
   .unite {
     color: var(--gris);
     font-size: 17px;
@@ -789,6 +803,9 @@ const unite = {
     }
     .tete {
       display: grid;
+      padding: 0 12px;
+    }
+    .mention {
       padding: 0 12px;
     }
     .rangee {

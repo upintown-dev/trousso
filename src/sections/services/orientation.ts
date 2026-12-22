@@ -80,6 +80,4 @@ export const situations: {
   },
 ];
 
-export const mentionPrix = "Prix de départ selon la taille du logement, devis gratuit écrit sous 48 h.";
-
 export const devisPour = (ids: ServiceId[]) => `/?metiers=${ids.join(",")}#contact`;
