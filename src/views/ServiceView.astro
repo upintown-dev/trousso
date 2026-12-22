@@ -49,7 +49,14 @@ const schema = [
 const contact = `${await href({ kind: "contact" }, locale)}?service=${id}`;
 ---
 
-<BaseLayout locale={locale} title={title} description={description} alternates={route.alternates} schema={schema}>
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  alternates={route.alternates}
+  schema={schema}
+  filets={false}
+>
   <section class="section bg-paper" data-zone="hero">
     <div class="site-width grid gap-6">
       <nav aria-label={s.nav.breadcrumb} class="text-small text-muted">
@@ -103,7 +110,9 @@ const contact = `${await href({ kind: "contact" }, locale)}?service=${id}`;
     </div>
   </section>
 
-  <Faq locale={locale} items={faq} title={s.services.faq} />
-  {others.length > 0 && <Services locale={locale} services={others} title={s.services.other} intro={null} />}
+  <Faq locale={locale} items={faq} title={s.services.faq} filets={false} />
+  {others.length > 0 && (
+    <Services locale={locale} services={others} title={s.services.other} intro={null} filets={false} />
+  )}
   <Cta locale={locale} />
 </BaseLayout>

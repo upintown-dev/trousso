@@ -11,9 +11,10 @@ import { homePath, href, routeFor, type Alternates } from "../i18n/routes";
 interface Props {
   locale: Locale;
   alternates: Alternates;
+  filet?: boolean;
 }
 
-const { locale, alternates } = Astro.props;
+const { locale, alternates, filet = true } = Astro.props;
 const s = ui[locale];
 const blog = await routeFor({ kind: "blog" }, locale);
 const nav = [
@@ -24,7 +25,7 @@ const nav = [
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-surface" data-zone="header">
+<header class:list={["sticky top-0 z-40 bg-surface", filet && "border-b border-line"]} data-zone="header">
   <div class="site-width flex min-h-16 items-center justify-between gap-3 md:min-h-20">
     <a href={homePath(locale)} class="flex items-center no-underline" aria-label={site.name}>
       {media.logo ? (

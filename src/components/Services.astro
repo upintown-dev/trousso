@@ -11,9 +11,10 @@ interface Props {
   services: Service[];
   title?: string;
   intro?: string | null;
+  filets?: boolean;
 }
 
-const { locale, services, title, intro } = Astro.props;
+const { locale, services, title, intro, filets = true } = Astro.props;
 const s = ui[locale];
 const euros = new Intl.NumberFormat(locale === "en" ? "en-BE" : `${locale}-BE`, {
   style: "currency",
@@ -36,9 +37,9 @@ const rows = await Promise.all(
   locale={locale}
   zone="services"
 >
-  <ul class="border-t-2 border-ink">
+  <ul class:list={[filets && "border-t-2 border-ink"]}>
     {rows.map(({ svc, url }, i) => (
-      <li class="border-b border-line" data-reveal style={`--i:${i}`}>
+      <li class:list={[filets && "border-b border-line"]} data-reveal style={`--i:${i}`}>
         <a
           href={url}
           class="row-link grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-6 no-underline md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_auto] md:py-8"

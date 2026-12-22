@@ -22,9 +22,10 @@ interface Props {
   /** Extra JSON-LD for this page; the business and the web page are always added. */
   schema?: object[];
   noindex?: boolean;
+  filets?: boolean;
 }
 
-const { locale, title, description, alternates = {}, schema = [], noindex = false } = Astro.props;
+const { locale, title, description, alternates = {}, schema = [], noindex = false, filets = true } = Astro.props;
 const base = Astro.site!;
 const s = ui[locale];
 const meta = localeMeta[locale];
@@ -110,7 +111,7 @@ const feed = await routeFor({ kind: "blog" }, defaultLocale);
       {s.skip}
     </a>
     <PreviewBanner locale={locale} />
-    <Header locale={locale} alternates={alternates} />
+    <Header locale={locale} alternates={alternates} filet={filets} />
     <main id="main" class="flex-1">
       <slot />
     </main>
