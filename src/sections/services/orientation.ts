@@ -32,6 +32,7 @@ export const metiers: { id: ServiceId; nom: string; regle: string; page: string 
 
 export const situations: {
   id: string;
+  court: string;
   titre: string;
   contexte: string;
   etapes: { id: ServiceId; fait: string }[];
@@ -39,6 +40,7 @@ export const situations: {
 }[] = [
   {
     id: "fin-de-bail",
+    court: "Une fin de bail",
     titre: "Votre locataire s'en va",
     contexte: "Entre l'état des lieux de sortie et le prochain locataire.",
     etapes: [
@@ -50,6 +52,7 @@ export const situations: {
   },
   {
     id: "succession",
+    court: "Une succession",
     titre: "Vous héritez d'un logement",
     contexte: "Une maison ou un appartement à vider avant de le vendre.",
     etapes: [
@@ -64,6 +67,7 @@ export const situations: {
   },
   {
     id: "vente",
+    court: "Une vente ou une location",
     titre: "Vous vendez ou vous relouez",
     contexte: "Le logement doit plaire dès les photos et la première visite.",
     etapes: [

@@ -1,0 +1,486 @@
+---
+import Gris from "../sections/services/Gris.astro";
+import { details, questions } from "../sections/services/contenu";
+import { devisPour, metiers, situations } from "../sections/services/orientation";
+import { frenchSpacing as f } from "../lib/typography";
+import { contactLinks, site } from "../data/site";
+import { routes } from "../i18n/routes";
+import { services } from "../sections/accueil/services";
+
+const pages = new Set((await routes()).map((r) => r.path));
+const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
+const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
+const nom = Object.fromEntries(metiers.map((m) => [m.id, m.nom]));
+const couleur = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardin: "vert" } as const;
+---
+
+<Gris titre="Structure B : les quatre étiquettes, puis votre cas">
+  <section class="panneau haut">
+    <div class="dire">
+      <h1>
+        <span class="surtitre">Services à Bruxelles et dans les communes voisines</span>
+        <span class="gros">Vidage, réparations, nettoyage et extérieurs avant de rendre, louer ou vendre</span>
+      </h1>
+      <p class="intro">
+        {f("Un seul métier ou les quatre : nous les faisons passer dans le bon ordre, avec un seul devis.")}
+      </p>
+      <div class="actions">
+        <a class="bouton" href="/#contact">
+          Demander un devis
+        </a>
+        <a class="bouton clair" href={contactLinks.phone}>
+          {site.phone.display}
+        </a>
+      </div>
+    </div>
+    <nav class="eventail" aria-label="Les quatre services">
+      <span class="anneau cadre" aria-hidden="true">
+        anneau et clé
+      </span>
+      <ol>
+        {metiers.map((m, i) => (
+          <li style={`--k:${i - 1.5}`}>
+            <a class:list={["etiquette", "cadre", couleur[m.id]]} href={`#${m.id}`}>
+              <span class="trou">{i + 1}</span>
+              <span class="fenetre">photo</span>
+              <strong>{court[m.id]}</strong>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </section>
+
+  <section class="chapitres" aria-label="Ce que comprend chaque service">
+    {metiers.map((m, i) => {
+      const d = details[m.id];
+      return (
+        <article class:list={["chapitre", { inverse: i % 2 }]} id={m.id} aria-labelledby={`${m.id}-titre`}>
+          <div class:list={["grande", "cadre", couleur[m.id]]} aria-hidden="true">
+            <span class="trou">{i + 1}</span>
+            <span class="fenetre">photo : {d.photo}</span>
+            <span class="nom-etiquette">{m.nom}</span>
+            <span class="legende">grande étiquette {couleur[m.id]}, penchée, pendue à son anneau</span>
+          </div>
+          <div class="texte">
+            <h2 id={`${m.id}-titre`}>
+              <span class="num">{i + 1}</span>
+              {m.nom}
+            </h2>
+            <p class="promesse">{f(d.promesse)}</p>
+            <p class="etiq">Ce qui est compris</p>
+            <ul class="compris">
+              {d.compris.map((c) => (
+                <li>{f(c)}</li>
+              ))}
+            </ul>
+            {d.horsCadre && (
+              <p class="aussi">
+                <span class="etiq">Pas compris&nbsp;:</span> {f(d.horsCadre)}
+              </p>
+            )}
+            <p class="aussi">
+              <span class="etiq">Le prix dépend de&nbsp;:</span>{" "}
+              {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
+            </p>
+            <div class="pied-fiche">
+              <p class="cadre prix">prix de départ (présentation en refonte)</p>
+              {pages.has(m.page) ? (
+                <a class="lien" href={m.page}>
+                  {m.nom} en détail
+                </a>
+              ) : (
+                <span class="bientot">Page à venir</span>
+              )}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="panneau cas" aria-labelledby="cas-titre">
+    <div class="tete">
+      <h2 id="cas-titre">Ce qu'il faut demander, selon votre cas</h2>
+      <p>{f("Les numéros renvoient aux étiquettes ci-dessus.")}</p>
+    </div>
+    <div class="trois">
+      {situations.map((s) => (
+        <article aria-labelledby={`${s.id}-titre`}>
+          <h3 id={`${s.id}-titre`}>{f(s.titre)}</h3>
+          <p class="contexte">{f(s.contexte)}</p>
+          <ol class="etapes">
+            {s.etapes.map((e) => (
+              <li>
+                <a class:list={["mini", "cadre", couleur[e.id]]} href={`#${e.id}`} aria-label={nom[e.id]}>
+                  {numero[e.id]}
+                </a>
+                {f(e.fait)}
+              </li>
+            ))}
+          </ol>
+          {s.note && <p class="note">{f(s.note)}</p>}
+          <a class="lien" href={devisPour(s.etapes.map((e) => e.id))}>
+            Demander un devis pour ce cas
+          </a>
+        </article>
+      ))}
+    </div>
+    <p class="sais-pas">
+      {f("Pas sûr ? Envoyez quelques photos du logement : nous vous disons quoi demander.")}
+      <a class="lien" href="/#contact">
+        Envoyer des photos
+      </a>
+    </p>
+  </section>
+
+  <section class="questions" aria-labelledby="questions-titre">
+    <h2 id="questions-titre">Avant de demander un devis</h2>
+    <div class="liste">
+      {questions.map((x) => (
+        <details>
+          <summary>{f(x.q)}</summary>
+          <p>{f(x.r)}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="panneau fin" aria-labelledby="fin-titre">
+    <h2 id="fin-titre">Parlez-nous du logement</h2>
+    <p class="cadre">
+      panneau contact de l'accueil, le même : formulaire prérempli avec les services du cas choisi, téléphone, horaires,
+      zone
+    </p>
+  </section>
+</Gris>
+
+<style>
+  .haut {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    min-height: 560px;
+  }
+  .dire {
+    display: grid;
+    gap: 22px;
+  }
+  .surtitre {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .gros {
+    display: block;
+    font-size: clamp(36px, 3.8vw, 60px);
+  }
+  .intro {
+    max-width: 42ch;
+    font-size: 19px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .eventail {
+    display: grid;
+    justify-items: center;
+  }
+  .anneau {
+    width: 200px;
+    height: 80px;
+    border-radius: 50%;
+  }
+  .eventail ol {
+    display: flex;
+    margin-top: -10px;
+    padding: 0;
+    list-style: none;
+  }
+  .eventail li {
+    margin: 0 -2px;
+    rotate: calc(var(--k) * 9deg);
+    translate: 0 calc(var(--k) * var(--k) * 8px);
+    transform-origin: 50% 0;
+  }
+  .etiquette {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    gap: 8px;
+    width: 132px;
+    height: 250px;
+    padding: 10px;
+    background: var(--g2);
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .etiquette:hover {
+    background: var(--g3);
+  }
+  .etiquette strong {
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .fenetre {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: 6px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--second);
+    font-size: 12px;
+  }
+  .trou {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--g4);
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .chapitres {
+    display: grid;
+    gap: clamp(56px, 7vw, 110px);
+    padding: clamp(56px, 7vw, 110px) var(--marge);
+  }
+  .chapitre {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+  .chapitre.inverse .grande {
+    order: 2;
+  }
+  .grande {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    justify-items: center;
+    gap: 12px;
+    width: min(100%, 360px);
+    height: 520px;
+    margin: 0 auto;
+    padding: 16px;
+    rotate: -4deg;
+  }
+  .inverse .grande {
+    rotate: 4deg;
+  }
+  .nom-etiquette {
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .legende {
+    font-size: 12px;
+  }
+  .texte {
+    display: grid;
+    gap: 12px;
+    max-width: 560px;
+  }
+  .texte h2 {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .num {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--g2);
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .promesse {
+    font-size: 20px;
+  }
+  .etiq {
+    font-weight: 700;
+  }
+  .compris {
+    display: grid;
+    gap: 6px;
+    padding-left: 20px;
+  }
+  .aussi {
+    color: var(--second);
+  }
+  .pied-fiche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 8px;
+  }
+  .prix {
+    min-width: 260px;
+    min-height: 56px;
+  }
+  .lien {
+    font-weight: 700;
+  }
+  .bientot {
+    color: var(--second);
+  }
+  .cas {
+    display: grid;
+    gap: 28px;
+  }
+  .tete {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+  }
+  .tete p,
+  .contexte,
+  .note {
+    color: var(--second);
+  }
+  .trois {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .trois article {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 20px;
+    background: #fff;
+  }
+  .etapes {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .etapes li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .mini {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 34px;
+    padding: 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .sais-pas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+  .questions {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 40px;
+    padding: clamp(48px, 6vw, 96px) var(--marge);
+  }
+  .liste {
+    display: grid;
+    gap: 8px;
+  }
+  details:not(.menu) {
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: var(--g1);
+  }
+  details:not(.menu) summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+  details:not(.menu) p {
+    margin-top: 8px;
+    color: var(--second);
+  }
+  .fin {
+    display: grid;
+    gap: 20px;
+  }
+  .fin .cadre {
+    min-height: 260px;
+  }
+  @media (max-width: 900px) {
+    .haut {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      min-height: 0;
+    }
+    .actions {
+      flex-wrap: nowrap;
+    }
+    .actions .bouton {
+      flex: 1;
+      padding: 0 10px;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .anneau {
+      display: none;
+    }
+    .eventail {
+      justify-items: stretch;
+      margin: 0 calc(var(--marge) * -1);
+    }
+    .eventail ol {
+      gap: 10px;
+      margin: 0;
+      padding: 4px var(--marge) 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .eventail li {
+      margin: 0;
+      rotate: none;
+      translate: none;
+    }
+    .etiquette {
+      width: 132px;
+      height: 210px;
+    }
+    .chapitre {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .chapitre.inverse .grande {
+      order: 0;
+    }
+    .grande {
+      width: 220px;
+      height: 340px;
+    }
+    .tete {
+      display: grid;
+    }
+    .trois {
+      grid-template-columns: 1fr;
+    }
+    .questions {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+</style>
