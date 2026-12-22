@@ -309,6 +309,8 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
     margin: -3px -24px;
     padding: 7px 44px 7px 24px;
     overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
     scroll-padding-inline: 24px;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
