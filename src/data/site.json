@@ -1,14 +1,13 @@
 {
   "version": 1,
   "fake": [
-    "whatsapp",
     "nearby",
     "hours",
     "googleReviewUrl"
   ],
   "name": "Trousso",
   "phone": "+3228861553",
-  "whatsapp": "+32400000000",
+  "whatsapp": "+3228861553",
   "email": "bonjour@trousso.be",
   "address": {
     "street": "Kerkedelle 51 boîte A",
