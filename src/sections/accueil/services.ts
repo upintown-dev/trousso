@@ -10,10 +10,10 @@ export const services = [
   },
   {
     id: "travaux",
-    nom: "Petites réparations et peinture",
-    court: "Réparations",
+    nom: "Petits travaux",
+    court: "Petits travaux",
     page: "/petits-travaux",
-    texte: "Trous rebouchés, murs repeints, joints refaits, petits remplacements. Pas de rénovation.",
+    texte: "Trous rebouchés, retouches de peinture, joints refaits, petits remplacements. Pas de rénovation.",
     etape: "Sur des murs dégagés.",
   },
   {
@@ -22,7 +22,7 @@ export const services = [
     court: "Nettoyage",
     page: "/nettoyage",
     texte: "Après un déménagement, une fin de bail ou des travaux. Cuisine, sanitaires, vitres, sols.",
-    etape: "Après la peinture, la poussière des travaux part avec.",
+    etape: "Après les petits travaux, la poussière part avec.",
   },
   {
     id: "jardin",

@@ -11,7 +11,7 @@ version: Version 1, [date]
 1.2. Trousso remet en état des biens immobiliers situés à Bruxelles et dans les communes indiquées sur son site. Elle propose les services suivants, qu'elle coordonne et fait exécuter dans cet ordre lorsque plusieurs sont commandés pour un même Bien :
 
 1. vidage et débarras : maison, appartement, cave, grenier, quelques meubles ou encombrants ;
-2. petites réparations et peinture : rebouchage, peinture, joints silicone, remplacement de poignées, d'ampoules et d'autres petits éléments ;
+2. petits travaux : rebouchage, réparation de plâtre, retouches de peinture, joints silicone, remplacement de clenches, de poignées, d'ampoules et d'autres petits éléments, fixation de tringles, à l'exclusion de la peinture de pièces entières, de l'électricité, du gaz et de la plomberie ;
 3. nettoyage complet : après un déménagement, en fin de bail ou en fin de travaux ;
 4. extérieurs : tonte, taille des haies, évacuation des déchets verts, entretien de la terrasse.
 
@@ -48,7 +48,7 @@ version: Version 1, [date]
 
 ## Article 4. Prix et ajustements
 
-4.1. Le prix figurant au Devis est ferme pour la Prestation qui y est décrite. Il s'agit d'un prix final : Trousso ne facture pas de TVA (article 4.4). Il comprend le déplacement, le matériel, les produits, pour un vidage l'évacuation et le traitement des déchets et, pour les petites réparations et la peinture, les fournitures courantes, sauf mention contraire au Devis.
+4.1. Le prix figurant au Devis est ferme pour la Prestation qui y est décrite. Il s'agit d'un prix final : Trousso ne facture pas de TVA (article 4.4). Il comprend le déplacement, le matériel, les produits, pour un vidage l'évacuation et le traitement des déchets et, pour les petits travaux, le petit matériel, sauf mention contraire au Devis.
 
 4.2. Si le Bien diffère de manière significative de la Demande, notamment par un volume à évacuer, une surface ou un état plus importants que ceux que montraient les photos, Trousso en informe le Client avant de poursuivre, photos à l'appui, et lui propose un Devis complémentaire. Aucun supplément n'est facturé sans son accord écrit.
 
@@ -78,7 +78,7 @@ version: Version 1, [date]
 
 6.3. Trousso s'engage à obtenir le résultat décrit au Devis dans la période qui y est indiquée. Si une Entreprise partenaire fait défaut, Trousso organise son remplacement et en informe le Client sans délai.
 
-6.4. Lorsque plusieurs services sont commandés pour un même Bien, Trousso fixe l'ordre et le calendrier des interventions : en principe le vidage et le débarras, puis les petites réparations et la peinture, puis le nettoyage, puis les extérieurs. Le Devis indique la période d'intervention globale.
+6.4. Lorsque plusieurs services sont commandés pour un même Bien, Trousso fixe l'ordre et le calendrier des interventions : en principe le vidage et le débarras, puis les petits travaux, puis le nettoyage, puis les extérieurs. Le Devis indique la période d'intervention globale.
 
 6.5. À la fin de la Prestation, Trousso remet au Client un Rapport. Ce Rapport décrit le travail fait et les observations utiles, par exemple un dégât ou une réparation à prévoir. Pour la formule « Logement prêt », il réunit les photos avant et après de chaque service. Il ne constitue ni un état des lieux au sens de la législation sur le bail, ni une expertise technique du Bien.
 

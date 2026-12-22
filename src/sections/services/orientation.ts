@@ -12,8 +12,8 @@ export const metiers: { id: ServiceId; nom: string; regle: string; page: string 
   },
   {
     id: "travaux",
-    nom: "Petites réparations et peinture",
-    regle: "Trous, joints, poignées, murs : les traces d'usage disparaissent.",
+    nom: "Petits travaux",
+    regle: "Trous, joints, clenches, retouches : les traces d'usage disparaissent.",
     page: "/services/petits-travaux",
   },
   {
@@ -45,7 +45,7 @@ export const situations: {
     contexte: "Entre l'état des lieux de sortie et le prochain locataire.",
     etapes: [
       { id: "vidage", fait: "Ce qu'il a laissé est sorti." },
-      { id: "travaux", fait: "Trous rebouchés, joints refaits, murs repeints où il faut." },
+      { id: "travaux", fait: "Trous rebouchés, joints refaits, retouches de peinture où il faut." },
       { id: "nettoyage", fait: "Tout est nettoyé, cuisine et salle de bain comprises." },
     ],
     note: "Nous commençons après l'état des lieux de sortie.",
