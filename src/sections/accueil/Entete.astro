@@ -1,7 +1,8 @@
 ---
 import Symbole from "../../assets/logo/trousso-symbole.svg";
+import { contactLinks, site } from "../../data/site";
 
-// Off the home page, the section links point back to the home page.
+// Only what a visitor looks for: the services, the prices, the answers. Every page with this header has its own questions.
 const { racine = "" } = Astro.props as { racine?: string };
 const ici = Astro.url.pathname.replace(/\/$/, "");
 // A service page keeps "Services" marked in the menu.
@@ -9,10 +10,8 @@ const actuel = (vers: string) => (vers === ici ? "page" : ici.startsWith(vers + 
 
 const liens = [
   { texte: "Services", vers: "/services" },
-  { texte: "Logement prêt", vers: racine + "#offre" },
-  { texte: "Déroulement", vers: racine + "#ordre" },
-  { texte: "Rapport photo", vers: racine + "#rapport" },
-  { texte: "Questions", vers: racine + "#questions" },
+  { texte: "Tarifs", vers: racine + "#offre" },
+  { texte: "Questions", vers: "#questions" },
 ];
 ---
 
@@ -28,6 +27,9 @@ const liens = [
       </a>
     ))}
   </nav>
+  <a href={contactLinks.phone} class="tel">
+    {site.phone.display}
+  </a>
   <a href={racine + "#contact"} class="bouton devis">
     Demander un devis
   </a>
@@ -40,6 +42,7 @@ const liens = [
         </a>
       ))}
       <a href={racine + "#contact"}>Demander un devis</a>
+      <a href={contactLinks.phone}>Appeler le {site.phone.display}</a>
     </div>
   </details>
 </header>
@@ -92,6 +95,14 @@ const liens = [
   nav a[aria-current] {
     background-size: 100% 2px;
   }
+  .tel {
+    font-weight: 800;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .tel:hover {
+    color: #5b3fd6;
+  }
   .devis {
     min-height: 50px;
     font-size: 17px;
@@ -99,11 +110,12 @@ const liens = [
   details {
     display: none;
   }
-  @media (max-width: 1240px) {
+  @media (max-width: 1040px) {
     .entete {
       gap: 20px;
     }
-    nav {
+    nav,
+    .tel {
       display: none;
     }
     details {
