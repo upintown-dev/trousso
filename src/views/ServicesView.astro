@@ -64,7 +64,6 @@ const unite = {
             <span class="zone">Services à Bruxelles et dans les communes voisines</span>
             <span class="gros">Ce qu'il faut à votre logement avant de le rendre, le louer ou le vendre</span>
           </h1>
-          <p class="intro">{f("Un service ou les quatre, dans le bon ordre, avec un seul devis.")}</p>
         </div>
 
         <fieldset class="choisir" data-bouton-haut>
@@ -107,9 +106,7 @@ const unite = {
         <div class="cas-pile">
           {situations.map((s) => (
             <div class="cas" data-cas={s.id}>
-              <h2>{f(s.titre)}</h2>
-              <p class="contexte">{f(s.contexte)}</p>
-              <ol class="etapes">
+              <ol class="etapes" aria-label={s.titre}>
                 {s.etapes.map((e) => (
                   <li class={e.id}>
                     <span class="num" aria-label={court[e.id]}>
@@ -119,37 +116,20 @@ const unite = {
                   </li>
                 ))}
               </ol>
-              {s.note && <p class="note">{f(s.note)}</p>}
               <div class="actions" data-bouton-haut>
                 <a class="bouton" href={devisPour(s.etapes.map((e) => e.id))}>
                   Demander un devis pour ce cas
-                </a>
-                <a class="bouton blanc" href={contactLinks.phone}>
-                  {site.phone.display}
                 </a>
               </div>
             </div>
           ))}
           <div class="cas" data-cas="sais-pas">
-            <h2>Pas encore sûr de ce qu'il faut&nbsp;?</h2>
             <p class="contexte">
-              {f(
-                "Envoyez quelques photos du logement prises au téléphone. Nous vous disons quels services demander, et dans quel ordre.",
-              )}
+              {f("Envoyez quelques photos prises au téléphone : nous vous disons quoi demander, et dans quel ordre.")}
             </p>
-            <p class="libelle">Ce qui nous aide à répondre vite</p>
-            <ul class="aide">
-              <li>{f("Une photo de chaque pièce, cave et grenier compris")}</li>
-              <li>{f("Le jardin ou la terrasse, s'il y en a")}</li>
-              <li>{f("La commune et l'étage, avec ou sans ascenseur")}</li>
-              <li>{f("La date de remise des clés, de l'état des lieux ou de l'acte")}</li>
-            </ul>
             <div class="actions" data-bouton-haut>
               <a class="bouton" href="/#contact">
                 Envoyer des photos
-              </a>
-              <a class="bouton blanc" href={contactLinks.phone}>
-                {site.phone.display}
               </a>
             </div>
           </div>
@@ -311,10 +291,6 @@ const unite = {
     font-size: clamp(38px, 3.2vw, 54px);
     line-height: 1.04;
   }
-  .intro {
-    max-width: 36em;
-    font-size: 19px;
-  }
   .choisir {
     grid-area: choisir;
     min-width: 0;
@@ -360,12 +336,7 @@ const unite = {
   .cas > :not(.actions) {
     max-width: 34em;
   }
-  .cas h2 {
-    font-size: 25px;
-    line-height: 1.2;
-  }
-  .contexte,
-  .note {
+  .contexte {
     color: var(--gris);
     font-size: 17px;
   }
@@ -398,32 +369,6 @@ const unite = {
   }
   .cas .actions {
     padding-top: 8px;
-  }
-  .cas .libelle {
-    margin: 4px 0 0;
-  }
-  .aide {
-    display: grid;
-    gap: 7px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .aide li {
-    position: relative;
-    padding-left: 24px;
-    font-size: 17px;
-    line-height: 1.45;
-  }
-  .aide li::before {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 4px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--orange);
   }
 
   .place {
@@ -808,9 +753,6 @@ const unite = {
     .gros {
       font-size: clamp(32px, 9vw, 52px);
     }
-    .intro {
-      font-size: 17px;
-    }
     .choisir .choix {
       gap: 6px;
     }
@@ -828,9 +770,6 @@ const unite = {
     .haut:has([value="vente"]:checked) [data-cas="vente"],
     .haut:has([value="sais-pas"]:checked) [data-cas="sais-pas"] {
       display: flex;
-    }
-    .cas h2 {
-      font-size: 22px;
     }
     .cas .actions {
       gap: 8px;
