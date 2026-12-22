@@ -163,11 +163,11 @@ const lieux = [
     </p>
     <div class="actions">
       <button class="bouton">Demander un devis</button>
-      <span>Devis gratuit, écrit sous 48&nbsp;h.</span>
+      <span>Devis gratuit, écrit.</span>
     </div>
   </form>
   <div class="merci" role="status" tabindex="-1" hidden>
-    <h3 data-merci>Merci, nous vous répondons sous 48&nbsp;h.</h3>
+    <h3 data-merci>Merci, nous revenons vers vous avec votre devis.</h3>
     <p>Ceci est une maquette&nbsp;: rien n'a été envoyé.</p>
   </div>
 </section>
@@ -626,7 +626,7 @@ const lieux = [
     }
     if (vide || aucun) return;
     const prenom = form.querySelector<HTMLInputElement>('[name="name"]')!.value.trim().split(/\s+/)[0];
-    merci.querySelector("[data-merci]")!.textContent = `Merci ${prenom}, nous vous répondons sous 48\u00a0h.`;
+    merci.querySelector("[data-merci]")!.textContent = `Merci ${prenom}, nous revenons vers vous avec votre devis.`;
     form.hidden = true;
     merci.hidden = false;
     merci.focus();
