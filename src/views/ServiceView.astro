@@ -1,118 +1,569 @@
 ---
-import { getEntry, render } from "astro:content";
-import { Image } from "astro:assets";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../components/ui/Button.astro";
-import Icon from "../components/ui/Icon.astro";
-import CallPlate from "../components/ui/CallPlate.astro";
-import Faq from "../components/Faq.astro";
-import Services from "../components/Services.astro";
-import Cta from "../components/Cta.astro";
-import { t } from "../data/site";
-import { ui } from "../i18n/ui";
-import { communeById, homePath, href, serviceId, servicesIn, type Route } from "../i18n/routes";
+import { getEntry } from "astro:content";
+import "../sections/accueil/accueil.css";
+import Tete from "../sections/accueil/Tete.astro";
+import Entete from "../sections/accueil/Entete.astro";
+import Questions from "../sections/accueil/Questions.astro";
+import Pied from "../sections/accueil/Pied.astro";
+import Appel from "../sections/services/Appel.astro";
+import Photo from "../components/ui/Photo.astro";
+import Etiquette from "../components/trousseau/Etiquette.astro";
+import { services, type ServiceId } from "../sections/accueil/services";
+import { details } from "../sections/services/contenu";
+import { devisPour, metiers } from "../sections/services/orientation";
+import { couleur, etiquettes, vues } from "../sections/services/visuels";
+import { mentionTarifs, tarifs } from "../data/tarifs";
+import { contactLinks, site } from "../data/site";
 import { breadcrumbs, faqPage, service as serviceSchema } from "../lib/schema";
-import { frenchSpacing } from "../lib/typography";
+import { frenchSpacing as f } from "../lib/typography";
+import type { Route } from "../i18n/routes";
 
-// Service page, or a commune × service page when the route is a local one (its own text, FAQ and title).
+// One template for the four trades: colour, photos, texts and price change, never the layout.
 const { route } = Astro.props as { route: Route };
-const { locale, ref } = route;
-const s = ui[locale];
-const id = ref.kind === "service" || ref.kind === "local" ? ref.service : "";
-const entry = (await getEntry("services", `${locale}/${id}`))!;
-const local = ref.kind === "local" ? (await getEntry("local", `${locale}/${ref.commune}--${ref.service}`))! : undefined;
-const commune = ref.kind === "local" ? communeById(ref.commune) : undefined;
-const { Content } = await render(local ?? entry);
-const title = local?.data.title ?? entry.data.title;
+const { ref } = route;
+const id = (ref.kind === "service" || ref.kind === "local" ? ref.service : "") as ServiceId;
+const entry = (await getEntry("services", `fr/${id}`))!;
+const local = ref.kind === "local" ? await getEntry("local", `fr/${ref.commune}--${ref.service}`) : undefined;
+const titre = local?.data.title ?? `${entry.data.title} à Bruxelles`;
 const description = local?.data.description ?? entry.data.description;
+const d = details[id];
+const t = tarifs[id];
+const metier = metiers.find((m) => m.id === id)!;
+const numero = metiers.indexOf(metier) + 1;
+const vue = vues[id];
+const photo = etiquettes[id];
+const devis = devisPour([id]);
 const faq = [...(local?.data.faq ?? []), ...entry.data.faq];
-const others = (await servicesIn(locale)).filter((o) => serviceId(o) !== id);
+const autres = metiers.filter((m) => m.id !== id);
+const court = Object.fromEntries(services.map((s) => [s.id, s.court])) as Record<ServiceId, string>;
+const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+
 const base = Astro.site!;
-const url = new URL(route.path, base).href;
-const crumbs = [
-  { name: s.nav.home, url: new URL(homePath(locale), base).href },
-  { name: s.nav.services, url: new URL(await href({ kind: "services" }, locale), base).href },
-  ...(local
-    ? [{ name: entry.data.title, url: new URL(await href({ kind: "service", service: id }, locale), base).href }]
-    : []),
-  { name: title, url },
-];
+const adresse = new URL(route.path, base).href;
 const schema = [
-  serviceSchema(
-    base,
-    { name: entry.data.title, description, url, area: commune ? t(commune.name, locale) : undefined },
-    locale,
-  ),
-  breadcrumbs(crumbs),
-  ...(faq.length ? [faqPage(faq, locale)] : []),
+  serviceSchema(base, { name: entry.data.title, description, url: adresse }, "fr"),
+  breadcrumbs([
+    { name: "Accueil", url: new URL("/", base).href },
+    { name: "Services", url: new URL("/services", base).href },
+    { name: entry.data.title, url: adresse },
+  ]),
+  ...(faq.length ? [faqPage(faq, "fr")] : []),
 ];
-const contact = `${await href({ kind: "contact" }, locale)}?service=${id}`;
 ---
 
-<BaseLayout
-  locale={locale}
-  title={title}
-  description={description}
-  alternates={route.alternates}
-  schema={schema}
-  filets={false}
->
-  <section class="section bg-paper" data-zone="hero">
-    <div class="site-width grid gap-6">
-      <nav aria-label={s.nav.breadcrumb} class="text-small text-muted">
-        <ol class="flex flex-wrap gap-2">
-          {crumbs.slice(0, -1).map((c) => (
-            <li>
-              <a href={new URL(c.url).pathname}>{c.name}</a> /
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <h1 class="display-face max-w-[18ch] text-display">{frenchSpacing(title, locale)}</h1>
-      <p class="max-w-text text-lead text-muted">{frenchSpacing(local ? description : entry.data.summary, locale)}</p>
-      <div class="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
-        <CallPlate locale={locale} anchor />
-        <Button href={contact} size="lg" variant="outline" data-quote>
-          {s.cta.quote}
-        </Button>
-      </div>
-    </div>
-  </section>
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <Tete title={`${titre} | Trousso`} description={description} chemin={route.path} />
+    {schema.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
+  </head>
+  <body class="accueil" style={`--c: var(--${couleur[id]})`}>
+    <Entete racine="/" />
+    <main>
+      <section class="panneau haut" aria-labelledby="titre-page">
+        <div class="dire">
+          <nav aria-label="Fil d'Ariane" class="fil">
+            <a class="lien" href="/services">
+              Services
+            </a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{metier.nom}</span>
+          </nav>
+          <h1 id="titre-page">{f(titre)}</h1>
+          <p class="promesse">{f(entry.data.summary)}</p>
+          <div class="actions">
+            <a class="bouton" href={devis} data-zone="haut">
+              Demander un devis
+            </a>
+            <p class="rassure">{f("Devis gratuit, écrit, sur quelques photos.")}</p>
+          </div>
+        </div>
+        <div class="grande">
+          <Photo
+            src={vue.photo}
+            alt={vue.alt}
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 900px) 92vw, 46vw"
+            loading="eager"
+            fetchpriority="high"
+            style={`object-position:${vue.x} 50%`}
+          />
+        </div>
+      </section>
 
-  <section class="section">
-    <div class="site-width grid gap-10 md:grid-cols-[2fr_1fr]">
-      <div class="prose-content grid max-w-text gap-4 text-lead" data-reveal>
-        <Content />
-      </div>
-      {entry.data.included.length > 0 && (
-        <aside class="rounded-card bg-paper p-6" data-reveal>
-          <h2 class="display-face text-title">{s.services.included}</h2>
-          <ul class="mt-4 grid gap-3">
-            {entry.data.included.map((item) => (
-              <li class="flex gap-2">
-                <Icon name="check" class="size-5 shrink-0 text-success" />
-                {frenchSpacing(item, locale)}
+      <div class="dossier">
+        <section class="compris" aria-labelledby="compris-titre">
+          <h2 id="compris-titre">Ce qui est compris</h2>
+          <ul>
+            {d.compris.map((c) => (
+              <li>
+                <span class="coche" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                </span>
+                {f(c)}
               </li>
             ))}
           </ul>
-        </aside>
-      )}
-      {entry.data.image && (
-        <Image
-          src={entry.data.image}
-          alt={entry.data.imageAlt ?? ""}
-          widths={[480, 960]}
-          sizes="(min-width: 768px) 60vw, 100vw"
-          loading="lazy"
-          class="rounded-card md:col-span-2"
-        />
-      )}
-    </div>
-  </section>
+          {d.horsCadre && (
+            <p class="gris">
+              <strong>Pas compris :</strong> {f(d.horsCadre)}.
+            </p>
+          )}
+        </section>
 
-  <Faq locale={locale} items={faq} title={s.services.faq} filets={false} />
-  {others.length > 0 && (
-    <Services locale={locale} services={others} title={s.services.other} intro={null} filets={false} />
-  )}
-  <Cta locale={locale} />
-</BaseLayout>
+        <aside class="fiche" aria-labelledby="prix-titre">
+          <div class="porte">
+            <Etiquette couleur={couleur[id]} sizes="300px" eager>
+              <Photo
+                class="vue"
+                src={photo.src}
+                alt=""
+                widths={[300, 600]}
+                sizes="260px"
+                loading="eager"
+                style={`object-position:${photo.x} 50%`}
+              />
+              <p class="nom">
+                <span class="n">{numero}</span>
+                {court[id]}
+              </p>
+            </Etiquette>
+          </div>
+          <div class="prix">
+            <h2 id="prix-titre" class="sr-only">
+              Prix
+            </h2>
+            <p class="montant">
+              <span class="des">À partir de</span>
+              <strong>{euros(t.des)}</strong>
+              <span class="unite">{t.unite}</span>
+            </p>
+            {t.suite && <p class="suite">{f(t.suite)}</p>}
+            <p class="gris">
+              <strong>Le prix dépend de :</strong> {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
+            </p>
+            <a class="bouton" href={devis} data-zone="prix">
+              Demander un devis
+            </a>
+            <p class="mention">{f(mentionTarifs)}</p>
+          </div>
+        </aside>
+
+        <section class="deroule" aria-labelledby="deroule-titre">
+          <h2 id="deroule-titre">Comment ça se passe</h2>
+          <ol>
+            {entry.data.etapes.map((e, i) => (
+              <li>
+                <span class="num">{i + 1}</span>
+                <div>
+                  <h3>{f(e.titre)}</h3>
+                  <p>{f(e.texte)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <a class="lien" href="/#rapport">
+            Voir un exemple de rapport photo
+          </a>
+        </section>
+      </div>
+
+      <Questions titre="Avant de demander un devis" questions={faq.map((x) => [f(x.question), f(x.answer)])}>
+        <p class="autre">
+          {f("Une autre question ? Appelez-nous au")}{" "}
+          <a class="lien" href={contactLinks.phone}>
+            {site.phone.display}
+          </a>
+          .
+        </p>
+      </Questions>
+
+      <section class="panneau autres" aria-labelledby="autres-titre">
+        <div class="tete">
+          <h2 id="autres-titre">{f("Souvent demandé en même temps")}</h2>
+          <p>{f("Un seul devis pour plusieurs services : nous fixons l'ordre et le calendrier.")}</p>
+        </div>
+        <ul>
+          {autres.map((m) => (
+            <li class="porte" style={`--c: var(--${couleur[m.id]})`}>
+              <a href={m.page}>
+                <Etiquette couleur={couleur[m.id]} sizes="200px">
+                  <Photo
+                    class="vue"
+                    src={etiquettes[m.id].src}
+                    alt=""
+                    widths={[200, 400]}
+                    sizes="170px"
+                    style={`object-position:${etiquettes[m.id].x} 50%`}
+                  />
+                  <span class="nom">
+                    <span class="n">{metiers.indexOf(m) + 1}</span>
+                    {court[m.id]}
+                  </span>
+                </Etiquette>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Appel devis={devis} />
+    </main>
+    <Pied racine="/" />
+  </body>
+</html>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .haut {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 72px);
+    align-items: center;
+    min-height: 620px;
+    padding: 40px var(--marge);
+    background: var(--lavande);
+  }
+  .dire {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+  .fil {
+    display: flex;
+    gap: 8px;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  h1 {
+    font-size: clamp(40px, 4.2vw, 68px);
+    line-height: 1.02;
+  }
+  .promesse {
+    max-width: 22em;
+    font-size: clamp(20px, 1.6vw, 25px);
+    line-height: 1.35;
+  }
+  .actions {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    margin-top: 8px;
+  }
+  .rassure,
+  .gris,
+  .mention {
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .grande {
+    height: 100%;
+    min-height: 460px;
+    max-height: 560px;
+    overflow: hidden;
+    border-radius: 22px;
+  }
+  .grande :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dossier {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-areas:
+      "compris fiche"
+      "deroule fiche";
+    grid-template-rows: auto 1fr;
+    gap: 56px clamp(40px, 6vw, 120px);
+    align-items: start;
+    padding: clamp(48px, 5vw, 88px) var(--marge);
+  }
+  .compris {
+    grid-area: compris;
+  }
+  .deroule {
+    grid-area: deroule;
+  }
+  .fiche {
+    grid-area: fiche;
+    display: grid;
+    gap: 22px;
+  }
+  .compris,
+  .deroule {
+    display: grid;
+    gap: 22px;
+    max-width: 44em;
+  }
+  .compris ul {
+    display: grid;
+    gap: 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .compris li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .coche {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-top: -1px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .coche path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .porte {
+    width: 260px;
+    justify-self: center;
+    rotate: -3deg;
+  }
+  .porte :global(.etiquette-cle) {
+    --ombre: 14px;
+  }
+  .porte :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .nom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 8px 9px;
+    background: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .n {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--c);
+    color: #fff;
+    font-size: 13px;
+  }
+  .prix {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    padding: 26px 24px;
+    border-radius: var(--coin);
+    background: var(--pale);
+  }
+  .montant {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+  }
+  .des {
+    flex-basis: 100%;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .montant strong {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .unite {
+    color: var(--gris);
+    font-size: 18px;
+  }
+  .suite {
+    font-size: 17px;
+  }
+  .prix .bouton {
+    margin-top: 6px;
+  }
+  .mention {
+    font-size: 14px;
+  }
+
+  .deroule ol {
+    display: grid;
+    padding: 0;
+    list-style: none;
+  }
+  .deroule li {
+    position: relative;
+    display: flex;
+    gap: 18px;
+    padding-bottom: 26px;
+  }
+  .deroule li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 34px;
+    bottom: 4px;
+    left: 16px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--lavande);
+  }
+  .deroule li:last-child {
+    padding-bottom: 0;
+  }
+  .num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--c);
+    color: #fff;
+    font-weight: 800;
+  }
+  .deroule h3 {
+    font-size: 21px;
+    margin-bottom: 4px;
+  }
+  .deroule p {
+    color: var(--gris);
+  }
+  .deroule > .lien {
+    justify-self: start;
+    font-weight: 500;
+  }
+
+  .autre {
+    color: var(--gris);
+    font-size: 17px;
+  }
+  .autre a {
+    white-space: nowrap;
+  }
+
+  .autres {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px clamp(32px, 4vw, 72px);
+    align-items: center;
+    margin-bottom: var(--bord);
+    padding: clamp(40px, 4.4vw, 64px) var(--marge);
+    background: var(--pale);
+  }
+  .tete {
+    display: grid;
+    gap: 14px;
+  }
+  .tete p {
+    max-width: 30em;
+    color: var(--gris);
+  }
+  .autres ul {
+    display: flex;
+    gap: 22px;
+    padding: 0;
+    list-style: none;
+  }
+  .autres .porte {
+    width: 170px;
+  }
+  .autres .porte:nth-child(2) {
+    rotate: 2.5deg;
+  }
+  .autres .porte a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: translate 0.2s var(--ease-out);
+  }
+  .autres .porte a:hover {
+    translate: 0 -6px;
+  }
+  .autres .porte a:focus-visible {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+  .autres .nom {
+    gap: 5px;
+    padding: 8px 4px 7px;
+    font-size: 14px;
+  }
+  .autres .n {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  @media (max-width: 1100px) {
+    .autres {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .haut {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      min-height: 0;
+      padding: 26px 18px 18px;
+    }
+    .grande {
+      min-height: 0;
+      height: 260px;
+      border-radius: 18px;
+    }
+    .dossier {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "compris"
+        "fiche"
+        "deroule";
+      gap: 44px;
+      padding: 40px 18px;
+    }
+    .autres {
+      padding: 32px 18px;
+    }
+    .autres ul {
+      gap: 10px;
+      margin-inline: -18px;
+      padding: 8px 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .autres .porte {
+      flex: none;
+      width: 150px;
+    }
+    .fiche .porte {
+      width: 210px;
+    }
+  }
+</style>
