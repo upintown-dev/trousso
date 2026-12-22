@@ -378,16 +378,16 @@ const unite = {
     min-height: 640px;
   }
   .place :global(.trousseau) {
-    top: 130px;
+    top: 150px;
     left: 50%;
-    scale: var(--e, 0.62);
+    scale: var(--e, 0.52);
   }
   .haut:has([value="vente"]:checked) .place :global(.trousseau),
   .haut:has([value="sais-pas"]:checked) .place :global(.trousseau) {
     left: 40%;
   }
   .place {
-    --taille: 1.3;
+    --taille: 1.55;
   }
   .pend {
     scale: var(--taille);
@@ -693,8 +693,8 @@ const unite = {
       max-width: 29em;
     }
     .place :global(.trousseau) {
-      --e: 0.6;
-      top: 120px;
+      --e: 0.5;
+      top: 138px;
     }
   }
   @media (max-width: 1200px) {
@@ -702,8 +702,8 @@ const unite = {
       min-height: 0;
     }
     .place :global(.trousseau) {
-      --e: 0.5;
-      top: 110px;
+      --e: 0.42;
+      top: 125px;
     }
     .pend {
       --pas: calc(90px * var(--taille) * var(--ecart, 1));
@@ -742,8 +742,8 @@ const unite = {
       margin: -6px -18px 0;
     }
     .place :global(.trousseau) {
-      --e: 0.33;
-      top: 62px;
+      --e: 0.28;
+      top: 72px;
     }
     .pend {
       --pas: calc(84px * var(--taille) * var(--ecart, 1));
@@ -827,7 +827,7 @@ const unite = {
       font-size: 14px;
     }
     .place :global(.trousseau) {
-      --e: 0.31;
+      --e: 0.26;
     }
     .pend {
       --pas: calc(80px * var(--taille) * var(--ecart, 1));
