@@ -1,34 +1,32 @@
-import type { ServiceId } from "../accueil/services";
+import { services, type ServiceId } from "../accueil/services";
 
 // The services page orients: one line per trade, then the situations a visitor recognises.
 // The detail of each trade (included, excluded, what moves the price) lives in contenu.ts for the service pages.
 
-export const metiers: { id: ServiceId; nom: string; regle: string; page: string }[] = [
+const regles: { id: ServiceId; nom: string; regle: string }[] = [
   {
     id: "vidage",
     nom: "Vidage et débarras",
     regle: "Le logement est vidé, de la cave au grenier. Ce qui compte vous est remis.",
-    page: "/services/vidage",
   },
   {
     id: "travaux",
     nom: "Petits travaux",
     regle: "Trous, joints, clenches, retouches : les traces d'usage disparaissent.",
-    page: "/services/petits-travaux",
   },
   {
     id: "nettoyage",
     nom: "Nettoyage complet",
     regle: "Prêt à être visité, jusque dans les placards.",
-    page: "/services/nettoyage-complet",
   },
   {
     id: "jardin",
     nom: "Extérieurs",
     regle: "Pelouse, haies et terrasse nettes pour la première visite.",
-    page: "/services/jardin",
   },
 ];
+
+export const metiers = regles.map((m) => ({ ...m, page: services.find((s) => s.id === m.id)!.page }));
 
 export const situations: {
   id: string;

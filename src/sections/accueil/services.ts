@@ -4,7 +4,7 @@ export const services = [
     id: "vidage",
     nom: "Vidage et débarras",
     court: "Vidage",
-    page: "/vidage-debarras",
+    page: "/services/vidage",
     texte: "Maison, appartement, cave, grenier, encombrants. Tout est sorti, trié et évacué.",
     etape: "La place est libre.",
   },
@@ -12,7 +12,7 @@ export const services = [
     id: "travaux",
     nom: "Petits travaux",
     court: "Petits travaux",
-    page: "/petits-travaux",
+    page: "/services/petits-travaux",
     texte: "Trous rebouchés, retouches de peinture, joints refaits, petits remplacements. Pas de rénovation.",
     etape: "Sur des murs dégagés.",
   },
@@ -20,7 +20,7 @@ export const services = [
     id: "nettoyage",
     nom: "Nettoyage complet",
     court: "Nettoyage",
-    page: "/nettoyage",
+    page: "/services/nettoyage-complet",
     texte: "Après un déménagement, une fin de bail ou des travaux. Cuisine, sanitaires, vitres, sols.",
     etape: "Après les petits travaux, la poussière part avec.",
   },
@@ -28,7 +28,7 @@ export const services = [
     id: "jardin",
     nom: "Extérieurs",
     court: "Extérieurs",
-    page: "/jardin",
+    page: "/services/jardin",
     texte: "Pelouse tondue, haies taillées, déchets verts évacués.",
     etape: "En dernier, pour ne rien ramener à l'intérieur.",
   },
@@ -37,7 +37,7 @@ export const services = [
 export type ServiceId = (typeof services)[number]["id"];
 export const ordre = services.map((s) => s.id) as ServiceId[];
 
-export const formule = { nom: "Logement prêt", page: "/debarras-et-nettoyage" };
+export const formule = { nom: "Logement prêt", page: "/services" };
 
 export const tailles = [
   { id: "studio", nom: "Studio", pour: "un studio" },
