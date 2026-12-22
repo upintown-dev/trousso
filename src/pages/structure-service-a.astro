@@ -1,0 +1,422 @@
+---
+import Gris from "../sections/services/Gris.astro";
+import { details } from "../sections/services/contenu";
+import { devisPour } from "../sections/services/orientation";
+import { mentionTarifs, tarifs } from "../data/tarifs";
+import { frenchSpacing as f } from "../lib/typography";
+
+const d = details.vidage;
+const t = tarifs.vidage;
+const euros = (n: number) => `${n.toLocaleString("fr-BE")}\u00a0€`;
+const paliers = [3, 6, 10, 15].map((v) => ({ v, prix: t.des + Math.max(0, v - 3) * 45 }));
+const devis = devisPour(["vidage"]);
+
+const etapes = [
+  ["Vous envoyez quelques photos", "Pièce par pièce, prises au téléphone. Si c'est plus simple, nous passons voir."],
+  ["Vous recevez un devis écrit", "Le volume compté, ce qui part, ce qui reste, et le prix. Le devis est gratuit."],
+  ["Le logement est vidé", "Avec vos clés, sans que vous soyez là. Papiers et objets de valeur sont mis de côté."],
+  ["Vous recevez le rapport photo", "Chaque pièce vide, et la liste de ce qui a été mis de côté pour vous."],
+];
+const autres = [
+  ["2", "Petits travaux", "Trous rebouchés, retouches de peinture", "/services/petits-travaux"],
+  ["3", "Nettoyage", "Une fois la place libre, tout est nettoyé", "/services/nettoyage-complet"],
+  ["4", "Extérieurs", "Jardin, terrasse et allées", "/services/jardin"],
+];
+const questions = [
+  [
+    "Que devient ce qui est encore en bon état ?",
+    "Ce qui peut servir part au réemploi. Le reste va vers une installation autorisée, et le traitement est compris dans le prix.",
+  ],
+  [
+    "Et si on trouve des papiers ou des bijoux ?",
+    "Ils sont mis de côté, notés dans le rapport et vous sont remis contre reçu.",
+  ],
+  [
+    "Faut-il être présent le jour du vidage ?",
+    "Non. Vous nous confiez les clés, le rapport photo vous montre le résultat.",
+  ],
+  [
+    "Comment le volume est-il compté ?",
+    "Sur vos photos, ou lors d'une visite. Le devis écrit indique le volume retenu et le prix.",
+  ],
+];
+---
+
+<Gris titre="Structure A : l'étiquette du service, puis tout ce qu'elle promet">
+  <section class="panneau haut">
+    <div class="dire">
+      <p class="surtitre">Vidage à Bruxelles et dans les communes voisines</p>
+      <h1>Vidage de logement</h1>
+      <p class="promesse">{f(d.promesse)}</p>
+      <p>
+        {f("Meubles, électroménager, cave et grenier : tout sort, ce qui peut servir est donné, le reste est évacué.")}
+      </p>
+      <div class="actions">
+        <a class="bouton" href={devis}>
+          Demander un devis
+        </a>
+        <a class="bouton clair" href={devis}>
+          Envoyer des photos
+        </a>
+      </div>
+      <p class="petit">Devis gratuit, écrit.</p>
+    </div>
+    <div class="objet">
+      <span class="anneau cadre">anneau</span>
+      <div class="etiquette cadre">
+        <span class="photo cadre">photo du vidage</span>
+        <span class="nom">1 · Vidage</span>
+        <span class="prix-etiquette">
+          À partir de <strong>{euros(t.des)}</strong> {t.unite}
+        </span>
+      </div>
+      <p class="note">
+        L'étiquette orange de l'accueil, seule et en grand : elle porte le nom, la photo et le prix d'entrée du service.
+      </p>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <h2>Ce qui est fait</h2>
+    <ul class="compris">
+      {d.compris.map((c) => (
+        <li class="carte">
+          <span class="coche" aria-hidden="true">
+            ✓
+          </span>
+          {f(c)}
+        </li>
+      ))}
+    </ul>
+    <p class="gris-texte">
+      <strong>Pas compris :</strong> {f(d.horsCadre!)}.
+    </p>
+  </section>
+
+  <section class="panneau prix">
+    <div>
+      <h2>Combien pour votre logement</h2>
+      <p class="gros-prix">
+        À partir de {euros(t.des)} <span>{t.unite}</span>
+      </p>
+      <p>{f(t.suite!)}</p>
+      <p class="gris-texte">
+        <strong>Le prix dépend de :</strong> {f(d.prixDepend.toLowerCase())}
+      </p>
+    </div>
+    <table class="paliers">
+      <caption>Quelques volumes, prix finaux</caption>
+      <tbody>
+        {paliers.map((p) => (
+          <tr>
+            <th scope="row">{p.v} m³</th>
+            <td>{euros(p.prix)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="mention">{f(mentionTarifs)}</p>
+  </section>
+
+  <section class="bloc">
+    <h2>Comment ça se passe</h2>
+    <ol class="etapes">
+      {etapes.map(([titre, texte], i) => (
+        <li class="carte">
+          <span class="num">{i + 1}</span>
+          <h3>{f(titre)}</h3>
+          <p>{f(texte)}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="bloc recu">
+    <div>
+      <h2>Ce que vous recevez</h2>
+      <p>
+        {f(
+          "Le rapport photo de chaque pièce vide, et la liste de ce qui a été mis de côté pour vous : papiers, photos, bijoux, clés. Vous voyez le résultat sans vous déplacer.",
+        )}
+      </p>
+    </div>
+    <span class="cadre document">rapport photo : pièces avant / après, liste des objets remis contre reçu</span>
+  </section>
+
+  <section class="panneau autres">
+    <h2>{f("Souvent demandé après un vidage")}</h2>
+    <p>Accrochez un autre service à votre demande : un seul devis, et nous fixons l'ordre.</p>
+    <ul class="trousseau">
+      {autres.map(([n, nom, phrase, page]) => (
+        <li class="cadre petite-etiquette">
+          <span class="photo cadre">photo</span>
+          <a href={page}>
+            {n} · {nom}
+          </a>
+          <span>{f(phrase)}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="note">Les trois autres étiquettes, pendues au même anneau : chacune mène à sa page.</p>
+  </section>
+
+  <section class="bloc questions">
+    <h2>Avant de demander un devis</h2>
+    <div>
+      {questions.map(([q, r], i) => (
+        <details class="carte" open={i === 0}>
+          <summary>{f(q)}</summary>
+          <p>{f(r)}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="panneau fonce appel">
+    <h2>Parlez-nous du logement</h2>
+    <p>Le panneau d'appel de l'accueil, prérempli avec « Vidage ».</p>
+  </section>
+</Gris>
+
+<style>
+  .haut {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .dire {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .promesse {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .petit,
+  .gris-texte,
+  .mention,
+  .note {
+    color: var(--second);
+    font-size: 15px;
+  }
+  .note {
+    font-style: italic;
+  }
+  .objet {
+    display: grid;
+    justify-items: center;
+    gap: 0;
+  }
+  .anneau {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+  }
+  .etiquette {
+    display: grid;
+    gap: 10px;
+    width: min(340px, 100%);
+    margin-top: -20px;
+    rotate: -4deg;
+  }
+  .etiquette .photo {
+    height: 260px;
+  }
+  .nom {
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--texte);
+  }
+  .prix-etiquette strong {
+    font-size: 26px;
+    color: var(--texte);
+  }
+  .objet .note {
+    margin-top: 16px;
+    max-width: 30em;
+    text-align: center;
+  }
+  .bloc {
+    display: grid;
+    gap: 24px;
+    padding: clamp(40px, 6vw, 80px) var(--marge);
+  }
+  .carte {
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--g1);
+  }
+  .compris {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .compris li {
+    display: flex;
+    gap: 12px;
+    font-weight: 500;
+  }
+  .coche {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--g4);
+    color: #fff;
+    font-size: 14px;
+  }
+  .prix {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 16px 48px;
+    align-items: start;
+  }
+  .prix > div {
+    display: grid;
+    gap: 12px;
+  }
+  .gros-prix {
+    font-size: 48px;
+    font-weight: 800;
+  }
+  .gros-prix span {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--second);
+  }
+  .paliers {
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .paliers caption {
+    padding-bottom: 8px;
+    text-align: left;
+    color: var(--second);
+    font-size: 15px;
+  }
+  .paliers th,
+  .paliers td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--g2);
+    text-align: left;
+  }
+  .paliers td {
+    text-align: right;
+    font-weight: 700;
+  }
+  .mention {
+    grid-column: 1 / -1;
+  }
+  .etapes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .etapes li {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--g4);
+    color: #fff;
+    font-weight: 700;
+  }
+  .recu {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .recu > div {
+    display: grid;
+    gap: 12px;
+  }
+  .document {
+    min-height: 320px;
+  }
+  .autres {
+    display: grid;
+    gap: 16px;
+  }
+  .trousseau {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .petite-etiquette {
+    display: grid;
+    gap: 8px;
+    place-items: stretch;
+    text-align: left;
+  }
+  .petite-etiquette .photo {
+    height: 150px;
+  }
+  .petite-etiquette a {
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--texte);
+  }
+  .questions {
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+  }
+  .questions > div {
+    display: grid;
+    gap: 10px;
+  }
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  details p {
+    margin-top: 10px;
+  }
+  .appel {
+    display: grid;
+    gap: 10px;
+  }
+  @media (max-width: 900px) {
+    .haut,
+    .prix,
+    .recu,
+    .questions {
+      grid-template-columns: 1fr;
+    }
+    .etiquette .photo {
+      height: 200px;
+    }
+    .compris,
+    .etapes,
+    .trousseau {
+      grid-template-columns: 1fr;
+    }
+    .gros-prix {
+      font-size: 38px;
+    }
+    .petite-etiquette .photo {
+      height: 90px;
+    }
+  }
+</style>

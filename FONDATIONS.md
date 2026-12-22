@@ -74,3 +74,13 @@ Les deux versions précédentes sont refusées : la première vendait un panier,
 - **Ce qui le fait hésiter** : payer pour un service inutile, ne pas savoir ce qui est compris, devoir tout prendre.
 - **Ce qu'il fait en partant** : il sait quels services demander pour son cas et ce que chacun comprend, et il demande un devis (le formulaire de l'accueil, prérempli).
 - **Prix** : leur présentation est en refonte. Sur cette page, le prix vient toujours après ce qui est compris ; aucun nouveau montant. Pas de panier ni de calculateur.
+
+## Page d'un service (/services/vidage, /services/petits-travaux…) (22/12/2026)
+
+Un seul gabarit pour les quatre services : chaque page change de couleur, de photo et de textes, jamais de construction. Exemple de départ : le vidage.
+
+- **Qui arrive** : de Google surtout (« vider appartement Bruxelles prix », « débarras maison succession Bruxelles »), sur son téléphone ; ou depuis le titre d'une fiche de /services. Il sait déjà quel service il veut.
+- **Sa question** : « Qu'est-ce que vous faites exactement, combien pour mon logement, et qu'est-ce qui m'arrive après ? »
+- **Ce qui le fait hésiter** : un prix qui gonfle sur place, ce qui est hors du prix, ce que deviennent les affaires (papiers, bijoux, ce qui peut encore servir), devoir être là.
+- **Ce qu'il fait en partant** : il demande un devis pour ce service (formulaire de l'accueil prérempli), ou il ajoute un service qui va avec.
+- **Prix** : le prix d'entrée et son unité viennent de `src/data/tarifs.ts` ; ils arrivent après ce qui est compris. Prix finaux, la même ligne TVA que /services. Pas de panier ni de calculateur.
