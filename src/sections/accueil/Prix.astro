@@ -35,7 +35,7 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
   </div>
   <ol class="rang" data-reveal-group tabindex="0" aria-label="Les quatre métiers">
     {services.map((s, i) => (
-      <li class:list={["volet", s.id]} data-reveal="carte">
+      <li class:list={["volet", "carte-lien", s.id]} data-reveal="carte">
         <span class="trou" aria-hidden="true">
           {i + 1}
         </span>
@@ -48,14 +48,15 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
             style={`object-position:${photos[s.id].x} 50%`}
           />
           <div class="dit">
-            <h3>{s.nom}</h3>
+            <h3>
+              <Lien vers={s.page} class="titre-lien">
+                {s.nom}
+              </Lien>
+            </h3>
             <p>{s.texte}</p>
             <p class="montant">
               <small>dès</small> <span data-prix={s.id}>{euros(prix[s.id].deux)}</span>
             </p>
-            <Lien vers={s.page} class="detail lien">
-              {s.nom} en détail
-            </Lien>
           </div>
         </div>
       </li>
