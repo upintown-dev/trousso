@@ -230,3 +230,17 @@ Laissé :
 - la place du prix est un cadre vide : la présentation des prix est en refonte, aucun montant n'est inventé.
 
 **Raphael, 22/12/2026 :** « Prends la version que tu préfère les 2 sont ok pour moi ». Retenue : A, votre cas d'abord.
+
+## Page /services, troisième version : habillage (22/12/2026)
+
+Le haut reprend le panneau lavande et le trousseau de l'accueil : le visiteur choisit son cas, le trousseau ne garde que les étiquettes utiles (avec « ? » quand il ne sait pas), la carte blanche dit ce qui est fait, dans l'ordre, avec un devis prérempli. Chaque service est une rangée pâle avec son étiquette penchée (photo, numéro, couleur), ce qui est compris, une carte blanche pour ce qui ne l'est pas, ce qui fait varier le prix et le prix existant. Les services du cas choisi portent « Pour votre fin de bail ». Questions et panneau de contact de l'accueil. Les pages grises sont retirées.
+
+- Revue visiteur (succession, téléphone) : continue mais ne demande pas encore de devis. Gênée que « fin de bail » soit choisi d'office ; « pour un studio » ne lui dit rien pour 80 m² ; voulait des preuves, des avis, Etterbeek confirmé, une durée ; le numéro factice se voit.
+- Directeur : « on montre », avec retouches. Corrigé : sur téléphone le trousseau passe au-dessus des choix, la carte du cas suit directement le choix et ne garde plus le vide des autres cas ; la carte « Je ne sais pas » dit ce qui aide à répondre vite (photos, jardin, commune et étage, date) ; les quatre étiquettes s'écartent assez pour que « Réparations » se lise ; la pastille du numéro n'est plus coupée sur téléphone ; captures refaites du haut, après les apparitions.
+
+Laissé :
+
+- la photo des petits travaux sert deux fois (haut et rangée) : les douze images sont utilisées, question posée à Raphael ;
+- les quatre rangées ont la même forme : affaire de goût, pour Raphael ;
+- le bouton d'appel flottant passe sur le texte en défilant, comme sur l'accueil ;
+- « pour un studio », durée, avis, communes : à voir avec la cliente, comme les prix en refonte.

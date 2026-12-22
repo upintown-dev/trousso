@@ -5,17 +5,34 @@ import Entete from "../sections/accueil/Entete.astro";
 import Questions from "../sections/accueil/Questions.astro";
 import Pied from "../sections/accueil/Pied.astro";
 import Photo from "../components/ui/Photo.astro";
-import sejour from "../assets/images/sejour-vide-grand.jpg";
-import { questions } from "../sections/services/contenu";
-import { devisPour, mentionPrix, metiers, situations } from "../sections/services/orientation";
+import Trousseau from "../components/trousseau/Trousseau.astro";
+import Etiquette from "../components/trousseau/Etiquette.astro";
+import fauteuil from "../assets/images/fauteuil-sorti.jpg";
+import travaux from "../assets/images/petits-travaux.jpg";
+import sejour from "../assets/images/sejour-vide.jpg";
+import haie from "../assets/images/taille-haie.jpg";
+import { photosServices } from "../sections/accueil/images";
+import { services } from "../sections/accueil/services";
+import { details, questions } from "../sections/services/contenu";
+import { devisPour, metiers, situations } from "../sections/services/orientation";
 import { frenchSpacing as f } from "../lib/typography";
 import { contactLinks, site } from "../data/site";
 import { routes, type Route } from "../i18n/routes";
 
 const { route } = Astro.props as { route: Route };
-// A trade whose page is not built yet shows its line without a link.
+// A trade whose page is not built yet shows no link.
 const pages = new Set((await routes()).map((r) => r.path));
 const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
+const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
+const couleur = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardin: "vert" } as const;
+const vues = {
+  vidage: { photo: fauteuil, alt: "Deux personnes sortent un fauteuil d'une maison", x: "42%" },
+  travaux: { photo: travaux, alt: "Une personne rebouche des trous dans un mur", x: "30%" },
+  nettoyage: { photo: sejour, alt: "Séjour vide et propre, fenêtre ouverte", x: "32%" },
+  jardin: { photo: haie, alt: "Une personne taille une haie", x: "48%" },
+} as const;
+const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession", vente: "votre vente ou location" };
 ---
 
 <!doctype html>
@@ -23,79 +40,69 @@ const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
   <head>
     <Tete
       title="Vidage, réparations, nettoyage et extérieurs à Bruxelles | Trousso"
-      description="Fin de bail, succession, vente : ce que Trousso fait pour remettre un logement en ordre à Bruxelles. Vidage, petites réparations, nettoyage et extérieurs, avec un seul devis."
+      description="Fin de bail, succession, vente ou location : ce qu'il faut à votre logement et ce que comprend chaque service. Vidage, petites réparations, nettoyage et extérieurs à Bruxelles, avec un seul devis."
       chemin={route.path}
     />
   </head>
   <body class="accueil">
     <Entete racine="/" />
     <main>
-      <section class="haut">
+      <section class="panneau haut" aria-labelledby="titre-page">
         <div class="dire">
-          <h1>
-            <span class="zone">Vidage, réparations, nettoyage et extérieurs à Bruxelles</span>
-            <span class="gros">Du vidage au jardin, votre logement remis en ordre</span>
+          <h1 id="titre-page">
+            <span class="zone">Services à Bruxelles et dans les communes voisines</span>
+            <span class="gros">Ce qu'il faut à votre logement avant de le rendre, le louer ou le vendre</span>
           </h1>
-          <p class="intro">
-            {f("Un seul métier ou les quatre : nous les faisons passer dans le bon ordre, avec un seul devis.")}
-          </p>
-          <div class="actions">
-            <a class="bouton" href="/#contact">
-              Demander un devis
-            </a>
-            <p class="mention">{f(mentionPrix)}</p>
-          </div>
+          <p class="intro">{f("Un service ou les quatre, dans le bon ordre, avec un seul devis.")}</p>
         </div>
-        <div class="photo">
-          <Photo
-            src={sejour}
-            alt="Un séjour vidé et propre, parquet ciré et fenêtre ouverte"
-            widths={[800, 1200, 1600]}
-            sizes="(max-width: 900px) 100vw, 48vw"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-        <ol class="sommaire" aria-label="Les quatre métiers">
-          {metiers.map((m, i) => {
-            const contenu = (
-              <>
-                <span class="num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <strong>{m.nom}</strong>
-                <span class="regle">{f(m.regle)}</span>
-              </>
-            );
-            return (
-              <li class={m.id}>
-                {pages.has(m.page) ? (
-                  <a href={m.page}>
-                    {contenu}
-                    <span class="voir">En détail</span>
-                  </a>
-                ) : (
-                  <div>{contenu}</div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      </section>
 
-      <section class="panneau situations" aria-labelledby="situations-titre">
-        <h2 id="situations-titre" data-reveal="titre">
-          Vous êtes dans l'un de ces cas&nbsp;?
-        </h2>
-        <div class="cas-liste" data-reveal-group>
+        <fieldset class="choisir">
+          <legend>Vous préparez le logement pour</legend>
+          <div class="choix">
+            {situations.map((s, i) => (
+              <label>
+                <input type="radio" name="cas" value={s.id} checked={i === 0} />
+                {s.court}
+              </label>
+            ))}
+            <label>
+              <input type="radio" name="cas" value="sais-pas" />
+              Je ne sais pas
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="place" aria-hidden="true">
+          <Trousseau eager>
+            {metiers.map((m, i) => (
+              <div class:list={["pend", m.id]} style={`--rang:${i}`}>
+                <Etiquette couleur={couleur[m.id]} eager>
+                  <Photo
+                    class="vue"
+                    src={vues[m.id].photo}
+                    alt=""
+                    widths={[400, 800]}
+                    sizes="320px"
+                    style={`object-position:${vues[m.id].x} 50%`}
+                    loading="eager"
+                  />
+                  <span class="question">?</span>
+                  <span class="nom">{court[m.id]}</span>
+                </Etiquette>
+              </div>
+            ))}
+          </Trousseau>
+        </div>
+
+        <div class="cas-pile">
           {situations.map((s) => (
-            <article class="cas" aria-labelledby={`${s.id}-titre`} data-reveal>
-              <h3 id={`${s.id}-titre`}>{f(s.titre)}</h3>
+            <div class="cas" data-cas={s.id}>
+              <h2>{f(s.titre)}</h2>
               <p class="contexte">{f(s.contexte)}</p>
               <ol class="etapes">
                 {s.etapes.map((e) => (
                   <li class={e.id}>
-                    <span class="num" aria-hidden="true">
+                    <span class="num" aria-label={court[e.id]}>
                       {numero[e.id]}
                     </span>
                     {f(e.fait)}
@@ -103,18 +110,141 @@ const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
                 ))}
               </ol>
               {s.note && <p class="note">{f(s.note)}</p>}
-              <a class="lien devis" href={devisPour(s.etapes.map((e) => e.id))}>
-                Demander un devis pour ce cas
-              </a>
-            </article>
+              <div class="actions" data-bouton-haut>
+                <a class="bouton" href={devisPour(s.etapes.map((e) => e.id))}>
+                  Demander un devis pour ce cas
+                </a>
+                <a class="bouton blanc" href={contactLinks.phone}>
+                  {site.phone.display}
+                </a>
+              </div>
+            </div>
           ))}
+          <div class="cas" data-cas="sais-pas">
+            <h2>Pas encore sûr de ce qu'il faut&nbsp;?</h2>
+            <p class="contexte">
+              {f(
+                "Envoyez quelques photos du logement prises au téléphone. Nous vous disons quels services demander, et dans quel ordre.",
+              )}
+            </p>
+            <p class="libelle">Ce qui nous aide à répondre vite</p>
+            <ul class="aide">
+              <li>{f("Une photo de chaque pièce, cave et grenier compris")}</li>
+              <li>{f("Le jardin ou la terrasse, s'il y en a")}</li>
+              <li>{f("La commune et l'étage, avec ou sans ascenseur")}</li>
+              <li>{f("La date de remise des clés, de l'état des lieux ou de l'acte")}</li>
+            </ul>
+            <div class="actions" data-bouton-haut>
+              <a class="bouton" href="/#contact">
+                Envoyer des photos
+              </a>
+              <a class="bouton blanc" href={contactLinks.phone}>
+                {site.phone.display}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
+      <section class="detail" aria-labelledby="detail-titre">
+        <div class="tete">
+          <h2 id="detail-titre" data-reveal="titre">
+            Ce que comprend chaque service
+          </h2>
+          <p>{f("Numérotés dans l'ordre où ils passent. Chacun se commande seul.")}</p>
+        </div>
+        <ol class="rangees">
+          {metiers.map((m) => {
+            const d = details[m.id];
+            const cas = situations.filter((s) => s.etapes.some((e) => e.id === m.id)).map((s) => s.id);
+            return (
+              <li class:list={["rangee", m.id]} id={m.id} data-cas={cas.join(" ")} data-reveal="carte">
+                <div class="porte">
+                  <Etiquette couleur={couleur[m.id]} sizes="220px">
+                    <Photo
+                      class="vue"
+                      src={photosServices[m.id].src}
+                      alt={photosServices[m.id].alt}
+                      widths={[400, 800]}
+                      sizes="220px"
+                      style={`object-position:${photosServices[m.id].x} 50%`}
+                    />
+                    <span class="nom">
+                      <span class="n">{numero[m.id]}</span>
+                      {court[m.id]}
+                    </span>
+                  </Etiquette>
+                </div>
+                <div class="contenu">
+                  <div class="titre">
+                    <h3>{m.nom}</h3>
+                    {situations.map((s) => (
+                      <p class="pour" data-pour={s.id}>
+                        Pour {pour[s.id as keyof typeof pour]}
+                      </p>
+                    ))}
+                    <p class="promesse">{f(d.promesse)}</p>
+                  </div>
+                  <div class="compris">
+                    <p class="libelle">Ce qui est compris</p>
+                    <ul>
+                      {d.compris.map((c) => (
+                        <li>{f(c)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="carton">
+                    <div class="conditions">
+                      {d.horsCadre && (
+                        <p>
+                          <strong>Pas compris&nbsp;:</strong> {f(d.horsCadre)}
+                        </p>
+                      )}
+                      <p>
+                        <strong>Le prix dépend de&nbsp;:</strong>{" "}
+                        {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
+                      </p>
+                    </div>
+                    <div class="prix">
+                      <p>
+                        <small>dès</small> <strong>{euros(site.prices[m.id])}</strong> <small>pour un studio</small>
+                      </p>
+                      {pages.has(m.page) && (
+                        <a class="lien" href={m.page}>
+                          {m.nom} en détail
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
       <Questions titre="Avant de demander un devis" questions={questions.map((x) => [f(x.q), f(x.r)])}>
-        <div class="fin">
-          <p class="fin-titre">Dites-nous ce qu'il y a à faire</p>
-          <p>{f("Quelques photos suffisent souvent. Devis gratuit, écrit sous 48 h.")}</p>
+        <p class="autre">
+          {f("Une autre question ? Appelez-nous au")}{" "}
+          <a class="lien" href={contactLinks.phone}>
+            {site.phone.display}
+          </a>
+          .
+        </p>
+      </Questions>
+
+      <section class="panneau appel" aria-labelledby="appel-titre">
+        <div>
+          <h2 id="appel-titre" data-reveal="titre">
+            Parlez-nous du logement
+          </h2>
+          <p>
+            {f(
+              "Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir, gratuitement.",
+            )}
+          </p>
+        </div>
+        <div class="appel-actions">
           <div class="actions">
             <a class="bouton" href="/#contact">
               Demander un devis
@@ -123,10 +253,11 @@ const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
               {site.phone.display}
             </a>
           </div>
+          <p class="rassure">{f("Devis gratuit, écrit sous 48 h.")}</p>
         </div>
-      </Questions>
+      </section>
     </main>
-    <Pied racine="/" flottant={false} />
+    <Pied racine="/" />
   </body>
 </html>
 
@@ -144,34 +275,29 @@ const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
   .jardin {
     --c: var(--vert);
   }
-  .num {
-    display: grid;
-    flex: none;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--c);
-    color: var(--sur, var(--encre));
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1;
-  }
 
+  /* Top: the visitor picks a situation, the bunch keeps only the tags it needs. */
   .haut {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 40px clamp(32px, 4vw, 72px);
-    align-items: center;
-    padding: clamp(32px, 4vw, 64px) var(--marge) clamp(40px, 4vw, 64px);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    grid-template-areas:
+      "dire place"
+      "choisir place"
+      "cas place";
+    align-content: center;
+    gap: 22px clamp(32px, 4vw, 72px);
+    min-height: 800px;
+    padding: 44px var(--marge) 48px;
+    background: var(--lavande);
   }
   .dire {
+    grid-area: dire;
     display: grid;
-    justify-items: start;
-    gap: 24px;
+    gap: 16px;
   }
   .zone {
     display: block;
-    margin-bottom: 20px;
-    color: var(--gris);
+    margin-bottom: 14px;
     font-size: 18px;
     font-weight: 500;
     letter-spacing: 0;
@@ -179,127 +305,70 @@ const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
   }
   .gros {
     display: block;
-    font-size: clamp(40px, 4.2vw, 70px);
+    font-size: clamp(38px, 3.2vw, 54px);
     line-height: 1.04;
   }
   .intro {
-    max-width: 30em;
-    font-size: 20px;
+    max-width: 36em;
+    font-size: 19px;
   }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 20px;
-    align-items: center;
-  }
-  .mention {
-    max-width: 20em;
-    color: var(--gris);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-  .photo {
-    overflow: hidden;
-    border-radius: var(--coin);
-  }
-  .photo :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: 40% 50%;
-  }
-  .sommaire {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: 0;
+  .choisir {
+    grid-area: choisir;
+    min-width: 0;
     padding: 0;
-    list-style: none;
+    border: 0;
   }
-  .sommaire li {
-    border-top: 4px solid var(--c);
-  }
-  .sommaire li + li {
-    border-left: 1px solid #e4def5;
-  }
-  .sommaire a,
-  .sommaire div {
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 10px;
-    height: 100%;
-    padding: 22px clamp(16px, 2vw, 28px) 24px;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-  .sommaire a:hover {
-    background: var(--pale);
-  }
-  .sommaire .num {
-    width: 44px;
-    height: 44px;
-    font-size: 22px;
-  }
-  .sommaire strong {
-    font-size: 21px;
-    font-weight: 800;
-    line-height: 1.2;
-  }
-  .regle {
-    color: var(--gris);
-    font-size: 16px;
-    line-height: 1.45;
-  }
-  .voir {
-    display: inline-flex;
-    gap: 8px;
-    align-items: center;
+  .choisir legend {
+    margin-bottom: 10px;
     font-size: 16px;
     font-weight: 500;
   }
-  .voir::after {
-    content: "→";
-    transition: translate 0.2s var(--ease-out);
+  .choisir .choix label {
+    min-height: 44px;
+    padding: 0 16px;
+    background: #fff;
   }
-  .sommaire a:hover .voir::after {
-    translate: 4px 0;
-  }
-
-  .situations {
-    display: grid;
-    gap: 32px;
-    padding: clamp(40px, 4.4vw, 72px) var(--marge);
+  .choisir .choix label:hover {
     background: var(--pale);
   }
-  .situations h2 {
-    font-size: clamp(28px, 2.6vw, 42px);
+  .choisir .choix label:has(:checked) {
+    background: var(--encre);
   }
-  .cas-liste {
+  .cas-pile {
+    grid-area: cas;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 48px);
+    min-width: 0;
   }
   .cas {
+    grid-area: 1 / 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding-top: 20px;
-    border-top: 2px solid var(--encre);
+    gap: 10px;
+    padding: 22px 26px 24px;
+    border-radius: 22px;
+    background: #fff;
+    visibility: hidden;
   }
-  .cas h3 {
-    font-size: 24px;
+  .haut:has([value="fin-de-bail"]:checked) [data-cas="fin-de-bail"],
+  .haut:has([value="succession"]:checked) [data-cas="succession"],
+  .haut:has([value="vente"]:checked) [data-cas="vente"],
+  .haut:has([value="sais-pas"]:checked) [data-cas="sais-pas"] {
+    visibility: visible;
   }
-  .contexte {
-    min-height: 2.9em;
+  .cas h2 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+  .contexte,
+  .note {
     color: var(--gris);
     font-size: 17px;
   }
   .etapes {
     display: grid;
-    gap: 12px;
-    margin: 6px 0 0;
+    gap: 7px;
+    margin: 2px 0 0;
     padding: 0;
     list-style: none;
   }
@@ -310,138 +379,559 @@ const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
     font-size: 17px;
     line-height: 1.45;
   }
-  .etapes .num {
+  .num {
+    display: grid;
+    flex: none;
+    place-items: center;
     width: 26px;
     height: 26px;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--sur, var(--encre));
     font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
   }
-  .note {
+  .cas .actions {
+    padding-top: 8px;
+  }
+  .cas .libelle {
+    margin: 4px 0 0;
+  }
+  .aide {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .aide li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .aide li::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .cas .bouton.blanc {
+    background: var(--pale);
+  }
+  .cas .bouton.blanc:hover {
+    background: var(--lavande);
+  }
+
+  .place {
+    grid-area: place;
+    position: relative;
+    align-self: stretch;
+    min-height: 640px;
+  }
+  .place :global(.trousseau) {
+    top: 170px;
+    left: 50%;
+    scale: var(--e, 0.74);
+  }
+  .pend {
+    --pas: calc(96px * var(--ecart, 1));
+    --angle: 13deg;
+    transition:
+      opacity 0.35s var(--ease-out),
+      left 0.5s var(--ease-out),
+      top 0.5s var(--ease-out),
+      rotate 0.5s var(--ease-out);
+  }
+  .pend > :global(.etiquette-cle) {
+    transform-origin: 50% 4%;
+  }
+  .haut:has([value="fin-de-bail"]:checked),
+  .haut:has([value="succession"]:checked) {
+    .pend {
+      --k: 0;
+      --k2: 0;
+    }
+  }
+  .haut:has([value="fin-de-bail"]:checked) {
+    .vidage {
+      --k: -1;
+      --k2: 1;
+    }
+    .nettoyage {
+      --k: 1;
+      --k2: 1;
+    }
+    .jardin {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  .haut:has([value="succession"]:checked) {
+    .vidage {
+      --k: -1;
+      --k2: 1;
+    }
+    .jardin {
+      --k: 1;
+      --k2: 1;
+    }
+    .travaux {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  .haut:has([value="vente"]:checked),
+  .haut:has([value="sais-pas"]:checked) {
+    .pend {
+      --ecart: 1.1;
+    }
+    .vidage {
+      --k: -1.5;
+      --k2: 1.5;
+    }
+    .travaux {
+      --k: -0.5;
+      --k2: 0.5;
+    }
+    .nettoyage {
+      --k: 0.5;
+      --k2: 0.5;
+    }
+    .jardin {
+      --k: 1.5;
+      --k2: 1.5;
+    }
+  }
+  .place :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+    transition: opacity 0.3s;
+  }
+  .question {
+    position: absolute;
+    inset: 0 0 64px;
+    display: grid;
+    place-items: center;
+    color: var(--lavande);
+    font-size: 150px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .haut:has([value="sais-pas"]:checked) {
+    .place :global(.vue) {
+      opacity: 0;
+    }
+    .question {
+      opacity: 1;
+    }
+    .nom {
+      color: var(--gris);
+    }
+  }
+  .place :global(.papier) {
+    background: #fff;
+  }
+  .place .nom {
+    position: relative;
+    padding: 13px 14px 12px;
+    background: #fff;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* Each service: its tag carries the photo, the number and the colour; the text says what is included. */
+  .detail {
+    padding: clamp(64px, 6.4vw, 104px) 0 0;
+  }
+  .tete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px 32px;
+    margin-bottom: 32px;
+    padding: 0 var(--marge);
+  }
+  .tete p {
     color: var(--gris);
-    font-size: 15px;
   }
-  .devis {
-    margin-top: auto;
-    padding-top: 6px;
+  .rangees {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rangee {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: clamp(28px, 3.4vw, 56px);
+    align-items: center;
+    padding: 34px clamp(28px, 3.4vw, 56px);
+    border-radius: var(--coin);
+    background: var(--pale);
+  }
+  .porte {
+    justify-self: center;
+    width: 200px;
+    rotate: -3deg;
+  }
+  .rangee:nth-child(even) .porte {
+    rotate: 2.5deg;
+  }
+  .porte :global(.etiquette-cle) {
+    --ombre: 12px;
+  }
+  .porte :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .porte .nom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 8px 8px;
+    background: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .n {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--sur, var(--encre));
+    font-size: 13px;
+  }
+  .contenu {
+    display: grid;
+    gap: 22px;
+  }
+  .titre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 20px;
+    align-items: start;
+  }
+  .titre h3 {
+    font-size: clamp(25px, 2vw, 32px);
+  }
+  .promesse {
+    grid-column: 1 / -1;
+    color: var(--gris);
+    font-size: 19px;
+  }
+  .pour {
+    display: none;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    padding: 6px 14px 6px 12px;
+    border-radius: 999px;
+    background: var(--encre);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pour::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--c);
+    vertical-align: 1px;
+  }
+  :global(body):has([value="fin-de-bail"]:checked) .rangee[data-cas~="fin-de-bail"] [data-pour="fin-de-bail"],
+  :global(body):has([value="succession"]:checked) .rangee[data-cas~="succession"] [data-pour="succession"],
+  :global(body):has([value="vente"]:checked) .rangee[data-cas~="vente"] [data-pour="vente"] {
+    display: block;
+  }
+  .libelle {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .compris ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .compris li {
+    position: relative;
+    padding-left: 32px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .compris li::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .compris li::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    width: 5px;
+    height: 9px;
+    border: solid var(--sur, var(--encre));
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+  .carton {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px 40px;
+    align-items: center;
+    padding: 20px 24px;
+    border-radius: 18px;
+    background: #fff;
+  }
+  .conditions {
+    display: grid;
+    gap: 6px;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .conditions strong {
+    color: var(--encre);
+    font-weight: 500;
+  }
+  .prix {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    text-align: right;
+  }
+  .prix p {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .prix strong {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .prix .lien {
+    font-size: 16px;
     font-weight: 500;
   }
 
-  :global(#questions) {
-    padding-right: var(--marge);
-  }
-  .fin {
-    display: grid;
-    justify-items: start;
-    gap: 14px;
-    margin-top: 12px;
-    padding: 28px;
-    border-radius: var(--coin);
-    background: var(--lavande);
-  }
-  .fin-titre {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+  .autre {
+    color: var(--gris);
+    font-size: 17px;
   }
 
-  @media (max-width: 1000px) {
-    :global(#questions) {
-      padding-right: 0;
-    }
-    :global(#questions .dire) {
-      display: contents;
-    }
-    :global(#questions .dire h2) {
-      padding: 0 12px;
-    }
-    .fin {
-      order: 1;
-      margin-top: 0;
+  .appel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px clamp(32px, 4vw, 72px);
+    align-items: center;
+    padding: clamp(40px, 4.4vw, 72px) var(--marge);
+    background: var(--lavande);
+  }
+  .appel > div:first-child {
+    display: grid;
+    gap: 16px;
+  }
+  .appel p {
+    max-width: 34em;
+  }
+  .appel-actions {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+  }
+  .rassure {
+    color: var(--gris);
+    font-size: 16px;
+  }
+
+  @media (max-width: 1500px) {
+    .place :global(.trousseau) {
+      --e: 0.64;
+      top: 150px;
     }
   }
-  @media (max-width: 1100px) {
-    .sommaire {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 1200px) {
+    .haut {
+      min-height: 0;
     }
-    .sommaire li:nth-child(3) {
-      border-left: 0;
+    .place :global(.trousseau) {
+      --e: 0.54;
+      top: 130px;
+    }
+    .pend {
+      --pas: calc(90px * var(--ecart, 1));
+    }
+    .place {
+      min-height: 520px;
+    }
+    .rangee {
+      grid-template-columns: 180px minmax(0, 1fr);
+    }
+    .porte {
+      width: 170px;
+    }
+    .compris ul {
+      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 900px) {
     .haut {
-      grid-template-columns: 1fr;
-      gap: 28px;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "dire"
+        "place"
+        "choisir"
+        "cas";
+      gap: 20px;
+      padding: 22px 18px 18px;
     }
-    .cas-liste {
-      grid-auto-flow: column;
-      grid-template-columns: none;
-      grid-auto-columns: 82%;
-      gap: 10px;
-      margin-inline: calc(var(--marge) * -1);
-      padding-inline: var(--marge);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--marge);
-      scrollbar-width: none;
-    }
-    .contexte {
+    .place {
       min-height: 0;
+      height: 360px;
+      margin: -6px -18px 0;
     }
-    .cas {
-      padding: 22px 20px 24px;
-      border-top: 0;
-      border-radius: 20px;
-      background: #fff;
-      scroll-snap-align: start;
+    .place :global(.trousseau) {
+      --e: 0.4;
+      top: 92px;
     }
-  }
-  @media (max-width: 700px) {
-    .haut {
-      padding: 20px 8px 32px;
+    .pend {
+      --pas: calc(84px * var(--ecart, 1));
+      --angle: 17deg;
     }
     .zone {
       margin-bottom: 10px;
       font-size: 15px;
     }
     .gros {
-      font-size: clamp(34px, 9.4vw, 52px);
+      font-size: clamp(32px, 9vw, 52px);
     }
     .intro {
-      font-size: 18px;
+      font-size: 17px;
     }
-    .photo {
-      border-radius: 20px;
+    .choisir .choix {
+      gap: 6px;
     }
-    .sommaire {
-      grid-template-columns: 1fr;
+    .choisir .choix label {
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 16px;
     }
-    .sommaire li + li {
-      border-left: 0;
+    .cas {
+      display: none;
+      padding: 22px 18px 18px;
+      border-radius: 18px;
     }
-    .sommaire li {
-      border-top-width: 3px;
+    .haut:has([value="fin-de-bail"]:checked) [data-cas="fin-de-bail"],
+    .haut:has([value="succession"]:checked) [data-cas="succession"],
+    .haut:has([value="vente"]:checked) [data-cas="vente"],
+    .haut:has([value="sais-pas"]:checked) [data-cas="sais-pas"] {
+      display: flex;
     }
-    .sommaire a,
-    .sommaire div {
-      grid-template-columns: 40px 1fr;
-      grid-template-rows: none;
-      gap: 4px 14px;
-      padding: 16px 4px;
+    .cas h2 {
+      font-size: 22px;
     }
-    .sommaire .num {
-      grid-row: span 3;
-      width: 40px;
-      height: 40px;
-      font-size: 19px;
+    .cas .actions {
+      gap: 8px;
     }
-    .sommaire strong {
-      font-size: 19px;
+    .cas .actions .bouton {
+      flex: 1 1 100%;
+      gap: 8px;
+      min-height: 54px;
+      padding: 0 12px;
+      font-size: 15px;
     }
-    .situations {
+    .cas .actions .bouton::before {
+      width: 12px;
+      height: 12px;
+    }
+    .tete {
+      display: grid;
+      padding: 0 12px;
+    }
+    .rangee {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 26px 18px 18px;
+      border-radius: var(--coin);
+    }
+    .porte {
+      width: 160px;
+    }
+    .porte .nom {
+      gap: 6px;
+      padding: 8px 4px 7px;
+      font-size: 15px;
+    }
+    .n {
+      width: 21px;
+      height: 21px;
+      font-size: 12px;
+    }
+    .titre {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pour {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: start;
+    }
+    .carton {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 18px;
+    }
+    .prix {
+      justify-items: start;
+      text-align: left;
+    }
+    .appel {
+      grid-template-columns: minmax(0, 1fr);
       padding: 32px 18px;
     }
-    .fin {
-      padding: 22px 18px;
+  }
+  @media (max-width: 420px) {
+    .cas .actions .bouton {
+      gap: 7px;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+    .place :global(.trousseau) {
+      --e: 0.36;
+    }
+    .pend {
+      --pas: calc(80px * var(--ecart, 1));
     }
   }
 </style>
