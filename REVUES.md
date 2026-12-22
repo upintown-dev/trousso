@@ -228,3 +228,5 @@ Laissé :
 - en 1280 et moins, le haut n'a pas la même hauteur d'un cas à l'autre : à régler avant la couche animations pour que rien ne saute au clic ;
 - la section des services est la plus longue (399 mots sur 591) : c'est ce que le visiteur vient chercher, rien n'est coupé ;
 - la place du prix est un cadre vide : la présentation des prix est en refonte, aucun montant n'est inventé.
+
+**Raphael, 22/12/2026 :** « Prends la version que tu préfère les 2 sont ok pour moi ». Retenue : A, votre cas d'abord.
