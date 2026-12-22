@@ -318,3 +318,7 @@ Un gabarit pour les quatre services (`src/views/ServiceView.astro`), textes dans
 - Revue visiteur (fils qui vide l'appartement de sa mère, Forest, téléphone) : « je continue », rassuré par le prix affiché, « sans que vous soyez là » et les papiers remis contre reçu. Il cherche un ordre de prix pour un deux-chambres, des avis, une garantie, le délai, et si Forest est couverte.
 
 Laissé : un reste de blanc sous les étapes pendant que la fiche de prix continue à droite ; le bouton d'appel passe encore sur du texte pendant le défilement, comme ailleurs. À valider avec la cliente : les étapes et les questions de chaque service.
+
+**Raphael :** « Il faudrait ajouter 1-2 sections pour avoir un texte assez long pour le contenu seo. Sinon c'est très bien. »
+
+Fait : deux blocs de texte par service (`textes` dans `src/content/services/fr/`), sur fond pâle entre le dossier et les questions, titre à gauche, paragraphes à droite ; la dernière ligne donne la zone (communes lues dans `site.json`). Aucun prix dans ces textes : ils restent dans `tarifs.ts`. Textes à valider avec la cliente.
