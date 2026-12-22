@@ -54,3 +54,10 @@ Une seule courbe (`--ease-out`).
 ## Téléphone
 
 Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement dans le bouton rond et le contact). Les cartes défilent de côté. La frise devient verticale, un jour par ligne, et l'étiquette transparente devient une carte blanche. Le formulaire passe avant les coordonnées, en une colonne ; la liste des communes laisse place à une phrase. Pas de barre fixe : un bouton rond orange flottant, caché tant que le bouton du haut, le contact ou le pied sont visibles.
+
+## Page /services
+
+- Haut : la version courte de celui de l'accueil. Le visiteur choisit son cas (fin de bail, succession, vente ou location, je ne sais pas) ; le trousseau ne garde que les étiquettes utiles. La réponse (titre, étapes numérotées dans la couleur de chaque service, boutons) se pose sur le lavande, sans carte : le trousseau reste plus fort qu'elle.
+- Une fiche par service, sur fond pâle : l'étiquette penchée à gauche (photo, numéro, couleur), puis dans cet ordre le titre (lien vers la page du service quand elle existe), la promesse, ce qui est compris, les conditions en gris, et un pied sous filet avec « À partir de », le prix en grand, son unité et « Devis pour ce service ». Le prix vient toujours après ce qu'on achète.
+- Unité du prix : « pour un studio », « pour un petit jardin de ville » pour Extérieurs.
+- Fin de page : questions, panneau d'appel et pied de l'accueil.

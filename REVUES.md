@@ -245,3 +245,18 @@ Laissé :
 - « pour un studio », durée, avis, communes : à voir avec la cliente, comme les prix en refonte.
 
 **Raphael, 22/12/2026 :** « Oui tu peux générer une image sans soucis ». Treizième image générée pour la rangée Réparations (joint silicone d'une baignoire, réglage `naturel`) ; l'accueil garde la sienne.
+
+## Page /services : reprise après le retour de Raphael (22/12/2026)
+
+**Raphael :** « c'est vraiment pas mal ce qui a été fait ». Puis : « je n'aime pas ce gros bloc blanc » ; « La hiérarchie/layout des cartes devrait être mieux défini » ; « les prix peuvent rester mais ne pas être trop discret non plus ». Validés avec lui : badge « Pour votre fin de bail » répété, « pour un studio » sur Extérieurs, Réparations sans lien, « ? » qui ressemblaient à des images manquantes, numéro coupé près de la FAQ, bouton flottant sur les choix, texte des fiches avant l'étiquette.
+
+Fait :
+
+- Haut : la réponse au cas se pose sur le lavande, sans carte ; le trousseau grandit et reste la pièce maîtresse. « Je ne sais pas » montre les quatre étiquettes avec leur photo.
+- Fiches : titre (souligné et lié quand la page existe), promesse, compris, conditions en gris, puis un pied sous filet : « À partir de », le prix en grand, son unité (« pour un petit jardin de ville » pour Extérieurs), et le même bouton « Devis pour ce service » prérempli sur les quatre. Le badge part : le choix du haut suffit.
+- Numéro insécable, bouton flottant caché tant que les choix sont à l'écran, étiquettes des fiches chargées avec le texte.
+
+- Directeur : « on montre ». Corrigé : en 1280 et 1440, avec quatre étiquettes, le trousseau passait sur le texte (texte limité en largeur, trousseau décalé) ; le titre ne montrait pas qu'il se clique. Vérifié au film : le reste apparaît en fondu, comme sur l'accueil.
+- Revue visiteur (fils qui vend l'appartement de sa mère, téléphone) : « je continue ». Rassuré par « Papiers, photos, bijoux et clés mis de côté » ; gêné par « Votre locataire s'en va » choisi d'office, par le prix d'un studio pour un deux-chambres, et cherche délai, Evere, avis.
+
+Laissé : une bande lavande sous les boutons en fin de bail sur ordinateur (le haut garde la hauteur du cas le plus long pour que rien ne saute au clic) ; sur téléphone, les quatre fiches ont le même rythme (question à Raphael) ; prix par taille, délai, avis et communes : avec la cliente.
