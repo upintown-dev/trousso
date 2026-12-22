@@ -260,3 +260,18 @@ Fait :
 - Revue visiteur (fils qui vend l'appartement de sa mère, téléphone) : « je continue ». Rassuré par « Papiers, photos, bijoux et clés mis de côté » ; gêné par « Votre locataire s'en va » choisi d'office, par le prix d'un studio pour un deux-chambres, et cherche délai, Evere, avis.
 
 Laissé : une bande lavande sous les boutons en fin de bail sur ordinateur (le haut garde la hauteur du cas le plus long pour que rien ne saute au clic) ; sur téléphone, les quatre fiches ont le même rythme (question à Raphael) ; prix par taille, délai, avis et communes : avec la cliente.
+
+## Page /services : haut allégé, anneau, lignes (22/12/2026)
+
+**Raphael :** « Je trouve que c'est très chargé en informations surtout la partie dans la héro section de la page de services… » ; « La boucle est trop grande aussi » ; « Retire la divider line sur les pages de services ».
+
+Fait :
+
+- Haut : restent la zone, le titre, les quatre choix, le trousseau qui change, les étapes du cas et un seul bouton. Partis : la phrase d'intro, le titre, la phrase et la note de chaque situation, la liste « Ce qui nous aide », le bouton téléphone (il reste dans le bouton flottant et le panneau d'appel).
+- Anneau : les étiquettes grandissent autour de leur trou (×1,55) et le trousseau entier rétrécit : l'anneau est plus petit, les étiquettes gardent leur taille.
+- Lignes retirées : sur /services, le filet au-dessus du prix et le soulignement permanent des titres de fiche (souligné au survol seulement) ; sur /services/*, le trait sous l'en-tête, les traits de « Autres services » et de la FAQ.
+
+- Directeur : « on montre ». Suivi : anneau réduit d'un cran de plus, soulignement des titres retiré parce qu'il se lisait comme un filet. Signalé : les pages /services/* sont encore celles du site de départ.
+- Revue visiteur (propriétaire à Ixelles, locataire qui part, téléphone) : « je continue », comprend tout de suite son cas et prendrait le devis fin de bail. Cherche un prix pour un deux-pièces ou pour son cas entier, un délai, des avis, ce qui se passe après le devis, et si le travail suffit pour la caution.
+
+Laissé : le bouton d'appel flottant passe sur le texte pendant le défilement, comme sur l'accueil ; prix par taille, délai, avis : avec la cliente.
