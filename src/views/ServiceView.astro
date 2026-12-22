@@ -138,9 +138,7 @@ const schema = [
               Prix
             </h2>
             <p class="montant">
-              <span class="des">À partir de</span>
-              <strong>{euros(t.des)}</strong>
-              <span class="unite">{t.unite}</span>
+              <span class="des">À partir de</span> <strong>{euros(t.des)}</strong> <span class="unite">{t.unite}</span>
             </p>
             {t.suite && <p class="suite">{f(t.suite)}</p>}
             <p class="gris">
