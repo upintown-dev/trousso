@@ -1,0 +1,64 @@
+---
+import { contactLinks, site } from "../../data/site";
+import { frenchSpacing as f } from "../../lib/typography";
+
+// The closing call panel of the services pages.
+const { devis = "/#contact" } = Astro.props as { devis?: string };
+---
+
+<section class="panneau appel" aria-labelledby="appel-titre">
+  <div>
+    <h2 id="appel-titre" data-reveal="titre">
+      Parlez-nous du logement
+    </h2>
+    <p>
+      {f(
+        "Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir, gratuitement.",
+      )}
+    </p>
+  </div>
+  <div class="appel-actions">
+    <div class="actions">
+      <a class="bouton" href={devis}>
+        Demander un devis
+      </a>
+      <a class="bouton blanc" href={contactLinks.phone}>
+        {site.phone.display}
+      </a>
+    </div>
+    <p class="rassure">{f("Devis gratuit, écrit.")}</p>
+  </div>
+</section>
+
+<style>
+  .appel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px clamp(32px, 4vw, 72px);
+    align-items: center;
+    padding: clamp(40px, 4.4vw, 72px) var(--marge);
+    background: var(--lavande);
+  }
+  .appel > div:first-child {
+    display: grid;
+    gap: 16px;
+  }
+  .appel p {
+    max-width: 34em;
+  }
+  .appel-actions {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+  }
+  .rassure {
+    color: var(--gris);
+    font-size: 16px;
+  }
+  @media (max-width: 900px) {
+    .appel {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 32px 18px;
+    }
+  }
+</style>

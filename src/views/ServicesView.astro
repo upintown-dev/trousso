@@ -4,18 +4,14 @@ import Tete from "../sections/accueil/Tete.astro";
 import Entete from "../sections/accueil/Entete.astro";
 import Questions from "../sections/accueil/Questions.astro";
 import Pied from "../sections/accueil/Pied.astro";
+import Appel from "../sections/services/Appel.astro";
 import Photo from "../components/ui/Photo.astro";
 import Trousseau from "../components/trousseau/Trousseau.astro";
 import Etiquette from "../components/trousseau/Etiquette.astro";
-import fauteuil from "../assets/images/fauteuil-sorti.jpg";
-import travaux from "../assets/images/petits-travaux.jpg";
-import sejour from "../assets/images/sejour-vide.jpg";
-import haie from "../assets/images/taille-haie.jpg";
-import joints from "../assets/images/joints-silicone-baignoire.jpg";
-import { photosServices } from "../sections/accueil/images";
 import { services } from "../sections/accueil/services";
 import { details, questions } from "../sections/services/contenu";
 import { devisPour, metiers, situations } from "../sections/services/orientation";
+import { couleur, etiquettes, vues } from "../sections/services/visuels";
 import { frenchSpacing as f } from "../lib/typography";
 import { contactLinks, site } from "../data/site";
 import { mentionTarifs, tarifs } from "../data/tarifs";
@@ -26,18 +22,7 @@ const { route } = Astro.props as { route: Route };
 const pages = new Set((await routes()).map((r) => r.path));
 const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
 const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
-const couleur = { vidage: "orange", travaux: "bleu", nettoyage: "violet", jardin: "vert" } as const;
-const vues = {
-  vidage: { photo: fauteuil, alt: "Deux personnes sortent un fauteuil d'une maison", x: "42%" },
-  travaux: { photo: travaux, alt: "Une personne rebouche des trous dans un mur", x: "30%" },
-  nettoyage: { photo: sejour, alt: "Séjour vide et propre, fenêtre ouverte", x: "32%" },
-  jardin: { photo: haie, alt: "Une personne taille une haie", x: "48%" },
-} as const;
-// The hero tag already shows the wall repair photo, so the row gets its own.
-const rangees = {
-  ...photosServices,
-  travaux: { src: joints, alt: "Une personne refait le joint en silicone d'une baignoire", x: "44%" },
-};
+const rangees = etiquettes;
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
 ---
 
@@ -215,29 +200,7 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
         </p>
       </Questions>
 
-      <section class="panneau appel" aria-labelledby="appel-titre">
-        <div>
-          <h2 id="appel-titre" data-reveal="titre">
-            Parlez-nous du logement
-          </h2>
-          <p>
-            {f(
-              "Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir, gratuitement.",
-            )}
-          </p>
-        </div>
-        <div class="appel-actions">
-          <div class="actions">
-            <a class="bouton" href="/#contact">
-              Demander un devis
-            </a>
-            <a class="bouton blanc" href={contactLinks.phone}>
-              {site.phone.display}
-            </a>
-          </div>
-          <p class="rassure">{f("Devis gratuit, écrit.")}</p>
-        </div>
-      </section>
+      <Appel />
     </main>
     <Pied racine="/" />
   </body>
@@ -713,31 +676,6 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
     white-space: nowrap;
   }
 
-  .appel {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 28px clamp(32px, 4vw, 72px);
-    align-items: center;
-    padding: clamp(40px, 4.4vw, 72px) var(--marge);
-    background: var(--lavande);
-  }
-  .appel > div:first-child {
-    display: grid;
-    gap: 16px;
-  }
-  .appel p {
-    max-width: 34em;
-  }
-  .appel-actions {
-    display: grid;
-    justify-items: start;
-    gap: 12px;
-  }
-  .rassure {
-    color: var(--gris);
-    font-size: 16px;
-  }
-
   @media (max-width: 1500px) {
     .cas > :not(.actions) {
       max-width: 29em;
@@ -871,10 +809,6 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
     .pied {
       display: grid;
       justify-content: stretch;
-    }
-    .appel {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 32px 18px;
     }
   }
   @media (max-width: 420px) {
