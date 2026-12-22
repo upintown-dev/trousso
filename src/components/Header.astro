@@ -19,7 +19,7 @@ const blog = await routeFor({ kind: "blog" }, locale);
 const nav = [
   { label: s.nav.services, href: await href({ kind: "services" }, locale) },
   ...(blog ? [{ label: s.nav.blog, href: blog.path }] : []),
-  { label: s.nav.zone, href: `${homePath(locale)}#zone` },
+  { label: s.nav.zone, href: `${homePath(locale)}#contact` },
   { label: s.nav.contact, href: await href({ kind: "contact" }, locale) },
 ];
 ---

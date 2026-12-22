@@ -1,14 +1,16 @@
 ---
 import Symbole from "../../assets/logo/trousso-symbole.svg";
 
-// Off the home page, the menu points back to the home sections.
+// Off the home page, the section links point back to the home page.
 const { racine = "" } = Astro.props as { racine?: string };
+const ici = Astro.url.pathname.replace(/\/$/, "");
 
 const liens = [
-  { texte: "Logement prêt", vers: "#offre" },
-  { texte: "Déroulement", vers: "#ordre" },
-  { texte: "Rapport photo", vers: "#rapport" },
-  { texte: "Questions", vers: "#questions" },
+  { texte: "Services", vers: "/services" },
+  { texte: "Logement prêt", vers: racine + "#offre" },
+  { texte: "Déroulement", vers: racine + "#ordre" },
+  { texte: "Rapport photo", vers: racine + "#rapport" },
+  { texte: "Questions", vers: racine + "#questions" },
 ];
 ---
 
@@ -19,7 +21,9 @@ const liens = [
   </a>
   <nav aria-label="Menu principal">
     {liens.map((l) => (
-      <a href={racine + l.vers}>{l.texte}</a>
+      <a href={l.vers} aria-current={l.vers === ici ? "page" : undefined}>
+        {l.texte}
+      </a>
     ))}
   </nav>
   <a href={racine + "#contact"} class="bouton devis">
@@ -29,7 +33,9 @@ const liens = [
     <summary>Menu</summary>
     <div>
       {liens.map((l) => (
-        <a href={racine + l.vers}>{l.texte}</a>
+        <a href={l.vers} aria-current={l.vers === ici ? "page" : undefined}>
+          {l.texte}
+        </a>
       ))}
       <a href={racine + "#contact"}>Demander un devis</a>
     </div>
@@ -76,11 +82,13 @@ const liens = [
   }
   nav a {
     padding: 8px 0;
+    white-space: nowrap;
     text-decoration: none;
     background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 2px no-repeat;
     transition: background-size 0.2s var(--ease-out);
   }
-  nav a:hover {
+  nav a:hover,
+  nav a[aria-current="page"] {
     background-size: 100% 2px;
   }
   .devis {
@@ -90,28 +98,11 @@ const liens = [
   details {
     display: none;
   }
-  @media (max-width: 1100px) {
+  @media (max-width: 1240px) {
     .entete {
       gap: 20px;
     }
     nav {
-      gap: 18px;
-    }
-  }
-  @media (max-width: 900px) {
-    .entete {
-      height: 64px;
-      padding: 0 var(--bord) 0 calc(var(--bord) + 18px);
-    }
-    .marque {
-      gap: 8px;
-      font-size: 26px;
-    }
-    .symbole {
-      height: 34px;
-    }
-    nav,
-    .devis {
       display: none;
     }
     details {
@@ -131,9 +122,12 @@ const liens = [
     summary::-webkit-details-marker {
       display: none;
     }
+    summary:hover {
+      background: var(--lavande);
+    }
     details div {
       position: absolute;
-      inset: 64px 0 auto;
+      inset: 80px 0 auto;
       display: grid;
       padding: 8px 28px 24px;
       border-radius: 0 0 var(--coin) var(--coin);
@@ -148,11 +142,28 @@ const liens = [
       text-decoration: none;
       transition: color 0.2s;
     }
-    details div a:hover {
+    details div a:hover,
+    details div a[aria-current="page"] {
       color: #5b3fd6;
     }
-    summary:hover {
-      background: var(--lavande);
+  }
+  @media (max-width: 900px) {
+    .entete {
+      height: 64px;
+      padding: 0 var(--bord) 0 calc(var(--bord) + 18px);
+    }
+    .marque {
+      gap: 8px;
+      font-size: 26px;
+    }
+    .symbole {
+      height: 34px;
+    }
+    .devis {
+      display: none;
+    }
+    details div {
+      inset: 64px 0 auto;
     }
   }
 </style>
