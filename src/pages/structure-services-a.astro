@@ -1,0 +1,221 @@
+---
+import Gris from "../sections/services/Gris.astro";
+import { questions } from "../sections/services/contenu";
+import { devisPour, mentionPrix, metiers, situations } from "../sections/services/orientation";
+import { frenchSpacing as f } from "../lib/typography";
+
+const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
+const court = Object.fromEntries(metiers.map((m) => [m.id, m.nom]));
+---
+
+<Gris titre="Structure A : sommaire, puis situations">
+  <section class="panneau haut">
+    <div class="dire">
+      <p class="surtitre">Bruxelles et communes voisines</p>
+      <h1>Vidage, réparations, nettoyage et extérieurs</h1>
+      <p class="intro">
+        {f("Un seul métier ou les quatre : nous les faisons passer dans le bon ordre, avec un seul devis.")}
+      </p>
+      <p class="note">{f(mentionPrix)}</p>
+    </div>
+    <ol class="sommaire" aria-label="Les quatre métiers">
+      {metiers.map((m, i) => (
+        <li>
+          <a href={m.page}>
+            <span class="num">{i + 1}</span>
+            <strong>{m.nom}</strong>
+            <span class="regle">{f(m.regle)}</span>
+            <span class="fleche" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="situations" aria-labelledby="situations-titre">
+    <h2 id="situations-titre">Vous êtes dans l'un de ces cas&nbsp;?</h2>
+    <div class="trois">
+      {situations.map((s) => (
+        <article class="cas" aria-labelledby={`${s.id}-titre`}>
+          <h3 id={`${s.id}-titre`}>{f(s.titre)}</h3>
+          <p class="contexte">{f(s.contexte)}</p>
+          <ul>
+            {s.faits.map((x) => (
+              <li>{f(x)}</li>
+            ))}
+          </ul>
+          <p class="metiers" aria-label="Métiers concernés">
+            {s.metiers.map((id) => (
+              <span>
+                {numero[id]}. {court[id]}
+              </span>
+            ))}
+          </p>
+          <p class="note">{f(s.note)}</p>
+          <a class="lien" href={devisPour(s.metiers)}>
+            Demander un devis pour ce cas
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="questions" id="questions" aria-labelledby="questions-titre">
+    <h2 id="questions-titre">Avant de demander un devis</h2>
+    <div class="liste">
+      {questions.map((x) => (
+        <details>
+          <summary>{f(x.q)}</summary>
+          <p>{f(x.r)}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="panneau fin" aria-labelledby="fin-titre">
+    <h2 id="fin-titre">Dites-nous ce qu'il y a à faire</h2>
+    <p>{f("Quelques photos suffisent souvent. Devis gratuit, écrit sous 48 h.")}</p>
+    <div class="actions">
+      <a class="bouton" href="/#contact">
+        Demander un devis
+      </a>
+      <a class="bouton clair" href="/#telephone">
+        Appeler
+      </a>
+    </div>
+  </section>
+</Gris>
+
+<style>
+  .haut {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .dire {
+    display: grid;
+    gap: 16px;
+  }
+  .intro {
+    max-width: 30em;
+    font-size: 20px;
+  }
+  .note {
+    color: var(--second);
+    font-size: 15px;
+  }
+  .sommaire {
+    display: grid;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--g3);
+  }
+  .sommaire a {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    gap: 2px 14px;
+    align-items: center;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--g3);
+    text-decoration: none;
+  }
+  .num {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--g3);
+    font-weight: 800;
+  }
+  .regle {
+    grid-column: 2;
+    color: var(--second);
+  }
+  .fleche {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    font-size: 22px;
+  }
+  .situations {
+    display: grid;
+    gap: 24px;
+    padding: clamp(32px, 5vw, 64px) var(--marge);
+  }
+  .trois {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cas {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 24px;
+    border: 2px solid var(--g2);
+    border-radius: 20px;
+  }
+  .contexte {
+    color: var(--second);
+  }
+  .cas ul {
+    display: grid;
+    gap: 6px;
+    padding-left: 1.2em;
+  }
+  .metiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .metiers span {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--g2);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .questions {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 40px;
+    padding: clamp(32px, 5vw, 64px) var(--marge);
+  }
+  .liste details {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--g3);
+  }
+  .liste summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .liste details p {
+    margin-top: 10px;
+    color: var(--second);
+  }
+  .fin {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .haut,
+    .trois,
+    .questions {
+      grid-template-columns: 1fr;
+    }
+    .haut {
+      gap: 28px;
+    }
+  }
+</style>
