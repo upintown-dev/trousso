@@ -21,8 +21,7 @@ export const tarifs: Record<ServiceId, { des: number; unite: string; suite?: str
   jardin: {
     des: 150,
     unite: "jusqu'à 50 m²",
-    suite:
-      "Petit jardin de ville ou cour. De 50 à 200 m², à partir de 320 €. Au-delà, sur devis. Déchets verts évacués compris.",
+    suite: "Petit jardin de ville ou cour. De 50 à 200 m², à partir de 320 €. Au-delà, sur devis.",
   },
 };
 
