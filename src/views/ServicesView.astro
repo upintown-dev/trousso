@@ -149,6 +149,11 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
                   <div class="titre">
                     <h3>{pages.has(m.page) ? <a href={m.page}>{m.nom}</a> : m.nom}</h3>
                     <p class="promesse">{f(d.promesse)}</p>
+                    {pages.has(m.page) && (
+                      <a class="lien voir" href={m.page}>
+                        {m.nom} en détail
+                      </a>
+                    )}
                   </div>
                   <div class="compris">
                     <p class="libelle">Ce qui est compris</p>
@@ -571,6 +576,11 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
   .promesse {
     color: var(--gris);
     font-size: 19px;
+  }
+  .voir {
+    justify-self: start;
+    font-size: 16px;
+    font-weight: 500;
   }
   .libelle {
     margin-bottom: 10px;
