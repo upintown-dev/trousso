@@ -92,7 +92,6 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
                     style={`object-position:${vues[m.id].x} 50%`}
                     loading="eager"
                   />
-                  <span class="question">?</span>
                   <span class="nom">{court[m.id]}</span>
                 </Etiquette>
               </div>
@@ -351,9 +350,7 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 22px 26px 24px;
-    border-radius: 22px;
-    background: #fff;
+    padding-top: 6px;
     visibility: hidden;
   }
   .haut:has([value="fin-de-bail"]:checked) [data-cas="fin-de-bail"],
@@ -427,12 +424,6 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
     border-radius: 50%;
     background: var(--orange);
   }
-  .cas .bouton.blanc {
-    background: var(--pale);
-  }
-  .cas .bouton.blanc:hover {
-    background: var(--lavande);
-  }
 
   .place {
     grid-area: place;
@@ -443,7 +434,11 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
   .place :global(.trousseau) {
     top: 170px;
     left: 50%;
-    scale: var(--e, 0.74);
+    scale: var(--e, 0.82);
+  }
+  .haut:has([value="vente"]:checked) .place :global(.trousseau),
+  .haut:has([value="sais-pas"]:checked) .place :global(.trousseau) {
+    left: 40%;
   }
   .pend {
     --pas: calc(96px * var(--ecart, 1));
@@ -495,7 +490,7 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
   .haut:has([value="vente"]:checked),
   .haut:has([value="sais-pas"]:checked) {
     .pend {
-      --ecart: 1.1;
+      --ecart: 1.05;
     }
     .vidage {
       --k: -1.5;
@@ -519,30 +514,6 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
     width: 100%;
     min-height: 0;
     object-fit: cover;
-    transition: opacity 0.3s;
-  }
-  .question {
-    position: absolute;
-    inset: 0 0 64px;
-    display: grid;
-    place-items: center;
-    color: var(--lavande);
-    font-size: 150px;
-    font-weight: 800;
-    line-height: 1;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .haut:has([value="sais-pas"]:checked) {
-    .place :global(.vue) {
-      opacity: 0;
-    }
-    .question {
-      opacity: 1;
-    }
-    .nom {
-      color: var(--gris);
-    }
   }
   .place :global(.papier) {
     background: #fff;
@@ -785,7 +756,7 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
 
   @media (max-width: 1500px) {
     .place :global(.trousseau) {
-      --e: 0.64;
+      --e: 0.72;
       top: 150px;
     }
   }
@@ -794,7 +765,7 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
       min-height: 0;
     }
     .place :global(.trousseau) {
-      --e: 0.54;
+      --e: 0.58;
       top: 130px;
     }
     .pend {
@@ -814,6 +785,10 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
     }
   }
   @media (max-width: 900px) {
+    .haut:has([value="vente"]:checked) .place :global(.trousseau),
+    .haut:has([value="sais-pas"]:checked) .place :global(.trousseau) {
+      left: 50%;
+    }
     .haut {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
@@ -857,8 +832,7 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
     }
     .cas {
       display: none;
-      padding: 22px 18px 18px;
-      border-radius: 18px;
+      padding-top: 0;
     }
     .haut:has([value="fin-de-bail"]:checked) [data-cas="fin-de-bail"],
     .haut:has([value="succession"]:checked) [data-cas="succession"],
