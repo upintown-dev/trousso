@@ -1,6 +1,8 @@
 ---
 import Symbole from "../../assets/logo/trousso-symbole-blanc.svg";
 import { contactLinks, site } from "../../data/site";
+import Lien from "./Lien.astro";
+import { services } from "./services";
 
 // Reading pages drop the floating contact button: it would sit on the text.
 const { racine = "", flottant = true } = Astro.props as { racine?: string; flottant?: boolean };
@@ -14,7 +16,17 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
     </p>
     <p>Vide maison, débarras, petits travaux et nettoyage à Bruxelles et dans les communes voisines</p>
   </div>
-  <nav class="legal" aria-label="Informations légales">
+  <nav class="liens" aria-label="Services">
+    <Lien vers="/services" class="lien">
+      Tous les services
+    </Lien>
+    {services.map((s) => (
+      <Lien vers={s.page} class="lien">
+        {s.nom}
+      </Lien>
+    ))}
+  </nav>
+  <nav class="liens" aria-label="Informations légales">
     <a class="lien" href="/mentions-legales">
       Mentions légales
     </a>
@@ -71,16 +83,22 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
     width: auto;
     height: 44px;
   }
-  .legal {
+  footer > div {
+    flex: 1 1 320px;
+  }
+  .liens {
     display: grid;
     align-content: start;
     gap: 2px;
   }
-  .legal a {
+  .liens :global(a) {
     padding: 4px 0;
   }
-  .legal a:hover {
+  .liens :global(a:hover) {
     color: var(--orange);
+  }
+  .liens :global(.bientot) {
+    display: none;
   }
   .flottant {
     display: none;
