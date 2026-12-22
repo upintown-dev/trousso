@@ -243,6 +243,21 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
   </body>
 </html>
 
+<script>
+  // A choice picked while half hidden slides fully into the row.
+  const rangee = document.querySelector<HTMLElement>(".choisir .choix");
+  rangee?.addEventListener("change", (e) => {
+    const label = (e.target as HTMLElement).closest("label");
+    if (!label) return;
+    const x = label.getBoundingClientRect().left - rangee.getBoundingClientRect().left + rangee.scrollLeft;
+    const debut = x - 24;
+    const fin = x + label.offsetWidth + 44 - rangee.clientWidth;
+    const gauche = Math.min(Math.max(rangee.scrollLeft, fin), debut);
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rangee.scrollTo({ left: gauche, behavior: calme ? "auto" : "smooth" });
+  });
+</script>
+
 <style>
   .vidage {
     --c: var(--orange);
@@ -262,11 +277,14 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
   .haut {
     display: grid;
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    /* The spacer rows take the height the bunch adds, so the text stays together and centred. */
+    grid-template-rows: 1fr auto auto auto 1fr;
     grid-template-areas:
+      ". place"
       "dire place"
       "choisir place"
-      "cas place";
-    align-content: center;
+      "cas place"
+      ". place";
     gap: 22px clamp(32px, 4vw, 72px);
     min-height: 800px;
     padding: 44px var(--marge) 48px;
@@ -301,10 +319,27 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
     font-size: 16px;
     font-weight: 500;
   }
+  /* One row that scrolls sideways; it runs past the column edge so a cut choice shows there is more. */
+  .choisir .choix {
+    flex-wrap: nowrap;
+    margin: -3px -24px;
+    padding: 7px 44px 7px 24px;
+    overflow-x: auto;
+    scroll-padding-inline: 24px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 40px), transparent);
+  }
+  .choisir .choix::-webkit-scrollbar {
+    display: none;
+  }
   .choisir .choix label {
+    flex: none;
     min-height: 44px;
     padding: 0 16px;
     background: #fff;
+    white-space: nowrap;
+    scroll-snap-align: start;
   }
   .choisir .choix label:hover {
     background: var(--pale);
@@ -743,6 +778,7 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
     }
     .haut {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
       grid-template-areas:
         "dire"
         "place"
@@ -773,6 +809,9 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
     }
     .choisir .choix {
       gap: 6px;
+      margin-inline: -18px;
+      padding-inline: 18px 40px;
+      scroll-padding-inline: 18px;
     }
     .choisir .choix label {
       min-height: 44px;
