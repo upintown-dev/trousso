@@ -38,7 +38,12 @@ const rangees = {
   travaux: { src: joints, alt: "Une personne refait le joint en silicone d'une baignoire", x: "44%" },
 };
 const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
-const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession", vente: "votre vente ou location" };
+const unite = {
+  vidage: "pour un studio",
+  travaux: "pour un studio",
+  nettoyage: "pour un studio",
+  jardin: "pour un petit jardin de ville",
+};
 ---
 
 <!doctype html>
@@ -161,9 +166,8 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
         <ol class="rangees">
           {metiers.map((m) => {
             const d = details[m.id];
-            const cas = situations.filter((s) => s.etapes.some((e) => e.id === m.id)).map((s) => s.id);
             return (
-              <li class:list={["rangee", m.id]} id={m.id} data-cas={cas.join(" ")} data-reveal="carte">
+              <li class:list={["rangee", m.id]} id={m.id} data-reveal="carte">
                 <div class="porte">
                   <Etiquette couleur={couleur[m.id]} sizes="220px">
                     <Photo
@@ -182,12 +186,7 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
                 </div>
                 <div class="contenu">
                   <div class="titre">
-                    <h3>{m.nom}</h3>
-                    {situations.map((s) => (
-                      <p class="pour" data-pour={s.id}>
-                        Pour {pour[s.id as keyof typeof pour]}
-                      </p>
-                    ))}
+                    <h3>{pages.has(m.page) ? <a href={m.page}>{m.nom}</a> : m.nom}</h3>
                     <p class="promesse">{f(d.promesse)}</p>
                   </div>
                   <div class="compris">
@@ -198,28 +197,26 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
                       ))}
                     </ul>
                   </div>
-                  <div class="carton">
-                    <div class="conditions">
-                      {d.horsCadre && (
-                        <p>
-                          <strong>Pas compris&nbsp;:</strong> {f(d.horsCadre)}
-                        </p>
-                      )}
+                  <div class="conditions">
+                    {d.horsCadre && (
                       <p>
-                        <strong>Le prix dépend de&nbsp;:</strong>{" "}
-                        {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
+                        <strong>Pas compris&nbsp;:</strong> {f(d.horsCadre)}
                       </p>
-                    </div>
-                    <div class="prix">
-                      <p>
-                        <small>dès</small> <strong>{euros(site.prices[m.id])}</strong> <small>pour un studio</small>
-                      </p>
-                      {pages.has(m.page) && (
-                        <a class="lien" href={m.page}>
-                          {m.nom} en détail
-                        </a>
-                      )}
-                    </div>
+                    )}
+                    <p>
+                      <strong>Le prix dépend de&nbsp;:</strong>{" "}
+                      {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
+                    </p>
+                  </div>
+                  <div class="pied">
+                    <p class="prix">
+                      <span class="des">À partir de</span>
+                      <strong>{euros(site.prices[m.id])}</strong>
+                      <span class="unite">{unite[m.id]}</span>
+                    </p>
+                    <a class="bouton blanc" href={devisPour([m.id])}>
+                      Devis pour ce service
+                    </a>
                   </div>
                 </div>
               </li>
@@ -605,45 +602,23 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
   }
   .titre {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px 20px;
-    align-items: start;
+    gap: 6px;
   }
   .titre h3 {
-    font-size: clamp(25px, 2vw, 32px);
+    font-size: clamp(28px, 2.3vw, 36px);
+  }
+  .titre h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .titre h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
   }
   .promesse {
-    grid-column: 1 / -1;
     color: var(--gris);
     font-size: 19px;
-  }
-  .pour {
-    display: none;
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-    padding: 6px 14px 6px 12px;
-    border-radius: 999px;
-    background: var(--encre);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-  .pour::before {
-    content: "";
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: var(--c);
-    vertical-align: 1px;
-  }
-  :global(body):has([value="fin-de-bail"]:checked) .rangee[data-cas~="fin-de-bail"] [data-pour="fin-de-bail"],
-  :global(body):has([value="succession"]:checked) .rangee[data-cas~="succession"] [data-pour="succession"],
-  :global(body):has([value="vente"]:checked) .rangee[data-cas~="vente"] [data-pour="vente"] {
-    display: block;
   }
   .libelle {
     margin-bottom: 10px;
@@ -685,18 +660,9 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
     border-width: 0 2px 2px 0;
     rotate: 45deg;
   }
-  .carton {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 16px 40px;
-    align-items: center;
-    padding: 20px 24px;
-    border-radius: 18px;
-    background: #fff;
-  }
   .conditions {
     display: grid;
-    gap: 6px;
+    gap: 4px;
     color: var(--gris);
     font-size: 16px;
   }
@@ -704,24 +670,36 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
     color: var(--encre);
     font-weight: 500;
   }
-  .prix {
-    display: grid;
-    justify-items: end;
-    gap: 4px;
-    text-align: right;
+  .pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px 32px;
+    padding-top: 22px;
+    border-top: 1px solid color-mix(in srgb, var(--encre) 14%, transparent);
   }
-  .prix p {
-    font-size: 16px;
-    white-space: nowrap;
+  .prix {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+  }
+  .des {
+    flex-basis: 100%;
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 500;
   }
   .prix strong {
-    font-size: 28px;
+    font-size: clamp(36px, 3vw, 44px);
     font-weight: 800;
     letter-spacing: -0.02em;
+    line-height: 1;
   }
-  .prix .lien {
-    font-size: 16px;
-    font-weight: 500;
+  .unite {
+    color: var(--gris);
+    font-size: 17px;
   }
 
   .autre {
@@ -880,21 +858,9 @@ const pour = { "fin-de-bail": "votre fin de bail", succession: "votre succession
       height: 21px;
       font-size: 12px;
     }
-    .titre {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .pour {
-      grid-column: 1;
-      grid-row: auto;
-      justify-self: start;
-    }
-    .carton {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 18px;
-    }
-    .prix {
-      justify-items: start;
-      text-align: left;
+    .pied {
+      display: grid;
+      justify-content: stretch;
     }
     .appel {
       grid-template-columns: minmax(0, 1fr);
