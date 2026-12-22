@@ -322,3 +322,7 @@ Laissé : un reste de blanc sous les étapes pendant que la fiche de prix contin
 **Raphael :** « Il faudrait ajouter 1-2 sections pour avoir un texte assez long pour le contenu seo. Sinon c'est très bien. »
 
 Fait : deux blocs de texte par service (`textes` dans `src/content/services/fr/`), sur fond pâle entre le dossier et les questions, titre à gauche, paragraphes à droite ; la dernière ligne donne la zone (communes lues dans `site.json`). Aucun prix dans ces textes : ils restent dans `tarifs.ts`. Textes à valider avec la cliente.
+
+**Raphael :** « Maintenant essaie de connecter les différentes page sur les différents lien existant (exemple on parle des services sur la landing page mais aucun lien pour voir les détails, c'est un exemple il y a sûrement d'autres choses à faire) »
+
+Fait : les cartes de l'offre sur l'accueil pointaient vers des adresses inexistantes (liens masqués) ; elles mènent aux pages de service, « La formule en détail » à /services. Les adresses viennent d'un seul endroit (`accueil/services.ts`). Les trois situations sous le haut de l'accueil ouvrent /services avec le bon cas déjà choisi (`?cas=`), flèche vers la droite. Chaque ligne de /services a un lien visible vers sa page. Le pied liste les services sur toutes les pages. « Services » reste marqué dans le menu sur une page de service. Aucun lien mort sur les 9 pages.
