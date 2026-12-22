@@ -23,12 +23,20 @@ textes:
       - "Un jardin négligé fait douter de tout le reste. Remis en état, il devient un argument pour une vente ou une location, même petit."
       - "Les extérieurs se font en dernier, quand l'intérieur est fini, pour ne rien ramener dans le logement. L'abattage et l'élagage d'arbres demandent un permis à Bruxelles et ne sont pas compris : nous vous le disons dans le devis."
 faq:
-  - question: Les déchets verts sont évacués ?
+  - question: "Que comprend l'entretien des extérieurs ?"
+    answer: "La pelouse tondue et ses bordures, les haies taillées, la terrasse et les allées nettoyées, et les déchets verts évacués."
+  - question: "Les déchets verts sont évacués ?"
     answer: "Oui, ils partent le jour même, et c'est compris dans le prix."
-  - question: Vous abattez des arbres ?
+  - question: "Vous abattez des arbres ?"
     answer: "Non. L'abattage et l'élagage d'arbres demandent un permis à Bruxelles : nous vous le disons dans le devis."
-  - question: Et un très grand jardin ?
-    answer: "Au-delà de 200 m², nous faisons un devis sur photos ou après une visite."
-  - question: Les allées et la terrasse sont comprises ?
+  - question: "Les allées et la terrasse sont comprises ?"
     answer: "Oui : mauvaises herbes arrachées, feuilles ramassées, terrasse balayée et lavée."
+  - question: "Faut-il être là ?"
+    answer: "Non, si nous pouvons entrer dans le jardin : clés, boîte à clés ou passage par l'arrière. Dites-nous simplement comment y accéder."
+  - question: "Et s'il pleut le jour prévu ?"
+    answer: "Si le temps empêche de travailler dehors, nous convenons d'une nouvelle date avec vous."
+  - question: "Pourquoi l'extérieur passe en dernier ?"
+    answer: "Quand plusieurs services sont prévus, le jardin vient après le nettoyage : personne ne ramène de terre ni de feuilles dans un logement propre."
+  - question: "Et un très grand jardin ?"
+    answer: "Au-delà de 200 m², nous faisons un devis sur photos ou après une visite."
 ---

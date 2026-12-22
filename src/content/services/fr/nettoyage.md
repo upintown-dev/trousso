@@ -23,12 +23,20 @@ textes:
       - "Un logement propre se visite mieux et se loue plus vite. Le nettoyage vient en dernier à l'intérieur : une fois le logement vidé et les petits travaux faits, pour que la poussière ne revienne pas."
       - "Vous n'avez pas besoin d'être là. Vous nous confiez les clés, et le rapport photo vous montre chaque pièce propre, prise du même endroit qu'avant."
 faq:
-  - question: Le logement doit-il être vide ?
+  - question: "Le logement doit-il être vide ?"
     answer: "C'est mieux. S'il reste des meubles, le vidage peut se faire juste avant, avec le même devis."
-  - question: Vous apportez les produits ?
-    answer: "Oui, produits et matériel sont compris."
-  - question: Les vitres sont comprises ?
+  - question: "Qu'est-ce qui est nettoyé ?"
+    answer: "Tout le logement, pièce par pièce : la cuisine avec le four, la hotte, le frigo et les placards dedans et dehors, la salle de bain et les WC détartrés, les vitres, les plinthes, les dessus de portes et les sols."
+  - question: "Les vitres sont comprises ?"
     answer: "Oui, vitres et châssis, à l'intérieur et à l'extérieur quand on peut y accéder sans échelle."
-  - question: Comment la surface est-elle comptée ?
+  - question: "Vous apportez les produits ?"
+    answer: "Oui, produits et matériel sont compris."
+  - question: "Faut-il l'eau et l'électricité ?"
+    answer: "Oui, le logement doit avoir l'eau courante et l'électricité pendant le nettoyage, sauf si le devis prévoit autre chose."
+  - question: "Faut-il être présent ?"
+    answer: "Non. Une remise de clés ou une boîte à clés suffit, le rapport photo vous montre le résultat."
+  - question: "Et si quelque chose ne va pas ?"
+    answer: "Signalez-le après la remise du rapport, photos à l'appui. Si c'était prévu dans le devis, nous revenons le faire gratuitement."
+  - question: "Comment la surface est-elle comptée ?"
     answer: "Sur vos photos et la surface que vous nous donnez. Le devis écrit indique le prix."
 ---

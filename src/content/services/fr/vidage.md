@@ -24,12 +24,20 @@ textes:
       - "Rien ne part sans être trié. Les papiers, les photos, les bijoux et les clés sont mis de côté, notés dans le rapport et remis contre reçu. Si vous voulez garder un meuble ou un objet, il suffit de nous le dire avant : il reste dans le logement."
       - "Ce qui peut encore servir part au réemploi. Le reste va vers une installation autorisée, et ce traitement est compris dans le prix. Les produits dangereux, comme l'amiante, les produits chimiques ou les bouteilles de gaz, ne sont pas pris en charge : nous vous le disons dans le devis."
 faq:
-  - question: Que devient ce qui est encore en bon état ?
+  - question: "Que devient ce qui est encore en bon état ?"
     answer: "Ce qui peut servir part au réemploi. Le reste va vers une installation autorisée, et le traitement est compris dans le prix."
-  - question: Et si on trouve des papiers ou des bijoux ?
-    answer: "Ils sont mis de côté, notés dans le rapport et vous sont remis contre reçu."
-  - question: Faut-il être présent le jour du vidage ?
-    answer: "Non. Vous nous confiez les clés, le rapport photo vous montre le résultat."
-  - question: Comment le volume est-il compté ?
-    answer: "Sur vos photos, ou lors d'une visite. Le devis écrit indique le volume retenu et le prix."
+  - question: "Comment signaler ce que je veux garder ?"
+    answer: "Dites-le dans votre demande ou avant le jour du vidage : une photo, une étiquette ou une pièce fermée suffit. Tout le reste des pièces prévues au devis est évacué."
+  - question: "Et si on trouve des papiers ou des bijoux ?"
+    answer: "Argent, bijoux, papiers, photos, clés : ils sont mis de côté, photographiés et vous sont remis contre reçu, même si vous ne les aviez pas signalés."
+  - question: "C'est une succession. Que faut-il prévoir ?"
+    answer: "L'accord écrit de tous les héritiers, ou d'une personne qui a mandat pour vider. Nous ne commençons pas sans lui."
+  - question: "Le locataire a laissé ses affaires. Pouvez-vous les évacuer ?"
+    answer: "Oui, si le locataire y a renoncé ou si elles peuvent légalement être évacuées. En cas de doute, nous attendons avant de toucher à quoi que ce soit."
+  - question: "Faut-il être présent le jour du vidage ?"
+    answer: "Non. Vous nous confiez les clés ou une boîte à clés, le rapport photo vous montre le résultat."
+  - question: "Comment le volume est-il compté ?"
+    answer: "Sur vos photos, ou lors d'une visite. Le devis écrit indique le volume retenu et le prix. S'il y a beaucoup plus que sur les photos, nous vous le montrons et rien n'est ajouté sans votre accord écrit."
+  - question: "Que ne prenez-vous pas ?"
+    answer: "L'amiante, les produits chimiques et les bouteilles de gaz. Si vous en soupçonnez dans le logement, dites-le avant : nous vous indiquons la marche à suivre."
 ---

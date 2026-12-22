@@ -194,7 +194,7 @@ const schema = [
         </section>
       )}
 
-      <Questions titre="Avant de demander un devis" questions={faq.map((x) => [f(x.question), f(x.answer)])}>
+      <Questions titre={`${metier.nom} : vos questions`} questions={faq.map((x) => [f(x.question), f(x.answer)])}>
         <p class="autre" data-bouton-haut>
           {f("Une autre question ? Appelez-nous au")}{" "}
           <a class="lien" href={contactLinks.phone}>
