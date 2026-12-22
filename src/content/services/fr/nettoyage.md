@@ -13,6 +13,15 @@ etapes:
     texte: "Une fois la place libre et les petits travaux faits, pour que la poussière ne revienne pas."
   - titre: Vous recevez le rapport photo
     texte: "Chaque pièce propre, prise du même endroit qu'avant."
+textes:
+  - titre: "Un nettoyage de fin de bail, pièce par pièce"
+    paragraphes:
+      - "Avant un état des lieux de sortie, le logement doit être rendu propre. La cuisine est nettoyée dedans et dehors : four, hotte, frigo et placards. La salle de bain et les WC sont détartrés. Les vitres, les châssis, les plinthes et le dessus des portes sont faits, puis les sols, pièce par pièce."
+      - "Les produits et le matériel sont apportés. Le prix se fixe sur la surface et l'état du logement : après des travaux, il y a plus de poussière, et le devis le prévoit."
+  - titre: "Avant une vente ou une mise en location"
+    paragraphes:
+      - "Un logement propre se visite mieux et se loue plus vite. Le nettoyage vient en dernier à l'intérieur : une fois le logement vidé et les petits travaux faits, pour que la poussière ne revienne pas."
+      - "Vous n'avez pas besoin d'être là. Vous nous confiez les clés, et le rapport photo vous montre chaque pièce propre, prise du même endroit qu'avant."
 faq:
   - question: Le logement doit-il être vide ?
     answer: "C'est mieux. S'il reste des meubles, le vidage peut se faire juste avant, avec le même devis."
@@ -21,5 +30,5 @@ faq:
   - question: Les vitres sont comprises ?
     answer: "Oui, vitres et châssis, à l'intérieur et à l'extérieur quand on peut y accéder sans échelle."
   - question: Comment la surface est-elle comptée ?
-    answer: "Sur vos photos et la surface que vous nous donnez. Le devis écrit indique le prix, 190 € au minimum."
+    answer: "Sur vos photos et la surface que vous nous donnez. Le devis écrit indique le prix."
 ---

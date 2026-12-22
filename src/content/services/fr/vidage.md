@@ -13,6 +13,16 @@ etapes:
     texte: "Avec vos clés, sans que vous soyez là. Papiers et objets de valeur sont mis de côté."
   - titre: Vous recevez le rapport photo
     texte: "Chaque pièce vide, et la liste de ce qui a été mis de côté pour vous."
+textes:
+  - titre: "Quand faire vider un logement à Bruxelles"
+    paragraphes:
+      - "Le plus souvent, c'est une fin de bail : le locataire est parti et a laissé des meubles, des cartons ou une cave pleine. Le logement doit être libre avant l'état des lieux de sortie, ou avant l'arrivée du prochain locataire."
+      - "C'est aussi une succession. Vider la maison ou l'appartement d'un parent demande du temps et de la place, et beaucoup de choses à trier. Nous attendons l'accord écrit de tous les héritiers, puis nous vidons pièce par pièce, de la cave au grenier."
+      - "Enfin, avant une vente ou une mise en location, un logement vide se visite mieux : les pièces paraissent plus grandes, les défauts se voient, et l'acheteur se projette."
+  - titre: "Ce que deviennent les affaires"
+    paragraphes:
+      - "Rien ne part sans être trié. Les papiers, les photos, les bijoux et les clés sont mis de côté, notés dans le rapport et remis contre reçu. Si vous voulez garder un meuble ou un objet, il suffit de nous le dire avant : il reste dans le logement."
+      - "Ce qui peut encore servir part au réemploi. Le reste va vers une installation autorisée, et ce traitement est compris dans le prix. Les produits dangereux, comme l'amiante, les produits chimiques ou les bouteilles de gaz, ne sont pas pris en charge : nous vous le disons dans le devis."
 faq:
   - question: Que devient ce qui est encore en bon état ?
     answer: "Ce qui peut servir part au réemploi. Le reste va vers une installation autorisée, et le traitement est compris dans le prix."
