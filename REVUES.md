@@ -326,3 +326,12 @@ Fait : deux blocs de texte par service (`textes` dans `src/content/services/fr/`
 **Raphael :** « Maintenant essaie de connecter les différentes page sur les différents lien existant (exemple on parle des services sur la landing page mais aucun lien pour voir les détails, c'est un exemple il y a sûrement d'autres choses à faire) »
 
 Fait : les cartes de l'offre sur l'accueil pointaient vers des adresses inexistantes (liens masqués) ; elles mènent aux pages de service, « La formule en détail » à /services. Les adresses viennent d'un seul endroit (`accueil/services.ts`). Les trois situations sous le haut de l'accueil ouvrent /services avec le bon cas déjà choisi (`?cas=`), flèche vers la droite. Chaque ligne de /services a un lien visible vers sa page. Le pied liste les services sur toutes les pages. « Services » reste marqué dans le menu sur une page de service. Aucun lien mort sur les 9 pages.
+
+**Raphael :** « Sur mobile quand on arrive sur la landing page le trousseau de clé a une certaine position puis quelques secondes après il change… » ; « on aurait pu juste les intégrer directement avec le titre du service au lieu de faire "[nom_du_service] en détails" » ; « cleanup les liens dans le menu pour n'avoir que ce qui est essentiel pour un client » ; « Les faq devraient être élargi et adapté en fonction du service » ; téléphone +3228861553.
+
+Fait :
+- Trousseau : la police arrive après l'affichage et allonge l'intro et la ligne de réassurance d'une ligne sur téléphone : le trousseau descendait de 26 px une fois tombé. Il attend maintenant la police (et les images) avant de tomber, au plus 3 s.
+- Le titre de chaque service est le lien, avec une flèche (`.titre-lien`) ; sur l'accueil toute la carte répond au clic (`.carte-lien`). Les liens « … en détail » sont retirés.
+- Menu : Services, Tarifs, Questions, le numéro, Demander un devis. « Questions » mène aux questions de la page où l'on est. Le menu tient en entier jusqu'à 1040 px.
+- FAQ des pages de service : huit questions chacune, tirées des conditions générales, titre « [service] : vos questions ».
+- Téléphone : 02 886 15 53 (remplace 0456 97 28 48).
