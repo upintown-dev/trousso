@@ -44,7 +44,7 @@ Réglage `naturel`. 35 mm, lumière du jour claire, quelqu'un au travail dans un
 
 Une seule courbe (`--ease-out`).
 
-- Arrivée : les étiquettes tombent sur l'anneau et se balancent (1,7 s), une fois leurs images prêtes.
+- Arrivée : le texte et les boutons du haut sont là tout de suite ; le trousseau apparaît en fondu à sa place (0,6 s), sans chute. Aucune animation à délai dans le haut : Safari les retient jusqu'à la fin du chargement.
 - Au survol, une étiquette du haut se balance : l'animation tourne sur l'étiquette, jamais sur son crochet, pour ne pas relancer la chute. L'étiquette de la date d'accès balance une fois en entrant.
 - La poignée de l'avant-après fait un aller-retour une fois, sauf si on l'a touchée.
 - Ombres : une seule lumière, en haut un peu à gauche (`--lumiere`, 10°). Le trousseau entier porte l'ombre sur le mur (une seule, pas de taches où les pièces se recouvrent) ; chaque étiquette et la clé gardent une ombre courte, compensée par leur angle (`--tourne`, `--chute`, `--balance`, `--tourne-cle`), pour tomber toujours dans la même direction, y compris pendant la chute et le balancement. Les animations font varier ces angles, jamais `transform`.
@@ -63,3 +63,10 @@ Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement da
 - Libellés des étiquettes sur une ligne : « Petits travaux » est le plus long, il fixe la taille du texte.
 - Fin de page : questions, panneau d'appel et pied de l'accueil.
 - Pas de ligne de séparation sur les pages de services : l'espace et les fonds pâles séparent.
+
+## Pages Conseils (/conseils et un article)
+
+- Liste : un haut lavande court, le titre à gauche, l'intro et le filtre par service à droite. Le filtre est fait des petites étiquettes papier à œillet (`conseils/Marque.astro`), à la couleur du service. Puis l'article à la une sur fond pâle (grande photo, étiquette, titre lien, extrait), puis la grille des autres (`conseils/Carte.astro`). Fin : panneau d'appel et pied.
+- Article : haut lavande avec le fil (Conseils / service), le titre, le chapeau, la date et le temps de lecture ; à droite la grande étiquette porte-clés du service, la photo de l'article dans sa fenêtre. Sur téléphone, elle pend du bord bas du panneau, coupée. Puis une colonne de lecture (44rem) : sommaire sur fond pâle, texte, puces en œillets à la couleur du service, et l'encart « On peut s'en charger » (petite étiquette, prix d'entrée, devis, lien vers le service) après le texte, jamais pendant. Puis questions, « À lire ensuite » sur fond pâle, panneau d'appel et pied sans bouton flottant.
+- Rien ne colle à l'écran pendant la lecture.
+- Les articles en brouillon (`draft: true`) sont visibles sur la maquette, jamais en production.
