@@ -1,6 +1,26 @@
 ---
 const parDefaut = [
   [
+    "Comment faire un devis sans voir le logement ?",
+    "Sur vos photos, pièce par pièce, caves et extérieurs compris. Si elles ne suffisent pas, nous demandons quelques photos de plus, un appel vidéo ou une visite.",
+  ],
+  [
+    "Le devis m'engage-t-il ?",
+    "Non. Il est gratuit et reste valable 15 jours. Rien n'est commandé tant que vous ne l'avez pas accepté par écrit.",
+  ],
+  [
+    "Le prix peut-il changer en cours de route ?",
+    "Pas sans votre accord. Si nous découvrons quelque chose d'imprévu, comme une cave pleine que personne n'avait vue, nous vous envoyons des photos et un prix avant de continuer.",
+  ],
+  [
+    "Et si je dois annuler ou changer de date ?",
+    "C'est sans frais jusqu'à 48 heures avant l'intervention. Plus tard, nous ne facturons que les frais réellement engagés, jamais plus d'un quart du prix.",
+  ],
+  [
+    "Que faut-il prévoir dans le logement ?",
+    "L'eau et l'électricité pour le nettoyage et les réparations. Dites-nous aussi l'étage, s'il y a un ascenseur, où se garer et les horaires imposés par l'immeuble.",
+  ],
+  [
     "Faut-il vous appeler avant ou après l'état des lieux de sortie ?",
     "Appelez-nous avant pour réserver la date, mais nous commençons après. Une fois le logement vidé et nettoyé, certains dégâts ne peuvent plus être constatés. Notre rapport photo ne remplace pas l'état des lieux.",
   ],
@@ -13,8 +33,16 @@ const parDefaut = [
     "Oui, dès que vous avez le droit d'en disposer, confirmé par écrit. Pour une succession, nous demandons l'accord écrit de tous les héritiers avant de commencer.",
   ],
   [
-    "Le prix peut-il changer en cours de route ?",
-    "Pas sans votre accord. Si nous découvrons quelque chose d'imprévu, comme une cave pleine que personne n'avait vue, nous vous envoyons des photos et un prix avant de continuer.",
+    "Rachetez-vous les meubles ?",
+    "Non, et nous ne gardons rien pour nous. Ce qui peut encore servir part au réemploi, le reste vers une installation autorisée. L'amiante, les produits chimiques et les bouteilles de gaz ne sont repris que si le devis le prévoit.",
+  ],
+  [
+    "Et si quelque chose n'est pas bien fait ?",
+    "Signalez-le dans les 48 heures après le rapport photo, avec une photo si possible. Nous corrigeons gratuitement, dans les 48 heures ouvrables ou à la date qui vous arrange.",
+  ],
+  [
+    "Quand et comment payer ?",
+    "La facture arrive avec le rapport photo, à payer par virement dans les 8 jours, ou 30 jours pour un professionnel. Un acompte n'est demandé que si le devis le prévoit.",
   ],
 ];
 const { titre = "Avant de nous confier un logement", questions = parDefaut } = Astro.props as {
