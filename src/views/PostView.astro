@@ -1,116 +1,404 @@
 ---
 import { getEntry, render } from "astro:content";
-import { Image, getImage } from "astro:assets";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../components/ui/Button.astro";
-import CallPlate from "../components/ui/CallPlate.astro";
-import Faq from "../components/Faq.astro";
-import PostCard from "../components/PostCard.astro";
-import Cta from "../components/Cta.astro";
-import { localeMeta } from "../i18n/config";
-import { ui } from "../i18n/ui";
-import { homePath, href, postId, postsIn, serviceId, servicesIn, type Route } from "../i18n/routes";
+import { getImage } from "astro:assets";
+import "../sections/accueil/accueil.css";
+import Tete from "../sections/accueil/Tete.astro";
+import Entete from "../sections/accueil/Entete.astro";
+import Questions from "../sections/accueil/Questions.astro";
+import Pied from "../sections/accueil/Pied.astro";
+import Appel from "../sections/services/Appel.astro";
+import Photo from "../components/ui/Photo.astro";
+import Etiquette from "../components/trousseau/Etiquette.astro";
+import Carte from "../sections/conseils/Carte.astro";
+import { etiquettes } from "../sections/services/visuels";
+import { devisPour } from "../sections/services/orientation";
+import { jour, minutes, serviceDe } from "../sections/conseils/articles";
+import { tarifs } from "../data/tarifs";
+import { href, postId, postsIn, type Route } from "../i18n/routes";
 import { blogPosting, breadcrumbs, faqPage } from "../lib/schema";
-import { frenchSpacing } from "../lib/typography";
+import { frenchSpacing as f } from "../lib/typography";
+import type { ServiceId } from "../sections/accueil/services";
 
 const { route } = Astro.props as { route: Route };
-const { locale, ref } = route;
-const s = ui[locale];
-const id = ref.kind === "post" ? ref.post : "";
-const post = (await getEntry("posts", `${locale}/${id}`))!;
-const { Content } = await render(post);
+const id = route.ref.kind === "post" ? route.ref.post : "";
+const post = (await getEntry("posts", `fr/${id}`))!;
+const { Content, headings } = await render(post);
 const { title, description, excerpt, date, updated, cover, coverAlt, faq } = post.data;
-// The call to action leads to the article's service when it exists in this language.
-const service = post.data.service
-  ? (await servicesIn(locale)).find((sv) => serviceId(sv) === post.data.service)
-  : undefined;
-const serviceUrl = service ? await href({ kind: "service", service: post.data.service! }, locale) : undefined;
-// Up to two others, in blog order.
-const related = (await postsIn(locale)).filter((p) => postId(p) !== id).slice(0, 2);
+const sommaire = headings.filter((h) => h.depth === 2);
+const s = serviceDe(post);
+const tarif = s && tarifs[s.id as ServiceId];
+const devis = s ? devisPour([s.id as ServiceId]) : "/#contact";
+const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+const tous = await postsIn("fr");
+// Same service first, then the newest.
+const suite = tous
+  .filter((p) => postId(p) !== id)
+  .sort((a, b) => Number(b.data.service === post.data.service) - Number(a.data.service === post.data.service))
+  .slice(0, 2);
+
 const base = Astro.site!;
-const url = new URL(route.path, base).href;
-const blogUrl = new URL(await href({ kind: "blog" }, locale), base).href;
-const crumbs = [
-  { name: s.nav.home, url: new URL(homePath(locale), base).href },
-  { name: s.blog.title, url: blogUrl },
-  { name: title, url },
-];
+const adresse = new URL(route.path, base).href;
+const conseils = await href({ kind: "blog" }, "fr");
 const image = cover ? new URL((await getImage({ src: cover, width: 1200 })).src, base).href : undefined;
 const schema = [
-  blogPosting(base, { title, description, url, date, updated, image }, locale),
-  breadcrumbs(crumbs),
-  ...(faq.length ? [faqPage(faq, locale)] : []),
+  blogPosting(base, { title, description, url: adresse, date, updated, image }, "fr"),
+  breadcrumbs([
+    { name: "Accueil", url: new URL("/", base).href },
+    { name: "Conseils", url: new URL(conseils, base).href },
+    { name: title, url: adresse },
+  ]),
+  ...(faq.length ? [faqPage(faq, "fr")] : []),
 ];
-const day = new Intl.DateTimeFormat(localeMeta[locale].htmlLang, { day: "numeric", month: "long", year: "numeric" });
 ---
 
-<BaseLayout locale={locale} title={title} description={description} alternates={route.alternates} schema={schema}>
-  <article>
-    <header class="section bg-paper" data-zone="hero">
-      <div class="site-width grid gap-6">
-        <nav aria-label={s.nav.breadcrumb} class="text-small text-muted">
-          <ol class="flex flex-wrap gap-2">
-            {crumbs.slice(0, -1).map((c) => (
-              <li>
-                <a href={new URL(c.url).pathname}>{c.name}</a> /
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <h1 class="display-face max-w-[22ch] text-display">{frenchSpacing(title, locale)}</h1>
-        <p class="max-w-text text-lead text-muted">{frenchSpacing(excerpt, locale)}</p>
-        <p class="text-small text-muted">
-          <time datetime={date.toISOString()}>{day.format(date)}</time>
-          {updated && (
-            <>
-              , {s.blog.updated} <time datetime={updated.toISOString()}>{day.format(updated)}</time>
-            </>
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <Tete title={`${title} | Trousso`} description={description} chemin={route.path} />
+    {schema.map((x) => (
+      <script type="application/ld+json" set:html={JSON.stringify(x)} />
+    ))}
+  </head>
+  <body class="accueil" style={s ? `--c: var(--${s.couleur})` : undefined}>
+    <Entete racine="/" questions={faq.length > 0} />
+    <main>
+      <article>
+        <header class="panneau haut">
+          <div class="dire">
+            <nav aria-label="Fil d'Ariane" class="fil">
+              <a class="lien" href={conseils}>
+                Conseils
+              </a>
+              {s && (
+                <>
+                  <span aria-hidden="true">/</span>
+                  <a class="lien" href={s.page}>
+                    {s.nom}
+                  </a>
+                </>
+              )}
+            </nav>
+            <h1>{f(title)}</h1>
+            <p class="chapo">{f(excerpt)}</p>
+            <p class="meta">
+              <time datetime={date.toISOString()}>{jour(date)}</time> · {minutes(post)} min de lecture
+              {updated && (
+                <>
+                  {" "}
+                  · mis à jour le <time datetime={updated.toISOString()}>{jour(updated)}</time>
+                </>
+              )}
+            </p>
+          </div>
+          {s && (
+            <div class="porte" aria-hidden={!cover}>
+              <Etiquette couleur={s.couleur} sizes="300px" eager>
+                <Photo
+                  class="vue"
+                  src={cover ?? etiquettes[s.id as ServiceId].src}
+                  alt={cover ? (coverAlt ?? "") : ""}
+                  widths={[300, 600]}
+                  sizes="280px"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+                <p class="nom">{s.court}</p>
+              </Etiquette>
+            </div>
           )}
-        </p>
-      </div>
-    </header>
+        </header>
 
-    <div class="section">
-      <div class="site-width grid gap-10">
-        {cover && (
-          <Image
-            src={cover}
-            alt={coverAlt ?? ""}
-            widths={[640, 1280, 1920]}
-            sizes="(min-width: 1280px) 1200px, 100vw"
-            loading="eager"
-            class="aspect-[2/1] w-full rounded-card object-cover"
-          />
-        )}
-        <div class="prose-content grid max-w-text gap-4 text-lead">
-          <Content />
-        </div>
-        <div class="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
-          <CallPlate locale={locale} anchor />
-          {serviceUrl && (
-            <Button href={serviceUrl} size="lg" variant="outline">
-              {s.blog.service} : {service!.data.title}
-            </Button>
+        <div class="lecture">
+          {sommaire.length > 2 && (
+            <nav class="sommaire" aria-labelledby="sommaire-titre">
+              <p id="sommaire-titre">Dans cet article</p>
+              <ol>
+                {sommaire.map((h) => (
+                  <li>
+                    <a class="lien" href={`#${h.slug}`}>
+                      {f(h.text)}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
           )}
-        </div>
-      </div>
-    </div>
-  </article>
 
-  <Faq locale={locale} items={faq} title={s.blog.faq} />
-  {related.length > 0 && (
-    <section class="section bg-paper">
-      <div class="site-width grid gap-10">
-        <h2 class="display-face text-section">{s.blog.related}</h2>
-        <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2">
-          {await Promise.all(
-            related.map(async (p) => (
-              <PostCard locale={locale} post={p} url={await href({ kind: "post", post: postId(p) }, locale)} />
-            )),
+          <div class="texte">
+            <Content />
+          </div>
+
+          {s && (
+            <aside class="charge" aria-labelledby="charge-titre">
+              <div class="mini">
+                <Etiquette couleur={s.couleur} sizes="120px">
+                  <Photo
+                    class="vue"
+                    src={etiquettes[s.id as ServiceId].src}
+                    alt=""
+                    widths={[120, 240]}
+                    sizes="96px"
+                    style={`object-position:${etiquettes[s.id as ServiceId].x} 50%`}
+                  />
+                </Etiquette>
+              </div>
+              <div class="dit">
+                <h2 id="charge-titre">On peut s'en charger</h2>
+                <p>
+                  {s.nom}
+                  {tarif && (
+                    <>
+                      , à partir de <strong>{euros(tarif.des)}</strong> {tarif.unite}
+                    </>
+                  )}
+                  . {f("Devis gratuit et écrit, sur quelques photos.")}
+                </p>
+                <div class="actions">
+                  <a class="bouton" href={devis} data-zone="article">
+                    Demander un devis
+                  </a>
+                  <a class="lien" href={s.page}>
+                    Voir le service
+                  </a>
+                </div>
+              </div>
+            </aside>
           )}
         </div>
-      </div>
-    </section>
-  )}
-  <Cta locale={locale} />
-</BaseLayout>
+      </article>
+
+      {faq.length > 0 && <Questions titre="Vos questions" questions={faq.map((q) => [f(q.question), f(q.answer)])} />}
+
+      {suite.length > 0 && (
+        <section class="panneau ensuite" aria-labelledby="ensuite-titre">
+          <h2 id="ensuite-titre">À lire ensuite</h2>
+          <div class="cartes">
+            {await Promise.all(
+              suite.map(async (p) => <Carte post={p} url={await href({ kind: "post", post: postId(p) }, "fr")} />),
+            )}
+          </div>
+          <a class="lien tout" href={conseils}>
+            Tous les conseils
+          </a>
+        </section>
+      )}
+
+      <Appel devis={devis} />
+    </main>
+    <Pied racine="/" flottant={false} />
+  </body>
+</html>
+
+<style>
+  .haut {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(32px, 5vw, 96px);
+    align-items: center;
+    padding: 40px clamp(48px, 7vw, 120px) 40px var(--marge);
+    background: var(--lavande);
+  }
+  .dire {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    max-width: 52rem;
+  }
+  .fil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  h1 {
+    font-size: clamp(38px, 4vw, 64px);
+    line-height: 1.04;
+  }
+  .chapo {
+    max-width: 30em;
+    font-size: clamp(20px, 1.6vw, 24px);
+    line-height: 1.4;
+  }
+  .meta {
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .porte {
+    width: clamp(200px, 17vw, 260px);
+    rotate: 4deg;
+    transform-origin: 50% 8%;
+  }
+  .porte :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .nom {
+    padding: 10px 8px 9px;
+    background: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .lecture {
+    display: grid;
+    gap: 48px;
+    width: min(100%, 44rem);
+    margin: 0 auto;
+    padding: clamp(48px, 5vw, 80px) 0;
+  }
+  .sommaire {
+    padding: 22px 26px;
+    border-radius: 20px;
+    background: var(--pale);
+  }
+  .sommaire p {
+    margin-bottom: 10px;
+    font-weight: 800;
+  }
+  .sommaire ol {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-left: 1.3em;
+  }
+  .sommaire li::marker {
+    color: var(--gris);
+    font-weight: 700;
+  }
+
+  .texte {
+    font-size: 19px;
+    line-height: 1.65;
+  }
+  .texte :global(h2) {
+    margin: 48px 0 14px;
+    font-size: clamp(26px, 2.2vw, 34px);
+    line-height: 1.15;
+    scroll-margin-top: 96px;
+  }
+  .texte :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .texte :global(p),
+  .texte :global(ul),
+  .texte :global(ol) {
+    margin: 0 0 18px;
+  }
+  .texte :global(ul) {
+    padding: 0;
+    list-style: none;
+  }
+  .texte :global(ul li) {
+    position: relative;
+    margin-bottom: 8px;
+    padding-left: 30px;
+  }
+  /* The tag's eyelet as the bullet, in the service colour. */
+  .texte :global(ul li)::before {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border: 3px solid var(--c, var(--violet));
+    border-radius: 50%;
+  }
+  .texte :global(strong) {
+    font-weight: 700;
+  }
+
+  .charge {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding: 28px 30px 28px 26px;
+    border-radius: var(--coin);
+    background: color-mix(in srgb, var(--c, var(--violet)) 14%, #fff);
+  }
+  .mini {
+    rotate: -4deg;
+  }
+  .mini :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .mini :global(.etiquette-cle) {
+    --ombre: 8px;
+  }
+  .dit {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+  .dit h2 {
+    font-size: clamp(26px, 2.2vw, 34px);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    align-items: center;
+    margin-top: 6px;
+  }
+
+  .ensuite {
+    display: grid;
+    gap: 32px;
+    justify-items: start;
+    margin-bottom: var(--bord);
+    padding: clamp(40px, 4.4vw, 72px) var(--marge);
+    background: var(--pale);
+  }
+  .cartes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px clamp(24px, 3vw, 56px);
+    width: 100%;
+  }
+  .tout {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .haut {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 26px 18px 0;
+    }
+    /* On a phone the tag hangs from the bottom edge of the panel, cut by it. */
+    .porte {
+      justify-self: end;
+      width: 128px;
+      height: 150px;
+      margin-right: 12px;
+      rotate: -3deg;
+    }
+    .lecture {
+      gap: 36px;
+      padding: 36px 6px;
+    }
+    .texte {
+      font-size: 18px;
+    }
+    .charge {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 18px;
+      padding: 22px 18px;
+    }
+    .cartes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ensuite {
+      padding: 32px 18px;
+    }
+  }
+</style>
