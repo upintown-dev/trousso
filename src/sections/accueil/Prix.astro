@@ -1,6 +1,6 @@
 ---
 import Photo from "../../components/ui/Photo.astro";
-import { entrees, euros, exemple, mentionTarifs, remise } from "../../data/tarifs";
+import { euros, tarifs, exemple, mentionTarifs, remise } from "../../data/tarifs";
 import { frenchSpacing as f } from "../../lib/typography";
 import { photosServices as photos } from "./images";
 import Lien from "./Lien.astro";
@@ -44,10 +44,10 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
             </h3>
             <p>{s.texte}</p>
             <p class="montant">
-              {entrees[s.id].avant && <small>{entrees[s.id].avant}</small>} <span>{euros(entrees[s.id].montant)}</span>{" "}
-              {entrees[s.id].apres && <small>{entrees[s.id].apres}</small>}
+              <small>dès</small> <span>{euros(tarifs[s.id].des)}</span>
             </p>
-            <p class="detail-prix">{f(entrees[s.id].detail)}</p>
+            <p class="detail-prix">{f(tarifs[s.id].unite)}</p>
+            {tarifs[s.id].repere && <p class="repere">{f(tarifs[s.id].repere!)}</p>}
           </div>
         </div>
       </li>
@@ -71,11 +71,22 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
         ))}
       </ul>
     </div>
-    <p class="somme">
-      <del aria-label={`au lieu de ${euros(exemple.total)}`}>{euros(exemple.total)}</del>
-      <strong>{euros(exemple.avecRemise)}</strong>
-      <span>avec la remise {formule.nom}</span>
-    </p>
+    <dl class="somme">
+      <div>
+        <dt>Sous-total</dt>
+        <dd>{euros(exemple.total)}</dd>
+      </div>
+      <div>
+        <dt>
+          Remise {formule.nom}, {Math.round(remise.taux * 100)}&nbsp;%
+        </dt>
+        <dd>&minus;&nbsp;{euros(exemple.total - exemple.avecRemise)}</dd>
+      </div>
+      <div class="total">
+        <dt>Total</dt>
+        <dd>{euros(exemple.avecRemise)}</dd>
+      </div>
+    </dl>
   </div>
   <p class="mention">{f(mentionTarifs)}</p>
 </section>
@@ -172,23 +183,39 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
   }
   .somme {
     display: grid;
-    justify-items: end;
-    gap: 2px;
-    text-align: right;
+    gap: 4px;
+    margin: 0;
   }
-  .somme del {
-    color: var(--gris);
+  .somme div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    font-size: 16px;
+  }
+  .somme dd {
+    margin: 0;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .somme .total {
+    margin-top: 10px;
+  }
+  .somme .total dt {
     font-size: 20px;
+    font-weight: 700;
   }
-  .somme strong {
+  .somme .total dd {
     font-size: clamp(44px, 4.4vw, 68px);
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1;
-    white-space: nowrap;
   }
-  .somme span {
-    font-size: 16px;
+  .repere {
+    margin-top: 4px;
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.4;
   }
   .mention {
     margin-top: 18px;
@@ -271,7 +298,7 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
     min-height: 2.4em;
     font-size: 23px;
   }
-  .dit p:not(.montant, .detail-prix) {
+  .dit p:not(.montant, .detail-prix, .repere) {
     flex: 1;
     font-size: 16px;
     line-height: 1.45;
@@ -321,10 +348,6 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
       gap: 22px;
       padding: 26px 20px;
       border-radius: 20px;
-    }
-    .somme {
-      justify-items: start;
-      text-align: left;
     }
     .mention {
       padding: 0 12px;
