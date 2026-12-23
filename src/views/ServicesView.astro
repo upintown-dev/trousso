@@ -195,9 +195,9 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
                       <p class="prix">
                         <span class="des">À partir de</span>
                         <strong>{euros(tarifs[m.id].des)}</strong>
-                        <span class="unite">{f(tarifs[m.id].unite)}</span>
                       </p>
-                      {tarifs[m.id].suite && <p class="suite">{f(tarifs[m.id].suite!)}</p>}
+                      <p class="suite">{f(tarifs[m.id].unite)}</p>
+                      {tarifs[m.id].repere && <p class="suite">{f(tarifs[m.id].repere!)}</p>}
                     </div>
                     <a class="bouton blanc" href={devisPour([m.id])}>
                       Devis pour ce service
@@ -677,10 +677,6 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
     padding: 0 var(--marge);
     color: var(--gris);
     font-size: 15px;
-  }
-  .unite {
-    color: var(--gris);
-    font-size: 17px;
   }
 
   .autre {

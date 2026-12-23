@@ -159,7 +159,6 @@ const schema = [
               {tarif && (
                 <p class="montant">
                   <span class="des">À partir de</span> <strong>{euros(tarif.des)}</strong>
-                  {tarif.unite !== "minimum" && <span class="unite">{tarif.unite}</span>}
                 </p>
               )}
               <p class="rassure">{f("Devis gratuit et écrit, sur quelques photos.")}</p>
@@ -432,7 +431,6 @@ const schema = [
     letter-spacing: -0.02em;
     line-height: 1.1;
   }
-  .unite,
   .rassure {
     color: var(--gris);
     font-size: 16px;

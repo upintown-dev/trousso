@@ -144,9 +144,10 @@ const schema = [
               Prix
             </h2>
             <p class="montant">
-              <span class="des">À partir de</span> <strong>{euros(t.des)}</strong> <span class="unite">{t.unite}</span>
+              <span class="des">À partir de</span> <strong>{euros(t.des)}</strong>
             </p>
-            {t.suite && <p class="suite">{f(t.suite)}</p>}
+            <p class="suite">{f(t.unite)}</p>
+            {t.repere && <p class="suite">{f(t.repere)}</p>}
             <p class="gris">
               <strong>Le prix dépend de :</strong> {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
             </p>
@@ -418,10 +419,6 @@ const schema = [
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.1;
-  }
-  .unite {
-    color: var(--gris);
-    font-size: 18px;
   }
   .suite {
     font-size: 17px;

@@ -11,42 +11,24 @@ export const remise = { taux: 0.05, desServices: 3 };
 
 export const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
 
-export const tarifs: Record<ServiceId, { des: number; unite: string; suite?: string }> = {
+// One format everywhere: the entry price ("dès"), the line under it, and for the clearance a sense of what a m³ is.
+export const tarifs: Record<ServiceId, { des: number; unite: string; repere?: string }> = {
   vidage: {
     des: vidage.des,
-    unite: `jusqu'à ${vidage.jusqua} m³`,
-    suite: `Puis ${vidage.parM3} € par m³.`,
+    unite: `Jusqu'à ${vidage.jusqua} m³, puis ${vidage.parM3} € par m³.`,
+    repere: `${vidage.jusqua} m³, c'est à peu près un canapé, un lit double et une dizaine de cartons.`,
   },
   travaux: {
     des: travaux.heure * travaux.minimum,
-    unite: `pour ${travaux.minimum} heures`,
-    suite: `${travaux.heure} € de l'heure, ${travaux.minimum} heures minimum, petit matériel compris.`,
+    unite: `${travaux.heure} € de l'heure, ${travaux.minimum} heures minimum, petit matériel compris.`,
   },
   nettoyage: {
     des: nettoyage.minimum,
-    unite: "minimum",
-    suite: `Environ ${nettoyage.parM2} € par m².`,
+    unite: `Environ ${nettoyage.parM2} € par m².`,
   },
   jardin: {
     des: jardin.petit.des,
-    unite: `jusqu'à ${jardin.petit.jusqua} m²`,
-    suite: `Petit jardin de ville ou cour. De ${jardin.petit.jusqua} à ${jardin.moyen.jusqua} m², à partir de ${jardin.moyen.des} €. Au-delà, sur devis.`,
-  },
-};
-
-// Entry price and unit, as the home cards show them: small words around one large amount.
-export const entrees: Record<ServiceId, { avant?: string; montant: number; apres?: string; detail: string }> = {
-  vidage: { avant: "dès", montant: vidage.des, detail: `jusqu'à ${vidage.jusqua} m³, puis ${vidage.parM3} € par m³` },
-  travaux: {
-    montant: travaux.heure,
-    apres: "de l'heure",
-    detail: `${travaux.minimum} heures minimum (dès ${euros(travaux.heure * travaux.minimum)})`,
-  },
-  nettoyage: { avant: "environ", montant: nettoyage.parM2, apres: "par m²", detail: `dès ${euros(nettoyage.minimum)}` },
-  jardin: {
-    avant: "dès",
-    montant: jardin.petit.des,
-    detail: `jusqu'à ${jardin.petit.jusqua} m², dès ${euros(jardin.moyen.des)} de ${jardin.petit.jusqua} à ${jardin.moyen.jusqua} m², au-delà sur devis`,
+    unite: `Jardin jusqu'à ${jardin.petit.jusqua} m². De ${jardin.petit.jusqua} à ${jardin.moyen.jusqua} m² : dès ${jardin.moyen.des} €. Plus grand : sur devis.`,
   },
 };
 
