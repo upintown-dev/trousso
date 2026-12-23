@@ -62,11 +62,11 @@ Remplace « Dans le bon ordre » (refusé : ordre figé, étapes). Panneau encre
 
 ## Prix
 
-Une seule source, `src/data/tarifs.ts` : tarifs par unité (m³, heure, m²), remise Logement prêt (5 % dès trois services) et l'exemple chiffré de l'accueil, calculé à partir de ces tarifs. Plus de taille de logement ni de total d'office. Sous les prix, la même ligne partout : « Prix finaux, TVA non applicable. Le prix exact est fixé dans le devis, sur photos. » Jamais TVAC, HTVA ou hors TVA. Pas d'assurance revendiquée tant qu'elle n'est pas vérifiée.
+Une seule source, `src/data/tarifs.ts`, un seul format (`tarifs`) : pour chaque service le prix d'entrée (« dès »), une ligne d'unité dessous, et pour le vidage un repère de volume (ce que font 3 m³). Le prix au m³ n'existe qu'à un endroit (`vidage.parM3`). Les cartes de l'accueil, /services, les pages de service et les articles le lisent tous ; sur l'accueil, les quatre prix sont à la même hauteur. Remise Logement prêt (5 % dès trois services) et exemple chiffré calculés à partir de ces tarifs : sous-total, remise en ligne, puis « Total » en grand, le montant réellement payé. Pas de filet entre les lignes. Plus de taille de logement ni de total d'office. Sous les prix, la même ligne partout : « Prix finaux, TVA non applicable. Le prix exact est fixé dans le devis, sur photos. » Jamais TVAC, HTVA ou hors TVA. Pas d'assurance revendiquée tant qu'elle n'est pas vérifiée.
 
 ## Section des clés (accueil)
 
-Entre le rapport photo et les questions : « Vos clés et vos affaires, entre de bonnes mains ». Panneau lavande, titre à gauche et intro à droite, trois colonnes de texte (Vos clés, Ce que nous retrouvons, Qui vient), sans image. Chaque colonne est nommée par l'étiquette de papier blanche (`Marque`, couleur « blanc »), inclinée, l'œillet percé jusqu'au lavande : elle ne doit jamais ressembler à un bouton. Texte tiré des conditions générales (articles 5.3 et 12).
+Entre le rapport photo et les questions : « Vos clés et vos affaires, entre de bonnes mains ». Panneau lavande, titre à gauche et intro à droite, trois colonnes de texte (Vos clés, Ce que nous retrouvons, Qui vient ; pas de boîte à clés tant que le système n'est pas choisi), sans image. Chaque colonne est nommée par l'étiquette de papier blanche (`Marque`, couleur « blanc »), inclinée, l'œillet percé jusqu'au lavande : elle ne doit jamais ressembler à un bouton. Texte tiré des conditions générales (articles 5.3 et 12).
 
 ## Page /services
 
