@@ -38,13 +38,13 @@ const suite = tous
 
 const base = Astro.site!;
 const adresse = new URL(route.path, base).href;
-const conseils = await href({ kind: "blog" }, "fr");
+const blog = await href({ kind: "blog" }, "fr");
 const image = cover ? new URL((await getImage({ src: cover, width: 1200 })).src, base).href : undefined;
 const schema = [
   blogPosting(base, { title, description, url: adresse, date, updated, image }, "fr"),
   breadcrumbs([
     { name: "Accueil", url: new URL("/", base).href },
-    { name: "Conseils", url: new URL(conseils, base).href },
+    { name: "Blog", url: new URL(blog, base).href },
     { name: title, url: adresse },
   ]),
   ...(faq.length ? [faqPage(faq, "fr")] : []),
@@ -69,8 +69,8 @@ const schema = [
         <header class="panneau haut">
           <div class="dire">
             <nav aria-label="Fil d'Ariane" class="fil">
-              <a class="lien" href={conseils}>
-                Conseils
+              <a class="lien" href={blog}>
+                Blog
               </a>
               {s && (
                 <>
@@ -181,8 +181,8 @@ const schema = [
               suite.map(async (p) => <Carte post={p} url={await href({ kind: "post", post: postId(p) }, "fr")} />),
             )}
           </div>
-          <a class="lien tout" href={conseils}>
-            Tous les conseils
+          <a class="lien tout" href={blog}>
+            Tous les articles
           </a>
         </section>
       )}

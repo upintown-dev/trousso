@@ -8,7 +8,7 @@ import type { Locale } from "../data/site";
 const fr = {
   slugs: {
     services: "services",
-    blog: "conseils",
+    blog: "blog",
     legal: "mentions-legales",
     privacy: "confidentialite",
     terms: "conditions-generales",
@@ -17,7 +17,7 @@ const fr = {
   nav: {
     home: "Accueil",
     services: "Services",
-    blog: "Conseils",
+    blog: "Blog",
     zone: "Zone desservie",
     faq: "Questions",
     contact: "Contact",
@@ -60,7 +60,7 @@ const fr = {
     no: "Ce n'est pas dans notre zone habituelle. Appelez-nous : on vous dit si c'est possible.",
   },
   blog: {
-    title: "Conseils",
+    title: "Blog",
     intro: "Ce qu'il faut savoir avant d'appeler, et ce que nous voyons sur le terrain.",
     read: "Lire l'article",
     updated: "mis à jour le",

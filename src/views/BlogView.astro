@@ -26,21 +26,21 @@ const intro =
 <!doctype html>
 <html lang="fr-BE">
   <head>
-    <Tete title="Conseils pour préparer un logement | Trousso" description={intro} chemin={route.path} />
+    <Tete title="Blog : préparer un logement | Trousso" description={intro} chemin={route.path} />
   </head>
   <body class="accueil">
     <Entete racine="/" questions={false} />
     <main>
       <section class="panneau haut" aria-labelledby="titre-page">
         <div class="titre">
-          <p class="sur">Conseils</p>
+          <p class="sur">Blog</p>
           <h1 id="titre-page">{f("Préparer un logement, dans le bon ordre")}</h1>
         </div>
         <div class="choisir">
           <p class="intro">{f(intro)}</p>
           {presents.length > 1 && (
             <fieldset class="filtres" data-filtres>
-              <legend class="sr-only">Afficher les conseils d'un service</legend>
+              <legend class="sr-only">Afficher les articles d'un service</legend>
               <label class="tous">
                 <input type="radio" name="service" value="" checked />
                 <span>Tous</span>
@@ -86,7 +86,7 @@ const intro =
       )}
 
       {rest.length > 0 && (
-        <section class="liste" aria-label="Tous les conseils">
+        <section class="liste" aria-label="Tous les articles">
           {await Promise.all(rest.map(async (p) => <Carte post={p} url={await url(p)} />))}
         </section>
       )}
