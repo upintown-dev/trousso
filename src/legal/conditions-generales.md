@@ -15,7 +15,7 @@ version: Version 1, [date]
 3. nettoyage complet : après un déménagement, en fin de bail ou en fin de travaux ;
 4. extérieurs : tonte, taille des haies, évacuation des déchets verts, entretien de la terrasse.
 
-1.3. La formule « Logement prêt » réunit ces quatre services en un seul Devis et une seule intervention coordonnée, avec un Rapport photo. Trousso propose aussi des formules adaptées à certaines situations, notamment une succession, une fin de bail ou les besoins des agences immobilières et des syndics ; elles reprennent les mêmes services, dont le Devis précise le contenu.
+1.3. La formule « Logement prêt » réunit ces quatre services en un seul Devis et une seule intervention coordonnée, avec un Rapport photo. Trousso propose aussi des formules adaptées à certaines situations, notamment une succession, une fin de bail ou les besoins des agences immobilières et des gestionnaires locatifs ; elles reprennent les mêmes services, dont le Devis précise le contenu.
 
 1.4. Ne sont pas compris dans les services de Trousso : les travaux de rénovation et de gros œuvre ; toute intervention sur une installation électrique ou de plomberie au-delà du remplacement d'un élément, à l'identique et sans modification de l'installation ; toute intervention sur une installation de gaz ou de chauffage ; tout travail soumis à un agrément ou à un permis. Trousso peut refuser une demande qui sort de ce cadre, y compris sur place.
 

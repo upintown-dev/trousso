@@ -68,7 +68,7 @@ export const questions = [
     r: "Des entreprises partenaires que nous choisissons. Vous recevez leur nom et la date de passage avant l'intervention, et nous restons votre seul contact.",
   },
   {
-    q: "Vous travaillez pour les agences et les syndics ?",
-    r: "Oui. Un devis par bien, et le rapport photo à transmettre au propriétaire.",
+    q: "Vous travaillez pour les agences immobilières ?",
+    r: "Oui, pour les agences et les gestionnaires locatifs. Un devis par bien, et le rapport photo à transmettre au propriétaire.",
   },
 ];
