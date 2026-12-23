@@ -41,26 +41,6 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
         Tous les services
       </Lien>
     </nav>
-    <div class="colonne zone">
-      <p class="titre">Où nous intervenons</p>
-      <ul class="communes">
-        {site.communes.map((c) => (
-          <li>{c.name.fr}</li>
-        ))}
-      </ul>
-      {site.nearby.length > 0 && (
-        <p class="autour">
-          Et autour :{" "}
-          {site.nearby.map((c, i) => (
-            <>
-              {i > 0 && ", "}
-              <span>{c.name.fr}</span>
-            </>
-          ))}
-          .
-        </p>
-      )}
-    </div>
     <nav class="colonne" aria-labelledby="pied-trousso">
       <p id="pied-trousso" class="titre">
         Trousso
@@ -124,7 +104,7 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
   }
   .haut-pied {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr);
     gap: 40px clamp(32px, 4vw, 64px);
   }
   .marque-bloc {
@@ -185,24 +165,6 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
     height: 12px;
     border: 3px solid var(--c);
     border-radius: 50%;
-  }
-  .communes {
-    display: flex;
-    font-size: 16px;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .communes li,
-  .autour span {
-    white-space: nowrap;
-  }
-  .autour {
-    margin-top: 8px;
-    color: rgb(255 255 255 / 0.72);
-    font-size: 16px;
   }
   .bas-pied {
     display: flex;
