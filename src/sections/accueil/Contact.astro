@@ -6,6 +6,10 @@ import Calendrier from "./Calendrier.astro";
 import LogoWhatsApp from "./LogoWhatsApp.astro";
 import { services } from "./services";
 
+const {
+  titre = "Parlez-nous du logement",
+  texte = "Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir, gratuitement.",
+} = Astro.props as { titre?: string; texte?: string };
 const lieux = [
   ...brussels.communes.flatMap((c) => c.postalCodes.map((cp) => ({ cp, fr: c.name.fr, nl: c.name.nl }))),
   ...site.nearby.map((n) => ({ cp: n.postalCode, fr: t(n.name, "fr"), nl: n.name.nl ?? t(n.name, "fr") })),
@@ -14,11 +18,8 @@ const lieux = [
 
 <section id="contact" class="panneau contact">
   <div class="infos">
-    <h2 data-reveal="titre">Parlez-nous du logement</h2>
-    <p>
-      Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir,
-      gratuitement.
-    </p>
+    <h2 data-reveal="titre">{titre}</h2>
+    <p>{texte}</p>
     <div class="joindre-nous">
       <p class="numero" id="telephone">
         <a class="lien" href={contactLinks.phone}>
