@@ -6,14 +6,13 @@ interface Props {
 }
 const { variante } = Astro.props;
 
-const jours = [
+const engagements = [
+  { nom: "Une date de fin écrite", texte: "Elle figure dans le devis, à côté du prix. C'est elle qui nous engage." },
   {
-    nom: "Jour 1",
-    services: ["Vidage", "Extérieurs"],
-    texte: "Les deux équipes en même temps : la maison se vide pendant que le jardin se dégage.",
+    nom: "Prévenu le jour même",
+    texte: "Un empêchement de notre côté : vous le savez le jour même, avec une solution pour tenir votre date.",
   },
-  { nom: "Jour 2", services: ["Petits travaux"], texte: "Trous, peinture, joints, sur des murs enfin dégagés." },
-  { nom: "Jour 3", services: ["Nettoyage"], texte: "En dernier : plus personne ne rentre après." },
+  { nom: "Rien à surveiller", texte: "Un message quand le logement est prêt, puis le rapport photo." },
 ];
 const envoyer = [
   "Chaque pièce, prise depuis la porte",
@@ -34,36 +33,30 @@ const recevoir = [
   <p class="nom-structure">Structure {variante.toUpperCase()}</p>
   {variante === "a" ? (
     <div class="a">
-      <div class="tete">
-        <h2>Prêt pour votre date</h2>
-        <p>
-          {f(
-            "Plusieurs équipes travaillent le même jour quand c'est possible. Une seule règle : le nettoyage passe en dernier, quand plus personne n'entre avec de la terre ou des cartons.",
-          )}
-        </p>
+      <div class="a-grille">
+        <div class="a-dire">
+          <h2>Donnez-nous une date, pas un planning</h2>
+          <p>
+            {f(
+              "Qui passe quand, quelles équipes travaillent ensemble, dans quel ordre : c'est notre travail, et il change d'un logement à l'autre. Vous, vous avez une date à tenir.",
+            )}
+          </p>
+        </div>
+        <div class="cadre carte-date">
+          <p class="question">Votre visite, l'acte, l'état des lieux ou la remise des clés&nbsp;?</p>
+          <span class="cadre champ">Sélecteur « Votre date »</span>
+          <p class="reponse">{f("Tout est prêt la veille, le [lundi 15 janvier], rapport photo compris.")}</p>
+          <span class="cadre bouton-gris">Demander un devis pour cette date</span>
+        </div>
       </div>
-      <p class="exemple">
-        <span>Exemple</span> {f("Maison deux chambres avec jardin [durées à confirmer]")}
-      </p>
-      <ol class="jours">
-        {jours.map((j) => (
+      <ul class="engagements">
+        {engagements.map((e) => (
           <li>
-            <p class="jour">{j.nom}</p>
-            <div class="etiquettes">
-              {j.services.map((s) => (
-                <span class="cadre etiquette">Étiquette de couleur : {s}</span>
-              ))}
-            </div>
-            <p>{f(j.texte)}</p>
+            <h3>{e.nom}</h3>
+            <p>{f(e.texte)}</p>
           </li>
         ))}
-      </ol>
-      <p>{f("Ensuite : votre visite, l'acte ou la remise des clés.")}</p>
-      <div class="date">
-        <span class="cadre champ">Sélecteur « Votre date »</span>
-        <p>{f("Donnez-la dans votre demande : nous vous disons si elle tient.")}</p>
-        <span class="cadre bouton-gris">Demander un devis pour cette date</span>
-      </div>
+      </ul>
     </div>
   ) : (
     <div class="b">
@@ -153,51 +146,46 @@ const recevoir = [
     display: grid;
     gap: 36px;
   }
-  .exemple span,
   .bouton-gris {
     border-radius: 999px;
     background: #222;
     color: #fff;
   }
-  .exemple span {
-    margin-right: 6px;
-    padding: 3px 10px;
-    font-size: 14px;
+  .a-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px 64px;
+    align-items: center;
   }
-  .jours {
+  .a-dire {
+    display: grid;
+    gap: 14px;
+  }
+  .carte-date {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+    padding: 28px;
+    border-style: solid;
+    background: #fff;
+    color: #222;
+    font-size: 17px;
+    text-align: left;
+  }
+  .reponse {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .engagements {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    gap: 24px 48px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .jours li {
-    display: grid;
-    align-content: start;
-    gap: 14px;
-    padding: 22px;
-    border-radius: 18px;
-    background: #fff;
-  }
-  .jours .fin {
-    background: transparent;
-    border: 2px solid #bbb;
-  }
-  .jour {
-    font-size: 20px;
-    font-weight: 700;
-  }
-  .etiquettes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .date {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 24px;
-    align-items: center;
+  .engagements p {
+    margin-top: 6px;
   }
   .champ {
     min-width: 260px;
@@ -247,7 +235,8 @@ const recevoir = [
     .colonnes {
       grid-template-columns: 1fr;
     }
-    .jours {
+    .a-grille,
+    .engagements {
       grid-template-columns: 1fr;
     }
   }
