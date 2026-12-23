@@ -27,9 +27,9 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
       </Lien>
     ))}
   </nav>
-  <nav class="liens" aria-label="Informations légales">
-    <Lien vers="/conseils" class="lien">
-      Conseils
+  <nav class="liens" aria-label="Blog et informations légales">
+    <Lien vers="/blog" class="lien blog">
+      Blog
     </Lien>
     <a class="lien" href="/mentions-legales">
       Mentions légales
@@ -98,6 +98,10 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
   }
   .liens :global(a) {
     padding: 4px 0;
+  }
+  .liens :global(.blog) {
+    margin-bottom: 14px;
+    font-weight: 700;
   }
   .liens :global(a:hover) {
     color: var(--orange);
