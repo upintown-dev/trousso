@@ -57,11 +57,8 @@ const recevoir = [
             <p>{f(j.texte)}</p>
           </li>
         ))}
-        <li class="fin">
-          <p class="jour">Ensuite</p>
-          <p>{f("Votre visite, l'acte ou la remise des clés.")}</p>
-        </li>
       </ol>
+      <p>{f("Ensuite : votre visite, l'acte ou la remise des clés.")}</p>
       <div class="date">
         <span class="cadre champ">Sélecteur « Votre date »</span>
         <p>{f("Donnez-la dans votre demande : nous vous disons si elle tient.")}</p>
@@ -169,7 +166,7 @@ const recevoir = [
   }
   .jours {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.7fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
     margin: 0;
     padding: 0;
