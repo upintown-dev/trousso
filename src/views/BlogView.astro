@@ -1,35 +1,248 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PostCard from "../components/PostCard.astro";
-import Cta from "../components/Cta.astro";
-import { ui } from "../i18n/ui";
+import "../sections/accueil/accueil.css";
+import Tete from "../sections/accueil/Tete.astro";
+import Entete from "../sections/accueil/Entete.astro";
+import Pied from "../sections/accueil/Pied.astro";
+import Appel from "../sections/services/Appel.astro";
+import Photo from "../components/ui/Photo.astro";
+import Carte from "../sections/conseils/Carte.astro";
+import Marque from "../sections/conseils/Marque.astro";
+import { services } from "../sections/accueil/services";
+import { couleur } from "../sections/services/visuels";
+import { jour, minutes, serviceDe } from "../sections/conseils/articles";
 import { blogOrder, href, postId, postsIn, type Route } from "../i18n/routes";
-import { frenchSpacing } from "../lib/typography";
+import { frenchSpacing as f } from "../lib/typography";
 
-// The highlighted article first, then the others in order (forced positions, then newest).
 const { route } = Astro.props as { route: Route };
-const { locale } = route;
-const s = ui[locale];
-const { lead, rest } = blogOrder(await postsIn(locale));
-const url = (id: string) => href({ kind: "post", post: id }, locale);
+const tous = await postsIn("fr");
+const { lead: une, rest } = blogOrder(tous);
+const url = (p: (typeof tous)[number]) => href({ kind: "post", post: postId(p) }, "fr");
+const presents = services.filter((s) => tous.some((p) => p.data.service === s.id));
+const su = une && serviceDe(une);
+const intro =
+  "Vider, réparer, nettoyer, remettre le jardin en état : ce qu'il faut savoir avant de s'y mettre, à Bruxelles.";
 ---
 
-<BaseLayout locale={locale} title={s.blog.title} description={s.blog.intro} alternates={route.alternates}>
-  <section class="section bg-paper">
-    <div class="site-width">
-      <h1 class="text-display font-bold">{s.blog.title}</h1>
-      <p class="mt-4 max-w-text text-lead text-muted">{frenchSpacing(s.blog.intro, locale)}</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="site-width grid gap-14">
-      {lead && <PostCard locale={locale} post={lead} url={await url(postId(lead))} lead />}
-      {rest.length > 0 && (
-        <div class="grid gap-x-8 gap-y-12 border-t border-line pt-12 sm:grid-cols-2 lg:grid-cols-3">
-          {await Promise.all(rest.map(async (p) => <PostCard locale={locale} post={p} url={await url(postId(p))} />))}
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <Tete title="Conseils pour préparer un logement | Trousso" description={intro} chemin={route.path} />
+  </head>
+  <body class="accueil">
+    <Entete racine="/" questions={false} />
+    <main>
+      <section class="panneau haut" aria-labelledby="titre-page">
+        <div class="titre">
+          <p class="sur">Conseils</p>
+          <h1 id="titre-page">{f("Préparer un logement, dans le bon ordre")}</h1>
         </div>
+        <div class="choisir">
+          <p class="intro">{f(intro)}</p>
+          {presents.length > 1 && (
+            <fieldset class="filtres" data-filtres>
+              <legend class="sr-only">Afficher les conseils d'un service</legend>
+              <label class="tous">
+                <input type="radio" name="service" value="" checked />
+                <span>Tous</span>
+              </label>
+              {presents.map((s) => (
+                <label>
+                  <input type="radio" name="service" value={s.id} />
+                  <Marque couleur={couleur[s.id]} nom={s.court} />
+                </label>
+              ))}
+            </fieldset>
+          )}
+        </div>
+      </section>
+
+      {une && (
+        <section class="panneau une carte-lien" data-service={une.data.service} aria-label="À lire d'abord">
+          <div class="photo">
+            {une.data.cover && (
+              <Photo
+                src={une.data.cover}
+                alt={une.data.coverAlt ?? ""}
+                widths={[640, 960, 1280]}
+                sizes="(max-width: 900px) 92vw, 52vw"
+                loading="eager"
+                fetchpriority="high"
+              />
+            )}
+          </div>
+          <div class="texte">
+            {su && <Marque couleur={su.couleur} nom={su.court} />}
+            <h2>
+              <a class="titre-lien" href={await url(une)}>
+                {f(une.data.title)}
+              </a>
+            </h2>
+            <p class="extrait">{f(une.data.excerpt)}</p>
+            <p class="meta">
+              {jour(une.data.date)} · {minutes(une)} min de lecture
+            </p>
+          </div>
+        </section>
       )}
-    </div>
-  </section>
-  <Cta locale={locale} />
-</BaseLayout>
+
+      {rest.length > 0 && (
+        <section class="liste" aria-label="Tous les conseils">
+          {await Promise.all(rest.map(async (p) => <Carte post={p} url={await url(p)} />))}
+        </section>
+      )}
+
+      <Appel />
+    </main>
+    <Pied racine="/" />
+    <script>
+      const filtres = document.querySelector<HTMLFieldSetElement>("[data-filtres]");
+      filtres?.addEventListener("change", (e) => {
+        const choix = (e.target as HTMLInputElement).value;
+        document.querySelectorAll<HTMLElement>("main [data-service]").forEach((el) => {
+          el.hidden = choix !== "" && el.dataset.service !== choix;
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .haut {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px clamp(32px, 5vw, 96px);
+    align-items: end;
+    padding: clamp(40px, 5vw, 80px) var(--marge);
+    background: var(--lavande);
+  }
+  .titre,
+  .choisir {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+  }
+  .sur {
+    color: var(--gris);
+    font-size: 17px;
+    font-weight: 700;
+  }
+  h1 {
+    max-width: 14em;
+    font-size: clamp(40px, 4.6vw, 72px);
+    line-height: 1.02;
+  }
+  .intro {
+    max-width: 30em;
+    font-size: clamp(19px, 1.5vw, 23px);
+    line-height: 1.4;
+  }
+  .filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 6px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .filtres label {
+    position: relative;
+    display: inline-flex;
+    padding: 6px;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .filtres input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tous span {
+    padding: 5px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .filtres label:has(:checked) {
+    box-shadow: inset 0 0 0 2px var(--encre);
+  }
+  .filtres label:has(:focus-visible) {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 3px;
+  }
+
+  .une {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+    margin-top: var(--bord);
+    padding: clamp(16px, 1.6vw, 24px);
+    padding-right: var(--marge);
+    background: var(--pale);
+  }
+  .photo {
+    height: clamp(320px, 32vw, 480px);
+    overflow: hidden;
+    border-radius: 20px;
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .texte {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .une h2 {
+    font-size: clamp(30px, 2.8vw, 44px);
+    line-height: 1.08;
+  }
+  .extrait {
+    font-size: 19px;
+  }
+  .meta {
+    color: var(--gris);
+    font-size: 16px;
+  }
+
+  .liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 48px clamp(24px, 2.4vw, 40px);
+    padding: clamp(48px, 5vw, 88px) var(--marge);
+  }
+
+  @media (max-width: 900px) {
+    .haut {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 28px 18px 24px;
+    }
+    .une {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      padding: 12px 12px 28px;
+    }
+    .texte {
+      padding: 0 8px;
+    }
+    .photo {
+      height: clamp(220px, 34svh, 300px);
+      border-radius: 18px;
+    }
+    .liste {
+      padding: 40px 6px;
+    }
+  }
+</style>
