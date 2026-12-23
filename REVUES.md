@@ -365,3 +365,11 @@ Fait : étapes du service une par ligne et étiquette de la fiche un peu plus pe
 **Raphael :** « mets en avant "Une vente ou une location" plus que le reste ».
 
 Fait : sur /services, ce cas passe en premier et s'ouvre à l'arrivée (les quatre étiquettes, ses quatre étapes et la formule Logement prêt). Les liens `?cas=` de l'accueil ouvrent toujours le bon cas.
+
+**Raphael :** retirer le sélecteur Studio / 2 chambres / Maison et les totaux par taille ; chaque service avec son prix d'entrée et son unité ; Logement prêt « 5 % de remise dès trois services » ; un seul exemple chiffré (2 chambres à Ixelles), calculé depuis le fichier de prix ; la ligne « Prix finaux, TVA non applicable… » ; retirer « et assurés » ; lien de confidentialité des conditions générales.
+
+Fait : section des prix de l'accueil refaite (panneau encre : remise à gauche, exemple marqué « Exemple » à droite ; cartes avec le montant en grand et l'unité en petit). Les montants de l'exemple (595, 490, 195, total 1 280 €, 1 216 € avec la remise) se calculent dans `tarifs.ts`. Le formulaire n'affiche plus de total : il dit « 5 % de remise » dès trois services cochés. L'agenda garde des durées fixes, « indicatives pour un appartement deux chambres ». Conditions générales : le lien affichait l'adresse de remplacement du site, il affiche maintenant /confidentialite.
+
+**Raphael :** « ok vas y » pour la section des clés et des affaires.
+
+Structures grises (directeur, premier passage : on corrige d'abord). B disait tout deux fois (trois paragraphes, puis le même contenu dans le reçu), avait la même coupe que le rapport photo juste au-dessus, et sur téléphone le reçu arrivait après un mur de texte ; A, des cartes à pastille, allure générique. Corrigé : B met le reçu à gauche, garde à droite le titre, une phrase et « Qui vient » ; sur téléphone le reçu suit le titre. L'étiquette « Logement N° 27 » de l'agenda porte les clés reçues, chaque objet mis de côté a sa petite étiquette nouée. A devient la version sans image : titre et trois colonnes de texte.

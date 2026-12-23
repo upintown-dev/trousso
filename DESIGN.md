@@ -55,6 +55,10 @@ Une seule courbe (`--ease-out`).
 
 Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement dans le bouton rond et le contact). Les cartes défilent de côté. La frise devient verticale, un jour par ligne, et l'étiquette transparente devient une carte blanche. Le formulaire passe avant les coordonnées, en une colonne ; la liste des communes laisse place à une phrase. Pas de barre fixe : un bouton rond orange flottant, caché tant que le bouton du haut, le contact ou le pied sont visibles.
 
+## Prix
+
+Une seule source, `src/data/tarifs.ts` : tarifs par unité (m³, heure, m²), remise Logement prêt (5 % dès trois services) et l'exemple chiffré de l'accueil, calculé à partir de ces tarifs. Plus de taille de logement ni de total d'office. Sous les prix, la même ligne partout : « Prix finaux, TVA non applicable. Le prix exact est fixé dans le devis, sur photos. » Jamais TVAC, HTVA ou hors TVA. Pas d'assurance revendiquée tant qu'elle n'est pas vérifiée.
+
 ## Page /services
 
 - Haut : la version courte de celui de l'accueil. Le visiteur choisit son cas (fin de bail, succession, vente ou location, je ne sais pas) ; le trousseau ne garde que les étiquettes utiles. Sous les choix, seulement les étapes numérotées dans la couleur de chaque service et un bouton, sur le lavande, sans carte. Les étiquettes sont agrandies autour de leur trou (`--taille`) : l'anneau reste petit à côté d'elles.
