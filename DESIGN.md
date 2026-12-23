@@ -44,7 +44,7 @@ Réglage `naturel`. 35 mm, lumière du jour claire, quelqu'un au travail dans un
 
 Une seule courbe (`--ease-out`).
 
-- Arrivée : le texte et les boutons du haut sont là tout de suite ; le trousseau apparaît en fondu à sa place (0,6 s), sans chute. Aucune animation à délai dans le haut : Safari les retient jusqu'à la fin du chargement.
+- Arrivée : le texte et les boutons du haut sont là tout de suite ; l'anneau apparaît en fondu (0,6 s) et les quatre étiquettes tombent dessus l'une après l'autre (90 ms d'écart), puis se balancent jusqu'à l'arrêt (2,1 s en tout). Le tour de chaque étiquette vient d'un temps d'attente au début de l'animation, avec un délai négatif : Safari retient les délais positifs jusqu'à la fin du chargement, jamais les négatifs. Dans le pire cas, les étiquettes sont déjà en place, jamais cachées.
 - Au survol, une étiquette du haut se balance : l'animation tourne sur l'étiquette, jamais sur son crochet, pour ne pas relancer la chute. L'étiquette de la date d'accès balance une fois en entrant.
 - La poignée de l'avant-après fait un aller-retour une fois, sauf si on l'a touchée.
 - Ombres : une seule lumière, en haut un peu à gauche (`--lumiere`, 10°). Le trousseau entier porte l'ombre sur le mur (une seule, pas de taches où les pièces se recouvrent) ; chaque étiquette et la clé gardent une ombre courte, compensée par leur angle (`--tourne`, `--chute`, `--balance`, `--tourne-cle`), pour tomber toujours dans la même direction, y compris pendant la chute et le balancement. Les animations font varier ces angles, jamais `transform`.
