@@ -59,7 +59,10 @@ const schema = [
       <script type="application/ld+json" set:html={JSON.stringify(x)} />
     ))}
   </head>
-  <body class="accueil" style={s ? `--c: var(--${s.couleur})` : undefined}>
+  <body
+    class="accueil"
+    style={s ? `--c: var(--${s.couleur}); --sur-c: ${s.couleur === "violet" ? "#fff" : "var(--encre)"}` : undefined}
+  >
     <Entete racine="/" questions={faq.length > 0} />
     <main>
       <article>
@@ -148,7 +151,8 @@ const schema = [
                   {s.nom}
                   {tarif && (
                     <>
-                      , à partir de <strong>{euros(tarif.des)}</strong> {tarif.unite}
+                      , à partir de <strong>{euros(tarif.des)}</strong>
+                      {tarif.unite !== "minimum" && ` ${tarif.unite}`}
                     </>
                   )}
                   . {f("Devis gratuit et écrit, sur quelques photos.")}
@@ -307,6 +311,33 @@ const schema = [
     height: 10px;
     border: 3px solid var(--c, var(--violet));
     border-radius: 50%;
+  }
+  .texte :global(ol) {
+    padding: 0;
+    list-style: none;
+    counter-reset: etape;
+  }
+  .texte :global(ol li) {
+    position: relative;
+    margin-bottom: 12px;
+    padding-left: 44px;
+    counter-increment: etape;
+  }
+  .texte :global(ol li)::before {
+    content: counter(etape);
+    position: absolute;
+    top: 0.05em;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--c, var(--violet));
+    color: var(--sur-c, #fff);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
   }
   .texte :global(strong) {
     font-weight: 700;
