@@ -7,7 +7,7 @@ order: 4
 etapes:
   - titre: Vous envoyez quelques photos
     texte: "Le jardin ou la cour, d'un bout à l'autre. Avec la surface, c'est assez pour le prix."
-  - titre: Vous recevez un devis écrit
+  - titre: Vous recevez un devis écrit sous 24 h
     texte: "Ce qui est taillé, tondu, nettoyé, et le prix. Le devis est gratuit."
   - titre: Le jardin est remis en état
     texte: "En dernier, quand l'intérieur est fini, pour ne rien ramener à l'intérieur."

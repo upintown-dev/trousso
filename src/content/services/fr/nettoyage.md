@@ -7,7 +7,7 @@ order: 3
 etapes:
   - titre: Vous envoyez quelques photos
     texte: "La cuisine, la salle de bain, les sols. Avec la surface, c'est assez pour le prix."
-  - titre: Vous recevez un devis écrit
+  - titre: Vous recevez un devis écrit sous 24 h
     texte: "Ce qui est nettoyé, pièce par pièce, et le prix. Le devis est gratuit."
   - titre: Le logement est nettoyé
     texte: "Une fois la place libre et les petits travaux faits, pour que la poussière ne revienne pas."

@@ -2,12 +2,12 @@
 title: Vidage de logement
 urlSlug: vidage
 summary: "La place est libre, de la cave au grenier."
-description: "Vidage de maisons et d'appartements à Bruxelles : meubles, cave et grenier sortis, objets de valeur mis de côté, déchets évacués. Devis gratuit sur photos."
+description: "Vidage de maisons et d'appartements à Bruxelles : meubles, cave et grenier sortis, objets de valeur mis de côté, déchets évacués. Devis sous 24 h, sur photos."
 order: 1
 etapes:
   - titre: Vous envoyez quelques photos
     texte: "Pièce par pièce, prises au téléphone. Si c'est plus simple, nous passons voir."
-  - titre: Vous recevez un devis écrit
+  - titre: Vous recevez un devis écrit sous 24 h
     texte: "Le volume compté, ce qui part, ce qui reste, et le prix. Le devis est gratuit."
   - titre: Le logement est vidé
     texte: "Avec vos clés, sans que vous soyez là. Papiers et objets de valeur sont mis de côté."

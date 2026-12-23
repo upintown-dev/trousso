@@ -2,12 +2,12 @@
 title: Petits travaux
 urlSlug: petits-travaux
 summary: "Les traces de la vie d'avant disparaissent."
-description: "Petits travaux avant de rendre ou de louer un logement à Bruxelles : trous rebouchés, retouches de peinture, clenche, joint, tringle. Devis gratuit sur photos."
+description: "Petits travaux avant de rendre ou de louer un logement à Bruxelles : trous rebouchés, retouches de peinture, clenche, joint, tringle. Devis sous 24 h, sur photos."
 order: 2
 etapes:
   - titre: Vous envoyez quelques photos
     texte: "Les trous, les joints, ce qui ne ferme plus. Une photo par réparation suffit."
-  - titre: Vous recevez un devis écrit
+  - titre: Vous recevez un devis écrit sous 24 h
     texte: "La liste des réparations, le temps prévu et le prix. Le devis est gratuit."
   - titre: Les réparations sont faites
     texte: "Avec vos clés, sans que vous soyez là. Le petit matériel est apporté."
