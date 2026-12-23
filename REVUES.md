@@ -336,3 +336,12 @@ Fait :
 - Menu : Services, Tarifs, Questions, le numéro, Demander un devis. « Questions » mène aux questions de la page où l'on est. Le menu tient en entier jusqu'à 1040 px.
 - FAQ des pages de service : huit questions chacune, tirées des conditions générales, titre « [service] : vos questions ».
 - Téléphone : 02 886 15 53 (remplace 0456 97 28 48).
+
+**Raphael :** « J'aimerai qu'on passe maintenant au design de la page de blog + le détails d'une page de blog » ; le trousseau bouge encore sur « / » ; WhatsApp « plus épuré et subtile ».
+
+Fait avant le blog :
+
+- Trousseau : la vraie cause était Safari (WebKit), qui retient les animations à délai jusqu'à la fin du chargement ; le haut attendait aussi une classe posée au chargement. Le texte et les boutons s'affichent tout de suite, le trousseau apparaît en fondu à sa place, sans chute. Vérifié dans une vidéo WebKit.
+- WhatsApp : une ligne calme, logo vert, « Écrire sur WhatsApp », « même numéro » en gris.
+
+Structures grises Conseils et article (directeur) : corriger d'abord. Fiche du service collante dans l'article A (refusée deux fois) : plus collante, et B recommandé pour l'article. Liste B : articles en double (à la une puis dans les situations, un article dans deux situations) : chaque article une seule fois, plus d'article à la une. Colonne vide à gauche des situations : un bloc pâle avec une phrase par situation. Fin de l'article B alignée sur le texte. Trait sous l'en-tête retiré. Restent pour Raphael : les filtres et le trousseau réduit de la liste A, le sommaire de l'article B.
