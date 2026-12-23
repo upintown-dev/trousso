@@ -33,7 +33,7 @@ Une couleur par service, partout (étiquette du haut, carte, frise, case du form
 - Police Paloma : 400 pour le texte, 500 pour les libellés, 800 pour les titres. Un seul titre géant, en haut.
 - Coins 28 px pour les panneaux, 14 px pour les boutons. Le bouton orange porte le trou blanc de l'étiquette.
 - Pas de tableau : prix en étiquettes, horaires en liste par jour.
-- Le planning (« Dans le bon ordre ») : des étiquettes à coins coupés côté trou et percées d'un œillet ; hauteur proportionnelle aux jours.
+- La date (« Donnez-nous une date, pas un planning ») : l'étiquette pâle à coins coupés côté trou et œillet porte le champ de date du visiteur et la réponse « Tout est prêt la veille », la date en grand.
 - Listes qui s'ouvrent (date, communes) : panneau blanc, coins 20 px, anneau lavande et ombre, lignes de 48 px au moins, survol pâle, choix en lavande. Zones de dépôt et cases « ajouter » : bordure pointillée, fond pâle.
 
 ## Photos
@@ -54,6 +54,10 @@ Une seule courbe (`--ease-out`).
 ## Téléphone
 
 Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement dans le bouton rond et le contact). Les cartes défilent de côté. La frise devient verticale, un jour par ligne, et l'étiquette transparente devient une carte blanche. Le formulaire passe avant les coordonnées, en une colonne ; la liste des communes laisse place à une phrase. Pas de barre fixe : un bouton rond orange flottant, caché tant que le bouton du haut, le contact ou le pied sont visibles.
+
+## Section de la date (accueil)
+
+Remplace « Dans le bon ordre » (refusé : ordre figé, étapes). Panneau encre entre Logement prêt et le rapport photo. À gauche le titre, la phrase (l'ordre des équipes est le travail de Trousso) et trois engagements à œillet pâle ; à droite l'étiquette de papier, légèrement inclinée, avec le sélecteur de date, la veille ouvrable en grand et « Un devis pour cette date », qui reporte la date dans le formulaire. Sur téléphone, l'étiquette suit le titre, les engagements viennent après. Moins de trois jours : « appelez-nous plutôt ». Jamais d'ordre des services ni de durées affichés.
 
 ## Prix
 
