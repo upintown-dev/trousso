@@ -97,3 +97,13 @@ Les étiquettes y sont agrandies (`--taille`) : pour que leur petit anneau passe
 ## Page d'un service
 
 « Comment ça se passe » : une étape par ligne, pour que la colonne descende aussi bas que la fiche prix à côté (étiquette de 220 px). Pas de grand vide sous les étapes.
+
+## Page /agences
+
+Pour les agences immobilières et les gestionnaires locatifs, aussi envoyée en prospection. Textes dans `src/sections/agences/contenu.ts`, prix dans `src/data/tarifs.ts`.
+
+- Haut : la version courte de l'accueil. Le trousseau porte trois biens d'exemple, chacun avec sa date de fin (« Studio, Etterbeek, prêt le 9 janvier »), légendés « Exemple · trois biens, trois dates ». Jamais de vrais clients, de logos, de témoignages ni de chiffres.
+- « Ce qui change pour une agence » : 2 × 2 cartes pâles, chacune nommée par l'étiquette blanche.
+- Déroulé d'un bien sur panneau encre : les quatre étapes accrochées à un fil (œillets pâles, pas de numéros), le rapport photo de l'accueil en face (`RapportVues`, même composant). Sur l'encre, le choix de pièce s'inverse : pâle quand il est choisi.
+- « Les mêmes prix pour tout le monde » : quatre cartes bordées de la couleur du service, l'étiquette couleur pour le nom, le prix d'entrée et son unité ; elles défilent de côté sur téléphone. Pas de tarif agence ni de remise au volume ; la remise Logement prêt vaut bien par bien.
+- Fin de page : FAQ courte, le formulaire de l'accueil titré « Un bien à remettre en état ? », le pied. « Agences » est dans le menu et dans le pied.
