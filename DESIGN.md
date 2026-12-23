@@ -59,6 +59,10 @@ Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement da
 
 Une seule source, `src/data/tarifs.ts` : tarifs par unité (m³, heure, m²), remise Logement prêt (5 % dès trois services) et l'exemple chiffré de l'accueil, calculé à partir de ces tarifs. Plus de taille de logement ni de total d'office. Sous les prix, la même ligne partout : « Prix finaux, TVA non applicable. Le prix exact est fixé dans le devis, sur photos. » Jamais TVAC, HTVA ou hors TVA. Pas d'assurance revendiquée tant qu'elle n'est pas vérifiée.
 
+## Section des clés (accueil)
+
+Entre le rapport photo et les questions : « Vos clés et vos affaires, entre de bonnes mains ». Panneau lavande, titre à gauche et intro à droite, trois colonnes de texte (Vos clés, Ce que nous retrouvons, Qui vient), sans image. Chaque colonne est nommée par l'étiquette de papier blanche (`Marque`, couleur « blanc »), inclinée, l'œillet percé jusqu'au lavande : elle ne doit jamais ressembler à un bouton. Texte tiré des conditions générales (articles 5.3 et 12).
+
 ## Page /services
 
 - Haut : la version courte de celui de l'accueil. Le visiteur choisit son cas (fin de bail, succession, vente ou location, je ne sais pas) ; le trousseau ne garde que les étiquettes utiles. Sous les choix, seulement les étapes numérotées dans la couleur de chaque service et un bouton, sur le lavande, sans carte. Les étiquettes sont agrandies autour de leur trou (`--taille`) : l'anneau reste petit à côté d'elles.
