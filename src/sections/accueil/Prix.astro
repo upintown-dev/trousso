@@ -103,8 +103,8 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
   }
   .formule {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) auto;
-    gap: 28px clamp(32px, 4vw, 64px);
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    gap: 28px clamp(40px, 4.4vw, 72px);
     align-items: center;
     margin-top: 12px;
     padding: clamp(28px, 3vw, 44px) var(--marge);
@@ -158,6 +158,11 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
   }
   .exemple li :global(.marque) {
     justify-self: start;
+  }
+  /* The eyelet is a hole through to the panel, so the tag never reads as a checkbox. */
+  .exemple li :global(.oeil) {
+    border-color: var(--encre);
+    background: var(--lavande);
   }
   .combien {
     font-size: 17px;
