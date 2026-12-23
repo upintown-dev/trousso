@@ -357,3 +357,7 @@ Fait : filtres retirés. Article : le haut reprend la construction d'une page de
 **Raphael :** « Pourrais tu changer le design du footer parce qu'il est principalement vide ».
 
 Fait : quatre colonnes (marque, phrase et horaires ; services avec leur œillet de couleur ; les communes desservies ; devis, questions, blog), puis © et BCE avec les liens légaux, sans filet. Toujours sans téléphone, WhatsApp ni e-mail (décision du 21/12). Directeur : on montre ; corrigé les noms de communes coupés en fin de ligne et les points de séparation qui finissaient les lignes. Question ouverte : la liste des 19 communes, utile au référencement local, fait un bloc dense.
+
+**Raphael :** vide sous « Comment ça se passe » sur la page d'un service ; « sur la page de services les tags ne sont pas tous dans la boucle » ; retirer « Où nous intervenons » du pied.
+
+Fait : étapes du service une par ligne et étiquette de la fiche un peu plus petite : le vide sous les étapes passe de 220 à 265 px à moins de 45 px en 1440. Trousseau de /services : les étiquettes agrandies étaient écartées au point que leur petit anneau pendait à côté du grand ; elles restent près du milieu et s'ouvrent par l'angle, dans les trois cas, ordinateur et téléphone. Pied : colonne des communes retirée, trois colonnes.

@@ -73,4 +73,12 @@ Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement da
 
 ## Pied de page
 
-Fond encre, quatre colonnes (deux sous 1100 px, une sur téléphone) : la marque, sa phrase et les horaires ; les services, chacun avec l'œillet de l'étiquette à sa couleur ; « Où nous intervenons » (les 19 communes, chaque nom entier, sans séparateur, puis celles d'autour) ; « Trousso » (devis, questions, blog). En bas, sans filet : © année, numéro BCE, liens légaux. Ni téléphone, ni WhatsApp, ni e-mail : ils sont dans le contact et le panneau d'appel juste au-dessus.
+Fond encre, trois colonnes (une sur téléphone) : la marque, sa phrase et les horaires ; les services, chacun avec l'œillet de l'étiquette à sa couleur ; « Trousso » (devis, questions, blog). Pas de liste de communes (retirée à la demande de Raphael). En bas, sans filet : © année, numéro BCE, liens légaux. Ni téléphone, ni WhatsApp, ni e-mail : ils sont dans le contact et le panneau d'appel juste au-dessus.
+
+## Trousseau de /services
+
+Les étiquettes y sont agrandies (`--taille`) : pour que leur petit anneau passe toujours dans le grand, elles restent proches du milieu (`--pas` faible, jamais multiplié par `--taille`) et s'ouvrent en éventail par l'angle (`--angle`). Vérifier les trois cas (fin de bail, succession, vente) à chaque changement.
+
+## Page d'un service
+
+« Comment ça se passe » : une étape par ligne, pour que la colonne descende aussi bas que la fiche prix à côté (étiquette de 220 px). Pas de grand vide sous les étapes.
