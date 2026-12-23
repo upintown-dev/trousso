@@ -32,10 +32,13 @@ const lieux = [
             <a class="lien" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
               Écrire sur WhatsApp
             </a>
-          </span>{" "}
-          <span class="sous">
-            {site.whatsapp.number === site.phone.e164 ? "même numéro" : nationalPhone(site.whatsapp.number)}
           </span>
+          {site.whatsapp.number !== site.phone.e164 && (
+            <>
+              {" "}
+              <span class="sous">{nationalPhone(site.whatsapp.number)}</span>
+            </>
+          )}
         </p>
       )}
       {site.hours.length > 0 && (
