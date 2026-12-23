@@ -46,8 +46,10 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
             <p class="montant">
               <small>dès</small> <span>{euros(tarifs[s.id].des)}</span>
             </p>
-            <p class="detail-prix">{f(tarifs[s.id].unite)}</p>
-            {tarifs[s.id].repere && <p class="repere">{f(tarifs[s.id].repere!)}</p>}
+            <div class="sous-prix">
+              <p>{f(tarifs[s.id].unite)}</p>
+              {tarifs[s.id].repere && <p class="repere">{f(tarifs[s.id].repere!)}</p>}
+            </div>
           </div>
         </div>
       </li>
@@ -212,10 +214,7 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
     line-height: 1;
   }
   .repere {
-    margin-top: 4px;
-    color: var(--gris);
     font-size: 14px;
-    line-height: 1.4;
   }
   .mention {
     margin-top: 18px;
@@ -298,7 +297,7 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
     min-height: 2.4em;
     font-size: 23px;
   }
-  .dit p:not(.montant, .detail-prix, .repere) {
+  .dit > p:not(.montant) {
     flex: 1;
     font-size: 16px;
     line-height: 1.45;
@@ -316,8 +315,12 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
     font-weight: 500;
     letter-spacing: 0;
   }
-  .detail-prix {
-    min-height: 2.8em;
+  /* Same height under every price, so the four prices line up. */
+  .sous-prix {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-height: 4.4em;
     color: var(--gris);
     font-size: 15px;
     line-height: 1.4;
