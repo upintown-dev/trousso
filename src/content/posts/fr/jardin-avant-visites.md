@@ -4,6 +4,8 @@ urlSlug: jardin-avant-les-visites
 excerpt: "Une pelouse tondue, une haie nette et une terrasse lavée : c'est souvent la première chose qu'on voit par la fenêtre du séjour."
 description: "Vente ou location à Bruxelles : remettre un jardin de ville ou une cour en état avant les visites, et ce qui demande un permis."
 date: 2026-11-18
+cover: ../../../assets/images/dechets-verts.jpg
+coverAlt: "Une personne ratisse des déchets verts dans un jardin de ville"
 service: jardin
 draft: true
 ---
