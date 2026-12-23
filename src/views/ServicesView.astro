@@ -411,8 +411,9 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
   }
   .pend {
     scale: var(--taille);
-    --pas: calc(96px * var(--taille) * var(--ecart, 1));
-    --angle: 13deg;
+    /* Close to the middle so every tag's own ring passes through the big one; the tags fan out by angle. */
+    --pas: calc(58px * var(--ecart, 1));
+    --angle: 19deg;
     transition:
       opacity 0.35s var(--ease-out),
       left 0.5s var(--ease-out),
@@ -708,7 +709,7 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
       top: 125px;
     }
     .pend {
-      --pas: calc(90px * var(--taille) * var(--ecart, 1));
+      --pas: calc(56px * var(--ecart, 1));
     }
     .place {
       min-height: 520px;
@@ -749,8 +750,8 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
       top: 72px;
     }
     .pend {
-      --pas: calc(84px * var(--taille) * var(--ecart, 1));
-      --angle: 17deg;
+      --pas: calc(54px * var(--ecart, 1));
+      --angle: 19deg;
     }
     .zone {
       margin-bottom: 10px;
@@ -835,7 +836,7 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
       --e: 0.26;
     }
     .pend {
-      --pas: calc(80px * var(--taille) * var(--ecart, 1));
+      --pas: calc(52px * var(--ecart, 1));
     }
   }
 </style>
