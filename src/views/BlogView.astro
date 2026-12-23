@@ -7,8 +7,6 @@ import Appel from "../sections/services/Appel.astro";
 import Photo from "../components/ui/Photo.astro";
 import Carte from "../sections/conseils/Carte.astro";
 import Marque from "../sections/conseils/Marque.astro";
-import { services } from "../sections/accueil/services";
-import { couleur } from "../sections/services/visuels";
 import { jour, minutes, serviceDe } from "../sections/conseils/articles";
 import { blogOrder, href, postId, postsIn, type Route } from "../i18n/routes";
 import { frenchSpacing as f } from "../lib/typography";
@@ -17,7 +15,6 @@ const { route } = Astro.props as { route: Route };
 const tous = await postsIn("fr");
 const { lead: une, rest } = blogOrder(tous);
 const url = (p: (typeof tous)[number]) => href({ kind: "post", post: postId(p) }, "fr");
-const presents = services.filter((s) => tous.some((p) => p.data.service === s.id));
 const su = une && serviceDe(une);
 const intro =
   "Vider, réparer, nettoyer, remettre le jardin en état : ce qu'il faut savoir avant de s'y mettre, à Bruxelles.";
@@ -38,26 +35,11 @@ const intro =
         </div>
         <div class="choisir">
           <p class="intro">{f(intro)}</p>
-          {presents.length > 1 && (
-            <fieldset class="filtres" data-filtres>
-              <legend class="sr-only">Afficher les articles d'un service</legend>
-              <label class="tous">
-                <input type="radio" name="service" value="" checked />
-                <span>Tous</span>
-              </label>
-              {presents.map((s) => (
-                <label>
-                  <input type="radio" name="service" value={s.id} />
-                  <Marque couleur={couleur[s.id]} nom={s.court} />
-                </label>
-              ))}
-            </fieldset>
-          )}
         </div>
       </section>
 
       {une && (
-        <section class="panneau une carte-lien" data-service={une.data.service} aria-label="À lire d'abord">
+        <section class="panneau une carte-lien" aria-label="À lire d'abord">
           <div class="photo">
             {une.data.cover && (
               <Photo
@@ -94,27 +76,10 @@ const intro =
       <Appel />
     </main>
     <Pied racine="/" />
-    <script>
-      const filtres = document.querySelector<HTMLFieldSetElement>("[data-filtres]");
-      filtres?.addEventListener("change", (e) => {
-        const choix = (e.target as HTMLInputElement).value;
-        document.querySelectorAll<HTMLElement>("main [data-service]").forEach((el) => {
-          el.hidden = choix !== "" && el.dataset.service !== choix;
-        });
-      });
-    </script>
   </body>
 </html>
 
 <style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
   .haut {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -143,41 +108,6 @@ const intro =
     max-width: 30em;
     font-size: clamp(19px, 1.5vw, 23px);
     line-height: 1.4;
-  }
-  .filtres {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 6px 0 0;
-    padding: 0;
-    border: 0;
-  }
-  .filtres label {
-    position: relative;
-    display: inline-flex;
-    padding: 6px;
-    border-radius: 12px;
-    background: #fff;
-    cursor: pointer;
-    transition: box-shadow 0.2s;
-  }
-  .filtres input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .tous span {
-    padding: 5px 12px;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  .filtres label:has(:checked) {
-    box-shadow: inset 0 0 0 2px var(--encre);
-  }
-  .filtres label:has(:focus-visible) {
-    outline: 3px solid #5b3fd6;
-    outline-offset: 3px;
   }
 
   .une {

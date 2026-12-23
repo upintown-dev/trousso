@@ -66,7 +66,7 @@ Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement da
 
 ## Blog (/blog et un article)
 
-- Liste : un haut lavande court, le titre à gauche, l'intro et le filtre par service à droite. Le filtre est fait des petites étiquettes papier à œillet (`conseils/Marque.astro`), à la couleur du service. Puis l'article à la une sur fond pâle (grande photo, étiquette, titre lien, extrait), puis la grille des autres (`conseils/Carte.astro`). Fin : panneau d'appel et pied.
+- Liste : un haut lavande court, le titre à gauche, l'intro à droite, sans filtre (retiré à la demande de Raphael). Les petites étiquettes papier à œillet (`conseils/Marque.astro`), pleines à la couleur du service, nomment le service de chaque article. Puis l'article à la une sur fond pâle (grande photo, étiquette, titre lien, extrait), puis la grille des autres (`conseils/Carte.astro`). Fin : panneau d'appel et pied.
 - Article : haut lavande avec le fil (Conseils / service), le titre, le chapeau, la date et le temps de lecture ; à droite la grande étiquette porte-clés du service, la photo de l'article dans sa fenêtre. Sur téléphone, elle pend du bord bas du panneau, coupée. Puis une colonne de lecture (44rem) : sommaire sur fond pâle, texte, puces en œillets à la couleur du service, et l'encart « On peut s'en charger » (petite étiquette, prix d'entrée, devis, lien vers le service) après le texte, jamais pendant. Puis questions, « À lire ensuite » sur fond pâle, panneau d'appel et pied sans bouton flottant.
 - Rien ne colle à l'écran pendant la lecture.
 - Les articles en brouillon (`draft: true`) sont visibles sur la maquette, jamais en production.
