@@ -12,7 +12,7 @@ import { frenchSpacing } from "../lib/typography";
 const { route } = Astro.props as { route: Route };
 const { meta, sections } = lire(source);
 const confidentialite = await href({ kind: "privacy" }, route.locale);
-const liens = { "adresse du site": { href: confidentialite, texte: new URL(confidentialite, Astro.site).href } };
+const liens = { "adresse du site": { href: confidentialite, texte: confidentialite } };
 const f = (texte: string) => frenchSpacing(remplir(texte), "fr");
 const ancre = (numero: string) => `point-${numero.replace(".", "-")}`;
 ---
