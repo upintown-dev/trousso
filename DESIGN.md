@@ -57,7 +57,7 @@ Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement da
 
 ## Section de la date (accueil)
 
-Remplace « Dans le bon ordre » (refusé : ordre figé, étapes). Panneau encre entre Logement prêt et le rapport photo. À gauche le titre, la phrase (l'ordre des équipes est le travail de Trousso) et trois engagements à œillet pâle ; à droite l'étiquette de papier, légèrement inclinée, avec le sélecteur de date, la veille ouvrable en grand et « Un devis pour cette date », qui reporte la date dans le formulaire. Sur téléphone, l'étiquette suit le titre, les engagements viennent après. Moins de trois jours : « appelez-nous plutôt ». Jamais d'ordre des services ni de durées affichés.
+Remplace « Dans le bon ordre » (refusé : ordre figé, étapes). Panneau encre entre Logement prêt et le rapport photo. À gauche le titre, la phrase (l'ordre des équipes est le travail de Trousso) et trois engagements à œillet pâle ; à droite l'étiquette de papier, droite (un champ penché se lit de travers), avec le sélecteur de date, la veille ouvrable en grand et « Un devis pour cette date », qui reporte la date dans le formulaire. Sur téléphone, l'étiquette suit le titre, les engagements viennent après. Moins de trois jours : « appelez-nous plutôt ». Jamais d'ordre des services ni de durées affichés.
 
 ## Prix
 
