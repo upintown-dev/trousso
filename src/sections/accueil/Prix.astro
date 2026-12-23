@@ -4,9 +4,11 @@ import { entrees, euros, exemple, mentionTarifs, remise } from "../../data/tarif
 import { frenchSpacing as f } from "../../lib/typography";
 import { photosServices as photos } from "./images";
 import Lien from "./Lien.astro";
+import Marque from "../conseils/Marque.astro";
+import { couleur } from "../services/visuels";
 import { formule, services } from "./services";
 
-const lignes = exemple.lignes.map((l) => `${l.quoi} (${euros(l.montant)})`).join(", ");
+const nom = (id: string) => services.find((s) => s.id === id)!.court;
 ---
 
 <section id="offre" class="offre">
@@ -19,19 +21,6 @@ const lignes = exemple.lignes.map((l) => `${l.quoi} (${euros(l.montant)})`).join
     <Lien vers={formule.page} class="detail lien">
       La formule en détail
     </Lien>
-  </div>
-  <div class="formule">
-    <p class="remise">
-      <span>{formule.nom}</span>
-      <strong>{Math.round(remise.taux * 100)}&nbsp;% de remise dès trois services</strong>
-    </p>
-    <div class="exemple">
-      <p class="marque">Exemple</p>
-      <p>{f(`${exemple.logement} : ${lignes}.`)}</p>
-      <p class="somme">
-        Total {euros(exemple.total)}, ou <strong>{euros(exemple.avecRemise)}</strong> avec la remise {formule.nom}.
-      </p>
-    </div>
   </div>
   <ol class="rang" data-reveal-group tabindex="0" aria-label="Les quatre métiers">
     {services.map((s, i) => (
@@ -64,6 +53,30 @@ const lignes = exemple.lignes.map((l) => `${l.quoi} (${euros(l.montant)})`).join
       </li>
     ))}
   </ol>
+  <div class="formule" data-reveal="carte">
+    <div class="remise">
+      <p>{formule.nom}</p>
+      <strong>{Math.round(remise.taux * 100)}&nbsp;% de remise dès trois services</strong>
+    </div>
+    <div class="exemple">
+      <p class="pour">
+        <span class="mot">Exemple</span> {exemple.logement}
+      </p>
+      <ul>
+        {exemple.lignes.map((l) => (
+          <li>
+            <Marque couleur={couleur[l.id]} nom={`${nom(l.id)}, ${l.quoi}`} />
+            <span class="combien">{euros(l.montant)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="somme">
+      <del aria-label={`au lieu de ${euros(exemple.total)}`}>{euros(exemple.total)}</del>
+      <strong>{euros(exemple.avecRemise)}</strong>
+      <span>avec la remise {formule.nom}</span>
+    </p>
+  </div>
   <p class="mention">{f(mentionTarifs)}</p>
 </section>
 
@@ -90,49 +103,87 @@ const lignes = exemple.lignes.map((l) => `${l.quoi} (${euros(l.montant)})`).join
   }
   .formule {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 24px 56px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) auto;
+    gap: 28px clamp(32px, 4vw, 64px);
     align-items: center;
-    padding: 30px 34px;
+    margin-top: 12px;
+    padding: clamp(28px, 3vw, 44px) var(--marge);
     border-radius: var(--coin);
-    background: var(--encre);
-    color: #fff;
+    background: var(--lavande);
   }
   .remise {
     display: grid;
     gap: 6px;
   }
-  .remise span {
+  .remise p {
     font-size: 17px;
-    font-weight: 500;
+    font-weight: 600;
   }
   .remise strong {
     font-size: clamp(28px, 2.6vw, 40px);
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.08;
+    text-wrap: balance;
   }
   .exemple {
     display: grid;
-    gap: 8px;
-    padding: 20px 24px;
-    border-radius: 16px;
-    background: rgb(255 255 255 / 0.08);
-    font-size: 16px;
-    line-height: 1.5;
+    gap: 14px;
   }
-  .marque {
-    justify-self: start;
-    padding: 3px 12px;
+  .pour {
+    font-size: 16px;
+  }
+  .mot {
+    margin-right: 6px;
+    padding: 3px 10px;
     border-radius: 999px;
-    background: #fff;
-    color: var(--encre);
+    background: var(--encre);
+    color: #fff;
     font-size: 14px;
     font-weight: 600;
   }
-  .somme strong {
+  .exemple ul {
+    display: grid;
+    grid-template-columns: max-content auto;
+    gap: 10px 28px;
+    justify-content: start;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .exemple li {
+    display: contents;
+    font-size: 17px;
+  }
+  .exemple li :global(.marque) {
+    justify-self: start;
+  }
+  .combien {
+    font-size: 17px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .somme {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    text-align: right;
+  }
+  .somme del {
+    color: var(--gris);
     font-size: 20px;
+  }
+  .somme strong {
+    font-size: clamp(44px, 4.4vw, 68px);
     font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .somme span {
+    font-size: 16px;
   }
   .mention {
     margin-top: 18px;
@@ -241,7 +292,10 @@ const lignes = exemple.lignes.map((l) => `${l.quoi} (${euros(l.montant)})`).join
   }
   @media (max-width: 1100px) {
     .formule {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr auto;
+    }
+    .remise {
+      grid-column: 1 / -1;
     }
   }
   @media (max-width: 1100px) {
@@ -258,12 +312,14 @@ const lignes = exemple.lignes.map((l) => `${l.quoi} (${euros(l.montant)})`).join
       padding: 0 12px;
     }
     .formule {
-      gap: 16px;
-      padding: 22px 20px;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding: 26px 20px;
       border-radius: 20px;
     }
-    .exemple {
-      padding: 16px 18px;
+    .somme {
+      justify-items: start;
+      text-align: left;
     }
     .mention {
       padding: 0 12px;

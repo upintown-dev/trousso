@@ -54,10 +54,10 @@ export const prixVidage = (m3: number) => vidage.des + Math.max(0, m3 - vidage.j
 export const prixTravaux = (heures: number) => Math.max(heures, travaux.minimum) * travaux.heure;
 export const prixNettoyage = (m2: number) => Math.max(m2 * nettoyage.parM2, nettoyage.minimum);
 
-const exempleLignes = [
-  { quoi: "vidage de 12 m³", montant: prixVidage(12) },
-  { quoi: "nettoyage de 70 m²", montant: prixNettoyage(70) },
-  { quoi: "3 heures de petits travaux", montant: prixTravaux(3) },
+const exempleLignes: { id: ServiceId; quoi: string; montant: number }[] = [
+  { id: "vidage", quoi: "12 m³", montant: prixVidage(12) },
+  { id: "travaux", quoi: "3 heures", montant: prixTravaux(3) },
+  { id: "nettoyage", quoi: "70 m²", montant: prixNettoyage(70) },
 ];
 const exempleTotal = exempleLignes.reduce((t, l) => t + l.montant, 0);
 
