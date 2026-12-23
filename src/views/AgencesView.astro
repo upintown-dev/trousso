@@ -326,34 +326,35 @@ const photos = { grenier, sejour, jardin };
     color: #fff;
   }
   .etapes {
-    position: relative;
+    --pas: 22px;
     display: grid;
-    gap: 22px;
+    gap: var(--pas);
     margin: 6px 0 0;
     padding: 0;
     list-style: none;
-  }
-  /* The steps hang on one thread, like tags on a ring. */
-  .etapes::before {
-    content: "";
-    position: absolute;
-    top: 12px;
-    bottom: 12px;
-    left: 9px;
-    width: 2px;
-    background: rgb(255 255 255 / 0.28);
   }
   .etapes li {
     position: relative;
     padding-left: 40px;
   }
+  /* The steps hang on one thread, like tags on a ring: it runs from each eyelet to the next. */
+  .etapes li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: calc(-1 * var(--pas) - 12px);
+    left: 9px;
+    width: 2px;
+    background: rgb(255 255 255 / 0.28);
+  }
   .etapes li::before {
     content: "";
     position: absolute;
-    top: 3px;
+    z-index: 1;
+    top: 2px;
     left: 0;
-    width: 12px;
-    height: 12px;
+    width: 20px;
+    height: 20px;
     border: 4px solid var(--pale);
     border-radius: 50%;
     background: var(--encre);
