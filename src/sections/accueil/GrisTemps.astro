@@ -1,0 +1,267 @@
+---
+import { frenchSpacing as f } from "../../lib/typography";
+
+interface Props {
+  variante: "a" | "b";
+}
+const { variante } = Astro.props;
+
+const jours = [
+  {
+    nom: "Jour 1",
+    services: ["Vidage", "Extérieurs"],
+    texte: "Les deux équipes en même temps : la maison se vide pendant que le jardin se dégage.",
+  },
+  { nom: "Jour 2", services: ["Petits travaux"], texte: "Trous, peinture, joints, sur des murs enfin dégagés." },
+  { nom: "Jour 3", services: ["Nettoyage"], texte: "En dernier : plus personne ne rentre après." },
+];
+const envoyer = [
+  "Chaque pièce, prise depuis la porte",
+  "La cave, le grenier, le garage",
+  "Le jardin ou la terrasse",
+  "L'étage, l'ascenseur, le stationnement",
+  "Votre date : visite, acte ou remise des clés",
+];
+const recevoir = [
+  "Un prix écrit, service par service",
+  "La remise Logement prêt dès trois services",
+  "Une date qui tient, avec plusieurs équipes le même jour quand c'est possible",
+  "[Délai de réponse à confirmer]",
+];
+---
+
+<section class:list={["gris-temps", variante]}>
+  <p class="nom-structure">Structure {variante.toUpperCase()}</p>
+  {variante === "a" ? (
+    <div class="a">
+      <div class="tete">
+        <h2>Prêt pour votre date</h2>
+        <p>
+          {f(
+            "Plusieurs équipes travaillent le même jour quand c'est possible. Une seule règle : le nettoyage passe en dernier, quand plus personne n'entre avec de la terre ou des cartons.",
+          )}
+        </p>
+      </div>
+      <p class="exemple">
+        <span>Exemple</span> {f("Maison deux chambres avec jardin [durées à confirmer]")}
+      </p>
+      <ol class="jours">
+        {jours.map((j) => (
+          <li>
+            <p class="jour">{j.nom}</p>
+            <div class="etiquettes">
+              {j.services.map((s) => (
+                <span class="cadre etiquette">Étiquette de couleur : {s}</span>
+              ))}
+            </div>
+            <p>{f(j.texte)}</p>
+          </li>
+        ))}
+        <li class="fin">
+          <p class="jour">Ensuite</p>
+          <p>{f("Votre visite, l'acte ou la remise des clés.")}</p>
+        </li>
+      </ol>
+      <div class="date">
+        <span class="cadre champ">Sélecteur « Votre date »</span>
+        <p>{f("Donnez-la dans votre demande : nous vous disons si elle tient.")}</p>
+        <span class="cadre bouton-gris">Demander un devis pour cette date</span>
+      </div>
+    </div>
+  ) : (
+    <div class="b">
+      <div class="tete">
+        <h2>Un prix écrit à partir de quelques photos</h2>
+        <p>
+          {f(
+            "Pas besoin de visite pour commencer. Envoyez ce que vous voyez, nous répondons avec un prix pour chaque service.",
+          )}
+        </p>
+      </div>
+      <div class="colonnes">
+        <div class="carte-grise">
+          <h3>À nous envoyer</h3>
+          <ul>
+            {envoyer.map((e) => (
+              <li>{f(e)}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="carte-grise sombre">
+          <h3>Ce que vous recevez</h3>
+          <ul>
+            {recevoir.map((r) => (
+              <li>{f(r)}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="boutons">
+        <span class="cadre bouton-gris">Envoyer mes photos</span>
+        <span class="cadre bouton-gris clair">Par WhatsApp</span>
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .gris-temps {
+    padding: clamp(48px, 5vw, 88px) var(--marge);
+    border-radius: var(--coin);
+    background: #ededed;
+    color: #222;
+    font-family: system-ui, sans-serif;
+  }
+  .gris-temps h2,
+  .gris-temps h3 {
+    font-family: system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .gris-temps h2 {
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.1;
+  }
+  .gris-temps h3 {
+    font-size: 21px;
+  }
+  .gris-temps p,
+  .gris-temps li {
+    line-height: 1.5;
+  }
+  .nom-structure {
+    margin-bottom: 20px;
+    color: #777;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .cadre {
+    display: inline-grid;
+    place-items: center;
+    padding: 10px 16px;
+    border: 2px dashed #9a9a9a;
+    border-radius: 12px;
+    background: #dcdcdc;
+    color: #555;
+    font-size: 14px;
+    text-align: center;
+  }
+  .tete {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px 64px;
+    align-items: end;
+  }
+  .a,
+  .b {
+    display: grid;
+    gap: 36px;
+  }
+  .exemple span,
+  .bouton-gris {
+    border-radius: 999px;
+    background: #222;
+    color: #fff;
+  }
+  .exemple span {
+    margin-right: 6px;
+    padding: 3px 10px;
+    font-size: 14px;
+  }
+  .jours {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.7fr);
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .jours li {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    padding: 22px;
+    border-radius: 18px;
+    background: #fff;
+  }
+  .jours .fin {
+    background: transparent;
+    border: 2px solid #bbb;
+  }
+  .jour {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .date {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+  }
+  .champ {
+    min-width: 260px;
+    min-height: 52px;
+    background: #fff;
+  }
+  .bouton-gris {
+    min-height: 52px;
+    padding: 0 24px;
+    border-style: solid;
+    border-color: #222;
+  }
+  .bouton-gris.clair {
+    background: #fff;
+    color: #222;
+  }
+  .colonnes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .carte-grise {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding: 28px;
+    border-radius: 18px;
+    background: #fff;
+  }
+  .carte-grise.sombre {
+    background: #333;
+    color: #fff;
+  }
+  .carte-grise ul {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding-left: 20px;
+  }
+  .boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 1000px) {
+    .tete,
+    .colonnes {
+      grid-template-columns: 1fr;
+    }
+    .jours {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .gris-temps {
+      padding: 36px 20px;
+      border-radius: 20px;
+    }
+    .champ {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+</style>

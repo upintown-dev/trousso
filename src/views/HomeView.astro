@@ -10,6 +10,10 @@ import Questions from "../sections/accueil/Questions.astro";
 import Contact from "../sections/accueil/Contact.astro";
 import Pied from "../sections/accueil/Pied.astro";
 import Cles from "../sections/accueil/Cles.astro";
+import GrisTemps from "../sections/accueil/GrisTemps.astro";
+
+// Temporary: the grey structures replacing the planning section. Its script still needs the planning in the page.
+const { temps } = Astro.props as { temps?: "a" | "b" };
 ---
 
 <Layout
@@ -21,7 +25,16 @@ import Cles from "../sections/accueil/Cles.astro";
     <Haut />
     <PourQui />
     <Prix />
-    <Ordre />
+    {temps ? (
+      <>
+        <GrisTemps variante={temps} />
+        <div hidden>
+          <Ordre />
+        </div>
+      </>
+    ) : (
+      <Ordre />
+    )}
     <Rapport />
     <Cles />
     <Questions />
