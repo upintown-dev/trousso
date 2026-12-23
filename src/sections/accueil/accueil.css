@@ -175,6 +175,7 @@ html:has(.accueil) {
   }
   .bouton::before {
     content: "";
+    flex: none;
     width: 15px;
     height: 15px;
     border-radius: 50%;
