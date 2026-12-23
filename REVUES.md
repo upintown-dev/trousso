@@ -373,3 +373,5 @@ Fait : section des prix de l'accueil refaite (panneau encre : remise à gauche, 
 **Raphael :** « ok vas y » pour la section des clés et des affaires.
 
 Structures grises (directeur, premier passage : on corrige d'abord). B disait tout deux fois (trois paragraphes, puis le même contenu dans le reçu), avait la même coupe que le rapport photo juste au-dessus, et sur téléphone le reçu arrivait après un mur de texte ; A, des cartes à pastille, allure générique. Corrigé : B met le reçu à gauche, garde à droite le titre, une phrase et « Qui vient » ; sur téléphone le reçu suit le titre. L'étiquette « Logement N° 27 » de l'agenda porte les clés reçues, chaque objet mis de côté a sa petite étiquette nouée. A devient la version sans image : titre et trois colonnes de texte.
+
+Directeur, deuxième passage : on montre. Reste pour l'habillage : objets posés librement avec leur étiquette nouée (pas une rangée de cases), vide de la colonne de droite en 1440 à rendre voulu, photos d'objets marquées « Exemple ».
