@@ -10,7 +10,7 @@ import Appel from "../sections/services/Appel.astro";
 import Photo from "../components/ui/Photo.astro";
 import Etiquette from "../components/trousseau/Etiquette.astro";
 import Carte from "../sections/conseils/Carte.astro";
-import { etiquettes } from "../sections/services/visuels";
+import { vues } from "../sections/services/visuels";
 import { devisPour } from "../sections/services/orientation";
 import { jour, minutes, serviceDe } from "../sections/conseils/articles";
 import { tarifs } from "../data/tarifs";
@@ -93,79 +93,82 @@ const schema = [
               )}
             </p>
           </div>
-          {s && (
-            <div class="porte" aria-hidden={!cover}>
-              <Etiquette couleur={s.couleur} sizes="300px" eager>
-                <Photo
-                  class="vue"
-                  src={cover ?? etiquettes[s.id as ServiceId].src}
-                  alt={cover ? (coverAlt ?? "") : ""}
-                  widths={[300, 600]}
-                  sizes="280px"
-                  loading="eager"
-                  fetchpriority="high"
-                />
-                <p class="nom">{s.court}</p>
-              </Etiquette>
-            </div>
-          )}
+          <div class="visuel">
+            {cover && (
+              <Photo
+                class="couverture"
+                src={cover}
+                alt={coverAlt ?? ""}
+                widths={[640, 960, 1280]}
+                sizes="(max-width: 900px) 92vw, 46vw"
+                loading="eager"
+                fetchpriority="high"
+              />
+            )}
+            {s && (
+              <a class="porte" href={s.page} aria-label={`Le service : ${s.nom}`}>
+                <Etiquette couleur={s.couleur} sizes="200px" eager>
+                  <span class="papier-nom">
+                    <span class="sous">Service</span>
+                    {s.court}
+                  </span>
+                </Etiquette>
+              </a>
+            )}
+          </div>
         </header>
 
         <div class="lecture">
-          {sommaire.length > 2 && (
-            <nav class="sommaire" aria-labelledby="sommaire-titre">
-              <p id="sommaire-titre">Dans cet article</p>
-              <ol>
-                {sommaire.map((h) => (
-                  <li>
-                    <a class="lien" href={`#${h.slug}`}>
-                      {f(h.text)}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          )}
+          <div class="colonne">
+            {sommaire.length > 2 && (
+              <nav class="sommaire" aria-labelledby="sommaire-titre">
+                <p id="sommaire-titre">Dans cet article</p>
+                <ol>
+                  {sommaire.map((h) => (
+                    <li>
+                      <a class="lien" href={`#${h.slug}`}>
+                        {f(h.text)}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
 
-          <div class="texte">
-            <Content />
+            <div class="texte">
+              <Content />
+            </div>
           </div>
 
           {s && (
             <aside class="charge" aria-labelledby="charge-titre">
-              <div class="mini">
+              <div class="mini" aria-hidden="true">
                 <Etiquette couleur={s.couleur} sizes="120px">
                   <Photo
                     class="vue"
-                    src={etiquettes[s.id as ServiceId].src}
+                    src={vues[s.id as ServiceId].photo}
                     alt=""
                     widths={[120, 240]}
                     sizes="96px"
-                    style={`object-position:${etiquettes[s.id as ServiceId].x} 50%`}
+                    style={`object-position:${vues[s.id as ServiceId].x} 50%`}
                   />
                 </Etiquette>
               </div>
-              <div class="dit">
-                <h2 id="charge-titre">On peut s'en charger</h2>
-                <p>
-                  {s.nom}
-                  {tarif && (
-                    <>
-                      , à partir de <strong>{euros(tarif.des)}</strong>
-                      {tarif.unite !== "minimum" && ` ${tarif.unite}`}
-                    </>
-                  )}
-                  . {f("Devis gratuit et écrit, sur quelques photos.")}
+              <h2 id="charge-titre">On peut s'en charger</h2>
+              <p class="service">{s.nom}</p>
+              {tarif && (
+                <p class="montant">
+                  <span class="des">À partir de</span> <strong>{euros(tarif.des)}</strong>
+                  {tarif.unite !== "minimum" && <span class="unite">{tarif.unite}</span>}
                 </p>
-                <div class="actions">
-                  <a class="bouton" href={devis} data-zone="article">
-                    Demander un devis
-                  </a>
-                  <a class="lien" href={s.page}>
-                    Voir le service
-                  </a>
-                </div>
-              </div>
+              )}
+              <p class="rassure">{f("Devis gratuit et écrit, sur quelques photos.")}</p>
+              <a class="bouton" href={devis} data-zone="article">
+                Demander un devis
+              </a>
+              <a class="lien" href={s.page}>
+                Voir le service
+              </a>
             </aside>
           )}
         </div>
@@ -196,17 +199,17 @@ const schema = [
 <style>
   .haut {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(32px, 5vw, 96px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 72px);
     align-items: center;
-    padding: 40px clamp(48px, 7vw, 120px) 40px var(--marge);
+    min-height: 560px;
+    padding: 40px var(--marge);
     background: var(--lavande);
   }
   .dire {
     display: grid;
     gap: 20px;
     justify-items: start;
-    max-width: 52rem;
   }
   .fil {
     display: flex;
@@ -216,11 +219,11 @@ const schema = [
     font-size: 16px;
   }
   h1 {
-    font-size: clamp(38px, 4vw, 64px);
+    font-size: clamp(38px, 3.8vw, 62px);
     line-height: 1.04;
   }
   .chapo {
-    max-width: 30em;
+    max-width: 26em;
     font-size: clamp(20px, 1.6vw, 24px);
     line-height: 1.4;
   }
@@ -228,31 +231,66 @@ const schema = [
     color: var(--gris);
     font-size: 16px;
   }
-  .porte {
-    width: clamp(200px, 17vw, 260px);
-    rotate: 4deg;
-    transform-origin: 50% 8%;
+  /* The cover fills the right half; the service tag hangs over its top corner and leads to the service. */
+  .visuel {
+    position: relative;
+    align-self: stretch;
+    min-height: 440px;
   }
-  .porte :global(.vue) {
-    flex: 1;
+  .visuel :global(.couverture) {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    min-height: 0;
+    height: 100%;
+    border-radius: 22px;
     object-fit: cover;
   }
-  .nom {
-    padding: 10px 8px 9px;
+  .porte {
+    position: absolute;
+    top: -34px;
+    right: clamp(20px, 3vw, 48px);
+    width: clamp(110px, 9vw, 140px);
+    rotate: 5deg;
+    transform-origin: 50% 6%;
+    color: inherit;
+    text-decoration: none;
+    transition: rotate 0.4s var(--ease-out);
+  }
+  .porte:hover {
+    rotate: 1deg;
+  }
+  .porte:focus-visible {
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+  .papier-nom {
+    display: grid;
+    flex: 1;
+    place-content: center;
+    gap: 2px;
     background: #fff;
-    font-size: 17px;
+    font-size: clamp(15px, 1.2vw, 18px);
     font-weight: 800;
+    line-height: 1.15;
     text-align: center;
+  }
+  .sous {
+    color: var(--gris);
+    font-size: 12px;
+    font-weight: 600;
   }
 
   .lecture {
     display: grid;
+    grid-template-columns: minmax(0, 44rem) 300px;
+    gap: clamp(40px, 5vw, 96px);
+    justify-content: center;
+    padding: clamp(48px, 5vw, 80px) var(--marge);
+  }
+  .colonne {
+    display: grid;
+    align-content: start;
     gap: 48px;
-    width: min(100%, 44rem);
-    margin: 0 auto;
-    padding: clamp(48px, 5vw, 80px) 0;
   }
   .sommaire {
     padding: 22px 26px;
@@ -343,17 +381,22 @@ const schema = [
     font-weight: 700;
   }
 
+  /* Asked by Raphael: the offer follows the reading on the side. */
   .charge {
+    position: sticky;
+    top: 100px;
+    align-self: start;
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 28px;
-    align-items: center;
-    padding: 28px 30px 28px 26px;
+    gap: 12px;
+    justify-items: start;
+    padding: 26px 24px 24px;
     border-radius: var(--coin);
     background: color-mix(in srgb, var(--c, var(--violet)) 14%, #fff);
   }
   .mini {
-    rotate: -4deg;
+    width: 64px;
+    margin: -4px 0 4px;
+    rotate: -5deg;
   }
   .mini :global(.vue) {
     flex: 1;
@@ -364,20 +407,43 @@ const schema = [
   .mini :global(.etiquette-cle) {
     --ombre: 8px;
   }
-  .dit {
-    display: grid;
-    gap: 12px;
-    justify-items: start;
+  .charge h2 {
+    font-size: 23px;
+    white-space: nowrap;
+    line-height: 1.1;
   }
-  .dit h2 {
-    font-size: clamp(26px, 2.2vw, 34px);
+  .service {
+    font-weight: 700;
   }
-  .actions {
+  .montant {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px 24px;
-    align-items: center;
-    margin-top: 6px;
+    align-items: baseline;
+    column-gap: 8px;
+  }
+  .des {
+    flex-basis: 100%;
+    color: var(--gris);
+    font-size: 15px;
+  }
+  .montant strong {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .unite,
+  .rassure {
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .charge .bouton {
+    width: 100%;
+    margin-top: 4px;
+  }
+  .charge .lien {
+    justify-self: center;
+    font-size: 16px;
   }
 
   .ensuite {
@@ -399,37 +465,53 @@ const schema = [
     font-weight: 500;
   }
 
+  @media (max-width: 1100px) {
+    .lecture {
+      grid-template-columns: minmax(0, 44rem);
+    }
+    .charge {
+      position: static;
+    }
+  }
   @media (max-width: 900px) {
     .haut {
       grid-template-columns: minmax(0, 1fr);
-      gap: 4px;
-      padding: 26px 18px 0;
+      gap: 24px;
+      min-height: 0;
+      padding: 26px 18px 18px;
     }
-    /* On a phone the tag hangs from the bottom edge of the panel, cut by it. */
+    .visuel {
+      min-height: 0;
+      height: clamp(220px, 34svh, 300px);
+    }
+    .visuel :global(.couverture) {
+      border-radius: 18px;
+    }
     .porte {
-      justify-self: end;
-      width: 128px;
-      height: 150px;
-      margin-right: 12px;
-      rotate: -3deg;
+      top: -26px;
+      right: 16px;
+      width: 92px;
     }
     .lecture {
       gap: 36px;
       padding: 36px 6px;
     }
+    .colonne {
+      gap: 36px;
+    }
     .texte {
       font-size: 18px;
     }
-    .charge {
-      grid-template-columns: 72px minmax(0, 1fr);
-      gap: 18px;
-      padding: 22px 18px;
+    .ensuite {
+      padding: 32px 18px;
     }
     .cartes {
       grid-template-columns: minmax(0, 1fr);
     }
-    .ensuite {
-      padding: 32px 18px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .porte {
+      transition: none;
     }
   }
 </style>
