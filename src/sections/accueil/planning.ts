@@ -1,4 +1,4 @@
-import { jours, ordre, type ServiceId, type Taille } from "./services";
+import { jours, ordre, type ServiceId } from "./services";
 
 const ouvrable = (d: Date) => d.getDay() % 6 !== 0;
 
@@ -24,12 +24,12 @@ export const periode = (j: Date[]) => {
 };
 
 // Planned backwards from the visit: the last step ends on the working day before it, the keys come the day before the first.
-export function aRebours(visite: Date, taille: Taille) {
+export function aRebours(visite: Date) {
   const etapes: { id: ServiceId; jours: Date[] }[] = [];
   let d = veille(visite);
   for (const id of [...ordre].reverse()) {
     const j: Date[] = [];
-    for (let n = jours[id][taille]; n > 0; n--) {
+    for (let n = jours[id]; n > 0; n--) {
       j.unshift(d);
       d = veille(d);
     }

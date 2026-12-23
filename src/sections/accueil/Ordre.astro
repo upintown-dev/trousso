@@ -14,18 +14,14 @@ import { jours, services } from "./services";
     <p class="phrase large">
       Accès au logement le <strong data-long="acces"></strong>. Le reste s'enchaîne sans vous.
     </p>
-    <p class="note large">
-      Durées pour <span data-taille-texte></span>&nbsp;: elles suivent la taille choisie dans l'offre.
-    </p>
+    <p class="note large">Durées indicatives pour un appartement deux chambres.</p>
   </div>
   <div class="agenda">
     <Calendrier label="Votre visite ou l'acte" aligner="fin" sombre data-visite />
     <p class="phrase etroit">
       Accès au logement le <strong data-long="acces"></strong>. Le reste s'enchaîne sans vous.
     </p>
-    <p class="note etroit">
-      Durées pour <span data-taille-texte></span>&nbsp;: elles suivent la taille choisie dans l'offre.
-    </p>
+    <p class="note etroit">Durées indicatives pour un appartement deux chambres.</p>
     <ol aria-live="polite" data-reveal-group>
       <li class="acces" data-reveal="carte">
         <span class="date" data-quand="acces"></span>
@@ -36,7 +32,7 @@ import { jours, services } from "./services";
         </div>
       </li>
       {services.map((s, i) => (
-        <li class={s.id} data-etape={s.id} style={`--jours:${jours[s.id].deux}`} data-reveal="carte">
+        <li class={s.id} data-etape={s.id} style={`--jours:${jours[s.id]}`} data-reveal="carte">
           <span class="date" data-quand={s.id} />
           <div class="tag">
             <span class="trou" aria-hidden="true" />
@@ -45,7 +41,7 @@ import { jours, services } from "./services";
             </strong>
             <span>{s.etape}</span>
             <span class="duree" data-duree={s.id}>
-              {jours[s.id].deux > 1 && `${jours[s.id].deux} jours`}
+              {jours[s.id] > 1 && `${jours[s.id]} jours`}
             </span>
           </div>
         </li>

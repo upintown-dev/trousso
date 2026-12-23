@@ -1,37 +1,37 @@
 ---
 import Photo from "../../components/ui/Photo.astro";
+import { entrees, euros, exemple, mentionTarifs, remise } from "../../data/tarifs";
+import { frenchSpacing as f } from "../../lib/typography";
 import { photosServices as photos } from "./images";
 import Lien from "./Lien.astro";
-import { formule, prix, services, tailles } from "./services";
+import { formule, services } from "./services";
 
-const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
-const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
+const lignes = exemple.lignes.map((l) => `${l.quoi} (${euros(l.montant)})`).join(", ");
 ---
 
 <section id="offre" class="offre">
   <div class="tete">
     <h2 data-reveal="titre">{formule.nom}&nbsp;: quatre métiers, un seul contact</h2>
     <p>
-      Vous choisissez la taille du logement, nous coordonnons le reste. Le prix final se fixe sur photos ou après une
-      visite, selon ce qu'il reste dans le logement.
+      Vous choisissez les services, nous coordonnons le reste. Le prix exact se fixe sur photos ou après une visite,
+      selon ce qu'il reste dans le logement.
     </p>
     <Lien vers={formule.page} class="detail lien">
       La formule en détail
     </Lien>
   </div>
   <div class="formule">
-    <div class="choix" role="group" aria-label="Taille du logement">
-      {tailles.map((t) => (
-        <label>
-          <input type="radio" name="taille" value={t.id} data-taille checked={t.id === "deux"} />
-          {t.nom}
-        </label>
-      ))}
-    </div>
-    <p class="total" aria-live="polite">
-      <span data-offre-quoi>{formule.nom}, pour un deux-chambres</span>
-      <strong data-offre-somme>dès {euros(total)}</strong>
+    <p class="remise">
+      <span>{formule.nom}</span>
+      <strong>{Math.round(remise.taux * 100)}&nbsp;% de remise dès trois services</strong>
     </p>
+    <div class="exemple">
+      <p class="marque">Exemple</p>
+      <p>{f(`${exemple.logement} : ${lignes}.`)}</p>
+      <p class="somme">
+        Total {euros(exemple.total)}, ou <strong>{euros(exemple.avecRemise)}</strong> avec la remise {formule.nom}.
+      </p>
+    </div>
   </div>
   <ol class="rang" data-reveal-group tabindex="0" aria-label="Les quatre métiers">
     {services.map((s, i) => (
@@ -55,13 +55,16 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
             </h3>
             <p>{s.texte}</p>
             <p class="montant">
-              <small>dès</small> <span data-prix={s.id}>{euros(prix[s.id].deux)}</span>
+              {entrees[s.id].avant && <small>{entrees[s.id].avant}</small>} <span>{euros(entrees[s.id].montant)}</span>{" "}
+              {entrees[s.id].apres && <small>{entrees[s.id].apres}</small>}
             </p>
+            <p class="detail-prix">{f(entrees[s.id].detail)}</p>
           </div>
         </div>
       </li>
     ))}
   </ol>
+  <p class="mention">{f(mentionTarifs)}</p>
 </section>
 
 <style>
@@ -87,37 +90,55 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
   }
   .formule {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 20px 40px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px 56px;
     align-items: center;
-    padding: 26px 34px;
+    padding: 30px 34px;
     border-radius: var(--coin);
     background: var(--encre);
     color: #fff;
   }
-  .formule .choix label {
-    background: rgb(255 255 255 / 0.1);
-  }
-  .formule .choix label:hover {
-    background: rgb(255 255 255 / 0.2);
-  }
-  .formule .choix label:has(:checked) {
-    background: #fff;
-    color: var(--encre);
-  }
-  .total {
+  .remise {
     display: grid;
-    justify-items: center;
-    gap: 2px;
-    font-size: 17px;
-    text-align: center;
+    gap: 6px;
   }
-  .total strong {
-    font-size: clamp(32px, 3vw, 48px);
+  .remise span {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .remise strong {
+    font-size: clamp(28px, 2.6vw, 40px);
     font-weight: 800;
     letter-spacing: -0.03em;
-    line-height: 1.05;
-    white-space: nowrap;
+    line-height: 1.08;
+  }
+  .exemple {
+    display: grid;
+    gap: 8px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.08);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .marque {
+    justify-self: start;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--encre);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .somme strong {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .mention {
+    margin-top: 18px;
+    padding: 0 var(--marge);
+    color: var(--gris);
+    font-size: 15px;
   }
   .rang {
     display: grid;
@@ -194,7 +215,7 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
     min-height: 2.4em;
     font-size: 23px;
   }
-  .dit p:not(.montant) {
+  .dit p:not(.montant, .detail-prix) {
     flex: 1;
     font-size: 16px;
     line-height: 1.45;
@@ -212,16 +233,15 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
     font-weight: 500;
     letter-spacing: 0;
   }
-  @media (max-width: 1200px) {
+  .detail-prix {
+    min-height: 2.8em;
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  @media (max-width: 1100px) {
     .formule {
-      grid-template-columns: 1fr auto;
-    }
-    .formule .choix {
-      grid-column: 1 / -1;
-    }
-    .total {
-      justify-items: start;
-      text-align: left;
+      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 1100px) {
@@ -238,18 +258,15 @@ const total = Object.values(prix).reduce((t, p) => t + p.deux, 0);
       padding: 0 12px;
     }
     .formule {
-      grid-template-columns: 1fr;
       gap: 16px;
       padding: 22px 20px;
       border-radius: 20px;
     }
-    .formule .choix {
-      gap: 6px;
+    .exemple {
+      padding: 16px 18px;
     }
-    .formule .choix label {
-      min-height: 46px;
-      padding: 0 14px;
-      font-size: 16px;
+    .mention {
+      padding: 0 12px;
     }
     .rang {
       grid-template-columns: none;

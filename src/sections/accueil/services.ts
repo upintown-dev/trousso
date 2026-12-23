@@ -39,26 +39,10 @@ export const ordre = services.map((s) => s.id) as ServiceId[];
 
 export const formule = { nom: "Logement prêt", page: "/services" };
 
-export const tailles = [
-  { id: "studio", nom: "Studio", pour: "un studio" },
-  { id: "deux", nom: "2 chambres", pour: "un deux-chambres" },
-  { id: "maison", nom: "Maison", pour: "une maison trois chambres" },
-] as const;
-
-export type Taille = (typeof tailles)[number]["id"];
-
-// Starting prices of the mockup.
-export const prix: Record<ServiceId, Record<Taille, number>> = {
-  vidage: { studio: 450, deux: 850, maison: 1600 },
-  travaux: { studio: 390, deux: 590, maison: 890 },
-  nettoyage: { studio: 290, deux: 420, maison: 650 },
-  jardin: { studio: 320, deux: 320, maison: 480 },
-};
-
-// Working days on site.
-export const jours: Record<ServiceId, Record<Taille, number>> = {
-  vidage: { studio: 1, deux: 1, maison: 2 },
-  travaux: { studio: 1, deux: 2, maison: 3 },
-  nettoyage: { studio: 1, deux: 1, maison: 2 },
-  jardin: { studio: 1, deux: 1, maison: 1 },
+// Working days on site for a two-bedroom flat, the example the home page uses.
+export const jours: Record<ServiceId, number> = {
+  vidage: 1,
+  travaux: 2,
+  nettoyage: 1,
+  jardin: 1,
 };

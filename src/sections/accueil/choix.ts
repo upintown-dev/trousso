@@ -1,35 +1,21 @@
 import { aRebours, long, periode } from "./planning";
-import { formule, ordre, prix, services, tailles, type ServiceId } from "./services";
+import { remise } from "../../data/tarifs";
+import { formule, ordre, services, type ServiceId } from "./services";
 
 const noms = Object.fromEntries(services.map((s) => [s.id, s.court])) as Record<ServiceId, string>;
 const cases = [...document.querySelectorAll<HTMLInputElement>("[data-cle]")];
-const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
 const ecrire = (selecteur: string, texte: string) =>
   document.querySelectorAll(selecteur).forEach((e) => (e.textContent = texte));
 
-const taille = () => {
-  const id = document.querySelector<HTMLInputElement>("[data-taille]:checked")!.value;
-  return tailles.find((t) => t.id === id)!;
-};
-const montant = (s: ServiceId) => prix[s][taille().id];
-const somme = (liste: ServiceId[]) => euros(liste.reduce((t, s) => t + montant(s), 0));
-
 const afficher = () => {
-  document
-    .querySelectorAll<HTMLElement>("[data-prix]")
-    .forEach((p) => (p.textContent = euros(montant(p.dataset.prix as ServiceId))));
-  ecrire("[data-offre-quoi]", `${formule.nom}, pour ${taille().pour}`);
-  ecrire("[data-offre-somme]", `dès ${somme(ordre)}`);
-
   const liste = ordre.filter((s) => cases.find((c) => c.dataset.cle === s)?.checked);
   const quoi = liste.length === ordre.length ? formule.nom : liste.map((s) => noms[s]).join(" + ");
-  ecrire("[data-quoi]", liste.length ? `${quoi}, pour ${taille().pour}` : "Choisissez au moins un service");
-  ecrire("[data-somme]", liste.length ? `dès ${somme(liste)}` : "");
-  planifier();
+  ecrire("[data-quoi]", liste.length ? quoi : "Choisissez au moins un service");
+  const avecRemise = liste.length >= remise.desServices;
+  ecrire("[data-somme]", avecRemise ? `${Math.round(remise.taux * 100)}\u00a0% de remise` : "");
 };
 
 cases.forEach((c) => c.addEventListener("change", afficher));
-document.querySelectorAll("[data-taille]").forEach((t) => t.addEventListener("change", afficher));
 
 const visite = document.querySelector<HTMLInputElement>("[data-visite]")!;
 const dateDevis = document.querySelector<HTMLInputElement>('[name="date"]')!;
@@ -40,7 +26,7 @@ aujourdhui.setHours(12, 0, 0, 0);
 
 function planifier() {
   if (!visite.value) return;
-  const plan = aRebours(new Date(`${visite.value}T12:00`), taille().id);
+  const plan = aRebours(new Date(`${visite.value}T12:00`));
   ecrire('[data-quand="acces"]', periode([plan.acces]));
   plan.etapes.forEach((e) => {
     ecrire(`[data-quand="${e.id}"]`, periode(e.jours));
@@ -49,7 +35,6 @@ function planifier() {
   });
   ecrire('[data-quand="visite"]', periode([plan.visite]));
   ecrire("[data-long=acces]", plan.acces < aujourdhui ? "trop tôt : appelez-nous" : long(plan.acces));
-  ecrire("[data-taille-texte]", taille().pour);
 }
 
 const defaut = new Date(aujourdhui);
@@ -64,11 +49,9 @@ visite.addEventListener("input", () => {
   dateDevis.dispatchEvent(new Event("change"));
   planifier();
 });
-// A request prepared on /services arrives as ?taille=…&metiers=… and fills the form.
+// A request prepared on /services arrives as ?metiers=… and fills the form.
 const demande = new URLSearchParams(location.search);
-const tailleDemandee = demande.get("taille");
-if (tailles.some((t) => t.id === tailleDemandee))
-  document.querySelectorAll<HTMLInputElement>("[data-taille]").forEach((r) => (r.checked = r.value === tailleDemandee));
 const metiersDemandes = demande.get("metiers")?.split(",");
 if (metiersDemandes) cases.forEach((c) => (c.checked = metiersDemandes.includes(c.dataset.cle!)));
 afficher();
+planifier();
