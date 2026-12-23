@@ -9,9 +9,7 @@ import PourQui from "../sections/accueil/PourQui.astro";
 import Questions from "../sections/accueil/Questions.astro";
 import Contact from "../sections/accueil/Contact.astro";
 import Pied from "../sections/accueil/Pied.astro";
-import GrisCles from "../sections/accueil/GrisCles.astro";
-
-const { cles } = Astro.props as { cles?: "a" | "b" };
+import Cles from "../sections/accueil/Cles.astro";
 ---
 
 <Layout
@@ -25,7 +23,7 @@ const { cles } = Astro.props as { cles?: "a" | "b" };
     <Prix />
     <Ordre />
     <Rapport />
-    {cles && <GrisCles variante={cles} />}
+    <Cles />
     <Questions />
     <Contact />
   </main>

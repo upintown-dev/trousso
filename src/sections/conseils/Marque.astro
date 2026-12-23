@@ -1,11 +1,11 @@
 ---
-// The paper tag of the home agenda, small and in the service colour: it names the service an article belongs to.
+// The paper tag of the home agenda, small and in the service colour (or white on lavande): it names what follows.
 const { couleur, nom } = Astro.props as { couleur: string; nom: string };
 // White on violet only: the other colours keep the ink, AA on each.
 const texte = couleur === "violet" ? "#fff" : "var(--encre)";
 ---
 
-<span class="marque" style={`--c: var(--${couleur}); --t: ${texte}`}>
+<span class="marque" style={`--c: ${couleur === "blanc" ? "#fff" : `var(--${couleur})`}; --t: ${texte}`}>
   <span class="oeil" aria-hidden="true"></span>
   {nom}
 </span>

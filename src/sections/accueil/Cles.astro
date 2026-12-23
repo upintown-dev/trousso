@@ -1,0 +1,99 @@
+---
+import Marque from "../conseils/Marque.astro";
+import { frenchSpacing as f } from "../../lib/typography";
+
+const points = [
+  {
+    nom: "Vos clés",
+    texte:
+      "Remise en main propre ou boîte à clés, comme vous préférez. Elles restent chez votre contact Trousso jusqu'à la fin et vous reviennent avec le rapport photo [mode de retour à confirmer].",
+  },
+  {
+    nom: "Ce que nous retrouvons",
+    texte:
+      "Argent, bijoux, papiers, photos, clés : mis de côté, photographiés et rendus contre reçu, même si vous ne les aviez pas signalés. Rien ne part sans être trié.",
+  },
+  {
+    nom: "Qui vient",
+    texte:
+      "Des équipes partenaires sélectionnées, et un seul contact chez Trousso, du devis au rapport. C'est lui qui organise leur passage et vous répond.",
+  },
+];
+---
+
+<section id="cles" class="panneau cles">
+  <div class="tete">
+    <h2 data-reveal="titre">Vos clés et vos affaires, entre de bonnes mains</h2>
+    <p>{f("Vous n'avez pas besoin d'être là. Voici ce qui se passe pendant que nous travaillons.")}</p>
+  </div>
+  <ul class="points" data-reveal-group>
+    {points.map((p) => (
+      <li data-reveal="carte">
+        <h3>
+          <Marque couleur="blanc" nom={p.nom} />
+        </h3>
+        <p>{f(p.texte)}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .cles {
+    display: grid;
+    gap: clamp(36px, 3.6vw, 56px);
+    padding: clamp(56px, 5.6vw, 92px) var(--marge);
+    background: var(--lavande);
+  }
+  .tete {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 14px clamp(32px, 4vw, 64px);
+    align-items: end;
+  }
+  .tete p {
+    font-size: 19px;
+  }
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px clamp(32px, 4vw, 64px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .points li {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+  .points h3 {
+    font-size: inherit;
+    letter-spacing: 0;
+  }
+  .points h3 :global(.marque) {
+    padding: 9px 18px 9px 15px;
+    font-size: 19px;
+  }
+  .points p {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  @media (max-width: 900px) {
+    .tete,
+    .points {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .cles {
+      padding: 40px 20px;
+    }
+    .tete p {
+      font-size: 17px;
+    }
+    .points h3 :global(.marque) {
+      font-size: 17px;
+    }
+  }
+</style>
