@@ -358,7 +358,7 @@ const schema = [
   }
 
   .porte {
-    width: 260px;
+    width: 220px;
     justify-self: center;
     rotate: -3deg;
   }
@@ -434,9 +434,10 @@ const schema = [
   }
 
   /* The steps are the paper tags of the home agenda: eyelet, cut corners, the last one in the trade colour. */
+  /* One step per line: the column then runs as long as the price card beside it. */
   .deroule ol {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     padding: 0;
     list-style: none;
