@@ -353,3 +353,7 @@ Habillage (directeur : on montre ; visiteur : une fille qui vide l'appartement d
 **Raphael :** « Enlève les filtres de recherches » ; le blog s'appelle « Blog » (adresse /blog), dans le pied de page ; sur un article, « fais un cta en sticky sur le côté au lieu de l'avoir en dessous » ; le haut (badge, titre, chapeau) « fait très vide ».
 
 Fait : filtres retirés. Article : le haut reprend la construction d'une page de service, avec la grande photo à droite et l'étiquette du service pendue à son coin (lien vers le service). L'encart sous le texte devient une carte collante à droite de la lecture ; sur téléphone elle reste après le texte. Directeur : on montre ; corrigé sa remarque sur la photo de la petite étiquette, qui doublait la couverture de « Cave et grenier » (elle prend la grande photo du service). Visiteur : rassurée par le titre et le ton ; voudrait voir Ixelles, un délai, des avis et ce que représentent 3 m³ pour un appartement.
+
+**Raphael :** « Pourrais tu changer le design du footer parce qu'il est principalement vide ».
+
+Fait : quatre colonnes (marque, phrase et horaires ; services avec leur œillet de couleur ; les communes desservies ; devis, questions, blog), puis © et BCE avec les liens légaux, sans filet. Toujours sans téléphone, WhatsApp ni e-mail (décision du 21/12). Directeur : on montre ; corrigé les noms de communes coupés en fin de ligne et les points de séparation qui finissaient les lignes. Question ouverte : la liste des 19 communes, utile au référencement local, fait un bloc dense.

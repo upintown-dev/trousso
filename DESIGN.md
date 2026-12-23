@@ -70,3 +70,7 @@ Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement da
 - Article : haut lavande construit comme la page d'un service : à gauche le fil (Blog / service), le titre, le chapeau, la date et le temps de lecture ; à droite la grande photo de l'article, avec l'étiquette porte-clés du service (« Service / Vidage ») pendue à son coin, qui mène à la page du service. Puis la colonne de lecture (44rem) : sommaire sur fond pâle, texte, puces en œillets et étapes numérotées à la couleur du service. À droite du texte, une carte collante (demande de Raphael) : petite étiquette avec la grande photo du service (jamais une couverture d'article), « On peut s'en charger », le service, le prix d'entrée en grand, devis, lien vers le service. Sous 1100 px, la carte suit le texte et ne colle plus. Puis questions, « À lire ensuite » sur fond pâle, panneau d'appel et pied sans bouton flottant.
 - Seule la carte de l'offre colle, et seulement à côté du texte.
 - Les articles en brouillon (`draft: true`) sont visibles sur la maquette, jamais en production.
+
+## Pied de page
+
+Fond encre, quatre colonnes (deux sous 1100 px, une sur téléphone) : la marque, sa phrase et les horaires ; les services, chacun avec l'œillet de l'étiquette à sa couleur ; « Où nous intervenons » (les 19 communes, chaque nom entier, sans séparateur, puis celles d'autour) ; « Trousso » (devis, questions, blog). En bas, sans filet : © année, numéro BCE, liens légaux. Ni téléphone, ni WhatsApp, ni e-mail : ils sont dans le contact et le panneau d'appel juste au-dessus.
