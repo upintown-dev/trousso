@@ -345,3 +345,7 @@ Fait avant le blog :
 - WhatsApp : une ligne calme, logo vert, « Écrire sur WhatsApp », « même numéro » en gris.
 
 Structures grises Conseils et article (directeur) : corriger d'abord. Fiche du service collante dans l'article A (refusée deux fois) : plus collante, et B recommandé pour l'article. Liste B : articles en double (à la une puis dans les situations, un article dans deux situations) : chaque article une seule fois, plus d'article à la une. Colonne vide à gauche des situations : un bloc pâle avec une phrase par situation. Fin de l'article B alignée sur le texte. Trait sous l'en-tête retiré. Restent pour Raphael : les filtres et le trousseau réduit de la liste A, le sommaire de l'article B.
+
+**Raphael :** structure A pour la liste, B pour l'article.
+
+Habillage (directeur : on montre ; visiteur : une fille qui vide l'appartement de sa mère). Corrigé avant de montrer : les étiquettes de service de la liste, pâles, ressemblaient aux badges de n'importe quel blog : elles sont pleines, à la couleur du service, avec l'œillet, comme l'agenda de l'accueil (texte blanc sur le violet seulement, pour le contraste). Les listes numérotées des articles ont des chiffres dans des ronds à la couleur du service. « À partir de 190 € minimum » devient « à partir de 190 € ». Les temps de lecture des cartes sont alignés. Visiteur : rassurée par le titre, le sommaire et le ton ; voudrait un nom, la commune, des délais, et une idée du prix pour un appartement entier. Restent ouverts : l'étiquette violette se détache moins sur le lavande que l'orange.
