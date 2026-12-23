@@ -286,14 +286,14 @@ html:has(.accueil) {
   /* The ring fades in and each tag falls onto it in turn. The turn comes from a hold at the start of the animation and
      a negative delay (rank 3 waits longest): a negative delay starts at once, while Safari holds a positive one until
      the whole page has loaded. */
-  html.motion #haut .place {
+  html.motion .haut :is(.place, .grande, .visuel) {
     animation: apparait 0.6s var(--ease-out);
   }
-  html.motion #haut .pend {
+  html.motion .haut .pend {
     animation: tombe 2.09s linear both;
     animation-delay: calc(var(--rang) * 90ms - 270ms);
   }
-  html.motion #haut .dire > * {
+  html.motion :is(.haut .dire, .haut > .titre, .haut > .choisir, .legal > .titre) > * {
     animation: monte 0.8s var(--ease-out) both;
   }
   /* No delay on load: Safari holds a delayed animation until the whole page has loaded, the button stayed hidden. */
