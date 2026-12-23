@@ -4,43 +4,94 @@ import { contactLinks, site } from "../../data/site";
 import Lien from "./Lien.astro";
 import LogoWhatsApp from "./LogoWhatsApp.astro";
 import { services } from "./services";
+import { couleur } from "../services/visuels";
+import { frenchSpacing as f } from "../../lib/typography";
 
 // Reading pages drop the floating contact button: it would sit on the text.
 const { racine = "", flottant = true } = Astro.props as { racine?: string; flottant?: boolean };
 ---
 
 <footer class="panneau fond-sombre">
-  <div>
-    <p class="marque">
-      <Symbole class="symbole" aria-hidden="true" />
-      trousso
-    </p>
-    <p>Vide maison, débarras, petits travaux et nettoyage à Bruxelles et dans les communes voisines</p>
-  </div>
-  <nav class="liens" aria-label="Services">
-    <Lien vers="/services" class="lien">
-      Tous les services
-    </Lien>
-    {services.map((s) => (
-      <Lien vers={s.page} class="lien">
-        {s.nom}
+  <div class="haut-pied">
+    <div class="marque-bloc">
+      <p class="marque">
+        <Symbole class="symbole" aria-hidden="true" />
+        trousso
+      </p>
+      <p class="phrase">{f(`Vide maison, débarras, petits travaux et nettoyage ${site.area.fr}.`)}</p>
+      {site.hours.length > 0 && (
+        <p class="horaires">
+          {site.hours.map((h) => (
+            <span>{f(h.label.fr)}</span>
+          ))}
+        </p>
+      )}
+    </div>
+    <nav class="colonne" aria-labelledby="pied-services">
+      <p id="pied-services" class="titre">
+        Services
+      </p>
+      {services.map((s) => (
+        <Lien vers={s.page} class="lien service">
+          <span class="oeil" style={`--c: var(--${couleur[s.id]})`} aria-hidden="true"></span>
+          {s.nom}
+        </Lien>
+      ))}
+      <Lien vers="/services" class="lien">
+        Tous les services
       </Lien>
-    ))}
-  </nav>
-  <nav class="liens" aria-label="Blog et informations légales">
-    <Lien vers="/blog" class="lien blog">
-      Blog
-    </Lien>
-    <a class="lien" href="/mentions-legales">
-      Mentions légales
-    </a>
-    <a class="lien" href="/confidentialite">
-      Confidentialité
-    </a>
-    <a class="lien" href="/conditions-generales">
-      Conditions générales
-    </a>
-  </nav>
+    </nav>
+    <div class="colonne zone">
+      <p class="titre">Où nous intervenons</p>
+      <ul class="communes">
+        {site.communes.map((c) => (
+          <li>{c.name.fr}</li>
+        ))}
+      </ul>
+      {site.nearby.length > 0 && (
+        <p class="autour">
+          Et autour :{" "}
+          {site.nearby.map((c, i) => (
+            <>
+              {i > 0 && ", "}
+              <span>{c.name.fr}</span>
+            </>
+          ))}
+          .
+        </p>
+      )}
+    </div>
+    <nav class="colonne" aria-labelledby="pied-trousso">
+      <p id="pied-trousso" class="titre">
+        Trousso
+      </p>
+      <a class="lien" href={racine + "#contact"}>
+        Demander un devis
+      </a>
+      <a class="lien" href="/#questions">
+        Questions fréquentes
+      </a>
+      <Lien vers="/blog" class="lien">
+        Blog
+      </Lien>
+    </nav>
+  </div>
+  <div class="bas-pied">
+    <p>
+      © {new Date().getFullYear()} Trousso · BCE {site.legal.companyNumber}
+    </p>
+    <nav class="legal" aria-label="Informations légales">
+      <a class="lien" href="/mentions-legales">
+        Mentions légales
+      </a>
+      <a class="lien" href="/confidentialite">
+        Confidentialité
+      </a>
+      <a class="lien" href="/conditions-generales">
+        Conditions générales
+      </a>
+    </nav>
+  </div>
 </footer>
 {flottant && (
   <details class="flottant" data-flottant data-cache>
@@ -64,20 +115,27 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
 
 <style>
   footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 28px 64px;
+    display: grid;
+    gap: 56px;
     margin: 16px 0;
-    padding: 52px var(--marge);
+    padding: 56px var(--marge) 32px;
     background: var(--encre);
     color: #fff;
+  }
+  .haut-pied {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.8fr);
+    gap: 40px clamp(32px, 4vw, 64px);
+  }
+  .marque-bloc {
+    display: grid;
+    align-content: start;
+    gap: 16px;
   }
   .marque {
     display: flex;
     gap: 12px;
     align-items: center;
-    margin-bottom: 6px;
     font-size: 34px;
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -88,34 +146,101 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
     width: auto;
     height: 44px;
   }
-  footer > div {
-    flex: 1 1 320px;
+  .phrase {
+    max-width: 22em;
+    font-size: 20px;
+    line-height: 1.4;
   }
-  .liens {
+  .horaires {
+    display: grid;
+    gap: 2px;
+    color: rgb(255 255 255 / 0.72);
+    font-size: 16px;
+  }
+  .colonne {
     display: grid;
     align-content: start;
-    gap: 2px;
+    gap: 4px;
   }
-  .liens :global(a) {
+  .titre {
+    margin-bottom: 10px;
+    color: rgb(255 255 255 / 0.6);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .colonne :global(a) {
+    justify-self: start;
     padding: 4px 0;
   }
-  .liens :global(.blog) {
-    margin-bottom: 14px;
-    font-weight: 700;
+  .colonne :global(.service) {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
   }
-  .liens :global(a:hover) {
+  /* The tag's eyelet in each service colour, as on the home agenda. */
+  .oeil {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border: 3px solid var(--c);
+    border-radius: 50%;
+  }
+  .communes {
+    display: flex;
+    font-size: 16px;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .communes li,
+  .autour span {
+    white-space: nowrap;
+  }
+  .autour {
+    margin-top: 8px;
+    color: rgb(255 255 255 / 0.72);
+    font-size: 16px;
+  }
+  .bas-pied {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: center;
+    justify-content: space-between;
+    color: rgb(255 255 255 / 0.72);
+    font-size: 15px;
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+  footer :global(a:hover) {
     color: var(--orange);
   }
-  .liens :global(.bientot) {
+  .colonne :global(.bientot) {
     display: none;
+  }
+  @media (max-width: 1100px) {
+    .haut-pied {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .flottant {
     display: none;
   }
   @media (max-width: 700px) {
     footer {
+      gap: 40px;
       margin: 10px 0;
-      padding: 36px 22px;
+      padding: 36px 22px 28px;
+    }
+    .haut-pied {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
     }
     .flottant {
       position: fixed;
