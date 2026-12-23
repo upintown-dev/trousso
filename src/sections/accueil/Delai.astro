@@ -22,14 +22,6 @@ const engagements = [
       )}
     </p>
   </div>
-  <div class="etiquette-date" data-reveal="carte">
-    <span class="oeil" aria-hidden="true"></span>
-    <Calendrier label="Votre visite, l'acte, l'état des lieux ou la remise des clés" data-visite />
-    <p class="reponse" aria-live="polite" data-reponse></p>
-    <a class="bouton" href="#contact" data-avec-date>
-      Un devis pour cette date
-    </a>
-  </div>
   <ul class="engagements" data-reveal-group>
     {engagements.map((e) => (
       <li data-reveal="carte">
@@ -38,13 +30,28 @@ const engagements = [
       </li>
     ))}
   </ul>
+  <div class="etiquette-date" data-reveal="carte">
+    <span class="oeil" aria-hidden="true"></span>
+    <Calendrier label={"Votre visite, l'acte, l'état des lieux ou la remise des clés\u00a0?"} data-visite />
+    <p class="reponse" aria-live="polite">
+      <span data-reponse-avant>Tout est prêt la veille</span>
+      <strong data-reponse-date></strong>
+      <span data-reponse-apres>rapport photo compris</span>
+    </p>
+    <a class="bouton" href="#contact" data-avec-date>
+      Un devis pour cette date
+    </a>
+  </div>
 </section>
 
 <style>
   .delai {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(40px, 4vw, 64px) clamp(36px, 5vw, 96px);
+    grid-template-areas:
+      "dire date"
+      "promesses date";
+    gap: 28px clamp(36px, 5vw, 96px);
     align-items: center;
     padding: clamp(56px, 5.6vw, 92px) var(--marge);
     background: var(--encre);
@@ -52,6 +59,8 @@ const engagements = [
   }
   .dire {
     display: grid;
+    grid-area: dire;
+    align-self: end;
     gap: 16px;
   }
   .dire p {
@@ -63,6 +72,7 @@ const engagements = [
   .etiquette-date {
     --bec: 22px;
     position: relative;
+    grid-area: date;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
@@ -88,37 +98,62 @@ const engagements = [
     width: 100%;
   }
   .reponse {
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    text-wrap: balance;
+    display: grid;
+    gap: 2px;
+    font-size: 18px;
+    font-weight: 500;
   }
-  .reponse:empty {
+  .reponse strong {
+    font-size: clamp(34px, 3.4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .reponse strong::first-letter {
+    text-transform: uppercase;
+  }
+  .reponse span:empty,
+  .reponse strong:empty {
     display: none;
   }
   .engagements {
-    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px clamp(32px, 4vw, 64px);
+    grid-area: promesses;
+    align-self: start;
+    gap: 16px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
+  /* Each promise hangs from a pale eyelet, the hole of the site's tags. */
+  .engagements li {
+    position: relative;
+    padding-left: 36px;
+  }
+  .engagements li::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 4px solid var(--pale);
+    border-radius: 50%;
+  }
   .engagements h3 {
-    font-size: 21px;
+    font-size: 20px;
   }
   .engagements p {
-    margin-top: 8px;
+    margin-top: 4px;
     color: rgb(255 255 255 / 0.82);
     font-size: 17px;
     line-height: 1.5;
   }
   @media (max-width: 1000px) {
-    .delai,
-    .engagements {
+    .delai {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "dire" "date" "promesses";
+      gap: 32px;
     }
   }
   @media (max-width: 700px) {
@@ -145,7 +180,7 @@ const engagements = [
       border-width: 3px;
     }
     .reponse {
-      font-size: 20px;
+      font-size: 17px;
     }
   }
 </style>

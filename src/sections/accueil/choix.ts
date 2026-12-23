@@ -36,12 +36,10 @@ function repondre() {
   if (!visite.value) return;
   const pret = veille(new Date(`${visite.value}T12:00`));
   const delai = (pret.getTime() - aujourdhui.getTime()) / 86_400_000;
-  ecrire(
-    "[data-reponse]",
-    delai < 3
-      ? "C'est très proche\u00a0: appelez-nous plutôt."
-      : `Tout est prêt la veille, le ${long(pret)}, rapport photo compris.`,
-  );
+  const proche = delai < 3;
+  ecrire("[data-reponse-avant]", proche ? "C'est très proche\u00a0: appelez-nous plutôt." : "Tout est prêt la veille");
+  ecrire("[data-reponse-date]", proche ? "" : long(pret));
+  ecrire("[data-reponse-apres]", proche ? "" : "rapport photo compris");
 }
 
 const defaut = new Date(aujourdhui);
