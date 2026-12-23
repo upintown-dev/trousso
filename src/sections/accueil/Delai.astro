@@ -13,7 +13,7 @@ const engagements = [
 ];
 ---
 
-<section id="date" class="panneau delai">
+<section id="date" class="delai">
   <div class="dire">
     <h2 data-reveal="titre">Donnez-nous une date, pas un planning</h2>
     <p>
@@ -46,6 +46,8 @@ const engagements = [
 
 <style>
   .delai {
+    position: relative;
+    border-radius: var(--coin);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
@@ -78,9 +80,17 @@ const engagements = [
     justify-items: start;
     gap: 18px;
     padding: 30px 32px 32px 76px;
+    color: var(--encre);
+    isolation: isolate;
+  }
+  /* Only the paper is cut and tilted: the date field and its calendar stay straight and are never clipped. */
+  .etiquette-date::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     border-radius: 0 18px 18px 0;
     background: var(--pale);
-    color: var(--encre);
     clip-path: polygon(var(--bec) 0, 100% 0, 100% 100%, var(--bec) 100%, 0 calc(100% - var(--bec)), 0 var(--bec));
     rotate: -1deg;
   }
@@ -166,6 +176,8 @@ const engagements = [
     .etiquette-date {
       --bec: 16px;
       padding: 24px 16px 24px 48px;
+    }
+    .etiquette-date::before {
       rotate: none;
     }
     .etiquette-date .bouton {
