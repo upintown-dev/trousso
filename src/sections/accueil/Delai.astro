@@ -83,7 +83,7 @@ const engagements = [
     color: var(--encre);
     isolation: isolate;
   }
-  /* Only the paper is cut and tilted: the date field and its calendar stay straight and are never clipped. */
+  /* The paper is cut on a pseudo-element so the calendar is never clipped. Kept straight: a tilted field reads crooked. */
   .etiquette-date::before {
     content: "";
     position: absolute;
@@ -92,7 +92,6 @@ const engagements = [
     border-radius: 0 18px 18px 0;
     background: var(--pale);
     clip-path: polygon(var(--bec) 0, 100% 0, 100% 100%, var(--bec) 100%, 0 calc(100% - var(--bec)), 0 var(--bec));
-    rotate: -1deg;
   }
   .oeil {
     position: absolute;
@@ -176,9 +175,6 @@ const engagements = [
     .etiquette-date {
       --bec: 16px;
       padding: 24px 16px 24px 48px;
-    }
-    .etiquette-date::before {
-      rotate: none;
     }
     .etiquette-date .bouton {
       width: 100%;
