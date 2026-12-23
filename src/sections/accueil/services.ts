@@ -38,11 +38,3 @@ export type ServiceId = (typeof services)[number]["id"];
 export const ordre = services.map((s) => s.id) as ServiceId[];
 
 export const formule = { nom: "Logement prêt", page: "/services" };
-
-// Working days on site for a two-bedroom flat, the example the home page uses.
-export const jours: Record<ServiceId, number> = {
-  vidage: 1,
-  travaux: 2,
-  nettoyage: 1,
-  jardin: 1,
-};

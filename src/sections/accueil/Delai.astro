@@ -1,0 +1,151 @@
+---
+import { frenchSpacing as f } from "../../lib/typography";
+import Calendrier from "./Calendrier.astro";
+
+// Mockup commitments: to confirm with Trousso.
+const engagements = [
+  { nom: "Une date de fin écrite", texte: "Elle figure dans le devis, à côté du prix. C'est elle qui nous engage." },
+  {
+    nom: "Prévenu le jour même",
+    texte: "Un empêchement de notre côté : vous le savez le jour même, avec une solution pour tenir votre date.",
+  },
+  { nom: "Rien à surveiller", texte: "Un message quand le logement est prêt, puis le rapport photo." },
+];
+---
+
+<section id="date" class="panneau delai">
+  <div class="dire">
+    <h2 data-reveal="titre">Donnez-nous une date, pas un planning</h2>
+    <p>
+      {f(
+        "Qui passe quand, quelles équipes travaillent ensemble, dans quel ordre : c'est notre travail, et il change d'un logement à l'autre. Vous, vous avez une date à tenir.",
+      )}
+    </p>
+  </div>
+  <div class="etiquette-date" data-reveal="carte">
+    <span class="oeil" aria-hidden="true"></span>
+    <Calendrier label="Votre visite, l'acte, l'état des lieux ou la remise des clés" data-visite />
+    <p class="reponse" aria-live="polite" data-reponse></p>
+    <a class="bouton" href="#contact" data-avec-date>
+      Un devis pour cette date
+    </a>
+  </div>
+  <ul class="engagements" data-reveal-group>
+    {engagements.map((e) => (
+      <li data-reveal="carte">
+        <h3>{e.nom}</h3>
+        <p>{f(e.texte)}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .delai {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 4vw, 64px) clamp(36px, 5vw, 96px);
+    align-items: center;
+    padding: clamp(56px, 5.6vw, 92px) var(--marge);
+    background: var(--encre);
+    color: #fff;
+  }
+  .dire {
+    display: grid;
+    gap: 16px;
+  }
+  .dire p {
+    color: rgb(255 255 255 / 0.82);
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  /* The paper tag of the page: clipped corners on the hole side, an eyelet, the visitor's date written on it. */
+  .etiquette-date {
+    --bec: 22px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 18px;
+    padding: 30px 32px 32px 76px;
+    border-radius: 0 18px 18px 0;
+    background: var(--pale);
+    color: var(--encre);
+    clip-path: polygon(var(--bec) 0, 100% 0, 100% 100%, var(--bec) 100%, 0 calc(100% - var(--bec)), 0 var(--bec));
+    rotate: -1deg;
+  }
+  .oeil {
+    position: absolute;
+    top: 30px;
+    left: 24px;
+    width: 26px;
+    height: 26px;
+    border: 4px solid rgb(33 24 56 / 0.25);
+    border-radius: 50%;
+    background: var(--encre);
+  }
+  .etiquette-date :global(.calendrier) {
+    width: 100%;
+  }
+  .reponse {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .reponse:empty {
+    display: none;
+  }
+  .engagements {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px clamp(32px, 4vw, 64px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .engagements h3 {
+    font-size: 21px;
+  }
+  .engagements p {
+    margin-top: 8px;
+    color: rgb(255 255 255 / 0.82);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  @media (max-width: 1000px) {
+    .delai,
+    .engagements {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 700px) {
+    .delai {
+      padding: 40px 20px;
+    }
+    .dire p {
+      font-size: 17px;
+    }
+    .etiquette-date {
+      --bec: 16px;
+      padding: 24px 16px 24px 48px;
+      rotate: none;
+    }
+    .etiquette-date .bouton {
+      width: 100%;
+      padding: 0 16px;
+    }
+    .oeil {
+      top: 24px;
+      left: 13px;
+      width: 22px;
+      height: 22px;
+      border-width: 3px;
+    }
+    .reponse {
+      font-size: 20px;
+    }
+  }
+</style>

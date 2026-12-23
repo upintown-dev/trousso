@@ -1,4 +1,3 @@
-import { aRebours, long, periode } from "./planning";
 import { remise } from "../../data/tarifs";
 import { formule, ordre, services, type ServiceId } from "./services";
 
@@ -21,20 +20,28 @@ const visite = document.querySelector<HTMLInputElement>("[data-visite]")!;
 const dateDevis = document.querySelector<HTMLInputElement>('[name="date"]')!;
 const iso = (d: Date) =>
   [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+const long = (d: Date) => d.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" });
 const aujourdhui = new Date();
 aujourdhui.setHours(12, 0, 0, 0);
 
-function planifier() {
+// Ready the working day before the visitor's date.
+const veille = (d: Date) => {
+  const r = new Date(d);
+  do r.setDate(r.getDate() - 1);
+  while (r.getDay() % 6 === 0);
+  return r;
+};
+
+function repondre() {
   if (!visite.value) return;
-  const plan = aRebours(new Date(`${visite.value}T12:00`));
-  ecrire('[data-quand="acces"]', periode([plan.acces]));
-  plan.etapes.forEach((e) => {
-    ecrire(`[data-quand="${e.id}"]`, periode(e.jours));
-    ecrire(`[data-duree="${e.id}"]`, e.jours.length > 1 ? `${e.jours.length} jours` : "");
-    document.querySelector<HTMLElement>(`[data-etape="${e.id}"]`)?.style.setProperty("--jours", String(e.jours.length));
-  });
-  ecrire('[data-quand="visite"]', periode([plan.visite]));
-  ecrire("[data-long=acces]", plan.acces < aujourdhui ? "trop tôt : appelez-nous" : long(plan.acces));
+  const pret = veille(new Date(`${visite.value}T12:00`));
+  const delai = (pret.getTime() - aujourdhui.getTime()) / 86_400_000;
+  ecrire(
+    "[data-reponse]",
+    delai < 3
+      ? "C'est très proche\u00a0: appelez-nous plutôt."
+      : `Tout est prêt la veille, le ${long(pret)}, rapport photo compris.`,
+  );
 }
 
 const defaut = new Date(aujourdhui);
@@ -42,16 +49,20 @@ defaut.setDate(defaut.getDate() + 21 + ((6 - defaut.getDay() + 7) % 7));
 visite.dataset.min = iso(aujourdhui);
 visite.value = iso(defaut);
 visite.dispatchEvent(new Event("change"));
-// The form's date stays empty until the visitor picks one, here or in the form.
-visite.addEventListener("input", () => {
-  if (!visite.value) return;
+const reporter = () => {
   dateDevis.value = visite.value;
   dateDevis.dispatchEvent(new Event("change"));
-  planifier();
+};
+// The form's date stays empty until the visitor picks one or asks for a quote for the date shown.
+visite.addEventListener("input", () => {
+  if (!visite.value) return;
+  reporter();
+  repondre();
 });
+document.querySelector("[data-avec-date]")?.addEventListener("click", reporter);
 // A request prepared on /services arrives as ?metiers=… and fills the form.
 const demande = new URLSearchParams(location.search);
 const metiersDemandes = demande.get("metiers")?.split(",");
 if (metiersDemandes) cases.forEach((c) => (c.checked = metiersDemandes.includes(c.dataset.cle!)));
 afficher();
-planifier();
+repondre();
