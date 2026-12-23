@@ -93,3 +93,12 @@ Un seul gabarit pour les quatre services : chaque page change de couleur, de pho
 - **Ce qu'il doit comprendre vite** : la réponse en clair, puis que Trousso fait exactement ce dont l'article parle, à partir de quel prix.
 - **Ce qu'il fait en partant** : il lit un deuxième article de son cas, ou il ouvre la page du service lié, ou il demande un devis. Le service lié vient du champ `service` de l'article.
 - **Textes** : cinq articles écrits pour la maquette, en brouillon (`draft: true`), à faire valider par la cliente, surtout ce qui touche au bail et à la succession.
+
+## Agences (/agences) (23/12/2026)
+
+- **Qui arrive** : un agent immobilier ou un gestionnaire locatif bruxellois, souvent depuis un message de prospection (lien direct, sur ordinateur au bureau ou sur téléphone entre deux visites), sinon de Google (« remise en état logement entre deux locataires Bruxelles », « nettoyage fin de bail agence ») ou du raccourci « Agences et gestionnaires » de l'accueil. Il gère plusieurs biens, il n'est pas pressé de lire.
+- **Sa question** : « Est-ce que je peux vous confier un logement entre deux locataires sans m'en occuper, et qu'il soit prêt à la date ? »
+- **Ce qui le fait hésiter** : un prestataire de plus à suivre ; une date ratée devant un locataire qui arrive ; devoir passer ouvrir ; une facture compliquée à refacturer au propriétaire ; ne rien avoir à montrer au propriétaire.
+- **Ce qu'il doit comprendre vite** : un seul contact pour tous ses biens, un devis par bien sous 24 h avec la date de fin écrite, l'accès réglé sans lui, un rapport photo à transmettre.
+- **Ce qu'il fait en partant** : il envoie un premier bien (adresse, photos, date) par le formulaire, ou il appelle ; ou il garde la page pour le prochain départ de locataire.
+- **Ce que la page ne dit pas** : ni logos, ni témoignages, ni chiffres, ni syndics, ni tarif agence ou remise au volume. La preuve, c'est la méthode : le déroulé, la date écrite, l'exemple de rapport.

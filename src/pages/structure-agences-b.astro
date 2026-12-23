@@ -1,0 +1,24 @@
+---
+import "../sections/accueil/accueil.css";
+import Tete from "../sections/accueil/Tete.astro";
+import Entete from "../sections/accueil/Entete.astro";
+import Pied from "../sections/accueil/Pied.astro";
+import GrisAgences from "../sections/agences/GrisAgences.astro";
+import { meta } from "../sections/agences/contenu";
+
+export const prerender = true;
+---
+
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <Tete title={`${meta.title} | Trousso`} description={meta.description} chemin="/structure-agences-b" noindex />
+  </head>
+  <body class="accueil">
+    <Entete racine="/" />
+    <main>
+      <GrisAgences structure="b" />
+    </main>
+    <Pied racine="/" />
+  </body>
+</html>
