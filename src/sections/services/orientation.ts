@@ -4,6 +4,7 @@ import { services, type ServiceId } from "../accueil/services";
 // The detail of each trade (included, excluded, what moves the price) lives in contenu.ts for the service pages.
 
 const regles: { id: ServiceId; nom: string; regle: string }[] = [
+  // First and open on arrival: the case the business wants most.
   {
     id: "vidage",
     nom: "Vidage et débarras",
@@ -37,6 +38,19 @@ export const situations: {
   note?: string;
 }[] = [
   {
+    id: "vente",
+    court: "Une vente ou une location",
+    titre: "Vous vendez ou vous relouez",
+    contexte: "Le logement doit plaire dès les photos et la première visite.",
+    etapes: [
+      { id: "vidage", fait: "Les pièces sont dégagées." },
+      { id: "travaux", fait: "Les petits défauts sont réparés." },
+      { id: "nettoyage", fait: "Tout brille, vitres comprises." },
+      { id: "jardin", fait: "Jardin et terrasse sont présentables." },
+    ],
+    note: "Les quatre ensemble : la formule Logement prêt.",
+  },
+  {
     id: "fin-de-bail",
     court: "Une fin de bail",
     titre: "Votre locataire s'en va",
@@ -62,19 +76,6 @@ export const situations: {
       { id: "jardin", fait: "Le jardin est remis en ordre, s'il y en a un." },
     ],
     note: "Avec l'accord écrit de tous les héritiers.",
-  },
-  {
-    id: "vente",
-    court: "Une vente ou une location",
-    titre: "Vous vendez ou vous relouez",
-    contexte: "Le logement doit plaire dès les photos et la première visite.",
-    etapes: [
-      { id: "vidage", fait: "Les pièces sont dégagées." },
-      { id: "travaux", fait: "Les petits défauts sont réparés." },
-      { id: "nettoyage", fait: "Tout brille, vitres comprises." },
-      { id: "jardin", fait: "Jardin et terrasse sont présentables." },
-    ],
-    note: "Les quatre ensemble : la formule Logement prêt.",
   },
 ];
 
