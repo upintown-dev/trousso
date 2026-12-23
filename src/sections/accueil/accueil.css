@@ -277,33 +277,19 @@ html:has(.accueil) {
     transform: translateY(2.25rem) scale(0.98);
   }
 
-  /* The key tags swing on their ring: on arrival, on hover, when they enter the screen. */
+  /* The key tags swing on their ring: on hover, and when a bunch further down enters the screen. */
   html.motion .balance {
     rotate: var(--balance);
     animation: balance 1.5s var(--ease-out);
   }
-  html.motion #haut:not(.pret) .trousseau {
-    visibility: hidden;
-  }
-  html.motion #haut .pend {
-    animation: tombe 1.7s linear both;
-    animation-delay: calc(var(--rang) * 90ms + 120ms);
-  }
-  html.motion #haut:not(.pret) * {
-    animation-play-state: paused;
-  }
-  html.motion #haut .trousseau > picture > img {
-    animation: arrive 0.7s var(--ease-out) both;
+  /* The bunch is already in place when the page opens: it only fades in, it never moves on load. */
+  html.motion #haut .place {
+    animation: apparait 0.6s var(--ease-out);
   }
   html.motion #haut .dire > * {
     animation: monte 0.8s var(--ease-out) both;
   }
-  html.motion #haut .dire > :nth-child(2) {
-    animation-delay: 90ms;
-  }
-  html.motion #haut .dire > :nth-child(3) {
-    animation-delay: 180ms;
-  }
+  /* No delay on load: Safari holds a delayed animation until the whole page has loaded, the button stayed hidden. */
 }
 @keyframes balance {
   0% {
@@ -325,41 +311,9 @@ html:has(.accueil) {
     --balance: 0deg;
   }
 }
-@keyframes tombe {
-  0% {
-    opacity: 0;
-    translate: 0 -160px;
-    --chute: 6deg;
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
-  }
-  6% {
-    opacity: 1;
-  }
-  24% {
-    translate: 0 0;
-    --chute: -9deg;
-    animation-timing-function: ease-in-out;
-  }
-  44% {
-    --chute: 5.5deg;
-    animation-timing-function: ease-in-out;
-  }
-  63% {
-    --chute: -3deg;
-    animation-timing-function: ease-in-out;
-  }
-  81% {
-    --chute: 1.2deg;
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    --chute: 0deg;
-  }
-}
-@keyframes arrive {
+@keyframes apparait {
   from {
     opacity: 0;
-    transform: translateY(-50px);
   }
 }
 @keyframes monte {

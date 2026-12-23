@@ -56,17 +56,6 @@ const vues = {
   </div>
 </section>
 
-<script is:inline>
-  {
-    const haut = document.getElementById("haut");
-    const pret = () => haut.classList.add("pret");
-    const images = [...haut.querySelectorAll("img")].map((i) => i.decode().catch(() => {}));
-    // The font changes the height of the text above the bunch on a phone: it falls once the text is set.
-    Promise.all([...images, document.fonts.ready]).then(pret);
-    setTimeout(pret, 3000);
-  }
-</script>
-
 <style>
   .haut {
     height: 804px;
