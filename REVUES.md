@@ -361,3 +361,7 @@ Fait : quatre colonnes (marque, phrase et horaires ; services avec leur œillet 
 **Raphael :** vide sous « Comment ça se passe » sur la page d'un service ; « sur la page de services les tags ne sont pas tous dans la boucle » ; retirer « Où nous intervenons » du pied.
 
 Fait : étapes du service une par ligne et étiquette de la fiche un peu plus petite : le vide sous les étapes passe de 220 à 265 px à moins de 45 px en 1440. Trousseau de /services : les étiquettes agrandies étaient écartées au point que leur petit anneau pendait à côté du grand ; elles restent près du milieu et s'ouvrent par l'angle, dans les trois cas, ordinateur et téléphone. Pied : colonne des communes retirée, trois colonnes.
+
+**Raphael :** « mets en avant "Une vente ou une location" plus que le reste ».
+
+Fait : sur /services, ce cas passe en premier et s'ouvre à l'arrivée (les quatre étiquettes, ses quatre étapes et la formule Logement prêt). Les liens `?cas=` de l'accueil ouvrent toujours le bon cas.

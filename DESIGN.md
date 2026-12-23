@@ -79,6 +79,8 @@ Fond encre, trois colonnes (une sur téléphone) : la marque, sa phrase et les h
 
 Les étiquettes y sont agrandies (`--taille`) : pour que leur petit anneau passe toujours dans le grand, elles restent proches du milieu (`--pas` faible, jamais multiplié par `--taille`) et s'ouvrent en éventail par l'angle (`--angle`). Vérifier les trois cas (fin de bail, succession, vente) à chaque changement.
 
+« Une vente ou une location » vient en premier et est ouvert à l'arrivée : c'est le cas que Trousso veut le plus (agences, vendeurs). `?cas=` choisit encore un autre cas.
+
 ## Page d'un service
 
 « Comment ça se passe » : une étape par ligne, pour que la colonne descende aussi bas que la fiche prix à côté (étiquette de 220 px). Pas de grand vide sous les étapes.
