@@ -399,3 +399,5 @@ Habillage de la section de la date (directeur : on montre, avec deux retouches ;
 **Raphael :** « la carte est de travers mais le texte est droit. il faut soit que tout soit de travers ou tout soit droit. » Tout droit : le calendrier doit rester droit pour se lire, l'étiquette se redresse aussi.
 
 **Raphael :** « C'est très bien. Par contre on a plus d'animation quand on land sur le site » La chute des étiquettes revient, en CSS seul (délai négatif, voir DESIGN.md). Un premier essai par script attendait les polices : dans WebKit lent, les étiquettes restaient cachées plusieurs secondes, abandonné. Vérifié : Chromium 390 et 1440, chute en cascade, bouton et anneau immobiles ; WebKit, étiquettes visibles à tout moment ; mouvement réduit, tout est fixe.
+
+**Raphael :** « pareil pour le reste des pages "/services" et autre » Même arrivée partout, une seule règle dans accueil.css : texte du haut qui monte, photo ou anneau en fondu, chute des étiquettes sur /services. Vérifié dans Chromium sur /services, /services/vidage, /blog, un article et /mentions-legales ; mouvement réduit, tout fixe.
