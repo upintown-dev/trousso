@@ -32,7 +32,7 @@ faq:
   - question: "Les allées et la terrasse sont comprises ?"
     answer: "Oui : mauvaises herbes arrachées, feuilles ramassées, terrasse balayée et lavée."
   - question: "Faut-il être là ?"
-    answer: "Non, si nous pouvons entrer dans le jardin : clés, boîte à clés ou passage par l'arrière. Dites-nous simplement comment y accéder."
+    answer: "Non, si nous pouvons entrer dans le jardin : clés ou passage par l'arrière. Dites-nous simplement comment y accéder."
   - question: "Et s'il pleut le jour prévu ?"
     answer: "Si le temps empêche de travailler dehors, nous convenons d'une nouvelle date avec vous."
   - question: "Pourquoi l'extérieur passe en dernier ?"

@@ -35,7 +35,7 @@ faq:
   - question: "Le locataire a laissé ses affaires. Pouvez-vous les évacuer ?"
     answer: "Oui, si le locataire y a renoncé ou si elles peuvent légalement être évacuées. En cas de doute, nous attendons avant de toucher à quoi que ce soit."
   - question: "Faut-il être présent le jour du vidage ?"
-    answer: "Non. Vous nous confiez les clés ou une boîte à clés, le rapport photo vous montre le résultat."
+    answer: "Non. Vous nous confiez les clés, le rapport photo vous montre le résultat."
   - question: "Comment le volume est-il compté ?"
     answer: "Sur vos photos, ou lors d'une visite. Le devis écrit indique le volume retenu et le prix. S'il y a beaucoup plus que sur les photos, nous vous le montrons et rien n'est ajouté sans votre accord écrit."
   - question: "Que ne prenez-vous pas ?"

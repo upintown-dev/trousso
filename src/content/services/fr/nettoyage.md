@@ -34,7 +34,7 @@ faq:
   - question: "Faut-il l'eau et l'électricité ?"
     answer: "Oui, le logement doit avoir l'eau courante et l'électricité pendant le nettoyage, sauf si le devis prévoit autre chose."
   - question: "Faut-il être présent ?"
-    answer: "Non. Une remise de clés ou une boîte à clés suffit, le rapport photo vous montre le résultat."
+    answer: "Non. Une remise de clés suffit, le rapport photo vous montre le résultat."
   - question: "Et si quelque chose ne va pas ?"
     answer: "Signalez-le après la remise du rapport, photos à l'appui. Si c'était prévu dans le devis, nous revenons le faire gratuitement."
   - question: "Comment la surface est-elle comptée ?"

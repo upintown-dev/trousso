@@ -62,7 +62,7 @@ version: Version 1, [date]
 
 5.2. **Biens à conserver.** Le Client indique dans sa Demande, ou au plus tard 48 heures avant l'intervention, les biens à conserver, en les rendant identifiables (photo, étiquette ou pièce fermée). Tous les autres biens situés dans les zones visées par le Devis sont réputés abandonnés et peuvent être évacués, sous réserve de l'article 12.
 
-5.3. **Accès.** Le Client organise l'accès au Bien à la date convenue : remise des clés, boîte à clés ou présence sur place. Il informe Trousso des contraintes d'accès : étage, ascenseur, stationnement, horaires imposés par le règlement de l'immeuble. Il obtient, si nécessaire, l'accord du syndic pour l'usage des parties communes.
+5.3. **Accès.** Le Client organise l'accès au Bien à la date convenue : remise des clés ou présence sur place. Il informe Trousso des contraintes d'accès : étage, ascenseur, stationnement, horaires imposés par le règlement de l'immeuble. Il obtient, si nécessaire, l'accord du syndic pour l'usage des parties communes.
 
 5.4. **Eau et électricité.** Pour un nettoyage ou des réparations, le Bien dispose de l'eau courante et de l'électricité pendant l'intervention, sauf mention contraire au Devis.
 
