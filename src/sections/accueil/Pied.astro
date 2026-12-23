@@ -171,16 +171,11 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
       gap: 8px;
       align-items: center;
       justify-content: center;
-      background: var(--whatsapp);
-      color: var(--encre);
-      font-weight: 800;
-    }
-    .flottant div a.wa:hover {
-      background: color-mix(in srgb, var(--whatsapp) 88%, #000);
     }
     .flottant div a.wa :global(svg) {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
+      color: var(--whatsapp);
     }
     .flottant div a:focus-visible,
     summary:focus-visible {

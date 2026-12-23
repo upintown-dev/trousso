@@ -26,19 +26,17 @@ const lieux = [
         </a>
       </p>
       {site.whatsapp && (
-        <a id="whatsapp" class="whatsapp" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
-          <span class="logo">
+        <p id="whatsapp" class="whatsapp">
+          <span class="ligne">
             <LogoWhatsApp />
+            <a class="lien" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
+              Écrire sur WhatsApp
+            </a>
+          </span>{" "}
+          <span class="sous">
+            {site.whatsapp.number === site.phone.e164 ? "même numéro" : nationalPhone(site.whatsapp.number)}
           </span>
-          <span>
-            <strong>Écrire sur WhatsApp</strong>
-            <span class="sous">
-              {site.whatsapp.number === site.phone.e164
-                ? "Même numéro, photos bienvenues."
-                : `${nationalPhone(site.whatsapp.number)}, photos bienvenues.`}
-            </span>
-          </span>
-        </a>
+        </p>
       )}
       {site.hours.length > 0 && (
         <ul class="horaires">
@@ -235,6 +233,7 @@ const lieux = [
   }
   .joindre-nous {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     max-width: 520px;
   }
@@ -299,46 +298,28 @@ const lieux = [
   .cg a:hover {
     color: var(--encre);
   }
-  /* WhatsApp in its own green, with its logo: the way to send photos from the phone. */
+  /* WhatsApp stays a quiet line: only its logo carries the green. */
   .whatsapp {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    justify-self: start;
-    margin: 6px 0 4px;
-    padding: 10px 22px 10px 10px;
-    border-radius: 18px;
-    background: var(--whatsapp);
-    color: var(--encre);
-    line-height: 1.25;
-    text-decoration: none;
+    margin-top: 4px;
+    font-size: 19px;
+    font-weight: 500;
     scroll-margin-top: 140px;
-    transition: background 0.2s;
   }
-  .whatsapp:hover {
-    background: color-mix(in srgb, var(--whatsapp) 88%, #000);
-  }
-  .whatsapp .logo {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: #fff;
+  .whatsapp :global(svg) {
+    display: inline-block;
+    width: 1.3em;
+    height: 1.3em;
+    margin-right: 8px;
+    vertical-align: -0.32em;
     color: var(--whatsapp-fonce);
   }
-  .whatsapp .logo :global(svg) {
-    width: 34px;
-    height: 34px;
-  }
-  .whatsapp strong {
-    display: block;
-    font-size: 19px;
-    font-weight: 800;
+  .whatsapp .ligne {
+    white-space: nowrap;
   }
   .whatsapp .sous {
-    font-size: 15px;
+    color: var(--gris);
+    font-size: 16px;
+    white-space: nowrap;
   }
   .total {
     margin-top: 14px;
@@ -588,6 +569,7 @@ const lieux = [
       display: contents;
     }
     .infos > * {
+      min-width: 0;
       margin-right: 10px;
       margin-left: 10px;
     }
