@@ -1,0 +1,584 @@
+---
+import "../sections/accueil/accueil.css";
+import Tete from "../sections/accueil/Tete.astro";
+import Entete from "../sections/accueil/Entete.astro";
+import Questions from "../sections/accueil/Questions.astro";
+import Contact from "../sections/accueil/Contact.astro";
+import Pied from "../sections/accueil/Pied.astro";
+import RapportVues from "../sections/accueil/RapportVues.astro";
+import { pieces } from "../sections/accueil/rapport";
+import Marque from "../sections/conseils/Marque.astro";
+import Photo from "../components/ui/Photo.astro";
+import Trousseau from "../components/trousseau/Trousseau.astro";
+import Etiquette from "../components/trousseau/Etiquette.astro";
+import grenier from "../assets/images/grenier-vide.jpg";
+import sejour from "../assets/images/sejour-vide.jpg";
+import jardin from "../assets/images/dechets-verts.jpg";
+import { services } from "../sections/accueil/services";
+import { couleur } from "../sections/services/visuels";
+import {
+  agence,
+  appel,
+  biensExemple,
+  deroule,
+  haut,
+  meta,
+  prix,
+  prixLien,
+  questions,
+} from "../sections/agences/contenu";
+import { contactLinks, site } from "../data/site";
+import { euros, mentionTarifs, tarifs } from "../data/tarifs";
+import { frenchSpacing as f } from "../lib/typography";
+import type { Route } from "../i18n/routes";
+
+const { route } = Astro.props as { route: Route };
+const photos = { grenier, sejour, jardin };
+---
+
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <Tete title={`${meta.title} | Trousso`} description={meta.description} chemin={route.path} />
+  </head>
+  <body class="accueil">
+    <Entete racine="/" />
+    <main>
+      <section id="haut" class="panneau haut" aria-labelledby="titre-page">
+        <div class="dire">
+          <h1 id="titre-page">
+            <span class="zone">{haut.sur}</span>
+            <span class="gros">{haut.titre}</span>
+          </h1>
+          <p class="intro">{f(haut.accroche)}</p>
+          <div class="actions" data-bouton-haut>
+            <a class="bouton" href="#contact" data-zone="haut">
+              {haut.bouton}
+            </a>
+            <a class="bouton blanc" href={contactLinks.phone} data-zone="haut">
+              {site.phone.display}
+            </a>
+          </div>
+          <p class="rassure">{f("Devis gratuit, écrit sous 24\u00a0h, pour chaque bien.")}</p>
+        </div>
+        <p class="exemple-biens">
+          <span>Exemple</span> trois biens, trois dates
+        </p>
+        <div class="place">
+          <Trousseau eager>
+            {biensExemple.map((b, i) => (
+              <div class="pend" style={`--k:${i - 1};--k2:${Math.abs(i - 1)};--rang:${i}`}>
+                <Etiquette couleur={b.couleur} eager>
+                  <Photo class="vue" src={photos[b.photo]} alt="" widths={[400, 800]} sizes="400px" loading="eager" />
+                  <span class="nom">
+                    <strong>{b.bien}</strong>
+                    <span>{b.fin}</span>
+                  </span>
+                </Etiquette>
+              </div>
+            ))}
+          </Trousseau>
+        </div>
+      </section>
+
+      <section class="agence" aria-labelledby="agence-titre">
+        <h2 id="agence-titre" data-reveal="titre">
+          {agence.titre}
+        </h2>
+        <ul class="points" data-reveal-group>
+          {agence.points.map((p, i) => (
+            <li data-reveal="carte">
+              <h3>
+                <Marque couleur="blanc" nom={p.nom} />
+              </h3>
+              <p>
+                {f(p.texte)}
+                {i === agence.points.length - 1 && (
+                  <>
+                    {" "}
+                    <a class="lien numero" href={contactLinks.phone}>
+                      {site.phone.display}
+                    </a>
+                  </>
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="deroule" aria-labelledby="deroule-titre" data-rapport>
+        <div class="dire">
+          <h2 id="deroule-titre" data-reveal="titre">
+            {deroule.titre}
+          </h2>
+          <ol class="etapes" data-reveal-group>
+            {deroule.etapes.map((e) => (
+              <li data-reveal="carte">
+                <h3>{f(e.titre)}</h3>
+                <p>{f(e.texte)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="preuve">
+          <div class="exemple">
+            <p>Exemple de rapport</p>
+            <div class="choix" role="group" aria-label="Pièce">
+              {pieces.map((p, i) => (
+                <label>
+                  <input type="radio" name="piece" value={p.id} checked={i === 0} />
+                  {p.nom}
+                </label>
+              ))}
+            </div>
+          </div>
+          <RapportVues sizes="(max-width: 1000px) 96vw, 52vw" />
+        </div>
+      </section>
+
+      <section id="offre" class="prix" aria-labelledby="prix-titre">
+        <div class="tete">
+          <h2 id="prix-titre" data-reveal="titre">
+            {prix.titre}
+          </h2>
+          <p>
+            {f(prix.texte)}
+            <a class="lien" href="/services">
+              {prixLien}
+            </a>
+          </p>
+        </div>
+        <ul class="tarifs" data-reveal-group>
+          {services.map((s) => (
+            <li data-reveal="carte" style={`--c: var(--${couleur[s.id]})`}>
+              <h3>
+                <Marque couleur={couleur[s.id]} nom={s.nom} />
+              </h3>
+              <p class="montant">
+                <small>dès</small> {euros(tarifs[s.id].des)}
+              </p>
+              <p class="unite">{f(tarifs[s.id].unite)}</p>
+              {tarifs[s.id].repere && <p class="repere">{f(tarifs[s.id].repere!)}</p>}
+            </li>
+          ))}
+        </ul>
+        <p class="mention">{f(mentionTarifs)}</p>
+      </section>
+
+      <Questions titre={questions.titre} questions={questions.liste.map((x) => [f(x.q), f(x.r)])} />
+      <Contact titre={f(appel.titre)} texte={f(appel.texte)} />
+    </main>
+    <Pied racine="/" />
+    <script>
+      import "../sections/accueil/choix";
+      import "../sections/accueil/mouvement";
+    </script>
+  </body>
+</html>
+
+<style>
+  .haut {
+    height: 760px;
+    background: var(--lavande);
+  }
+  .dire {
+    display: grid;
+    gap: 24px;
+  }
+  .haut .dire {
+    position: absolute;
+    inset: 0 auto 0 var(--marge);
+    align-content: center;
+    width: 48%;
+  }
+  .zone {
+    display: block;
+    margin-bottom: 22px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  .gros {
+    display: block;
+    font-size: clamp(40px, 4.2vw, 72px);
+    line-height: 1.02;
+  }
+  .intro {
+    max-width: 34ch;
+    font-size: 20px;
+  }
+  .rassure {
+    margin-top: -6px;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .place {
+    position: absolute;
+    top: 210px;
+    left: 73%;
+  }
+  .place :global(.trousseau) {
+    scale: var(--e, 0.68);
+  }
+  .exemple-biens {
+    position: absolute;
+    right: var(--marge);
+    bottom: 26px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .exemple-biens span {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--encre);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .pend {
+    --pas: 112px;
+    --angle: 16deg;
+  }
+  .pend > :global(.etiquette-cle) {
+    transform-origin: 50% 4%;
+  }
+  .pend :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .nom {
+    display: grid;
+    gap: 2px;
+    padding: 12px 14px;
+    background: #fff;
+    font-size: 17px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .nom strong {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .agence {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 32px clamp(32px, 4vw, 68px);
+    align-items: start;
+    padding: clamp(64px, 6.4vw, 104px) var(--marge);
+  }
+  .points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .points li {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding: 26px 28px 30px;
+    border-radius: 22px;
+    background: var(--pale);
+  }
+  .points h3 {
+    font-size: inherit;
+    letter-spacing: 0;
+  }
+  .points h3 :global(.marque) {
+    --bec: 13px;
+    padding: 10px 20px 10px 17px;
+    font-size: 18px;
+  }
+  .points h3 :global(.oeil) {
+    width: 13px;
+    height: 13px;
+    border: 3px solid var(--encre);
+    background: var(--pale);
+  }
+  .points p {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .numero {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .deroule {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(36px, 4.4vw, 80px);
+    align-items: center;
+    padding: clamp(56px, 5.6vw, 92px) var(--marge);
+    border-radius: var(--coin);
+    background: var(--encre);
+    color: #fff;
+  }
+  .etapes {
+    position: relative;
+    display: grid;
+    gap: 22px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* The steps hang on one thread, like tags on a ring. */
+  .etapes::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 9px;
+    width: 2px;
+    background: rgb(255 255 255 / 0.28);
+  }
+  .etapes li {
+    position: relative;
+    padding-left: 40px;
+  }
+  .etapes li::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border: 4px solid var(--pale);
+    border-radius: 50%;
+    background: var(--encre);
+  }
+  .etapes h3 {
+    font-size: 20px;
+  }
+  .etapes p {
+    margin-top: 4px;
+    color: rgb(255 255 255 / 0.82);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .preuve {
+    display: grid;
+    gap: 14px;
+  }
+  .exemple > p {
+    color: rgb(255 255 255 / 0.82);
+    font-weight: 600;
+  }
+  /* On the ink panel the piece choice turns over: pale when picked. */
+  .deroule .choix label {
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+  }
+  .deroule .choix label:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .deroule .choix label:has(:checked) {
+    background: var(--pale);
+    color: var(--encre);
+  }
+  .exemple {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .prix {
+    display: grid;
+    gap: 28px;
+    padding: clamp(64px, 6.4vw, 104px) 0 0;
+  }
+  .tete {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 14px clamp(32px, 4vw, 64px);
+    align-items: end;
+    padding: 0 var(--marge);
+  }
+  .tete p {
+    font-size: 18px;
+  }
+  .tete .lien {
+    display: block;
+    width: fit-content;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+  .tarifs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0 var(--marge);
+    list-style: none;
+  }
+  .tarifs li {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 24px 24px 26px;
+    border: 3px solid var(--c);
+    border-radius: 22px;
+    background: #fff;
+  }
+  .tarifs h3 {
+    margin-bottom: 10px;
+    font-size: inherit;
+    letter-spacing: 0;
+  }
+  .tarifs .montant {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .tarifs small {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .unite,
+  .repere,
+  .mention {
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .repere {
+    font-size: 14px;
+  }
+  .mention {
+    padding: 0 var(--marge);
+  }
+
+  @media (max-width: 1500px) {
+    .haut {
+      height: 700px;
+    }
+    .place {
+      --e: 0.62;
+      top: 190px;
+    }
+  }
+  @media (max-width: 1200px) {
+    .place {
+      --e: 0.52;
+      top: 170px;
+    }
+    .tarifs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 1000px) {
+    .deroule,
+    .agence,
+    .tete {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .haut {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      padding: 22px 18px 26px;
+    }
+    .haut .dire {
+      position: static;
+      width: auto;
+      gap: 16px;
+    }
+    .zone {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .gros {
+      font-size: clamp(36px, 10vw, 62px);
+    }
+    .intro {
+      font-size: 17px;
+    }
+    .actions {
+      gap: 8px;
+    }
+    .actions .bouton {
+      flex: 1 1 auto;
+      min-height: 54px;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+    .rassure {
+      margin-top: 0;
+      font-size: 15px;
+    }
+    .place {
+      --e: 0.42;
+      position: relative;
+      inset: auto;
+      width: 0;
+      height: 440px;
+      margin: 40px auto 0;
+    }
+    .place :global(.trousseau) {
+      top: 110px;
+    }
+    .exemple-biens {
+      position: static;
+      order: 6;
+      align-self: center;
+      margin-top: 4px;
+    }
+    .nom {
+      font-size: 26px;
+    }
+    .nom strong {
+      font-size: 30px;
+    }
+  }
+  @media (max-width: 700px) {
+    .agence,
+    .deroule {
+      padding: 44px 20px;
+    }
+    .points {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .points li {
+      padding: 22px 20px 24px;
+    }
+    .prix {
+      padding-top: 56px;
+    }
+    .tete,
+    .mention {
+      padding: 0 12px;
+    }
+    /* The four prices slide sideways, as on the home page, instead of filling two screens. */
+    .tarifs {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 78%;
+      gap: 8px;
+      margin-inline: calc(var(--bord) * -1);
+      padding-inline: var(--bord);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--bord);
+    }
+    .tarifs li {
+      scroll-snap-align: start;
+    }
+  }
+</style>

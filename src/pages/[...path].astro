@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from "astro";
 import HomeView from "../views/HomeView.astro";
 import ServicesView from "../views/ServicesView.astro";
+import AgencesView from "../views/AgencesView.astro";
 import ServiceView from "../views/ServiceView.astro";
 import LegalView from "../views/LegalView.astro";
 import PrivacyView from "../views/PrivacyView.astro";
@@ -23,6 +24,7 @@ const { route } = Astro.props as { route: Route };
 const views = {
   home: HomeView,
   services: ServicesView,
+  agences: AgencesView,
   service: ServiceView,
   local: ServiceView,
   legal: LegalView,

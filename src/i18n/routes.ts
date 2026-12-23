@@ -11,6 +11,7 @@ import { preview } from "../lib/env";
 export type PageRef =
   | { kind: "home" }
   | { kind: "services" }
+  | { kind: "agences" }
   | { kind: "service"; service: string }
   | { kind: "local"; commune: string; service: string }
   | { kind: "blog" }
@@ -93,6 +94,8 @@ function pathFor(ref: PageRef, locale: Locale, services: Service[], posts: Post[
       return prefix || "/";
     case "services":
       return `${prefix}/${slugs.services}`;
+    case "agences":
+      return `${prefix}/${slugs.agences}`;
     case "service":
       return `${prefix}/${slugs.services}/${serviceSlug(ref.service)}`;
     case "local":
@@ -135,6 +138,8 @@ async function build(): Promise<Route[]> {
     const refs: PageRef[] = [
       { kind: "home" },
       { kind: "services" },
+      // Written in French only.
+      ...(locale === "fr" ? [{ kind: "agences" } as PageRef] : []),
       ...services.map((s): PageRef => ({ kind: "service", service: serviceId(s) })),
       ...(await localTextsIn(locale))
         .filter((l) => communeById(l.data.commune) && ids.has(l.data.service))

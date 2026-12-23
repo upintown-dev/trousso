@@ -11,11 +11,11 @@ export const haut = {
   bouton: "Envoyer un premier bien",
 };
 
-// Example only: three properties on the bunch, each with its finish date.
+// Example only, marked as such on the page: three properties on the bunch, each with its finish date.
 export const biensExemple = [
-  { id: "vidage", bien: "Studio, Etterbeek", fin: "Prêt le 9 janvier" },
-  { id: "nettoyage", bien: "2 chambres, Ixelles", fin: "Prêt le 15 janvier" },
-  { id: "jardin", bien: "Maison, Uccle", fin: "Prêt le 30 janvier" },
+  { couleur: "orange", photo: "grenier", bien: "Studio, Etterbeek", fin: "prêt le 9 janvier" },
+  { couleur: "violet", photo: "sejour", bien: "2 chambres, Ixelles", fin: "prêt le 15 janvier" },
+  { couleur: "vert", photo: "jardin", bien: "Maison, Uccle", fin: "prêt le 30 janvier" },
 ] as const;
 
 export const deroule = {
@@ -32,11 +32,13 @@ export const deroule = {
     },
     {
       titre: "Nous organisons tout",
-      texte: "Vidage, petits travaux, nettoyage et extérieurs : nous fixons l'ordre et faisons passer les équipes.",
+      texte:
+        "Vidage, petits travaux, nettoyage et extérieurs : nous décidons qui passe quand et envoyons les équipes partenaires.",
     },
     {
       titre: "Le rapport photo",
-      texte: "Chaque pièce avant et après, utile pour l'état des lieux. Il ne le remplace pas.",
+      texte:
+        "Chaque pièce avant et après, à joindre au dossier du bien ou à envoyer au propriétaire. Il ne remplace pas l'état des lieux.",
     },
   ],
 };
@@ -58,15 +60,17 @@ export const agence = {
     },
     {
       nom: "Un seul numéro",
-      texte: "Toutes vos demandes, pour tous vos biens, au même contact chez Trousso.",
+      texte: "Toutes vos demandes, pour tous vos biens, au même numéro :",
     },
   ],
 };
 
+export const prixLien = "Ce que comprend chaque service";
+
 export const prix = {
   titre: "Les mêmes prix pour tout le monde",
   texte:
-    "Pas de tarif agence ni de remise au volume : les prix d'entrée du site, et le prix exact dans le devis de chaque bien.",
+    "Pas de tarif agence ni de remise au volume : les prix du site, la remise Logement prêt quand un même bien prend trois services, et le prix exact dans le devis de chaque bien.",
 };
 
 export const questions = {

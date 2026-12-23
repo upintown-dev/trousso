@@ -8,6 +8,7 @@ import type { Locale } from "../data/site";
 const fr = {
   slugs: {
     services: "services",
+    agences: "agences",
     blog: "blog",
     legal: "mentions-legales",
     privacy: "confidentialite",
@@ -157,6 +158,7 @@ type Dictionary = typeof fr;
 const nl: Dictionary = {
   slugs: {
     services: "diensten",
+    agences: "makelaars",
     blog: "advies",
     legal: "juridische-informatie",
     privacy: "privacybeleid",
@@ -301,7 +303,14 @@ const nl: Dictionary = {
 };
 
 const en: Dictionary = {
-  slugs: { services: "services", blog: "advice", legal: "legal-notice", privacy: "privacy-policy", terms: "terms" },
+  slugs: {
+    services: "services",
+    agences: "agencies",
+    blog: "advice",
+    legal: "legal-notice",
+    privacy: "privacy-policy",
+    terms: "terms",
+  },
   skip: "Skip to content",
   nav: {
     home: "Home",
