@@ -1,0 +1,244 @@
+---
+import { frenchSpacing as f } from "../../lib/typography";
+
+interface Props {
+  variante: "a" | "b";
+}
+const { variante } = Astro.props;
+
+const titre = "Vos clés et vos affaires, entre de bonnes mains";
+const intro = "Vous n'avez pas besoin d'être là. Voici ce qui se passe pendant que nous travaillons.";
+const points = [
+  {
+    nom: "Vos clés",
+    texte:
+      "Remise en main propre ou boîte à clés, comme vous préférez. Elles restent chez votre contact Trousso jusqu'à la fin et vous reviennent avec le rapport photo [mode de retour à confirmer].",
+  },
+  {
+    nom: "Ce que nous retrouvons",
+    texte:
+      "Argent, bijoux, papiers, photos, clés : mis de côté, photographiés et rendus contre reçu, même si vous ne les aviez pas signalés. Rien ne part sans être trié.",
+  },
+  {
+    nom: "Qui vient",
+    texte:
+      "Des équipes partenaires sélectionnées, et un seul contact chez Trousso, du devis au rapport. C'est lui qui organise leur passage et vous répond.",
+  },
+];
+const recu = [
+  { quoi: "Clés reçues", detail: "2 clés, 1 badge de porte, remis le 8 janvier" },
+  { quoi: "Mis de côté", detail: "Enveloppe de photos, 2 bagues, carnet bancaire, 3 clés sans étiquette" },
+  { quoi: "Rendu", detail: "Avec le rapport photo, contre votre signature" },
+];
+---
+
+<section class:list={["gris-cles", variante]} aria-labelledby={`cles-${variante}`}>
+  <p class="nom-structure">Structure {variante.toUpperCase()}</p>
+  {variante === "a" ? (
+    <div class="a-grille">
+      <div class="a-gauche">
+        <h2 id="cles-a">{f(titre)}</h2>
+        <p>{f(intro)}</p>
+        <div class="cadre etiquette">Étiquette de clé : photo d'une main qui tend un trousseau, nom « Vos clés »</div>
+      </div>
+      <ol class="a-points">
+        {points.map((p) => (
+          <li>
+            <span class="cadre oeil" aria-hidden="true" />
+            <div>
+              <h3>{p.nom}</h3>
+              <p>{f(p.texte)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ) : (
+    <div class="b-grille">
+      <div class="b-dire">
+        <h2 id="cles-b">{f(titre)}</h2>
+        <p>{f(intro)}</p>
+        {points.map((p) => (
+          <p>
+            <strong>{p.nom}.</strong> {f(p.texte)}
+          </p>
+        ))}
+      </div>
+      <div class="cadre recu">
+        <p class="b-marque">Exemple de reçu</p>
+        <p class="b-bien">Appartement, rue [exemple], Ixelles</p>
+        <ul>
+          {recu.map((r) => (
+            <li>
+              <span class="cadre case" aria-hidden="true" />
+              <div>
+                <strong>{r.quoi}</strong>
+                <span>{r.detail}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="cadre photos">Trois vignettes : les objets mis de côté, photographiés sur une table</div>
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .gris-cles {
+    padding: clamp(48px, 5vw, 88px) var(--marge);
+    border-radius: var(--coin);
+    background: #ededed;
+    color: #222;
+    font-family: system-ui, sans-serif;
+  }
+  .gris-cles h2,
+  .gris-cles h3 {
+    font-family: system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .gris-cles h2 {
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.1;
+  }
+  .gris-cles h3 {
+    font-size: 21px;
+  }
+  .gris-cles p {
+    line-height: 1.5;
+  }
+  .nom-structure {
+    margin-bottom: 20px;
+    color: #777;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .cadre {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    border: 2px dashed #9a9a9a;
+    border-radius: 14px;
+    background: #dcdcdc;
+    color: #555;
+    font-size: 14px;
+    text-align: center;
+  }
+  .a-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 32px 72px;
+  }
+  .a-gauche {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+  .etiquette {
+    width: min(300px, 80%);
+    aspect-ratio: 3 / 4;
+    margin-top: 12px;
+  }
+  .a-points {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .a-points li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 18px;
+    padding: 24px;
+    border-radius: 18px;
+    background: #fff;
+  }
+  .a-points .oeil {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .a-points p {
+    margin-top: 6px;
+  }
+  .b-grille {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 32px 72px;
+    align-items: start;
+  }
+  .b-dire {
+    display: grid;
+    gap: 14px;
+  }
+  .recu {
+    display: grid;
+    place-items: stretch;
+    gap: 16px;
+    padding: 28px;
+    border-style: solid;
+    background: #fff;
+    color: #222;
+    font-size: 16px;
+    text-align: left;
+  }
+  .b-marque {
+    justify-self: start;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #222;
+    color: #fff;
+    font-size: 14px;
+  }
+  .b-bien {
+    font-weight: 600;
+  }
+  .recu ul {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .recu li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+  }
+  .recu li div {
+    display: grid;
+  }
+  .case {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 8px;
+  }
+  .photos {
+    min-height: 110px;
+  }
+  @media (max-width: 900px) {
+    .a-grille,
+    .b-grille {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .gris-cles {
+      padding: 36px 20px;
+      border-radius: 20px;
+    }
+    .a-points li {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+    .etiquette {
+      width: 200px;
+    }
+    .recu {
+      padding: 20px;
+    }
+  }
+</style>
