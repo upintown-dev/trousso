@@ -6,6 +6,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import { defaultLocale, site, t, type Locale } from "../data/site";
 import { localePrefix, locales } from "./config";
 import { ui } from "./ui";
+import { preview } from "../lib/env";
 
 export type PageRef =
   | { kind: "home" }
@@ -62,11 +63,11 @@ export const communeById = (id: string) => site.communes.find((c) => c.id === id
 
 export const postId = (p: Post) => split(p.id)[1];
 
-/** Published articles in a language, in blog order: forced positions first, then newest first. Drafts in dev only. */
+/** Published articles in a language, in blog order: forced positions first, then newest first. Drafts in dev and on a mockup only. */
 export async function postsIn(locale: Locale): Promise<Post[]> {
   const posts = await getCollection(
     "posts",
-    (p) => split(p.id)[0] === locale && (import.meta.env.DEV || !p.data.draft),
+    (p) => split(p.id)[0] === locale && (import.meta.env.DEV || preview || !p.data.draft),
   );
   return posts.sort(
     (a, b) =>

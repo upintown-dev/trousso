@@ -40,7 +40,7 @@ One branch, `main`. A base is a folder (`src/styles/bases/<base>/`), never a bra
 - `src/content/posts/<locale>/<id>.md`: one article per file (title, `urlSlug`, excerpt, description, date, cover,
   linked `service`, `communes`, FAQ). The blog page (`conseils`) and the nav link exist only once an article exists.
   Order on the blog: `featured: true` takes the large slot at the top (the newest if several), then `position: 1, 2…`,
-  then the newest first. `draft: true` is built in development only. A wrong service or commune id stops the build.
+  then the newest first. `draft: true` is built in development and on a mockup only. A wrong service or commune id stops the build.
 - `src/i18n/`: `config.ts` (languages), `ui.ts` (interface strings, one dictionary per language), `routes.ts` (the map of
   every page in every language: paths, hreflang, switcher, sitemap).
 - `src/pages/[...path].astro`: renders every static page from the routes map with a view from `src/views/`.
