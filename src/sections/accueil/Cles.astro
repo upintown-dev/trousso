@@ -71,9 +71,23 @@ const points = [
     font-size: inherit;
     letter-spacing: 0;
   }
+  /* A paper tag, not a control: tilted like the agenda tags, its eyelet a hole through to the panel. */
   .points h3 :global(.marque) {
-    padding: 9px 18px 9px 15px;
+    --bec: 14px;
+    padding: 12px 22px 12px 18px;
+    border-radius: 0 6px 6px 0;
     font-size: 19px;
+    rotate: -2deg;
+    transform-origin: left center;
+  }
+  .points li:nth-child(2) h3 :global(.marque) {
+    rotate: 1.5deg;
+  }
+  .points h3 :global(.oeil) {
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--encre);
+    background: var(--lavande);
   }
   .points p {
     font-size: 17px;
