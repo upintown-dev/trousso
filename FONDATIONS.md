@@ -84,3 +84,12 @@ Un seul gabarit pour les quatre services : chaque page change de couleur, de pho
 - **Ce qui le fait hésiter** : un prix qui gonfle sur place, ce qui est hors du prix, ce que deviennent les affaires (papiers, bijoux, ce qui peut encore servir), devoir être là.
 - **Ce qu'il fait en partant** : il demande un devis pour ce service (formulaire de l'accueil prérempli), ou il ajoute un service qui va avec.
 - **Prix** : le prix d'entrée et son unité viennent de `src/data/tarifs.ts` ; ils arrivent après ce qui est compris. Prix finaux, la même ligne TVA que /services. Pas de panier ni de calculateur.
+
+## Conseils (/conseils) et un article (/conseils/…) (23/12/2026)
+
+- **Qui arrive** : de Google surtout, sur une question précise (« vider appartement parent décédé Bruxelles », « état des lieux de sortie garantie locative », « reboucher trous fin de bail »), sur son téléphone. Plus rarement depuis le pied de page ou une page de service. Il n'a pas encore décidé de faire appel à quelqu'un.
+- **Sa question** : « Comment je m'y prends, et dans quel ordre ? » ; sur la liste, « Est-ce qu'il y a un article pour mon cas ? ».
+- **Ce qui le fait hésiter** : un article qui vend au lieu de répondre ; ne pas savoir si c'est son cas ; un vocabulaire juridique.
+- **Ce qu'il doit comprendre vite** : la réponse en clair, puis que Trousso fait exactement ce dont l'article parle, à partir de quel prix.
+- **Ce qu'il fait en partant** : il lit un deuxième article de son cas, ou il ouvre la page du service lié, ou il demande un devis. Le service lié vient du champ `service` de l'article.
+- **Textes** : cinq articles écrits pour la maquette, en brouillon (`draft: true`), à faire valider par la cliente, surtout ce qui touche au bail et à la succession.
