@@ -1,33 +1,36 @@
 ---
-// The paper tag of the home agenda, small: it names the service an article belongs to.
+// The paper tag of the home agenda, small and in the service colour: it names the service an article belongs to.
 const { couleur, nom } = Astro.props as { couleur: string; nom: string };
+// White on violet only: the other colours keep the ink, AA on each.
+const texte = couleur === "violet" ? "#fff" : "var(--encre)";
 ---
 
-<span class="marque" style={`--c: var(--${couleur})`}>
+<span class="marque" style={`--c: var(--${couleur}); --t: ${texte}`}>
   <span class="oeil" aria-hidden="true"></span>
   {nom}
 </span>
 
 <style>
   .marque {
-    --bec: 9px;
+    --bec: 10px;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 12px 5px 12px;
-    background: color-mix(in srgb, var(--c) 18%, #fff);
+    gap: 9px;
+    padding: 7px 14px 7px 13px;
+    border-radius: 0 9px 9px 0;
+    background: var(--c);
+    color: var(--t);
     clip-path: polygon(var(--bec) 0, 100% 0, 100% 100%, var(--bec) 100%, 0 calc(100% - var(--bec)), 0 var(--bec));
-    border-radius: 0 8px 8px 0;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.2;
     white-space: nowrap;
   }
   .oeil {
     flex: none;
-    width: 11px;
-    height: 11px;
-    border: 2.5px solid var(--c);
+    width: 12px;
+    height: 12px;
+    border: 2.5px solid rgb(33 24 56 / 0.25);
     border-radius: 50%;
     background: #fff;
   }
