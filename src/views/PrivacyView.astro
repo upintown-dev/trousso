@@ -1,202 +1,61 @@
 ---
 import LegalLayout from "../layouts/LegalLayout.astro";
 import Article from "../sections/legal/Article.astro";
-import Provisoire from "../sections/legal/Provisoire.astro";
 import Texte from "../sections/legal/Texte.astro";
-import { faits } from "../sections/legal/faits";
+import { lire } from "../sections/legal/document";
+import { remplir } from "../sections/legal/faits";
+import source from "../legal/confidentialite.md?raw";
 import { site } from "../data/site";
 import { href, type Route } from "../i18n/routes";
-import { ui } from "../i18n/ui";
 import { frenchSpacing } from "../lib/typography";
 
 const { route } = Astro.props as { route: Route };
-const { locale } = route;
-const s = ui[locale].privacy;
-const f = (text: string) => frenchSpacing(text, locale);
-const conditions = await href({ kind: "terms" }, locale);
-
-const sections = [
-  {
-    id: "responsable",
-    titre: "Qui est responsable",
-    quoi: "Qui décide de ce qui est fait de vos données, et où écrire pour toute question.",
-    connu: [
-      `Le responsable du traitement est ${faits.responsable}, qui exerce sous le nom ${site.name}, ${faits.siege}, numéro d'entreprise ${faits.bce} (conditions générales, article 13.3).`,
-      `Contact : ${faits.email}.`,
-    ],
-    questions: ["Une adresse e-mail dédiée aux questions sur les données, ou l'adresse de contact habituelle ?"],
+const { meta, sections } = lire(source);
+const conditions = await href({ kind: "terms" }, route.locale);
+const liens = {
+  "conditions générales, article 13": { href: `${conditions}#article-13`, texte: "conditions générales, article 13" },
+  "www.autoriteprotectiondonnees.be": {
+    href: "https://www.autoriteprotectiondonnees.be",
+    texte: "www.autoriteprotectiondonnees.be",
   },
-  {
-    id: "donnees",
-    titre: "Données traitées et pourquoi",
-    quoi: "Un paragraphe par situation : ce que nous recevons, à quoi ça sert, sur quelle base légale, et où c'est enregistré.",
-    connu: [
-      "**Formulaire de devis.** Services choisis, nom, téléphone ou e-mail, commune, date de visite ou de l'acte, message, jusqu'à 8 photos. Sert à préparer le devis, à votre demande.",
-      "**Échanges.** E-mails, messages WhatsApp et appels, pour préparer et suivre la prestation.",
-      "**Clients.** Adresse du logement, nom et coordonnées des personnes de contact, devis et factures. Sert à exécuter le contrat et à respecter les obligations comptables et fiscales (article 13.3).",
-      "**Paiements.** Par virement ; éventuellement par Stripe, qui traite alors les données de paiement.",
-      "**Statistiques de visite.** Aucune pour l'instant : la mesure d'audience Umami est prévue dans le site mais éteinte.",
-    ],
-    questions: [
-      "Le formulaire : les demandes sont-elles seulement envoyées par e-mail, ou aussi enregistrées quelque part ?",
-      "Les appels sont-ils parfois enregistrés ?",
-      "Écrivez-vous à d'anciens clients (rappel, offre, demande d'avis Google) ?",
-    ],
-  },
-  {
-    id: "photos",
-    titre: "Les photos du logement",
-    quoi: "Qui les prend, à quoi elles servent, ce qui n'en sort jamais.",
-    connu: [
-      "Photos avant, pendant et après, pour le devis, la prestation, le rapport et une réclamation (article 13.1).",
-      "Jamais utilisées en publicité sans l'accord écrit et préalable du client (article 13.2).",
-      "Même avec cet accord, jamais l'adresse ni rien qui permette de reconnaître les occupants (article 13.2).",
-      "Les partenaires ne photographient personne et ne gardent aucune copie une fois la mission validée.",
-    ],
-    questions: ["Où sont rangées les photos et le rapport (application, Drive, autre) ?"],
-  },
-  {
-    id: "ne-fait-pas",
-    titre: "Ce que ce site ne fait pas",
-    quoi: "Ce qui rassure : pas de cookie, pas de publicité, pas de suivi, pas de revente.",
-    connu: [
-      "Le site ne dépose aucun cookie et ne charge rien chez Google : les polices sont servies par le site lui-même.",
-      "Aucun outil publicitaire, aucun suivi sur d'autres sites.",
-      "Les données ne sont ni vendues ni utilisées pour une décision automatisée.",
-    ],
-    questions: [
-      "Voulez-vous la mesure d'audience Umami, sans cookie et installée sur notre serveur ?",
-      "Journal des visites : ce que garde le serveur (proxy de Coolify) reste à vérifier avant d'écrire « aucun journal ».",
-    ],
-  },
-  {
-    id: "duree",
-    titre: "Durée de conservation",
-    quoi: "Une durée par type de donnée, en mois ou en années, pas « le temps nécessaire ».",
-    connu: ["Les partenaires suppriment toutes les données à la fin de chaque mission."],
-    questions: [
-      "Une demande restée sans suite : combien de temps ?",
-      "Un client : ses coordonnées, ses photos et son rapport, combien de temps après la prestation ?",
-      "Devis et factures : la durée imposée par la loi pour la comptabilité, à confirmer avec votre comptable.",
-    ],
-  },
-  {
-    id: "prestataires",
-    titre: "Prestataires",
-    quoi: "Chaque entreprise qui traite des données pour nous, son pays et ce qu'elle fait. Puis les garanties pour les transferts hors de l'Union européenne.",
-    connu: [
-      "Hetzner (Allemagne) : hébergement du site.",
-      "Resend (États-Unis) : envoi des messages du formulaire, à confirmer.",
-      "Messagerie e-mail : laquelle, à confirmer.",
-      "WhatsApp (Irlande, transferts possibles hors de l'Union européenne) : messages et appels, à confirmer.",
-      "Accountable (Belgique) : facturation et comptabilité, à confirmer.",
-      "Stripe (Irlande) : paiements en ligne, éventuellement.",
-      "Les entreprises partenaires : seulement les données nécessaires à l'intervention (article 13.3). Elles agissent comme sous-traitants au sens du RGPD et effacent les données à la fin de chaque mission.",
-    ],
-    questions: [
-      "Confirmez-vous chaque ligne ci-dessus ? Quelle messagerie e-mail ?",
-      "Un autre outil (agenda, stockage des photos, application des partenaires) ?",
-    ],
-  },
-  {
-    id: "droits",
-    titre: "Vos droits",
-    quoi: "Accès, correction, suppression, portabilité, limitation, opposition, retrait d'un accord donné (photos). Où écrire, en combien de temps nous répondons, et la plainte.",
-    connu: [
-      "Réponse dans un délai d'un mois (RGPD, article 12).",
-      "Plainte possible auprès de l'Autorité de protection des données.",
-    ],
-    questions: ["Par quel moyen voulez-vous recevoir ces demandes (e-mail, courrier) ?"],
-  },
-  {
-    id: "securite",
-    titre: "Sécurité",
-    quoi: "Les mesures concrètes, en quelques lignes.",
-    connu: [
-      "Le site est servi en HTTPS.",
-      "Les partenaires sont tenus à la confidentialité et ne gardent aucune donnée en dehors de l'application de Trousso.",
-      "Une fuite de données chez un partenaire doit nous être signalée dans les 24 heures.",
-    ],
-    questions: [
-      "Double authentification sur vos comptes (e-mail, WhatsApp, facturation) ?",
-      "Qui, chez Trousso, a accès aux demandes et aux photos ?",
-    ],
-  },
-  {
-    id: "modifications",
-    titre: "Mises à jour de cette page",
-    quoi: "Le numéro de version et la date, et comment nous prévenons les clients d'un changement.",
-    connu: ["Les conditions générales renvoient à cette page (article 13.3)."],
-    questions: ["Prévenez-vous les clients en cours par e-mail quand la page change ?"],
-  },
-];
-const articles = sections.map(({ id, titre }, i) => ({ id, numero: i + 1, titre }));
+};
+const f = (texte: string) => frenchSpacing(remplir(texte), "fr");
 ---
 
 <LegalLayout
-  title={s.title}
+  title={meta.title}
+  version={meta.version}
   description={f(`Comment ${site.name} traite les données envoyées par le formulaire et pendant une prestation.`)}
   chemin={route.path}
-  version="Version 1, [date]"
-  articles={articles}
+  articles={sections.map(({ id, numero, titre }) => ({ id, numero, titre }))}
   unite="sections"
 >
-  <Provisoire repere="Page en préparation">
-    <p class="intro">
-      {f(
-        "Cette page se rédige section par section. Sous chaque titre : ce qu'il faut y écrire, ce que nous savons déjà, et les questions encore ouvertes.",
+  {sections.map((s) => (
+    <Article n={s.numero} id={s.id} titre={frenchSpacing(s.titre, "fr")}>
+      {s.blocs.map((b) =>
+        b.type === "liste" ? (
+          <ul>
+            {b.items.map((i) => (
+              <li>
+                <Texte texte={f(i)} liens={liens} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          b.type !== "formulaire" && (
+            <p>
+              <Texte texte={f(b.texte)} liens={liens} />
+            </p>
+          )
+        ),
       )}
-    </p>
-  </Provisoire>
-  {sections.map((section, i) => (
-    <Article n={i + 1} id={section.id} titre={section.titre}>
-      <Provisoire repere="À rédiger">
-        <p class="quoi">{f(section.quoi)}</p>
-        <p class="etiquette">Déjà connu</p>
-        <ul>
-          {section.connu.map((ligne) => (
-            <li>
-              <Texte texte={f(ligne)} />
-            </li>
-          ))}
-        </ul>
-        <p class="etiquette question">À décider</p>
-        <ul>
-          {section.questions.map((ligne) => (
-            <li>{f(ligne)}</li>
-          ))}
-        </ul>
-      </Provisoire>
     </Article>
   ))}
-  <p class="renvoi">
-    Les règles sur les photos et les données sont aussi dans les{" "}
-    <a class="lien" href={`${conditions}#article-13`}>
-      conditions générales, article 13
-    </a>
-    .
-  </p>
 </LegalLayout>
 
 <style>
-  .intro {
-    margin-bottom: 48px;
-    font-size: 21px;
-    line-height: 1.5;
-  }
-  .quoi {
-    margin-bottom: 16px;
-  }
-  .etiquette {
-    margin: 16px 0 4px;
-    color: var(--gris);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .question {
-    color: #5b3fd6;
+  p + ul {
+    margin-top: 12px;
   }
   ul {
     margin: 0;
@@ -207,9 +66,10 @@ const articles = sections.map(({ id, titre }, i) => ({ id, numero: i + 1, titre 
     color: var(--gris);
   }
   li + li {
-    margin-top: 4px;
+    margin-top: 10px;
   }
-  .renvoi {
-    margin-top: 48px;
+  li :global(em) {
+    font-style: normal;
+    font-weight: 700;
   }
 </style>

@@ -30,7 +30,7 @@ export function lire(source: string) {
       else if (ligne) formulaire.champs.push(ligne);
       continue;
     }
-    const titre = ligne.match(/^## (?:Article (\d+)\. )?(.+)$/);
+    const titre = ligne.match(/^## (?:(?:Article )?(\d+)\. )?(.+)$/);
     if (titre) {
       const numero = titre[1] ? Number(titre[1]) : undefined;
       courante = { id: numero ? `article-${numero}` : "annexe", numero, titre: titre[2], blocs: [] };

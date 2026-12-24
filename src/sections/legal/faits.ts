@@ -23,6 +23,7 @@ export const faits = {
 export const remplir = (texte: string) =>
   texte
     .replaceAll("TVA [numéro]", `TVA ${faits.tva}`)
+    .replaceAll("[responsable]", faits.responsable)
     .replaceAll("[forme juridique]", faits.forme)
     .replaceAll("[adresse]", faits.siege)
     .replaceAll("[BCE]", faits.bce)

@@ -1,15 +1,16 @@
 ---
-// Renders **bold** and bracketed placeholders (a visible mark, brackets kept); a placeholder named in `liens` becomes a link.
+// Renders **bold**, _italic_ and bracketed placeholders (a visible mark, brackets kept); a placeholder named in `liens` becomes a link.
 interface Props {
   texte: string;
   liens?: Record<string, { href: string; texte: string }>;
 }
 const { texte, liens = {} } = Astro.props;
-const morceaux = texte.split(/(\*\*[^*]+\*\*|\[[^\]]+\])/).filter(Boolean);
+const morceaux = texte.split(/(\*\*[^*]+\*\*|_[^_]+_|\[[^\]]+\])/).filter(Boolean);
 ---
 
 {morceaux.map((m) => {
   if (m.startsWith("**")) return <strong>{m.slice(2, -2)}</strong>;
+  if (m.startsWith("_")) return <em>{m.slice(1, -1)}</em>;
   if (!m.startsWith("[")) return m;
   const lien = liens[m.slice(1, -1)];
   return lien ? (
