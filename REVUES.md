@@ -415,3 +415,8 @@ Deux structures : A « le trousseau des biens » (chaque étiquette du trousseau
 ## /agences, habillage (23/12/2026)
 
 **Raphael :** « Choisis celui que tu préfères » : A, avec le milieu de B (avis du directeur). Directeur sur l'habillage : on montre. Corrigé avant de montrer : la remise de 5 % du formulaire semblait contredire « pas de remise au volume » (la phrase des prix explique maintenant que la remise Logement prêt vaut pour un même bien) ; les prix rentrés dans la colonne de la page ; la légende « Exemple » sous les étiquettes ; libellés Avant/Après et choix de pièce lisibles sur l'encre. Visiteur (gestionnaire locative, Etterbeek) : continue, enverrait un premier studio pour essayer ; voudrait un devis type complet, un ordre de grandeur du délai d'intervention, savoir qui est derrière, et ce que le rapport apporte au dossier (étape 4 réécrite). Laissé : « Un seul numéro » redit l'accroche, mais c'est la consigne de Raphael ; le bouton d'appel rond qui couvre du texte en passant sur téléphone, comme sur les autres pages ; les quatre cartes empilées de « Ce qui change » sur téléphone.
+
+## Page 404, structures en gris (24/12/2026)
+
+- Directeur : on montre, structure A. B écarté : « Vous cherchiez peut-être » fait gabarit et allonge la page pour dire ce que le trousseau dit déjà.
+- À l'habillage : sur téléphone, le haut des étiquettes doit se voir dans le premier écran ; les trois petits liens respirent ou disparaissent ; les étiquettes doivent se lire comme des liens sans le survol.

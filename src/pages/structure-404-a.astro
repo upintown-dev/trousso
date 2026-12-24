@@ -1,0 +1,24 @@
+---
+import "../sections/accueil/accueil.css";
+import Tete from "../sections/accueil/Tete.astro";
+import Entete from "../sections/accueil/Entete.astro";
+import Pied from "../sections/accueil/Pied.astro";
+import Gris from "../sections/introuvable/Gris.astro";
+import { meta } from "../sections/introuvable/contenu";
+
+export const prerender = true;
+---
+
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <Tete title={`${meta.title} | Trousso`} description={meta.description} chemin="/structure-404-a" noindex />
+  </head>
+  <body class="accueil">
+    <Entete racine="/" />
+    <main>
+      <Gris structure="a" />
+    </main>
+    <Pied racine="/" />
+  </body>
+</html>

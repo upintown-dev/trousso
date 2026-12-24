@@ -102,3 +102,9 @@ Un seul gabarit pour les quatre services : chaque page change de couleur, de pho
 - **Ce qu'il doit comprendre vite** : un seul contact pour tous ses biens, un devis par bien sous 24 h avec la date de fin écrite, l'accès réglé sans lui, un rapport photo à transmettre.
 - **Ce qu'il fait en partant** : il envoie un premier bien (adresse, photos, date) par le formulaire, ou il appelle ; ou il garde la page pour le prochain départ de locataire.
 - **Ce que la page ne dit pas** : ni logos, ni témoignages, ni chiffres, ni syndics, ni tarif agence ou remise au volume. La preuve, c'est la méthode : le déroulé, la date écrite, l'exemple de rapport.
+
+## Page introuvable (404) (24/12/2026)
+
+Qui arrive : quelqu'un qui a suivi un lien mort ou tapé une adresse de travers. Un ancien lien de l'ancien site, un résultat Google périmé, un article retiré, un lien partagé et mal copié. Il ne cherchait pas cette page : il voulait un service, un prix ou un numéro.
+
+Sa question : « Où est ce que je cherchais ? ». Il doit repartir en un geste vers un service, l'accueil ou le téléphone, sans avoir l'impression d'être tombé hors du site.
