@@ -217,7 +217,9 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
         opacity 0.2s,
         visibility 0.2s;
     }
-    .flottant[data-cache] {
+    /* Hidden while the visitor reads downwards, so it never sits on the text; back on the way up. */
+    .flottant[data-cache],
+    .flottant[data-lecture]:not([open]) {
       opacity: 0;
       visibility: hidden;
     }
@@ -295,6 +297,17 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
       if (visibles.size) flottant.open = false;
     });
     zones.forEach((z) => vue.observe(z));
+    let avant = scrollY;
+    addEventListener(
+      "scroll",
+      () => {
+        const ecart = scrollY - avant;
+        if (Math.abs(ecart) < 12) return;
+        flottant.toggleAttribute("data-lecture", ecart > 0);
+        avant = scrollY;
+      },
+      { passive: true },
+    );
     flottant.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (flottant.open = false)));
   }
 </script>
