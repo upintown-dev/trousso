@@ -10,7 +10,7 @@ Le responsable du traitement de vos données est [responsable], entrepreneur ind
 ## 2. Données traitées et pourquoi
 
 - _Votre demande de devis._ Les services choisis, votre nom, votre téléphone ou e-mail, la commune, la date de la visite ou de l'acte, votre message et vos photos. Nous les utilisons pour préparer le devis, à votre demande (mesures précontractuelles, article 6.1.b du RGPD). La demande nous arrive par e-mail et est enregistrée dans notre outil de suivi des dossiers.
-- _Nos échanges._ E-mails, messages WhatsApp et appels, pour préparer et suivre la prestation. Les messages WhatsApp sont reçus et envoyés depuis notre outil de suivi des dossiers. Nous ne vous écrivons sur WhatsApp que si vous nous y avez écrit, ou si vous l'avez demandé dans le formulaire. Les appels ne sont pas enregistrés.
+- _Nos échanges._ E-mails, messages WhatsApp et appels, pour préparer et suivre la prestation. Les appels ne sont pas enregistrés.
 - _La prestation._ L'adresse du logement, le nom et les coordonnées des personnes de contact, les modalités d'accès et de remise des clés, le devis, le rapport photo et la facture. Nous les utilisons pour exécuter le contrat (article 6.1.b), et pour respecter nos obligations comptables et fiscales (article 6.1.c).
 - _Les paiements._ Le montant, la date, le nom du titulaire du compte et la communication du virement, pour rattacher chaque paiement à son dossier. Nous ne voyons ni ne gardons jamais vos données de carte : le paiement par carte est traité par notre banque.
 - _Une demande d'avis._ Après la prestation, nous pouvons vous envoyer un seul message pour vous demander un avis Google (intérêt légitime, article 6.1.f). Vous pouvez le refuser d'un simple message. Nous ne vous envoyons aucune publicité.
