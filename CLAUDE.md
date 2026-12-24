@@ -44,7 +44,8 @@ One branch, `main`. A base is a folder (`src/styles/bases/<base>/`), never a bra
 - `src/i18n/`: `config.ts` (languages), `ui.ts` (interface strings, one dictionary per language), `routes.ts` (the map of
   every page in every language: paths, hreflang, switcher, sitemap).
 - `src/pages/[...path].astro`: renders every static page from the routes map with a view from `src/views/`.
-  `contact.astro`, `[locale]/contact.astro`, `404.astro`, `review.ts` and `api/health.ts` run on the server.
+  `contact.astro`, `[locale]/contact.astro`, `review.ts` and `api/health.ts` run on the server. `404.astro` is built
+  ahead; `redirects.json.ts` writes the old URLs for `server.mjs`, which answers them with a 301.
 - `src/components/ui/`: primitives (Button, Card, Field, Icon). `src/components/`: sections (Header, Hero, Services,
   Reviews, Zone, Process, Faq, Cta, Footer, FloatingContact, LanguageSwitcher, PreviewBanner) and `ZoneMap` (map of
   the communes served with a "do you come to my place?" field, restyled through `--zone-*` variables; mockups use it).
