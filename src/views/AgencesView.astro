@@ -557,11 +557,26 @@ const photos = { grenier, sejour, jardin };
     .deroule {
       padding: 44px 20px;
     }
+    /* One pale card holds the four points instead of four cards filling two screens. */
     .points {
       grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 20px 26px;
+      border-radius: 22px;
+      background: var(--pale);
     }
     .points li {
-      padding: 22px 20px 24px;
+      gap: 10px;
+      padding: 0;
+      border-radius: 0;
+    }
+    .points h3 :global(.marque) {
+      padding: 8px 16px 8px 14px;
+      font-size: 16px;
+    }
+    .points p {
+      font-size: 16px;
+      line-height: 1.5;
     }
     .prix {
       padding-top: 56px;
