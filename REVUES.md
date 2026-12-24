@@ -420,3 +420,10 @@ Deux structures : A « le trousseau des biens » (chaque étiquette du trousseau
 
 - Directeur : on montre, structure A. B écarté : « Vous cherchiez peut-être » fait gabarit et allonge la page pour dire ce que le trousseau dit déjà.
 - À l'habillage : sur téléphone, le haut des étiquettes doit se voir dans le premier écran ; les trois petits liens respirent ou disparaissent ; les étiquettes doivent se lire comme des liens sans le survol.
+
+## Page 404, habillage (24/12/2026)
+
+- Raphael : structure A.
+- Directeur : on montre. Retouches faites : « Extérieurs » n'est plus caché par l'étiquette de devant sur téléphone ; pas de bouton d'appel flottant sur cette page courte (il se posait sur le pied). Laissé : le prix de « Vidage », très penchée, reste petit sur ordinateur.
+- Visiteur (Nadia, vide l'appartement de sa mère, ancien lien Google, téléphone) : ne savait pas qu'on peut toucher les étiquettes. L'accroche le dit maintenant : « touchez un service pour ouvrir sa page ». Le rond blanc des boutons orange lui a semblé un défaut : c'est le bouton du site, laissé tel quel.
+- Panneau d'appel retiré : lavande comme le haut, il le collait et répétait le téléphone.

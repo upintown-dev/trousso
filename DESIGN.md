@@ -108,3 +108,7 @@ Pour les agences immobilières et les gestionnaires locatifs, aussi envoyée en 
 - « Les mêmes prix pour tout le monde » : quatre cartes bordées de la couleur du service, l'étiquette couleur pour le nom, le prix d'entrée et son unité ; elles défilent de côté sur téléphone. Pas de tarif agence ni de remise au volume ; la remise Logement prêt vaut bien par bien.
 - Fin de page : FAQ courte, le formulaire de l'accueil titré « Un bien à remettre en état ? », le pied. « Agences » est dans le menu et dans le pied.
 - Sur téléphone, « Ce qui change pour une agence » tient dans une seule carte pâle : les quatre points s'y suivent, au lieu de quatre cartes sur deux écrans.
+
+## Page 404
+
+Construite au build (images prêtes), les anciennes adresses sont redirigées par `server.mjs`. Haut lavande court comme l'accueil : « Page introuvable », « Cette clé n'ouvre aucune porte », retour à l'accueil et téléphone. À droite, le trousseau : ses quatre étiquettes sont les quatre services (photo, nom, prix d'entrée, flèche), chacune un lien vers sa page. Sur téléphone, le trousseau vient juste sous le titre. Pas de panneau d'appel ni de bouton flottant : la page s'arrête sur le pied.
