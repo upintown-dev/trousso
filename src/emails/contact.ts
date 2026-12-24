@@ -10,7 +10,6 @@ export interface ContactRequest {
   name: string;
   email: string;
   phone?: string | null;
-  whatsapp?: boolean;
   serviceLabel: string | null;
   message: string;
 }
@@ -22,9 +21,6 @@ const copy = {
     name: "Nom",
     email: "E-mail",
     phone: "Téléphone",
-    whatsapp: "WhatsApp",
-    whatsappYes: "Accepte une réponse sur WhatsApp",
-    whatsappNo: "Non demandé",
     service: "Service",
     language: "Langue",
     none: "Non renseigné",
@@ -47,9 +43,6 @@ const copy = {
     name: "Naam",
     email: "E-mail",
     phone: "Telefoon",
-    whatsapp: "WhatsApp",
-    whatsappYes: "Aanvaardt een antwoord via WhatsApp",
-    whatsappNo: "Niet gevraagd",
     service: "Dienst",
     language: "Taal",
     none: "Niet ingevuld",
@@ -72,9 +65,6 @@ const copy = {
     name: "Name",
     email: "Email",
     phone: "Phone",
-    whatsapp: "WhatsApp",
-    whatsappYes: "Accepts a reply on WhatsApp",
-    whatsappNo: "Not asked",
     service: "Service",
     language: "Language",
     none: "Not given",
@@ -114,7 +104,6 @@ export function businessEmail(r: ContactRequest) {
           [c.name, esc(r.name)],
           [c.email, `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`],
           [c.phone, r.phone ? esc(r.phone) : c.none],
-          ...(r.phone ? [[c.whatsapp, r.whatsapp ? c.whatsappYes : c.whatsappNo] as [string, string]] : []),
           [c.service, esc(service)],
           [c.language, language],
         ]),
@@ -129,7 +118,6 @@ export function businessEmail(r: ContactRequest) {
       f(`${c.name}: ${r.name}`),
       f(`${c.email}: ${r.email}`),
       f(`${c.phone}: ${r.phone || c.none}`),
-      ...(r.phone ? [f(`${c.whatsapp}: ${r.whatsapp ? c.whatsappYes : c.whatsappNo}`)] : []),
       f(`${c.service}: ${service}`),
       f(`${c.language}: ${language}`),
       "",
