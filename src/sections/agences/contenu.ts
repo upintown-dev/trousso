@@ -67,6 +67,8 @@ export const agence = {
 
 export const prixLien = "Ce que comprend chaque service";
 
+export const exempleLien = "Un devis type : 2 chambres à Ixelles, avec la remise";
+
 export const prix = {
   titre: "Les mêmes prix pour tout le monde",
   texte:

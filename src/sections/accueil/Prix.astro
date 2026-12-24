@@ -55,7 +55,7 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
       </li>
     ))}
   </ol>
-  <div class="formule" data-reveal="carte">
+  <div id="exemple" class="formule" data-reveal="carte">
     <div class="remise">
       <p>{formule.nom}</p>
       <strong>{Math.round(remise.taux * 100)}&nbsp;% de remise dès trois services</strong>
@@ -115,6 +115,7 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
     display: none;
   }
   .formule {
+    scroll-margin-top: 110px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content max-content;
     gap: 28px clamp(40px, 4.4vw, 72px);

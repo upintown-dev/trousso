@@ -25,6 +25,7 @@ import {
   meta,
   prix,
   prixLien,
+  exempleLien,
   questions,
 } from "../sections/agences/contenu";
 import { contactLinks, site } from "../data/site";
@@ -146,6 +147,9 @@ const photos = { grenier, sejour, jardin };
             {f(prix.texte)}
             <a class="lien" href="/services">
               {prixLien}
+            </a>
+            <a class="lien" href="/#exemple">
+              {f(exempleLien)}
             </a>
           </p>
         </div>
