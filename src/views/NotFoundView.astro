@@ -44,7 +44,7 @@ const place = [-1.5, -0.5, 0.5, 1.5];
           <Trousseau eager>
             {services.map((s, i) => (
               <a
-                class="pend"
+                class:list={["pend", s.id]}
                 href={s.page}
                 style={`--k:${place[i]};--k2:${Math.abs(place[i])};--rang:${i}`}
                 data-zone="introuvable"
@@ -75,7 +75,7 @@ const place = [-1.5, -0.5, 0.5, 1.5];
         </nav>
       </section>
     </main>
-    <Pied racine="/" />
+    <Pied racine="/" flottant={false} />
     <script>
       import "../sections/accueil/mouvement";
     </script>
@@ -219,6 +219,10 @@ const place = [-1.5, -0.5, 0.5, 1.5];
     }
     .nom strong {
       font-size: 34px;
+    }
+    /* The tag in front hides the left of the last one: its words move to the part that shows. */
+    .jardin .nom {
+      padding-left: 48px;
     }
     .intro {
       order: 3;
