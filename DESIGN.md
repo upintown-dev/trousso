@@ -54,7 +54,7 @@ Une seule courbe (`--ease-out`).
 
 ## Téléphone
 
-Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement dans le bouton rond et le contact). Les cartes défilent de côté. La frise devient verticale, un jour par ligne, et l'étiquette transparente devient une carte blanche. Le formulaire passe avant les coordonnées, en une colonne ; la liste des communes laisse place à une phrase. Pas de barre fixe : un bouton rond orange flottant, caché tant que le bouton du haut, le contact ou le pied sont visibles.
+Deux boutons sur une ligne en haut (devis et téléphone ; WhatsApp seulement dans le bouton rond et le contact). Les cartes défilent de côté. La frise devient verticale, un jour par ligne, et l'étiquette transparente devient une carte blanche. Le formulaire passe avant les coordonnées, en une colonne ; la liste des communes laisse place à une phrase. Pas de barre fixe : un bouton rond orange flottant, caché tant que le bouton du haut, le contact ou le pied sont visibles, et pendant qu'on descend la page (il ne cache jamais le texte qu'on lit) ; il revient dès qu'on remonte. Dans le formulaire, les quatre services tiennent sur deux rangées, sans défilement.
 
 ## Section de la date (accueil)
 
@@ -107,3 +107,4 @@ Pour les agences immobilières et les gestionnaires locatifs, aussi envoyée en 
 - Déroulé d'un bien sur panneau encre : les quatre étapes accrochées à un fil (œillets pâles, pas de numéros), le rapport photo de l'accueil en face (`RapportVues`, même composant). Sur l'encre, le choix de pièce s'inverse : pâle quand il est choisi.
 - « Les mêmes prix pour tout le monde » : quatre cartes bordées de la couleur du service, l'étiquette couleur pour le nom, le prix d'entrée et son unité ; elles défilent de côté sur téléphone. Pas de tarif agence ni de remise au volume ; la remise Logement prêt vaut bien par bien.
 - Fin de page : FAQ courte, le formulaire de l'accueil titré « Un bien à remettre en état ? », le pied. « Agences » est dans le menu et dans le pied.
+- Sur téléphone, « Ce qui change pour une agence » tient dans une seule carte pâle : les quatre points s'y suivent, au lieu de quatre cartes sur deux écrans.
