@@ -114,9 +114,9 @@ version: Version 1, [date]
 
 ## Article 10. Paiement
 
-10.1. Le Devis peut prévoir un acompte, payable à son acceptation. Il est déduit de la facture finale.
+10.1. Pour un Consommateur, un acompte de 50 % du prix est payable à l'acceptation du Devis. Pour un professionnel, le Devis peut prévoir un acompte. L'intervention n'est planifiée qu'après réception de l'acompte. L'acompte est déduit de la facture finale.
 
-10.2. La facture est émise à la remise du Rapport. Elle est payable par virement dans les 8 jours pour un Consommateur et dans les 30 jours pour un professionnel, sauf autre délai prévu au Devis. Lorsque la loi l'impose, la facture adressée à un professionnel est émise sous forme électronique structurée par le réseau Peppol.
+10.2. La facture est émise à la remise du Rapport. Elle est payable par virement ou par le lien de paiement qui l'accompagne, dans les 8 jours pour un Consommateur et dans les 30 jours pour un professionnel, sauf autre délai prévu au Devis. Lorsque la loi l'impose, la facture adressée à un professionnel est émise sous forme électronique structurée par le réseau Peppol.
 
 10.3. **Professionnels.** Tout retard de paiement donne lieu de plein droit aux intérêts et à l'indemnité forfaitaire pour frais de recouvrement prévus par la loi du 2 août 2002 concernant la lutte contre le retard de paiement dans les transactions commerciales.
 
