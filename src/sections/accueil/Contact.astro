@@ -95,10 +95,14 @@ const lieux = [
         Votre nom
         <input name="name" required autocomplete="name" />
       </label>
-      <label class="champ">
-        Téléphone ou e-mail
-        <input name="joindre" required />
-      </label>
+      <div class="champ joindre">
+        <label for="joindre">Téléphone ou e-mail</label>
+        <input id="joindre" name="joindre" required />
+        <label class="whatsapp" data-whatsapp hidden>
+          <input type="checkbox" name="whatsapp" />
+          Vous pouvez me répondre sur WhatsApp
+        </label>
+      </div>
       <div class="champ commune" data-commune>
         <label for="commune">Commune du logement</label>
         <input
@@ -427,6 +431,28 @@ const lieux = [
     font-weight: 400;
     line-height: 1.35;
   }
+  /* The first row aligns on its labels: the WhatsApp choice below the contact field must not push its neighbour down. */
+  .deux > :nth-child(-n + 2) {
+    align-self: start;
+  }
+  .whatsapp {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .whatsapp[hidden] {
+    display: none;
+  }
+  .champ .whatsapp input {
+    width: 20px;
+    min-height: 0;
+    height: 20px;
+    padding: 0;
+    accent-color: var(--encre);
+  }
   .hors-zone {
     color: var(--gris);
     font-size: 15px;
@@ -633,6 +659,14 @@ const lieux = [
     joindre: "Indiquez un téléphone ou un e-mail.",
     commune: "Indiquez la commune du logement.",
   };
+  // WhatsApp needs a phone number: the choice shows only once one is typed, and is dropped if it becomes an e-mail.
+  const joindre = form.querySelector<HTMLInputElement>('[name="joindre"]')!;
+  const whatsapp = form.querySelector<HTMLElement>("[data-whatsapp]")!;
+  joindre.addEventListener("input", () => {
+    const telephone = !joindre.value.includes("@") && joindre.value.replace(/\D/g, "").length >= 8;
+    whatsapp.hidden = !telephone;
+    if (!telephone) whatsapp.querySelector("input")!.checked = false;
+  });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const vide = [...form.querySelectorAll<HTMLInputElement>("[required]")].find((c) => !c.value.trim());

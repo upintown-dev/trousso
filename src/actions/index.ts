@@ -20,17 +20,26 @@ export const server = {
       name: z.string({ error: "name" }).trim().min(1, "name").max(120, "name"),
       email: z.email({ error: "email" }),
       phone: optionalText.refine((value) => !value || /^[+\d][\d\s./-]{7,}$/.test(value), { message: "phone" }),
+      whatsapp: z.literal("on").nullish(),
       service: optionalText,
       message: z.string({ error: "messageShort" }).trim().min(10, "messageShort").max(5000, "messageLong"),
       // Honeypot: hidden field, real visitors leave it empty.
       website: z.string().max(0, "spam").nullish(),
     }),
-    handler: async ({ locale, name, email, phone, service, message }) => {
+    handler: async ({ locale, name, email, phone, whatsapp, service, message }) => {
       const entry = service ? await getEntry("services", `${locale}/${service}`) : undefined;
       const answer = { service: entry ? service! : "autre" };
       // A mockup never writes to the business it imitates.
       if (preview) return answer;
-      const request = { locale, name, email, phone, message, serviceLabel: entry?.data.title ?? null };
+      const request = {
+        locale,
+        name,
+        email,
+        phone,
+        whatsapp: whatsapp === "on",
+        message,
+        serviceLabel: entry?.data.title ?? null,
+      };
 
       // 1. Notify the business. This one must succeed.
       const { error } = await resend.emails.send({
