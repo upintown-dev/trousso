@@ -112,3 +112,7 @@ Pour les agences immobilières et les gestionnaires locatifs, aussi envoyée en 
 ## Page 404
 
 Construite au build (images prêtes), les anciennes adresses sont redirigées par `server.mjs`. Haut lavande court comme l'accueil : « Page introuvable », « Cette clé n'ouvre aucune porte », retour à l'accueil et téléphone. À droite, le trousseau : ses quatre étiquettes sont les quatre services (photo, nom, prix d'entrée, flèche), chacune un lien vers sa page. Sur téléphone, le trousseau vient juste sous le titre. Pas de panneau d'appel ni de bouton flottant : la page s'arrête sur le pied.
+
+## Images de partage (en attente de validation)
+
+Structure B, 1200 × 630, rendues par la route de développement `/partage/<id>` : fond lavande, au centre le logo, une pastille encre (« Services », « Blog », la zone ou le public), le titre en grand et une ligne en encre (prix d'entrée et devis gratuit sous 24 h sur les services, « Devis gratuit sous 24 h » sur l'accueil). De chaque côté un trousseau ; la clé seulement à droite, pointée hors du cadre. Quatre étiquettes sur les pages générales, le même service des deux côtés (ses deux photos, anneau plus petit) sur une page de service. Le carré central (630 px) ne contient que le texte. Le prix sur l'image se régénère si un tarif change. Textes dans `src/sections/partage/cartes.ts`. Articles : l'image par défaut.
