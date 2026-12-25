@@ -40,6 +40,12 @@ const base = Astro.site!;
 const adresse = new URL(route.path, base).href;
 const blog = await href({ kind: "blog" }, "fr");
 const image = cover ? new URL((await getImage({ src: cover, width: 1200 })).src, base).href : undefined;
+const partage = cover
+  ? {
+      src: (await getImage({ src: cover, width: 1200, height: 630, fit: "cover", format: "jpeg", quality: 80 })).src,
+      alt: coverAlt ?? title,
+    }
+  : undefined;
 const schema = [
   blogPosting(base, { title, description, url: adresse, date, updated, image }, "fr"),
   breadcrumbs([
@@ -54,7 +60,7 @@ const schema = [
 <!doctype html>
 <html lang="fr-BE">
   <head>
-    <Tete title={`${title} | Trousso`} description={description} chemin={route.path} />
+    <Tete title={`${title} | Trousso`} description={description} chemin={route.path} image={partage} />
     {schema.map((x) => (
       <script type="application/ld+json" set:html={JSON.stringify(x)} />
     ))}

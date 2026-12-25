@@ -3,6 +3,8 @@ title: "Encombrants à Bruxelles : gratuit, Recypark ou débarras ?"
 urlSlug: encombrants-bruxelles
 excerpt: "La Région enlève gratuitement 3 m³ d'encombrants par an et par ménage. Parfait pour un vieux canapé, trop peu pour un appartement entier. Voici quoi choisir, et quand."
 description: "Encombrants à Bruxelles : la collecte gratuite de Bruxelles-Propreté, les Recyparks et leurs limites, et quand un débarras complet devient plus simple."
+cover: ../../../assets/blog/encombrants-bruxelles/encombrants-bruxelles.webp
+coverAlt: "Fauteuil en cuir, chaise, matelas roulé et carton posés sur le trottoir devant une façade bruxelloise"
 date: 2026-12-25
 service: vidage
 faq:

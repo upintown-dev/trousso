@@ -3,6 +3,8 @@ title: "Prix d'un vide maison à Bruxelles : ce qui fait le prix"
 urlSlug: prix-vide-maison-bruxelles
 excerpt: "Le volume compte le plus, mais l'étage, le stationnement et ce qu'il y a à trier pèsent aussi. Voici comment se construit le prix d'un vide maison, et comment comparer les devis."
 description: "Combien coûte un vide maison à Bruxelles ? Prix au m³, ce qui fait monter la facture, les offres gratuites, et comment comparer deux devis."
+cover: ../../../assets/blog/prix-vide-maison-bruxelles/prix-vide-maison-bruxelles.webp
+coverAlt: "Cartons empilés, diable et lampadaire ancien dans une pièce vide au parquet en chêne"
 date: 2026-12-25
 service: vidage
 faq:

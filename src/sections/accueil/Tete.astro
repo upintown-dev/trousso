@@ -10,8 +10,10 @@ interface Props {
   chemin?: string;
   noindex?: boolean;
   partage?: string;
+  /** A page's own share image (an article cover), 1200 × 630 JPEG, used instead of the share card. */
+  image?: { src: string; alt: string };
 }
-const { title, description, chemin = "/", noindex = false, partage = "defaut" } = Astro.props;
+const { title, description, chemin = "/", noindex = false, partage = "defaut", image } = Astro.props;
 const adresse = new URL(chemin, Astro.site).href;
 const carte = cartes.find((c) => c.id === partage);
 if (!carte) throw new Error(`No share image "${partage}" in src/sections/partage/cartes.ts`);
@@ -35,9 +37,9 @@ if (!carte) throw new Error(`No share image "${partage}" in src/sections/partage
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={adresse} />
-<meta property="og:image" content={new URL(`/og/${carte.id}.jpg`, Astro.site).href} />
+<meta property="og:image" content={new URL(image?.src ?? `/og/${carte.id}.jpg`, Astro.site).href} />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={carte.alt} />
+<meta property="og:image:alt" content={image?.alt ?? carte.alt} />
 <meta name="twitter:card" content="summary_large_image" />

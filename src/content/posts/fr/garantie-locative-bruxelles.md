@@ -3,6 +3,8 @@ title: "Garantie locative à Bruxelles : la récupérer après l'état des lieux
 urlSlug: garantie-locative-bruxelles
 excerpt: "La garantie revient au locataire dans les deux mois qui suivent son départ, s'il a rempli ses obligations. Ce qui se joue, c'est l'état des lieux de sortie."
 description: "Garantie locative à Bruxelles : montant maximum, délai de restitution, accord du propriétaire, et comment préparer l'état des lieux de sortie pour la récupérer."
+cover: ../../../assets/blog/garantie-locative-bruxelles/garantie-locative-bruxelles.webp
+coverAlt: "Escabeau en bois, bac à peinture, pot de peinture et enduit au pied d'un mur lavande"
 date: 2026-12-25
 service: nettoyage
 faq:

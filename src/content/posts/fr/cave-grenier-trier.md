@@ -4,8 +4,8 @@ urlSlug: cave-grenier-trier-garder-donner-jeter
 excerpt: "Ce sont les pièces qu'on vide en dernier et qui prennent le plus de temps. Trois tas et quelques règles simples suffisent."
 description: "Vider une cave ou un grenier à Bruxelles : trier en trois tas, ce qui peut servir, ce qui se recycle, et les produits à traiter à part."
 date: 2026-12-25
-cover: ../../../assets/images/grenier-vide.jpg
-coverAlt: "Une personne empile des cartons dans un grenier presque vide"
+cover: ../../../assets/blog/cave-grenier-trier/cave-grenier-trier.webp
+coverAlt: "Caisses en bois avec des livres et de la vaisselle, et une vieille valise, prêtes à être triées"
 service: vidage
 ---
 

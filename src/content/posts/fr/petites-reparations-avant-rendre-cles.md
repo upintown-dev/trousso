@@ -4,8 +4,8 @@ urlSlug: petites-reparations-avant-de-rendre-les-cles
 excerpt: "Les retenues sur garantie portent souvent sur des détails : un trou de cheville, un joint noirci, une clenche qui pend. La liste à passer pièce par pièce."
 description: "Avant une sortie de bail ou une vente à Bruxelles : les petites réparations à faire pièce par pièce, et ce qui demande un électricien ou un plombier."
 date: 2026-12-25
-cover: ../../../assets/images/joints-silicone-baignoire.jpg
-coverAlt: "Une personne refait le joint en silicone d'une baignoire"
+cover: ../../../assets/blog/petites-reparations-avant-rendre-cles/petites-reparations-avant-rendre-cles.webp
+coverAlt: "Caisse à outils ouverte, visseuse, poignée de porte, ampoules et pistolet à silicone sur un parquet"
 service: travaux
 ---
 
