@@ -1,7 +1,35 @@
 import { remise } from "../../data/tarifs";
-import { formule, ordre, services, type ServiceId } from "./services";
+import { intlDoc, langueDoc } from "../../i18n/client";
+import { textes } from "../../i18n/textes";
+import { formuleDe, ordre, servicesDe, type ServiceId } from "./services";
 
-const noms = Object.fromEntries(services.map((s) => [s.id, s.court])) as Record<ServiceId, string>;
+const l = langueDoc();
+const formule = formuleDe(l);
+const noms = Object.fromEntries(servicesDe(l).map((s) => [s.id, s.court])) as Record<ServiceId, string>;
+const taux = Math.round(remise.taux * 100);
+const m = textes({
+  fr: {
+    aucun: "Choisissez au moins un service",
+    remise: `${taux}\u00a0% de remise`,
+    proche: "C'est très proche\u00a0: appelez-nous plutôt.",
+    avant: "Tout est prêt la veille",
+    apres: "rapport photo compris",
+  },
+  nl: {
+    aucun: "Kies minstens één dienst",
+    remise: `${taux}% korting`,
+    proche: "Dat is wel erg kort dag: bel ons liever.",
+    avant: "Alles klaar de dag voordien",
+    apres: "fotoverslag inbegrepen",
+  },
+  en: {
+    aucun: "Choose at least one service",
+    remise: `${taux}% off`,
+    proche: "That's very soon: please call us instead.",
+    avant: "Everything ready the day before",
+    apres: "photo report included",
+  },
+})[l];
 const cases = [...document.querySelectorAll<HTMLInputElement>("[data-cle]")];
 const ecrire = (selecteur: string, texte: string) =>
   document.querySelectorAll(selecteur).forEach((e) => (e.textContent = texte));
@@ -9,9 +37,9 @@ const ecrire = (selecteur: string, texte: string) =>
 const afficher = () => {
   const liste = ordre.filter((s) => cases.find((c) => c.dataset.cle === s)?.checked);
   const quoi = liste.length === ordre.length ? formule.nom : liste.map((s) => noms[s]).join(" + ");
-  ecrire("[data-quoi]", liste.length ? quoi : "Choisissez au moins un service");
+  ecrire("[data-quoi]", liste.length ? quoi : m.aucun);
   const avecRemise = liste.length >= remise.desServices;
-  ecrire("[data-somme]", avecRemise ? `${Math.round(remise.taux * 100)}\u00a0% de remise` : "");
+  ecrire("[data-somme]", avecRemise ? m.remise : "");
 };
 
 cases.forEach((c) => c.addEventListener("change", afficher));
@@ -24,7 +52,7 @@ if (visite && dateDevis) dates(visite, dateDevis);
 function dates(visite: HTMLInputElement, dateDevis: HTMLInputElement) {
   const iso = (d: Date) =>
     [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-  const long = (d: Date) => d.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" });
+  const long = (d: Date) => d.toLocaleDateString(intlDoc(), { weekday: "long", day: "numeric", month: "long" });
   const aujourdhui = new Date();
   aujourdhui.setHours(12, 0, 0, 0);
 
@@ -41,12 +69,9 @@ function dates(visite: HTMLInputElement, dateDevis: HTMLInputElement) {
     const pret = veille(new Date(`${visite.value}T12:00`));
     const delai = (pret.getTime() - aujourdhui.getTime()) / 86_400_000;
     const proche = delai < 3;
-    ecrire(
-      "[data-reponse-avant]",
-      proche ? "C'est très proche\u00a0: appelez-nous plutôt." : "Tout est prêt la veille",
-    );
+    ecrire("[data-reponse-avant]", proche ? m.proche : m.avant);
     ecrire("[data-reponse-date]", proche ? "" : long(pret));
-    ecrire("[data-reponse-apres]", proche ? "" : "rapport photo compris");
+    ecrire("[data-reponse-apres]", proche ? "" : m.apres);
   }
 
   const defaut = new Date(aujourdhui);

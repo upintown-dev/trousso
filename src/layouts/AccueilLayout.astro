@@ -1,16 +1,19 @@
 ---
 import "../sections/accueil/accueil.css";
 import Tete from "../sections/accueil/Tete.astro";
+import { localeMeta } from "../i18n/config";
+import { langue } from "../i18n/langue";
 
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
+const l = langue(Astro.url);
 ---
 
 <!doctype html>
-<html lang="fr-BE">
+<html lang={localeMeta[l].htmlLang}>
   <head>
     <Tete title={title} description={description} partage="accueil" />
   </head>

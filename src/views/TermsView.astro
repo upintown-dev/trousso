@@ -4,30 +4,48 @@ import Article from "../sections/legal/Article.astro";
 import Texte from "../sections/legal/Texte.astro";
 import { lire } from "../sections/legal/document";
 import { remplir } from "../sections/legal/faits";
-import source from "../legal/conditions-generales.md?raw";
+import fr from "../legal/conditions-generales.md?raw";
+import nl from "../legal/nl/conditions-generales.md?raw";
+import en from "../legal/en/conditions-generales.md?raw";
 import { site } from "../data/site";
 import { href, type Route } from "../i18n/routes";
+import { textes } from "../i18n/langue";
 import { frenchSpacing } from "../lib/typography";
 
 const { route } = Astro.props as { route: Route };
-const { meta, sections } = lire(source);
-const confidentialite = await href({ kind: "privacy" }, route.locale);
+const l = route.locale;
+const { meta, sections } = lire({ fr, nl, en }[l]);
+const confidentialite = await href({ kind: "privacy" }, l);
 const liens = { "adresse du site": { href: confidentialite, texte: confidentialite } };
-const f = (texte: string) => frenchSpacing(remplir(texte), "fr");
+const f = (texte: string) => frenchSpacing(remplir(texte, l), l);
 const ancre = (numero: string) => `point-${numero.replace(".", "-")}`;
+const m = textes({
+  fr: {
+    description: `Conditions générales de service de ${site.name} : devis, prix, exécution, annulation, rétractation, paiement et responsabilité.`,
+    pdf: "/documents/trousso-conditions-generales.pdf",
+  },
+  nl: {
+    description: `Algemene voorwaarden van ${site.name}: offerte, prijs, uitvoering, annulering, herroeping, betaling en aansprakelijkheid.`,
+    pdf: "/documents/trousso-algemene-voorwaarden.pdf",
+  },
+  en: {
+    description: `${site.name}'s terms and conditions of service: quotes, prices, performance, cancellation, withdrawal, payment and liability.`,
+    pdf: "/documents/trousso-terms-and-conditions.pdf",
+  },
+})[l];
 ---
 
 <LegalLayout
   title={meta.title}
   surtitre={meta.kicker}
   version={meta.version}
-  description={`Conditions générales de service de ${site.name} : devis, prix, exécution, annulation, rétractation, paiement et responsabilité.`}
+  description={f(m.description)}
   chemin={route.path}
-  pdf="/documents/trousso-conditions-generales.pdf"
+  pdf={m.pdf}
   articles={sections.map(({ id, numero, titre }) => ({ id, numero, titre }))}
 >
   {sections.map((s) => (
-    <Article n={s.numero} id={s.id} titre={frenchSpacing(s.titre, "fr")}>
+    <Article n={s.numero} id={s.id} titre={frenchSpacing(s.titre, l)}>
       {s.blocs.map((b) =>
         b.type === "point" ? (
           <p class="point" id={ancre(b.numero)}>

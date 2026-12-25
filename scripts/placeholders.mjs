@@ -30,7 +30,7 @@ function* files(dir) {
 
 // In the legal texts, any [bracket] still to fill, except the values that come from site.json (its "fake" list covers them).
 const LEGAL_BLANK =
-  /(?<!TVA )\[(?!(?:forme juridique|adresse|BCE|e-mail|téléphone|responsable|adresse du site|conditions générales, article 13|www\.autoriteprotectiondonnees\.be)\])[^\]\n]+\]/;
+  /(?<!TVA )\[(?!(?:forme juridique|adresse|BCE|e-mail|téléphone|responsable|adresse du site|conditions générales, article 13|algemene voorwaarden, artikel 13|terms and conditions, Article 13|www\.autoriteprotectiondonnees\.be|www\.gegevensbeschermingsautoriteit\.be|www\.dataprotectionauthority\.be)\])[^\]\n]+\]/;
 
 const found = [];
 for (const root of ["src", "public"]) {

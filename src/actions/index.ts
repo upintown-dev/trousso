@@ -6,7 +6,7 @@ import { Resend } from "resend";
 import { site, type Locale } from "../data/site";
 import { businessEmail, customerEmail } from "../emails/contact";
 import { businessDevisEmail, customerDevisEmail } from "../emails/devis";
-import { ordre, services } from "../sections/accueil/services";
+import { ordre, type ServiceId } from "../sections/accueil/services";
 import { preview } from "../lib/env";
 
 const resend = new Resend(RESEND_API_KEY);
@@ -40,6 +40,8 @@ export const server = {
         .max(PHOTOS_MAX, "photos")
         .refine((list) => list.every((p) => p.type.startsWith("image/") && p.size <= PHOTO_MAX_BYTES), "photos")
         .default([]),
+      // The language of the page the request came from: the visitor's confirmation is written in it.
+      langue: z.enum(["fr", "nl", "en"]).catch("fr"),
       // Honeypot: hidden field, real visitors leave it empty.
       website: z.string().max(0, "spam").nullish(),
     }),
@@ -48,7 +50,8 @@ export const server = {
       if (preview) return { ok: true };
       const isEmail = emailPattern.safeParse(input.joindre).success;
       const request = {
-        services: services.filter((s) => input.services.includes(s.id)).map((s) => s.court),
+        services: input.services as ServiceId[],
+        langue: input.langue as Locale,
         name: input.name,
         email: isEmail ? input.joindre : null,
         phone: isEmail ? null : input.joindre,

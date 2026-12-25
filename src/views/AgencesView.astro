@@ -6,7 +6,7 @@ import Questions from "../sections/accueil/Questions.astro";
 import Contact from "../sections/accueil/Contact.astro";
 import Pied from "../sections/accueil/Pied.astro";
 import RapportVues from "../sections/accueil/RapportVues.astro";
-import { pieces } from "../sections/accueil/rapport";
+import { motsRapport, pieces } from "../sections/accueil/rapport";
 import Marque from "../sections/conseils/Marque.astro";
 import Photo from "../components/ui/Photo.astro";
 import Trousseau from "../components/trousseau/Trousseau.astro";
@@ -14,31 +14,30 @@ import Etiquette from "../components/trousseau/Etiquette.astro";
 import grenier from "../assets/images/grenier-vide.jpg";
 import sejour from "../assets/images/sejour-vide.jpg";
 import jardin from "../assets/images/dechets-verts.jpg";
-import { services } from "../sections/accueil/services";
+import { formuleDe, servicesDe } from "../sections/accueil/services";
 import { couleur } from "../sections/services/visuels";
-import {
-  agence,
-  appel,
-  biensExemple,
-  deroule,
-  haut,
-  meta,
-  prix,
-  prixLien,
-  exempleLien,
-  questions,
-} from "../sections/agences/contenu";
+import { contenuAgences } from "../sections/agences/contenu";
 import { contactLinks, site } from "../data/site";
 import { euros, mentionTarifs, tarifs } from "../data/tarifs";
-import { frenchSpacing as f } from "../lib/typography";
+import { frenchSpacing } from "../lib/typography";
+import { localeMeta } from "../i18n/config";
+import { accueil, langue, textes } from "../i18n/langue";
 import type { Route } from "../i18n/routes";
 
 const { route } = Astro.props as { route: Route };
 const photos = { grenier, sejour, jardin };
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const e = (n: number) => euros(n, l);
+const { agence, appel, biensExemple, deroule, haut, meta, prix, prixLien, exempleLien, questions } = contenuAgences(l);
+const services = servicesDe(l);
+const prixL = tarifs(l);
+const mots = motsRapport[l];
+const des = textes({ fr: "dès", nl: "vanaf", en: "from" })[l];
 ---
 
 <!doctype html>
-<html lang="fr-BE">
+<html lang={localeMeta[l].htmlLang}>
   <head>
     <Tete title={`${meta.title} | Trousso`} description={meta.description} chemin={route.path} partage="agences" />
   </head>
@@ -60,10 +59,10 @@ const photos = { grenier, sejour, jardin };
               {site.phone.display}
             </a>
           </div>
-          <p class="rassure">{f("Devis gratuit, écrit sous 24\u00a0h, pour chaque bien.")}</p>
+          <p class="rassure">{f(haut.rassure)}</p>
         </div>
         <p class="exemple-biens">
-          <span>Exemple</span> trois biens, trois dates
+          <span>{haut.exemple[0]}</span> {haut.exemple[1]}
         </p>
         <div class="place">
           <Trousseau eager>
@@ -124,9 +123,9 @@ const photos = { grenier, sejour, jardin };
         </div>
         <div class="preuve">
           <div class="exemple">
-            <p>Exemple de rapport</p>
-            <div class="choix" role="group" aria-label="Pièce">
-              {pieces.map((p, i) => (
+            <p>{mots.exemple}</p>
+            <div class="choix" role="group" aria-label={mots.piece}>
+              {pieces(l).map((p, i) => (
                 <label>
                   <input type="radio" name="piece" value={p.id} checked={i === 0} />
                   {p.nom}
@@ -145,29 +144,29 @@ const photos = { grenier, sejour, jardin };
           </h2>
           <p>
             {f(prix.texte)}
-            <a class="lien" href="/services">
+            <a class="lien" href={formuleDe(l).page}>
               {prixLien}
             </a>
-            <a class="lien" href="/#exemple">
+            <a class="lien" href={accueil(l, "#exemple")}>
               {f(exempleLien)}
             </a>
           </p>
         </div>
-        <ul class="tarifs" data-reveal-group tabindex="0" aria-label="Prix de départ par service">
+        <ul class="tarifs" data-reveal-group tabindex="0" aria-label={prix.liste}>
           {services.map((s) => (
             <li data-reveal="carte" style={`--c: var(--${couleur[s.id]})`}>
               <h3>
                 <Marque couleur={couleur[s.id]} nom={s.nom} />
               </h3>
               <p class="montant">
-                <small>dès</small> {euros(tarifs[s.id].des)}
+                <small>{des}</small> {e(prixL[s.id].des)}
               </p>
-              <p class="unite">{f(tarifs[s.id].unite)}</p>
-              {tarifs[s.id].repere && <p class="repere">{f(tarifs[s.id].repere!)}</p>}
+              <p class="unite">{f(prixL[s.id].unite)}</p>
+              {prixL[s.id].repere && <p class="repere">{f(prixL[s.id].repere!)}</p>}
             </li>
           ))}
         </ul>
-        <p class="mention">{f(mentionTarifs)}</p>
+        <p class="mention">{f(mentionTarifs(l))}</p>
       </section>
 
       <Questions titre={questions.titre} questions={questions.liste.map((x) => [f(x.q), f(x.r)])} />

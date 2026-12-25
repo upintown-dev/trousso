@@ -2,9 +2,10 @@
 import LegalLayout from "../layouts/LegalLayout.astro";
 import Article from "../sections/legal/Article.astro";
 import Texte from "../sections/legal/Texte.astro";
-import { faits } from "../sections/legal/faits";
+import { faitsDe } from "../sections/legal/faits";
 import { site } from "../data/site";
 import { href, type Route } from "../i18n/routes";
+import { textes } from "../i18n/langue";
 import { ui } from "../i18n/ui";
 import { umami } from "../lib/env";
 import { frenchSpacing } from "../lib/typography";
@@ -13,44 +14,158 @@ const { route } = Astro.props as { route: Route };
 const { locale } = route;
 const s = ui[locale];
 const l = site.legal;
+const faits = faitsDe(locale);
 const f = (text: string) => frenchSpacing(text, locale);
 const conditions = await href({ kind: "terms" }, locale);
 const confidentialite = await href({ kind: "privacy" }, locale);
-const articles = [
-  { id: "editeur", numero: 1, titre: "Éditeur du site" },
-  { id: "hebergement", numero: 2, titre: "Hébergement" },
-  { id: "propriete", numero: 3, titre: "Propriété intellectuelle" },
-  { id: "contenu", numero: 4, titre: "Contenu et liens" },
-  { id: "donnees", numero: 5, titre: "Données personnelles et cookies" },
-  { id: "droit", numero: 6, titre: "Droit applicable" },
-];
-const fiche = [
-  { terme: "Nom commercial", valeur: site.name },
-  { terme: "Responsable", valeur: faits.responsable },
-  { terme: "Forme juridique", valeur: faits.forme },
-  { terme: "Siège", valeur: faits.siege },
-  { terme: "Numéro d'entreprise (BCE)", valeur: faits.bce, insecable: true },
-  {
-    terme: "TVA",
-    valeur: `${faits.tva.replace(" ", "\u00a0")}. Régime de la franchise des petites entreprises. TVA non applicable.`,
+const tva = faits.tva.replace(" ", "\u00a0");
+const n = site.name;
+const m = textes({
+  fr: {
+    description: `${s.legal.title} du site de ${n} : éditeur, hébergement et propriété intellectuelle.`,
+    titres: [
+      "Éditeur du site",
+      "Hébergement",
+      "Propriété intellectuelle",
+      "Contenu et liens",
+      "Données personnelles et cookies",
+      "Droit applicable",
+    ],
+    editePar: "Ce site est édité par :",
+    termes: {
+      nom: "Nom commercial",
+      responsable: "Responsable",
+      forme: "Forme juridique",
+      siege: "Siège",
+      bce: "Numéro d'entreprise (BCE)",
+      tva: "TVA",
+      email: "E-mail",
+      telephone: "Téléphone",
+    },
+    tva: `${tva}. Régime de la franchise des petites entreprises. TVA non applicable.`,
+    pays: "Allemagne",
+    propriete: [
+      `Les textes, le logo et les photos de ce site appartiennent à ${n}, sauf mention contraire. Toute reproduction, même partielle, demande un accord écrit préalable.`,
+      "Les marques et logos de tiers cités sur ce site appartiennent à leurs propriétaires respectifs.",
+    ],
+    contenu: [
+      "Les informations de ce site sont données à titre général et peuvent changer. Pour une prestation, seuls le devis accepté et les ",
+      "conditions générales",
+      ` engagent ${n}.`,
+    ],
+    liens: `Les liens vers d'autres sites sont fournis pour votre confort. ${n} n'est pas responsable de leur contenu.`,
+    cookies: "Ce site ne dépose aucun cookie. ",
+    stats: umami
+      ? "Les statistiques de visite sont mesurées sans cookie, avec un outil auto-hébergé."
+      : "Aucune mesure d'audience n'est active.",
+    donnees: [" Le traitement de vos données est décrit dans la ", "politique de confidentialité", "."],
+    droit: "Ce site et ces mentions sont soumis au droit belge.",
   },
-  { terme: "E-mail", valeur: faits.email },
-  { terme: "Téléphone", valeur: faits.telephone, insecable: true },
+  nl: {
+    description: `${s.legal.title} van de website van ${n}: uitgever, hosting en intellectuele eigendom.`,
+    titres: [
+      "Uitgever van de website",
+      "Hosting",
+      "Intellectuele eigendom",
+      "Inhoud en links",
+      "Persoonsgegevens en cookies",
+      "Toepasselijk recht",
+    ],
+    editePar: "Deze website wordt uitgegeven door:",
+    termes: {
+      nom: "Handelsnaam",
+      responsable: "Verantwoordelijke",
+      forme: "Rechtsvorm",
+      siege: "Zetel",
+      bce: "Ondernemingsnummer (KBO)",
+      tva: "Btw",
+      email: "E-mail",
+      telephone: "Telefoon",
+    },
+    tva: `${tva}. Bijzondere vrijstellingsregeling kleine ondernemingen. Btw niet van toepassing.`,
+    pays: "Duitsland",
+    propriete: [
+      `De teksten, het logo en de foto's op deze website zijn eigendom van ${n}, tenzij anders vermeld. Elke overname, ook gedeeltelijk, vraagt een voorafgaand schriftelijk akkoord.`,
+      "Merken en logo's van derden die op deze website vermeld worden, zijn eigendom van hun respectieve eigenaars.",
+    ],
+    contenu: [
+      "De informatie op deze website is algemeen en kan wijzigen. Voor een dienstverlening verbinden alleen de aanvaarde offerte en de ",
+      "algemene voorwaarden",
+      ` ${n}.`,
+    ],
+    liens: `Links naar andere websites zijn er voor uw gemak. ${n} is niet verantwoordelijk voor hun inhoud.`,
+    cookies: "Deze website plaatst geen enkele cookie. ",
+    stats: umami
+      ? "De bezoekersstatistieken worden zonder cookies gemeten, met een tool die we zelf hosten."
+      : "Er worden geen bezoekersstatistieken bijgehouden.",
+    donnees: [" Hoe we uw gegevens verwerken, leest u in het ", "privacybeleid", "."],
+    droit: "Deze website en deze vermeldingen vallen onder het Belgische recht.",
+  },
+  en: {
+    description: `${s.legal.title} for the ${n} website: publisher, hosting and intellectual property.`,
+    titres: [
+      "Website publisher",
+      "Hosting",
+      "Intellectual property",
+      "Content and links",
+      "Personal data and cookies",
+      "Applicable law",
+    ],
+    editePar: "This website is published by:",
+    termes: {
+      nom: "Trade name",
+      responsable: "Responsible person",
+      forme: "Legal form",
+      siege: "Registered office",
+      bce: "Company number (CBE)",
+      tva: "VAT",
+      email: "Email",
+      telephone: "Phone",
+    },
+    tva: `${tva}. Small business VAT exemption scheme. VAT not applicable.`,
+    pays: "Germany",
+    propriete: [
+      `The text, logo and photos on this website belong to ${n}, unless stated otherwise. Any reproduction, even partial, requires prior written consent.`,
+      "Third-party trademarks and logos mentioned on this website belong to their respective owners.",
+    ],
+    contenu: [
+      "The information on this website is general and may change. For a service, only the accepted quote and the ",
+      "terms and conditions",
+      ` are binding on ${n}.`,
+    ],
+    liens: `Links to other websites are provided for your convenience. ${n} is not responsible for their content.`,
+    cookies: "This website sets no cookies. ",
+    stats: umami
+      ? "Visits are counted without cookies, with a self-hosted tool."
+      : "No audience measurement is active.",
+    donnees: [" How your data is handled is described in the ", "privacy policy", "."],
+    droit: "This website and this notice are governed by Belgian law.",
+  },
+})[locale];
+const ids = ["editeur", "hebergement", "propriete", "contenu", "donnees", "droit"];
+const articles = ids.map((id, i) => ({ id, numero: i + 1, titre: m.titres[i] }));
+const t = m.termes;
+const fiche = [
+  { terme: t.nom, valeur: n },
+  { terme: t.responsable, valeur: faits.responsable },
+  { terme: t.forme, valeur: faits.forme },
+  { terme: t.siege, valeur: faits.siege },
+  { terme: t.bce, valeur: faits.bce, insecable: true },
+  { terme: t.tva, valeur: m.tva },
+  { terme: t.email, valeur: faits.email },
+  { terme: t.telephone, valeur: faits.telephone, insecable: true },
 ];
-const statistiques = umami
-  ? "Les statistiques de visite sont mesurées sans cookie, avec un outil auto-hébergé."
-  : "Aucune mesure d'audience n'est active.";
 ---
 
 <LegalLayout
   title={s.legal.title}
-  description={f(`${s.legal.title} du site de ${site.name} : éditeur, hébergement et propriété intellectuelle.`)}
+  description={f(m.description)}
   chemin={route.path}
   misAJour={l.noticeUpdated}
   articles={articles}
 >
   <Article n={1} {...articles[0]}>
-    <p>Ce site est édité par&nbsp;:</p>
+    <p>{f(m.editePar)}</p>
     <dl class="fiche">
       {fiche.map(({ terme, valeur, insecable }) => (
         <>
@@ -64,7 +179,7 @@ const statistiques = umami
   </Article>
   <Article n={2} {...articles[1]}>
     <p>
-      {l.host.name}, {l.host.address}.
+      {l.host.name}, {l.host.address}, {m.pays}.
       <br />
       <a class="lien" href={l.host.url}>
         {l.host.url.replace("https://", "")}
@@ -72,42 +187,33 @@ const statistiques = umami
     </p>
   </Article>
   <Article n={3} {...articles[2]}>
-    <p>
-      {f(
-        `Les textes, le logo et les photos de ce site appartiennent à ${site.name}, sauf mention contraire. Toute reproduction, même partielle, demande un accord écrit préalable.`,
-      )}
-    </p>
-    <p>{f("Les marques et logos de tiers cités sur ce site appartiennent à leurs propriétaires respectifs.")}</p>
+    {m.propriete.map((p) => (
+      <p>{f(p)}</p>
+    ))}
   </Article>
   <Article n={4} {...articles[3]}>
     <p>
-      {f(
-        "Les informations de ce site sont données à titre général et peuvent changer. Pour une prestation, seuls le devis accepté et les ",
-      )}
+      {f(m.contenu[0])}
       <a class="lien" href={conditions}>
-        conditions générales
+        {m.contenu[1]}
       </a>
-      {` engagent ${site.name}.`}
+      {m.contenu[2]}
     </p>
-    <p>
-      {f(
-        `Les liens vers d'autres sites sont fournis pour votre confort. ${site.name} n'est pas responsable de leur contenu.`,
-      )}
-    </p>
+    <p>{f(m.liens)}</p>
   </Article>
   <Article n={5} {...articles[4]}>
     <p>
-      {"Ce site ne dépose aucun cookie. "}
-      <Texte texte={f(statistiques)} />
-      {" Le traitement de vos données est décrit dans la "}
+      {m.cookies}
+      <Texte texte={f(m.stats)} />
+      {m.donnees[0]}
       <a class="lien" href={confidentialite}>
-        politique de confidentialité
+        {m.donnees[1]}
       </a>
-      .
+      {m.donnees[2]}
     </p>
   </Article>
   <Article n={6} {...articles[5]}>
-    <p>Ce site et ces mentions sont soumis au droit belge.</p>
+    <p>{f(m.droit)}</p>
   </Article>
 </LegalLayout>
 

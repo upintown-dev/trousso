@@ -7,6 +7,7 @@ import { defaultLocale, site, t, type Locale } from "../data/site";
 import { localePrefix, locales } from "./config";
 import { ui } from "./ui";
 import { preview } from "../lib/env";
+import { cheminServices, slugService, type ServiceId } from "../sections/accueil/services";
 
 export type PageRef =
   | { kind: "home" }
@@ -128,6 +129,12 @@ async function build(): Promise<Route[]> {
     const services = await servicesIn(locale);
     const posts = await postsIn(locale);
     const ids = new Set(services.map(serviceId));
+    if (ui[locale].slugs.services !== cheminServices[locale])
+      throw new Error(`slugs.services (${locale}) ≠ cheminServices dans src/sections/accueil/services.ts`);
+    // The menus and buttons know each service's URL without reading the collection: both must agree.
+    for (const s of services)
+      if (s.data.urlSlug !== slugService(serviceId(s) as ServiceId, locale))
+        throw new Error(`${s.id} : urlSlug « ${s.data.urlSlug} » ≠ ${slugService(serviceId(s) as ServiceId, locale)}`);
     // A wrong reference in an article stops the build (and its preview), never the live site.
     for (const p of posts) {
       if (p.data.service && !ids.has(p.data.service))
@@ -138,8 +145,7 @@ async function build(): Promise<Route[]> {
     const refs: PageRef[] = [
       { kind: "home" },
       { kind: "services" },
-      // Written in French only.
-      ...(locale === "fr" ? [{ kind: "agences" } as PageRef] : []),
+      { kind: "agences" },
       ...services.map((s): PageRef => ({ kind: "service", service: serviceId(s) })),
       ...(await localTextsIn(locale))
         .filter((l) => communeById(l.data.commune) && ids.has(l.data.service))

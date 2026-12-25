@@ -1,51 +1,158 @@
 ---
-const parDefaut = [
-  [
-    "Comment faire un devis sans voir le logement ?",
-    "Sur vos photos, pièce par pièce, caves et extérieurs compris. Si elles ne suffisent pas, nous demandons quelques photos de plus, un appel vidéo ou une visite.",
-  ],
-  [
-    "Le devis m'engage-t-il ?",
-    "Non. Vous le recevez par écrit sous 24 h, il est gratuit et reste valable 15 jours. Rien n'est commandé tant que vous ne l'avez pas accepté par écrit.",
-  ],
-  [
-    "Le prix peut-il changer en cours de route ?",
-    "Pas sans votre accord. Si nous découvrons quelque chose d'imprévu, comme une cave pleine que personne n'avait vue, nous vous envoyons des photos et un prix avant de continuer.",
-  ],
-  [
-    "Et si je dois annuler ou changer de date ?",
-    "C'est sans frais jusqu'à 48 heures avant l'intervention. Plus tard, nous ne facturons que les frais réellement engagés, jamais plus d'un quart du prix.",
-  ],
-  [
-    "Que faut-il prévoir dans le logement ?",
-    "L'eau et l'électricité pour le nettoyage et les réparations. Dites-nous aussi l'étage, s'il y a un ascenseur, où se garer et les horaires imposés par l'immeuble.",
-  ],
-  [
-    "Faut-il vous appeler avant ou après l'état des lieux de sortie ?",
-    "Réservez la date avec nous avant l'état des lieux, et nous intervenons juste après. Dans un logement déjà vidé et nettoyé, certains dégâts ne peuvent plus être constatés. Notre rapport photo ne remplace pas l'état des lieux.",
-  ],
-  [
-    "Faites-vous de la rénovation ?",
-    "Non. Nous rebouchons, repeignons, refaisons des joints et remplaçons une poignée ou une clenche. Une cuisine ou une salle de bain à refaire, nous vous le disons dans le devis.",
-  ],
-  [
-    "Le locataire a laissé ses meubles, ou c'est une succession. Pouvez-vous vider ?",
-    "Oui, dès que vous avez le droit d'en disposer, confirmé par écrit. Pour une succession, nous demandons l'accord écrit de tous les héritiers avant de commencer.",
-  ],
-  [
-    "Rachetez-vous les meubles ?",
-    "Non, et nous ne gardons rien pour nous. Ce qui peut encore servir part au réemploi, le reste vers une installation autorisée. L'amiante, les produits chimiques et les bouteilles de gaz ne sont repris que si le devis le prévoit.",
-  ],
-  [
-    "Et si quelque chose n'est pas bien fait ?",
-    "Signalez-le dans les 48 heures après le rapport photo, avec une photo si possible. Nous corrigeons gratuitement, dans les 48 heures ouvrables ou à la date qui vous arrange.",
-  ],
-  [
-    "Quand et comment payer ?",
-    "La moitié à l'acceptation du devis : c'est elle qui réserve votre date. Le solde arrive avec le rapport photo, à payer dans les 8 jours. Par virement instantané ou par carte, avec le lien joint. Pour un professionnel, le devis fixe l'acompte et le délai est de 30 jours.",
-  ],
-];
-const { titre = "Avant de nous confier un logement", questions = parDefaut } = Astro.props as {
+import { frenchSpacing } from "../../lib/typography";
+import { langue, textes } from "../../i18n/langue";
+
+const l = langue(Astro.url);
+const m = textes<{ titre: string; questions: string[][] }>({
+  fr: {
+    titre: "Avant de nous confier un logement",
+    questions: [
+      [
+        "Comment faire un devis sans voir le logement ?",
+        "Sur vos photos, pièce par pièce, caves et extérieurs compris. Si elles ne suffisent pas, nous demandons quelques photos de plus, un appel vidéo ou une visite.",
+      ],
+      [
+        "Le devis m'engage-t-il ?",
+        "Non. Vous le recevez par écrit sous 24 h, il est gratuit et reste valable 15 jours. Rien n'est commandé tant que vous ne l'avez pas accepté par écrit.",
+      ],
+      [
+        "Le prix peut-il changer en cours de route ?",
+        "Pas sans votre accord. Si nous découvrons quelque chose d'imprévu, comme une cave pleine que personne n'avait vue, nous vous envoyons des photos et un prix avant de continuer.",
+      ],
+      [
+        "Et si je dois annuler ou changer de date ?",
+        "C'est sans frais jusqu'à 48 heures avant l'intervention. Plus tard, nous ne facturons que les frais réellement engagés, jamais plus d'un quart du prix.",
+      ],
+      [
+        "Que faut-il prévoir dans le logement ?",
+        "L'eau et l'électricité pour le nettoyage et les réparations. Dites-nous aussi l'étage, s'il y a un ascenseur, où se garer et les horaires imposés par l'immeuble.",
+      ],
+      [
+        "Faut-il vous appeler avant ou après l'état des lieux de sortie ?",
+        "Réservez la date avec nous avant l'état des lieux, et nous intervenons juste après. Dans un logement déjà vidé et nettoyé, certains dégâts ne peuvent plus être constatés. Notre rapport photo ne remplace pas l'état des lieux.",
+      ],
+      [
+        "Faites-vous de la rénovation ?",
+        "Non. Nous rebouchons, repeignons, refaisons des joints et remplaçons une poignée ou une clenche. Une cuisine ou une salle de bain à refaire, nous vous le disons dans le devis.",
+      ],
+      [
+        "Le locataire a laissé ses meubles, ou c'est une succession. Pouvez-vous vider ?",
+        "Oui, dès que vous avez le droit d'en disposer, confirmé par écrit. Pour une succession, nous demandons l'accord écrit de tous les héritiers avant de commencer.",
+      ],
+      [
+        "Rachetez-vous les meubles ?",
+        "Non, et nous ne gardons rien pour nous. Ce qui peut encore servir part au réemploi, le reste vers une installation autorisée. L'amiante, les produits chimiques et les bouteilles de gaz ne sont repris que si le devis le prévoit.",
+      ],
+      [
+        "Et si quelque chose n'est pas bien fait ?",
+        "Signalez-le dans les 48 heures après le rapport photo, avec une photo si possible. Nous corrigeons gratuitement, dans les 48 heures ouvrables ou à la date qui vous arrange.",
+      ],
+      [
+        "Quand et comment payer ?",
+        "La moitié à l'acceptation du devis : c'est elle qui réserve votre date. Le solde arrive avec le rapport photo, à payer dans les 8 jours. Par virement instantané ou par carte, avec le lien joint. Pour un professionnel, le devis fixe l'acompte et le délai est de 30 jours.",
+      ],
+    ],
+  },
+  nl: {
+    titre: "Voor u ons een woning toevertrouwt",
+    questions: [
+      [
+        "Hoe maken jullie een offerte zonder de woning te zien?",
+        "Op basis van uw foto's, ruimte per ruimte, kelder en buitenruimte inbegrepen. Volstaan die niet, dan vragen we nog enkele foto's, een videogesprek of een bezoek.",
+      ],
+      [
+        "Zit ik vast aan de offerte?",
+        "Nee. U krijgt ze schriftelijk binnen 24 uur, ze is gratis en blijft 15 dagen geldig. Er is niets besteld zolang u ze niet schriftelijk hebt aanvaard.",
+      ],
+      [
+        "Kan de prijs onderweg nog veranderen?",
+        "Niet zonder uw akkoord. Ontdekken we iets onverwachts, zoals een volle kelder die niemand had gezien, dan sturen we u foto's en een prijs voor we verdergaan.",
+      ],
+      [
+        "En als ik moet annuleren of een andere datum wil?",
+        "Dat kan kosteloos tot 48 uur voor de uitvoering. Daarna rekenen we alleen de kosten aan die we echt al gemaakt hebben, nooit meer dan een kwart van de prijs.",
+      ],
+      [
+        "Wat moet er in de woning voorzien zijn?",
+        "Water en elektriciteit voor de schoonmaak en de herstellingen. Laat ons ook weten op welke verdieping het is, of er een lift is, waar we kunnen parkeren en welke uren het gebouw oplegt.",
+      ],
+      [
+        "Bel ik jullie voor of na de uitgaande plaatsbeschrijving?",
+        "Leg de datum bij ons vast vóór de plaatsbeschrijving, en wij komen meteen daarna. In een woning die al leeg en schoon is, kan bepaalde schade niet meer worden vastgesteld. Ons fotoverslag vervangt de plaatsbeschrijving niet.",
+      ],
+      [
+        "Doen jullie ook renovaties?",
+        "Nee. We dichten gaten, schilderen bij, vernieuwen voegen en vervangen een handgreep of een klink. Moet een keuken of badkamer volledig opnieuw, dan zeggen we dat in de offerte.",
+      ],
+      [
+        "De huurder heeft zijn meubels achtergelaten, of het gaat om een nalatenschap. Kunnen jullie leegmaken?",
+        "Ja, zodra u er schriftelijk bevestigd over mag beschikken. Bij een nalatenschap vragen we vooraf het schriftelijk akkoord van alle erfgenamen.",
+      ],
+      [
+        "Kopen jullie de meubels op?",
+        "Nee, en we houden niets voor onszelf. Wat nog bruikbaar is, gaat naar hergebruik, de rest naar een erkende verwerker. Asbest, chemische producten en gasflessen nemen we alleen mee als de offerte dat voorziet.",
+      ],
+      [
+        "En als iets niet goed gedaan is?",
+        "Meld het binnen 48 uur na het fotoverslag, liefst met een foto. We lossen het gratis op, binnen 48 werkuren of op een datum die u past.",
+      ],
+      [
+        "Wanneer en hoe betaal ik?",
+        "De helft bij het aanvaarden van de offerte: daarmee ligt uw datum vast. Het saldo volgt met het fotoverslag en betaalt u binnen 8 dagen, via instantoverschrijving of met de kaart, met de bijgevoegde link. Voor professionelen legt de offerte het voorschot vast en is de termijn 30 dagen.",
+      ],
+    ],
+  },
+  en: {
+    titre: "Before you hand us a property",
+    questions: [
+      [
+        "How can you quote without seeing the property?",
+        "From your photos, room by room, cellar and outdoor areas included. If they are not enough, we ask for a few more photos, a video call or a visit.",
+      ],
+      [
+        "Am I committed by the quote?",
+        "No. You get it in writing within 24 hours, it is free and stays valid for 15 days. Nothing is booked until you have accepted it in writing.",
+      ],
+      [
+        "Can the price change along the way?",
+        "Not without your agreement. If we find something unexpected, like a full cellar nobody had noticed, we send you photos and a price before going any further.",
+      ],
+      [
+        "What if I need to cancel or change the date?",
+        "It is free up to 48 hours before the work. After that, we only charge costs actually incurred, never more than a quarter of the price.",
+      ],
+      [
+        "What needs to be available at the property?",
+        "Water and electricity for the cleaning and repairs. Please also tell us the floor, whether there is a lift, where to park and any hours set by the building.",
+      ],
+      [
+        "Should I call you before or after the move-out inspection?",
+        "Book the date with us before the inspection, and we come straight after it. Once a property has been cleared and cleaned, some damage can no longer be recorded. Our photo report does not replace the inspection.",
+      ],
+      [
+        "Do you do renovation work?",
+        "No. We fill holes, touch up paint, redo seals and replace a handle or a latch. If a kitchen or bathroom needs redoing, we tell you so in the quote.",
+      ],
+      [
+        "The tenant left their furniture behind, or it's an estate. Can you clear it?",
+        "Yes, as soon as you are entitled to dispose of it, confirmed in writing. For an estate, we ask for the written agreement of all the heirs before we start.",
+      ],
+      [
+        "Do you buy the furniture?",
+        "No, and we keep nothing for ourselves. Anything still usable goes for reuse, the rest to a licensed facility. Asbestos, chemicals and gas bottles are only taken if the quote says so.",
+      ],
+      [
+        "What if something isn't done properly?",
+        "Tell us within 48 hours of the photo report, with a photo if you can. We put it right free of charge, within 48 working hours or on a date that suits you.",
+      ],
+      [
+        "When and how do I pay?",
+        "Half when you accept the quote: that is what secures your date. The balance comes with the photo report, payable within 8 days by instant bank transfer or by card, using the link provided. For businesses, the quote sets the deposit and the payment term is 30 days.",
+      ],
+    ],
+  },
+})[l];
+const { titre = m.titre, questions = m.questions } = Astro.props as {
   titre?: string;
   questions?: string[][];
 };
@@ -53,17 +160,17 @@ const { titre = "Avant de nous confier un logement", questions = parDefaut } = A
 
 <section id="questions" class="questions">
   <div class="dire">
-    <h2 data-reveal="titre">{titre}</h2>
+    <h2 data-reveal="titre">{frenchSpacing(titre, l)}</h2>
     <slot />
   </div>
   <div data-reveal-group>
     {questions.map(([q, r], i) => (
       <details data-reveal name="faq" open={i === 0}>
         <summary>
-          {q.replace(" ?", "\u00a0?")}
+          {frenchSpacing(q, l)}
           <span aria-hidden="true" />
         </summary>
-        <p>{r}</p>
+        <p>{frenchSpacing(r, l)}</p>
       </details>
     ))}
   </div>

@@ -1,55 +1,132 @@
 ---
 import Symbole from "../../assets/logo/trousso-symbole.svg";
 import { contactLinks, site } from "../../data/site";
+import { accueil, langue, textes } from "../../i18n/langue";
+import { localeMeta, locales } from "../../i18n/config";
+import { href, routes } from "../../i18n/routes";
+import { formuleDe } from "./services";
 
 // Only what a visitor looks for: the services, the prices, the answers.
+// `racine`: set on every page but the home page, whose anchors (#offre, #contact) the links then point to.
 // `questions`: the page has its own questions; otherwise the link goes to those of the home page.
 const { racine = "", questions = true } = Astro.props as { racine?: string; questions?: boolean };
-const ici = Astro.url.pathname.replace(/\/$/, "");
+const l = langue(Astro.url);
+const maison = racine ? accueil(l) : "";
+const ici = Astro.url.pathname.replace(/(.)\/$/, "$1");
 // A service page keeps "Services" marked in the menu.
 const actuel = (vers: string) => (vers === ici ? "page" : ici.startsWith(vers + "/") ? "true" : undefined);
+const m = textes({
+  fr: {
+    services: "Services",
+    agences: "Agences",
+    tarifs: "Tarifs",
+    questions: "Questions",
+    devis: "Demander un devis",
+    appeler: "Appeler le",
+    menu: "Menu",
+    principal: "Menu principal",
+    langue: "Langue",
+  },
+  nl: {
+    services: "Diensten",
+    agences: "Immokantoren",
+    tarifs: "Prijzen",
+    questions: "Vragen",
+    devis: "Offerte aanvragen",
+    appeler: "Bel",
+    menu: "Menu",
+    principal: "Hoofdmenu",
+    langue: "Taal",
+  },
+  en: {
+    services: "Services",
+    agences: "Agents",
+    tarifs: "Prices",
+    questions: "Questions",
+    devis: "Get a quote",
+    appeler: "Call",
+    menu: "Menu",
+    principal: "Main menu",
+    langue: "Language",
+  },
+})[l];
 
 const liens = [
-  { texte: "Services", vers: "/services" },
-  { texte: "Agences", vers: "/agences" },
-  { texte: "Tarifs", vers: racine + "#offre" },
-  { texte: "Questions", vers: questions ? "#questions" : racine + "#questions" },
+  { texte: m.services, vers: formuleDe(l).page },
+  { texte: m.agences, vers: await href({ kind: "agences" }, l) },
+  { texte: m.tarifs, vers: maison + "#offre" },
+  { texte: m.questions, vers: questions ? "#questions" : maison + "#questions" },
 ];
+// The same page in the other languages, or that language's home page when it has no such page.
+const route = (await routes()).find((r) => r.path === ici);
+const langues = locales.map((code) => ({
+  code,
+  vers: route?.alternates[code] ?? accueil(code),
+  actif: code === l,
+}));
 ---
 
 <header class="entete">
-  <a href={racine || "#haut"} class="marque">
+  <a href={maison || "#haut"} class="marque">
     <Symbole class="symbole" aria-hidden="true" />
     trousso
   </a>
-  <nav aria-label="Menu principal">
+  <nav aria-label={m.principal}>
     {liens.map((l) => (
       <a href={l.vers} aria-current={actuel(l.vers)}>
         {l.texte}
       </a>
     ))}
   </nav>
+  <ul class="langues" aria-label={m.langue}>
+    {langues.map((x) => (
+      <li>
+        <a
+          href={x.vers}
+          hreflang={localeMeta[x.code].htmlLang}
+          lang={localeMeta[x.code].htmlLang}
+          aria-current={x.actif ? "true" : undefined}
+          title={localeMeta[x.code].label}
+        >
+          <span aria-hidden="true">{x.code.toUpperCase()}</span>
+          <span class="sr-only">{localeMeta[x.code].label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
   <a href={contactLinks.phone} class="tel">
     {site.phone.display}
   </a>
-  <a href={racine + "#contact"} class="bouton devis">
-    Demander un devis
+  <a href={maison + "#contact"} class="bouton devis">
+    {m.devis}
   </a>
   <details>
-    <summary>Menu</summary>
+    <summary>{m.menu}</summary>
     <div>
       {liens.map((l) => (
         <a href={l.vers} aria-current={actuel(l.vers)}>
           {l.texte}
         </a>
       ))}
-      <a href={racine + "#contact"}>Demander un devis</a>
+      <a href={maison + "#contact"}>{m.devis}</a>
       <a href={contactLinks.phone} class="appel">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path d="M5 4h4l2 5-2.6 1.6a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"></path>
         </svg>
-        Appeler le {site.phone.display}
+        {m.appeler} {site.phone.display}
       </a>
+      <p class="langues-menu">
+        {langues.map((x) => (
+          <a
+            href={x.vers}
+            hreflang={localeMeta[x.code].htmlLang}
+            lang={localeMeta[x.code].htmlLang}
+            aria-current={x.actif ? "true" : undefined}
+          >
+            {localeMeta[x.code].label}
+          </a>
+        ))}
+      </p>
     </div>
   </details>
 </header>
@@ -114,6 +191,40 @@ const liens = [
     min-height: 50px;
     font-size: 17px;
   }
+  .langues {
+    display: flex;
+    gap: 2px;
+    margin: 0 -12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .langues a {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    min-height: 34px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--gris);
+  }
+  .langues a:hover {
+    color: var(--encre);
+    background: var(--pale);
+  }
+  .langues a[aria-current] {
+    color: var(--encre);
+    font-weight: 800;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   details {
     display: none;
   }
@@ -122,7 +233,8 @@ const liens = [
       gap: 20px;
     }
     nav,
-    .tel {
+    .tel,
+    .langues {
       display: none;
     }
     details {
@@ -181,6 +293,21 @@ const liens = [
     details div a.appel:hover {
       color: var(--encre);
       background: color-mix(in srgb, var(--orange) 88%, #000);
+    }
+    details div .langues-menu {
+      display: flex;
+      gap: 20px;
+      margin: 16px 0 0;
+    }
+    details div .langues-menu a {
+      padding: 8px 0;
+      font-size: 17px;
+      font-weight: 500;
+    }
+    details div .langues-menu a[aria-current] {
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
     .appel svg {
       flex: none;

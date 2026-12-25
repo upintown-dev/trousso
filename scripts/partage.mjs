@@ -5,7 +5,11 @@ import { chromium } from "playwright";
 
 const base = process.env.BASE_URL ?? "http://localhost:4321";
 const source = await readFile(new URL("../src/sections/partage/cartes.ts", import.meta.url), "utf8");
-const ids = [...source.matchAll(/(?:id: |service\()"([a-z]+)"/g)].map((m) => m[1]);
+// Every card of cartes.ts, in French ("accueil") and in the other languages ("nl-accueil", "en-accueil").
+const baseIds = [...new Set([...source.matchAll(/id: "([a-z]+)"/g)].map((m) => m[1]))];
+const services = ["vidage", "travaux", "nettoyage", "jardin"];
+const all = [...new Set([...baseIds, ...services])];
+const ids = all.flatMap((id) => [id, `nl-${id}`, `en-${id}`]);
 const dossier = new URL("../public/og/", import.meta.url);
 await mkdir(dossier, { recursive: true });
 

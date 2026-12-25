@@ -8,57 +8,140 @@ import Pied from "../sections/accueil/Pied.astro";
 import Appel from "../sections/services/Appel.astro";
 import Photo from "../components/ui/Photo.astro";
 import Etiquette from "../components/trousseau/Etiquette.astro";
-import { services, type ServiceId } from "../sections/accueil/services";
-import { details } from "../sections/services/contenu";
-import { devisPour, metiers } from "../sections/services/orientation";
-import { couleur, etiquettes, vues } from "../sections/services/visuels";
+import { formuleDe, servicesDe, type ServiceId } from "../sections/accueil/services";
+import { details as detailsDe } from "../sections/services/contenu";
+import { devisPour, metiers as metiersDe } from "../sections/services/orientation";
+import { couleur, etiquettes as etiquettesDe, vues } from "../sections/services/visuels";
 import { mentionTarifs, tarifs } from "../data/tarifs";
 import { contactLinks, site } from "../data/site";
 import { breadcrumbs, faqPage, service as serviceSchema } from "../lib/schema";
-import { frenchSpacing as f } from "../lib/typography";
+import { frenchSpacing } from "../lib/typography";
+import { localeMeta } from "../i18n/config";
+import { accueil, euros as eurosDe, textes } from "../i18n/langue";
 import type { Route } from "../i18n/routes";
 
 // One template for the four trades: colour, photos, texts and price change, never the layout.
 const { route } = Astro.props as { route: Route };
-const { ref } = route;
+const { ref, locale: l } = route;
+const f = (s: string) => frenchSpacing(s, l);
+const metiers = metiersDe(l);
+const services = servicesDe(l);
+const etiquettes = etiquettesDe(l);
 const id = (ref.kind === "service" || ref.kind === "local" ? ref.service : "") as ServiceId;
-const entry = (await getEntry("services", `fr/${id}`))!;
-const local = ref.kind === "local" ? await getEntry("local", `fr/${ref.commune}--${ref.service}`) : undefined;
-const titre = local?.data.title ?? `${entry.data.title} à Bruxelles`;
+const entry = (await getEntry("services", `${l}/${id}`))!;
+const local = ref.kind === "local" ? await getEntry("local", `${l}/${ref.commune}--${ref.service}`) : undefined;
+const m = textes({
+  fr: {
+    titre: (t: string) => `${t} à Bruxelles`,
+    zone: (n: number, premiere: string, derniere: string, autour: string[]) =>
+      `Nous intervenons dans les ${n} communes de Bruxelles, d'${premiere} à ${derniere}${
+        autour.length ? `, et autour : ${autour.slice(0, -1).join(", ")} et ${autour.at(-1)}` : ""
+      }.`,
+    accueil: "Accueil",
+    services: "Services",
+    fil: "Fil d'Ariane",
+    devis: "Demander un devis",
+    rassure: "Devis gratuit, écrit sous 24\u00a0h, sur quelques photos.",
+    compris: "Ce qui est compris",
+    pasCompris: "Pas compris :",
+    prix: "Prix",
+    aPartir: "À partir de",
+    depend: "Le prix dépend de :",
+    deroule: "Comment ça se passe",
+    exemple: "Voir un exemple",
+    detail: (t: string) => `${t} en détail`,
+    questions: (n: string) => `${n} : vos questions`,
+    autre: "Une autre question ? Appelez-nous au",
+    ensemble: "Souvent demandé en même temps",
+    ensembleTexte: "Un seul devis pour plusieurs services : nous fixons l'ordre et le calendrier.",
+    voir: "Voir le service",
+  },
+  nl: {
+    titre: (t: string) => `${t} in Brussel`,
+    zone: (n: number, premiere: string, derniere: string, autour: string[]) =>
+      `We werken in de ${n} Brusselse gemeenten, van ${premiere} tot ${derniere}${
+        autour.length ? `, en in de buurt: ${autour.slice(0, -1).join(", ")} en ${autour.at(-1)}` : ""
+      }.`,
+    accueil: "Home",
+    services: "Diensten",
+    fil: "Kruimelpad",
+    devis: "Offerte aanvragen",
+    rassure: "Gratis schriftelijke offerte binnen 24\u00a0uur, op basis van enkele foto's.",
+    compris: "Wat inbegrepen is",
+    pasCompris: "Niet inbegrepen:",
+    prix: "Prijs",
+    aPartir: "Vanaf",
+    depend: "De prijs hangt af van:",
+    deroule: "Hoe het verloopt",
+    exemple: "Bekijk een voorbeeld",
+    detail: (t: string) => `${t} in detail`,
+    questions: (n: string) => `${n}: uw vragen`,
+    autre: "Nog een vraag? Bel ons op",
+    ensemble: "Vaak samen gevraagd",
+    ensembleTexte: "Eén offerte voor meerdere diensten: wij leggen de volgorde en de planning vast.",
+    voir: "Bekijk de dienst",
+  },
+  en: {
+    titre: (t: string) => `${t} in Brussels`,
+    zone: (n: number, premiere: string, derniere: string, autour: string[]) =>
+      `We work in all ${n} municipalities of Brussels, from ${premiere} to ${derniere}${
+        autour.length ? `, and nearby: ${autour.slice(0, -1).join(", ")} and ${autour.at(-1)}` : ""
+      }.`,
+    accueil: "Home",
+    services: "Services",
+    fil: "Breadcrumb",
+    devis: "Get a quote",
+    rassure: "Free written quote within 24\u00a0hours, from a few photos.",
+    compris: "What's included",
+    pasCompris: "Not included:",
+    prix: "Price",
+    aPartir: "From",
+    depend: "The price depends on:",
+    deroule: "How it works",
+    exemple: "See an example",
+    detail: (t: string) => `${t} in detail`,
+    questions: (n: string) => `${n}: your questions`,
+    autre: "Another question? Call us on",
+    ensemble: "Often booked together",
+    ensembleTexte: "One quote for several services: we set the order and the schedule.",
+    voir: "See the service",
+  },
+})[l];
+const titre = local?.data.title ?? m.titre(entry.data.title);
 const description = local?.data.description ?? entry.data.description;
-const d = details[id];
-const t = tarifs[id];
-const metier = metiers.find((m) => m.id === id)!;
+const d = detailsDe(l)[id];
+const t = tarifs(l)[id];
+const metier = metiers.find((x) => x.id === id)!;
 const numero = metiers.indexOf(metier) + 1;
-const vue = vues[id];
+const vue = vues(l)[id];
 const photo = etiquettes[id];
-const devis = devisPour([id]);
+const devis = devisPour([id], l);
 const faq = [...(local?.data.faq ?? []), ...entry.data.faq];
-const autres = metiers.filter((m) => m.id !== id);
+const autres = metiers.filter((x) => x.id !== id);
 const court = Object.fromEntries(services.map((s) => [s.id, s.court])) as Record<ServiceId, string>;
-const noms = (liste: { name: { fr: string } }[]) => liste.map((c) => c.name.fr);
+// In Dutch the communes keep their Dutch names; English uses the French ones, as on the street signs' first line.
+const noms = (liste: { name: { fr: string; nl?: string } }[]) =>
+  liste.map((c) => (l === "nl" ? (c.name.nl ?? c.name.fr) : c.name.fr));
 const communes = noms(site.communes);
 const autour = noms(site.nearby);
-const zone = `Nous intervenons dans les ${communes.length} communes de Bruxelles, d'${communes[0]} à ${communes.at(-1)}${
-  autour.length ? `, et autour : ${autour.slice(0, -1).join(", ")} et ${autour.at(-1)}` : ""
-}.`;
-const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+const zone = m.zone(communes.length, communes[0], communes.at(-1)!, autour);
+const euros = (n: number) => eurosDe(n, l);
 
 const base = Astro.site!;
 const adresse = new URL(route.path, base).href;
 const schema = [
-  serviceSchema(base, { name: entry.data.title, description, url: adresse }, "fr"),
+  serviceSchema(base, { name: entry.data.title, description, url: adresse }, l),
   breadcrumbs([
-    { name: "Accueil", url: new URL("/", base).href },
-    { name: "Services", url: new URL("/services", base).href },
+    { name: m.accueil, url: new URL(accueil(l), base).href },
+    { name: m.services, url: new URL(formuleDe(l).page, base).href },
     { name: entry.data.title, url: adresse },
   ]),
-  ...(faq.length ? [faqPage(faq, "fr")] : []),
+  ...(faq.length ? [faqPage(faq, l)] : []),
 ];
 ---
 
 <!doctype html>
-<html lang="fr-BE">
+<html lang={localeMeta[l].htmlLang}>
   <head>
     <Tete title={`${titre} | Trousso`} description={description} chemin={route.path} partage={id} />
     {schema.map((s) => (
@@ -73,9 +156,9 @@ const schema = [
     <main>
       <section class="panneau haut" aria-labelledby="titre-page">
         <div class="dire">
-          <nav aria-label="Fil d'Ariane" class="fil">
-            <a class="lien" href="/services">
-              Services
+          <nav aria-label={m.fil} class="fil">
+            <a class="lien" href={formuleDe(l).page}>
+              {m.services}
             </a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{metier.nom}</span>
@@ -84,9 +167,9 @@ const schema = [
           <p class="promesse">{f(entry.data.summary)}</p>
           <div class="actions" data-bouton-haut>
             <a class="bouton" href={devis} data-zone="haut">
-              Demander un devis
+              {m.devis}
             </a>
-            <p class="rassure">{f("Devis gratuit, écrit sous 24 h, sur quelques photos.")}</p>
+            <p class="rassure">{f(m.rassure)}</p>
           </div>
         </div>
         <div class="grande">
@@ -104,7 +187,7 @@ const schema = [
 
       <div class="dossier">
         <section class="compris" aria-labelledby="compris-titre">
-          <h2 id="compris-titre">Ce qui est compris</h2>
+          <h2 id="compris-titre">{m.compris}</h2>
           <ul>
             {d.compris.map((c) => (
               <li>
@@ -119,7 +202,7 @@ const schema = [
           </ul>
           {d.horsCadre && (
             <p class="gris">
-              <strong>Pas compris :</strong> {f(d.horsCadre)}.
+              <strong>{f(m.pasCompris)}</strong> {f(d.horsCadre)}.
             </p>
           )}
         </section>
@@ -144,25 +227,25 @@ const schema = [
           </div>
           <div class="prix" data-bouton-haut>
             <h2 id="prix-titre" class="sr-only">
-              Prix
+              {m.prix}
             </h2>
             <p class="montant">
-              <span class="des">À partir de</span> <strong>{euros(t.des)}</strong>
+              <span class="des">{m.aPartir}</span> <strong>{euros(t.des)}</strong>
             </p>
             <p class="suite">{f(t.unite)}</p>
             {t.repere && <p class="suite">{f(t.repere)}</p>}
             <p class="gris">
-              <strong>Le prix dépend de :</strong> {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
+              <strong>{f(m.depend)}</strong> {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
             </p>
             <a class="bouton" href={devis} data-zone="prix">
-              Demander un devis
+              {m.devis}
             </a>
-            <p class="mention">{f(mentionTarifs)}</p>
+            <p class="mention">{f(mentionTarifs(l))}</p>
           </div>
         </aside>
 
         <section class="deroule" aria-labelledby="deroule-titre">
-          <h2 id="deroule-titre">Comment ça se passe</h2>
+          <h2 id="deroule-titre">{m.deroule}</h2>
           <ol>
             {entry.data.etapes.map((e, i, tout) => (
               <li class:list={{ fin: i === tout.length - 1 }}>
@@ -172,8 +255,8 @@ const schema = [
                 </h3>
                 <p>{f(e.texte)}</p>
                 {i === tout.length - 1 && (
-                  <a class="lien" href="/#rapport">
-                    Voir un exemple
+                  <a class="lien" href={accueil(l, "#rapport")}>
+                    {m.exemple}
                   </a>
                 )}
               </li>
@@ -183,7 +266,7 @@ const schema = [
       </div>
 
       {entry.data.textes.length > 0 && (
-        <section class="panneau lecture" aria-label={`${entry.data.title} en détail`}>
+        <section class="panneau lecture" aria-label={m.detail(entry.data.title)}>
           {entry.data.textes.map((bloc, i, tout) => (
             <div class="bloc">
               <h2>{f(bloc.titre)}</h2>
@@ -198,9 +281,9 @@ const schema = [
         </section>
       )}
 
-      <Questions titre={`${metier.nom} : vos questions`} questions={faq.map((x) => [f(x.question), f(x.answer)])}>
+      <Questions titre={f(m.questions(metier.nom))} questions={faq.map((x) => [f(x.question), f(x.answer)])}>
         <p class="autre" data-bouton-haut>
-          {f("Une autre question ? Appelez-nous au")}{" "}
+          {f(m.autre)}{" "}
           <a class="lien" href={contactLinks.phone}>
             {site.phone.display}
           </a>
@@ -210,28 +293,28 @@ const schema = [
 
       <section class="panneau autres" aria-labelledby="autres-titre">
         <div class="tete">
-          <h2 id="autres-titre">{f("Souvent demandé en même temps")}</h2>
-          <p>{f("Un seul devis pour plusieurs services : nous fixons l'ordre et le calendrier.")}</p>
+          <h2 id="autres-titre">{f(m.ensemble)}</h2>
+          <p>{f(m.ensembleTexte)}</p>
         </div>
         <ul>
-          {autres.map((m) => (
-            <li class="porte" style={`--c: var(--${couleur[m.id]})`}>
-              <a href={m.page}>
-                <Etiquette couleur={couleur[m.id]} sizes="200px">
+          {autres.map((x) => (
+            <li class="porte" style={`--c: var(--${couleur[x.id]})`}>
+              <a href={x.page}>
+                <Etiquette couleur={couleur[x.id]} sizes="200px">
                   <Photo
                     class="vue"
-                    src={etiquettes[m.id].src}
+                    src={etiquettes[x.id].src}
                     alt=""
                     widths={[200, 400]}
                     sizes="170px"
-                    style={`object-position:${etiquettes[m.id].x} 50%`}
+                    style={`object-position:${etiquettes[x.id].x} 50%`}
                   />
                   <span class="nom">
-                    <span class="n">{metiers.indexOf(m) + 1}</span>
-                    {court[m.id]}
+                    <span class="n">{metiers.indexOf(x) + 1}</span>
+                    {court[x.id]}
                   </span>
                 </Etiquette>
-                <span class="voir">Voir le service</span>
+                <span class="voir">{m.voir}</span>
               </a>
             </li>
           ))}

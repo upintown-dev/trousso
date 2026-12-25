@@ -1,9 +1,9 @@
 import { defaultLocale, site, type Locale } from "../data/site";
 
-export const localeMeta: Record<Locale, { htmlLang: string; ogLocale: string; label: string }> = {
-  fr: { htmlLang: "fr-BE", ogLocale: "fr_BE", label: "Français" },
-  nl: { htmlLang: "nl-BE", ogLocale: "nl_BE", label: "Nederlands" },
-  en: { htmlLang: "en", ogLocale: "en_GB", label: "English" },
+export const localeMeta: Record<Locale, { htmlLang: string; ogLocale: string; label: string; intl: string }> = {
+  fr: { htmlLang: "fr-BE", ogLocale: "fr_BE", label: "Français", intl: "fr-BE" },
+  nl: { htmlLang: "nl-BE", ogLocale: "nl_BE", label: "Nederlands", intl: "nl-BE" },
+  en: { htmlLang: "en", ogLocale: "en_GB", label: "English", intl: "en-GB" },
 };
 
 export const locales: readonly Locale[] = site.languages;

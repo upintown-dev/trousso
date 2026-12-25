@@ -6,20 +6,34 @@ import Pied from "../sections/accueil/Pied.astro";
 import Photo from "../components/ui/Photo.astro";
 import Trousseau from "../components/trousseau/Trousseau.astro";
 import Etiquette from "../components/trousseau/Etiquette.astro";
-import { services } from "../sections/accueil/services";
-import { couleur, vues } from "../sections/services/visuels";
-import { haut, meta } from "../sections/introuvable/contenu";
+import { servicesDe } from "../sections/accueil/services";
+import { couleur, vues as vuesDe } from "../sections/services/visuels";
+import { contenuIntrouvable } from "../sections/introuvable/contenu";
 import { contactLinks, site } from "../data/site";
 import { euros, tarifs } from "../data/tarifs";
-import { frenchSpacing as f } from "../lib/typography";
+import { frenchSpacing } from "../lib/typography";
+import { localeMeta } from "../i18n/config";
+import { accueil, langue } from "../i18n/langue";
+
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const { haut, meta } = contenuIntrouvable(l);
+const services = servicesDe(l);
+const vues = vuesDe(l);
+const prix = tarifs(l);
 
 const place = [-1.5, -0.5, 0.5, 1.5];
 ---
 
 <!doctype html>
-<html lang="fr-BE">
+<html lang={localeMeta[l].htmlLang}>
   <head>
-    <Tete title={`${meta.title} | Trousso`} description={meta.description} chemin="/404" noindex />
+    <Tete
+      title={`${meta.title} | Trousso`}
+      description={meta.description}
+      chemin={`${l === "fr" ? "" : `/${l}`}/404`}
+      noindex
+    />
   </head>
   <body class="accueil">
     <Entete racine="/" />
@@ -32,7 +46,7 @@ const place = [-1.5, -0.5, 0.5, 1.5];
           </h1>
           <p class="intro">{f(haut.accroche)}</p>
           <div class="actions" data-bouton-haut>
-            <a class="bouton" href="/">
+            <a class="bouton" href={accueil(l)}>
               {haut.accueil}
             </a>
             <a class="bouton blanc" href={contactLinks.phone} data-zone="haut">
@@ -40,7 +54,7 @@ const place = [-1.5, -0.5, 0.5, 1.5];
             </a>
           </div>
         </div>
-        <nav class="place" aria-label="Nos services">
+        <nav class="place" aria-label={haut.services}>
           <Trousseau eager>
             {services.map((s, i) => (
               <a
@@ -62,7 +76,7 @@ const place = [-1.5, -0.5, 0.5, 1.5];
                   <span class="nom">
                     <strong>{s.court}</strong>
                     <span>
-                      dès {euros(tarifs[s.id].des)}{" "}
+                      {haut.des} {euros(prix[s.id].des, l)}{" "}
                       <span class="fleche" aria-hidden="true">
                         →
                       </span>

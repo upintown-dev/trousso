@@ -1,26 +1,77 @@
 ---
-import { frenchSpacing as f } from "../../lib/typography";
+import { frenchSpacing } from "../../lib/typography";
+import { langue, textes } from "../../i18n/langue";
 import Calendrier from "./Calendrier.astro";
 
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
 // Mockup commitments: to confirm with Trousso.
-const engagements = [
-  { nom: "Une date de fin écrite", texte: "Elle figure dans le devis, à côté du prix. C'est elle qui nous engage." },
-  {
-    nom: "Prévenu le jour même",
-    texte: "Un empêchement de notre côté : vous le savez le jour même, et nous cherchons d'abord à tenir votre date.",
+const m = textes({
+  fr: {
+    titre: "Donnez-nous une date, pas un planning",
+    texte:
+      "Qui passe quand, quelles équipes travaillent ensemble, dans quel ordre : c'est notre travail, et il change d'un logement à l'autre. Vous, vous avez une date à tenir.",
+    engagements: [
+      {
+        nom: "Une date de fin écrite",
+        texte: "Elle figure dans le devis, à côté du prix. C'est elle qui nous engage.",
+      },
+      {
+        nom: "Prévenu le jour même",
+        texte:
+          "Un empêchement de notre côté : vous le savez le jour même, et nous cherchons d'abord à tenir votre date.",
+      },
+      { nom: "Rien à surveiller", texte: "Un message quand le logement est prêt, puis le rapport photo." },
+    ],
+    label: "Votre visite, l'acte, l'état des lieux ou la remise des clés ?",
+    avant: "Tout est prêt la veille",
+    apres: "rapport photo compris",
+    bouton: "Un devis pour cette date",
   },
-  { nom: "Rien à surveiller", texte: "Un message quand le logement est prêt, puis le rapport photo." },
-];
+  nl: {
+    titre: "Geef ons een datum, geen planning",
+    texte:
+      "Wie wanneer langskomt, welke ploegen samenwerken en in welke volgorde: dat is ons werk, en het verschilt van woning tot woning. U hebt alleen een datum die moet kloppen.",
+    engagements: [
+      { nom: "Een vaste einddatum", texte: "Die staat in de offerte, naast de prijs. Daar houden we ons aan." },
+      {
+        nom: "Dezelfde dag verwittigd",
+        texte:
+          "Loopt er bij ons iets mis, dan weet u het nog dezelfde dag, en we doen eerst alles om uw datum te halen.",
+      },
+      { nom: "Niets op te volgen", texte: "Een bericht zodra de woning klaar is, daarna het fotoverslag." },
+    ],
+    label: "Uw bezichtiging, de akte, de plaatsbeschrijving of de sleuteloverdracht?",
+    avant: "Alles klaar de dag voordien",
+    apres: "fotoverslag inbegrepen",
+    bouton: "Een offerte voor die datum",
+  },
+  en: {
+    titre: "Give us a date, not a schedule",
+    texte:
+      "Who comes when, which teams work together and in what order: that is our job, and it changes from one property to the next. All you have is a date to meet.",
+    engagements: [
+      { nom: "A written finish date", texte: "It is in the quote, next to the price. That is what we commit to." },
+      {
+        nom: "Told the same day",
+        texte:
+          "If something holds us up, you hear about it the same day, and our first aim is still to meet your date.",
+      },
+      { nom: "Nothing to keep an eye on", texte: "A message when the property is ready, then the photo report." },
+    ],
+    label: "Your viewing, the deed, the inspection or the key handover?",
+    avant: "Everything ready the day before",
+    apres: "photo report included",
+    bouton: "A quote for this date",
+  },
+})[l];
+const engagements = m.engagements;
 ---
 
 <section id="date" class="delai">
   <div class="dire">
-    <h2 data-reveal="titre">Donnez-nous une date, pas un planning</h2>
-    <p>
-      {f(
-        "Qui passe quand, quelles équipes travaillent ensemble, dans quel ordre : c'est notre travail, et il change d'un logement à l'autre. Vous, vous avez une date à tenir.",
-      )}
-    </p>
+    <h2 data-reveal="titre">{m.titre}</h2>
+    <p>{f(m.texte)}</p>
   </div>
   <ul class="engagements" data-reveal-group>
     {engagements.map((e) => (
@@ -32,14 +83,14 @@ const engagements = [
   </ul>
   <div class="etiquette-date" data-reveal="carte">
     <span class="oeil" aria-hidden="true"></span>
-    <Calendrier label={"Votre visite, l'acte, l'état des lieux ou la remise des clés\u00a0?"} data-visite />
+    <Calendrier label={f(m.label)} data-visite />
     <p class="reponse" aria-live="polite">
-      <span data-reponse-avant>Tout est prêt la veille</span>
+      <span data-reponse-avant>{m.avant}</span>
       <strong data-reponse-date></strong>
-      <span data-reponse-apres>rapport photo compris</span>
+      <span data-reponse-apres>{m.apres}</span>
     </p>
     <a class="bouton" href="#contact" data-avec-date>
-      Un devis pour cette date
+      {m.bouton}
     </a>
   </div>
 </section>

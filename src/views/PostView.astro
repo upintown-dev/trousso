@@ -10,26 +10,81 @@ import Appel from "../sections/services/Appel.astro";
 import Photo from "../components/ui/Photo.astro";
 import Etiquette from "../components/trousseau/Etiquette.astro";
 import Carte from "../sections/conseils/Carte.astro";
-import { vues } from "../sections/services/visuels";
+import { vues as vuesDe } from "../sections/services/visuels";
 import { devisPour } from "../sections/services/orientation";
-import { jour, minutes, serviceDe } from "../sections/conseils/articles";
+import { jour, lecture, minutes, serviceDe } from "../sections/conseils/articles";
 import { tarifs } from "../data/tarifs";
 import { href, postId, postsIn, type Route } from "../i18n/routes";
 import { blogPosting, breadcrumbs, faqPage } from "../lib/schema";
-import { frenchSpacing as f } from "../lib/typography";
+import { frenchSpacing } from "../lib/typography";
+import { localeMeta } from "../i18n/config";
+import { accueil, euros as eurosDe, textes } from "../i18n/langue";
 import type { ServiceId } from "../sections/accueil/services";
 
 const { route } = Astro.props as { route: Route };
+const l = route.locale;
+const f = (s: string) => frenchSpacing(s, l);
+const vues = vuesDe(l);
+const m = textes({
+  fr: {
+    fil: "Fil d'Ariane",
+    accueil: "Accueil",
+    majLe: "mis à jour le",
+    leService: (n: string) => `Le service : ${n}`,
+    service: "Service",
+    sommaire: "Dans cet article",
+    charge: "On peut s'en charger",
+    aPartir: "À partir de",
+    rassure: "Devis gratuit, écrit sous 24\u00a0h, sur quelques photos.",
+    devis: "Demander un devis",
+    voir: "Voir le service",
+    questions: "Vos questions",
+    ensuite: "À lire ensuite",
+    tous: "Tous les articles",
+  },
+  nl: {
+    fil: "Kruimelpad",
+    accueil: "Home",
+    majLe: "bijgewerkt op",
+    leService: (n: string) => `De dienst: ${n}`,
+    service: "Dienst",
+    sommaire: "In dit artikel",
+    charge: "Wij kunnen het voor u doen",
+    aPartir: "Vanaf",
+    rassure: "Gratis schriftelijke offerte binnen 24\u00a0uur, op basis van enkele foto's.",
+    devis: "Offerte aanvragen",
+    voir: "Bekijk de dienst",
+    questions: "Uw vragen",
+    ensuite: "Lees ook",
+    tous: "Alle artikels",
+  },
+  en: {
+    fil: "Breadcrumb",
+    accueil: "Home",
+    majLe: "updated on",
+    leService: (n: string) => `The service: ${n}`,
+    service: "Service",
+    sommaire: "In this article",
+    charge: "We can take care of it",
+    aPartir: "From",
+    rassure: "Free written quote within 24\u00a0hours, from a few photos.",
+    devis: "Get a quote",
+    voir: "See the service",
+    questions: "Your questions",
+    ensuite: "Read next",
+    tous: "All articles",
+  },
+})[l];
 const id = route.ref.kind === "post" ? route.ref.post : "";
-const post = (await getEntry("posts", `fr/${id}`))!;
+const post = (await getEntry("posts", `${l}/${id}`))!;
 const { Content, headings } = await render(post);
 const { title, description, excerpt, date, updated, cover, coverAlt, faq } = post.data;
 const sommaire = headings.filter((h) => h.depth === 2);
-const s = serviceDe(post);
-const tarif = s && tarifs[s.id as ServiceId];
-const devis = s ? devisPour([s.id as ServiceId]) : "/#contact";
-const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
-const tous = await postsIn("fr");
+const s = serviceDe(post, l);
+const tarif = s && tarifs(l)[s.id as ServiceId];
+const devis = s ? devisPour([s.id as ServiceId], l) : accueil(l, "#contact");
+const euros = (n: number) => eurosDe(n, l);
+const tous = await postsIn(l);
 // Same service first, then the newest.
 const suite = tous
   .filter((p) => postId(p) !== id)
@@ -38,7 +93,7 @@ const suite = tous
 
 const base = Astro.site!;
 const adresse = new URL(route.path, base).href;
-const blog = await href({ kind: "blog" }, "fr");
+const blog = await href({ kind: "blog" }, l);
 const image = cover ? new URL((await getImage({ src: cover, width: 1200 })).src, base).href : undefined;
 const partage = cover
   ? {
@@ -47,18 +102,18 @@ const partage = cover
     }
   : undefined;
 const schema = [
-  blogPosting(base, { title, description, url: adresse, date, updated, image }, "fr"),
+  blogPosting(base, { title, description, url: adresse, date, updated, image }, l),
   breadcrumbs([
-    { name: "Accueil", url: new URL("/", base).href },
+    { name: m.accueil, url: new URL(accueil(l), base).href },
     { name: "Blog", url: new URL(blog, base).href },
     { name: title, url: adresse },
   ]),
-  ...(faq.length ? [faqPage(faq, "fr")] : []),
+  ...(faq.length ? [faqPage(faq, l)] : []),
 ];
 ---
 
 <!doctype html>
-<html lang="fr-BE">
+<html lang={localeMeta[l].htmlLang}>
   <head>
     <Tete title={`${title} | Trousso`} description={description} chemin={route.path} image={partage} />
     {schema.map((x) => (
@@ -74,7 +129,7 @@ const schema = [
       <article>
         <header class="panneau haut">
           <div class="dire">
-            <nav aria-label="Fil d'Ariane" class="fil">
+            <nav aria-label={m.fil} class="fil">
               <a class="lien" href={blog}>
                 Blog
               </a>
@@ -90,11 +145,11 @@ const schema = [
             <h1>{f(title)}</h1>
             <p class="chapo">{f(excerpt)}</p>
             <p class="meta">
-              <time datetime={date.toISOString()}>{jour(date)}</time> · {minutes(post)} min de lecture
+              <time datetime={date.toISOString()}>{jour(date, l)}</time> · {lecture(minutes(post), l)}
               {updated && (
                 <>
                   {" "}
-                  · mis à jour le <time datetime={updated.toISOString()}>{jour(updated)}</time>
+                  · {m.majLe} <time datetime={updated.toISOString()}>{jour(updated, l)}</time>
                 </>
               )}
             </p>
@@ -112,10 +167,10 @@ const schema = [
               />
             )}
             {s && (
-              <a class="porte" href={s.page} aria-label={`Le service : ${s.nom}`}>
+              <a class="porte" href={s.page} aria-label={f(m.leService(s.nom))}>
                 <Etiquette couleur={s.couleur} sizes="200px" eager>
                   <span class="papier-nom">
-                    <span class="sous">Service</span>
+                    <span class="sous">{m.service}</span>
                     {s.court}
                   </span>
                 </Etiquette>
@@ -128,7 +183,7 @@ const schema = [
           <div class="colonne">
             {sommaire.length > 2 && (
               <nav class="sommaire" aria-labelledby="sommaire-titre">
-                <p id="sommaire-titre">Dans cet article</p>
+                <p id="sommaire-titre">{m.sommaire}</p>
                 <ol>
                   {sommaire.map((h) => (
                     <li>
@@ -160,37 +215,37 @@ const schema = [
                   />
                 </Etiquette>
               </div>
-              <h2 id="charge-titre">On peut s'en charger</h2>
+              <h2 id="charge-titre">{m.charge}</h2>
               <p class="service">{s.nom}</p>
               {tarif && (
                 <p class="montant">
-                  <span class="des">À partir de</span> <strong>{euros(tarif.des)}</strong>
+                  <span class="des">{m.aPartir}</span> <strong>{euros(tarif.des)}</strong>
                 </p>
               )}
-              <p class="rassure">{f("Devis gratuit, écrit sous 24 h, sur quelques photos.")}</p>
+              <p class="rassure">{f(m.rassure)}</p>
               <a class="bouton" href={devis} data-zone="article">
-                Demander un devis
+                {m.devis}
               </a>
               <a class="lien" href={s.page}>
-                Voir le service
+                {m.voir}
               </a>
             </aside>
           )}
         </div>
       </article>
 
-      {faq.length > 0 && <Questions titre="Vos questions" questions={faq.map((q) => [f(q.question), f(q.answer)])} />}
+      {faq.length > 0 && <Questions titre={m.questions} questions={faq.map((q) => [f(q.question), f(q.answer)])} />}
 
       {suite.length > 0 && (
         <section class="panneau ensuite" aria-labelledby="ensuite-titre">
-          <h2 id="ensuite-titre">À lire ensuite</h2>
+          <h2 id="ensuite-titre">{m.ensuite}</h2>
           <div class="cartes">
             {await Promise.all(
-              suite.map(async (p) => <Carte post={p} url={await href({ kind: "post", post: postId(p) }, "fr")} />),
+              suite.map(async (p) => <Carte post={p} url={await href({ kind: "post", post: postId(p) }, l)} />),
             )}
           </div>
           <a class="lien tout" href={blog}>
-            Tous les articles
+            {m.tous}
           </a>
         </section>
       )}

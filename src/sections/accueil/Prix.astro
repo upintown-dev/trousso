@@ -1,28 +1,76 @@
 ---
 import Photo from "../../components/ui/Photo.astro";
 import { euros, tarifs, exemple, mentionTarifs, remise } from "../../data/tarifs";
-import { frenchSpacing as f } from "../../lib/typography";
-import { photosServices as photos } from "./images";
+import { frenchSpacing } from "../../lib/typography";
+import { langue, textes } from "../../i18n/langue";
+import { photosServices } from "./images";
 import Lien from "./Lien.astro";
 import Marque from "../conseils/Marque.astro";
 import { couleur } from "../services/visuels";
-import { formule, services } from "./services";
+import { formuleDe, servicesDe } from "./services";
 
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const e = (n: number) => euros(n, l);
+const services = servicesDe(l);
+const formule = formuleDe(l);
+const prix = tarifs(l);
+const ex = exemple(l);
+const photos = photosServices(l);
+const taux = Math.round(remise.taux * 100);
 const nom = (id: string) => services.find((s) => s.id === id)!.court;
+const m = textes({
+  fr: {
+    titre: `${formule.nom} : quatre métiers, un seul contact`,
+    texte:
+      "Vous choisissez les services, nous coordonnons le reste. Le prix exact se fixe sur photos ou après une visite, selon ce qu'il reste dans le logement.",
+    detail: "La formule en détail",
+    metiers: "Les quatre métiers",
+    des: "dès",
+    remise: `${taux} % de remise dès trois services`,
+    exemple: "Exemple",
+    sousTotal: "Sous-total",
+    ligneRemise: `Remise ${formule.nom}, ${taux} %`,
+    total: "Total",
+  },
+  nl: {
+    titre: `${formule.nom}: vier vakken, één aanspreekpunt`,
+    texte:
+      "U kiest de diensten, wij coördineren de rest. De exacte prijs bepalen we op basis van foto's of na een bezoek, afhankelijk van wat er nog in de woning staat.",
+    detail: "De formule in detail",
+    metiers: "De vier vakken",
+    des: "vanaf",
+    remise: `${taux}% korting vanaf drie diensten`,
+    exemple: "Voorbeeld",
+    sousTotal: "Subtotaal",
+    ligneRemise: `Korting ${formule.nom}, ${taux}%`,
+    total: "Totaal",
+  },
+  en: {
+    titre: `${formule.nom}: four trades, one contact`,
+    texte:
+      "You choose the services, we coordinate the rest. The exact price is set from photos or after a visit, depending on what is left in the property.",
+    detail: "The package in detail",
+    metiers: "The four trades",
+    des: "from",
+    remise: `${taux}% off from three services`,
+    exemple: "Example",
+    sousTotal: "Subtotal",
+    ligneRemise: `${formule.nom} discount, ${taux}%`,
+    total: "Total",
+  },
+})[l];
 ---
 
 <section id="offre" class="offre">
   <div class="tete">
-    <h2 data-reveal="titre">{formule.nom}&nbsp;: quatre métiers, un seul contact</h2>
-    <p>
-      Vous choisissez les services, nous coordonnons le reste. Le prix exact se fixe sur photos ou après une visite,
-      selon ce qu'il reste dans le logement.
-    </p>
+    <h2 data-reveal="titre">{f(m.titre)}</h2>
+    <p>{f(m.texte)}</p>
     <Lien vers={formule.page} class="detail lien">
-      La formule en détail
+      {m.detail}
     </Lien>
   </div>
-  <ol class="rang" data-reveal-group tabindex="0" aria-label="Les quatre métiers">
+  <ol class="rang" data-reveal-group tabindex="0" aria-label={m.metiers}>
     {services.map((s, i) => (
       <li class:list={["volet", "carte-lien", s.id]} data-reveal="carte">
         <span class="trou" aria-hidden="true">
@@ -44,11 +92,11 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
             </h3>
             <p>{s.texte}</p>
             <p class="montant">
-              <small>dès</small> <span>{euros(tarifs[s.id].des)}</span>
+              <small>{m.des}</small> <span>{e(prix[s.id].des)}</span>
             </p>
             <div class="sous-prix">
-              <p>{f(tarifs[s.id].unite)}</p>
-              {tarifs[s.id].repere && <p class="repere">{f(tarifs[s.id].repere!)}</p>}
+              <p>{f(prix[s.id].unite)}</p>
+              {prix[s.id].repere && <p class="repere">{f(prix[s.id].repere!)}</p>}
             </div>
           </div>
         </div>
@@ -58,39 +106,37 @@ const nom = (id: string) => services.find((s) => s.id === id)!.court;
   <div id="exemple" class="formule" data-reveal="carte">
     <div class="remise">
       <p>{formule.nom}</p>
-      <strong>{Math.round(remise.taux * 100)}&nbsp;% de remise dès trois services</strong>
+      <strong>{f(m.remise)}</strong>
     </div>
     <div class="exemple">
       <p class="pour">
-        <span class="mot">Exemple</span> {exemple.logement}
+        <span class="mot">{m.exemple}</span> {ex.logement}
       </p>
       <ul>
-        {exemple.lignes.map((l) => (
+        {ex.lignes.map((x) => (
           <li>
-            <Marque couleur={couleur[l.id]} nom={`${nom(l.id)}, ${l.quoi}`} />
-            <span class="combien">{euros(l.montant)}</span>
+            <Marque couleur={couleur[x.id]} nom={`${nom(x.id)}, ${x.quoi}`} />
+            <span class="combien">{e(x.montant)}</span>
           </li>
         ))}
       </ul>
     </div>
     <dl class="somme">
       <div>
-        <dt>Sous-total</dt>
-        <dd>{euros(exemple.total)}</dd>
+        <dt>{m.sousTotal}</dt>
+        <dd>{e(ex.total)}</dd>
       </div>
       <div>
-        <dt>
-          Remise {formule.nom}, {Math.round(remise.taux * 100)}&nbsp;%
-        </dt>
-        <dd>&minus;&nbsp;{euros(exemple.total - exemple.avecRemise)}</dd>
+        <dt>{f(m.ligneRemise)}</dt>
+        <dd>&minus;&nbsp;{e(ex.total - ex.avecRemise)}</dd>
       </div>
       <div class="total">
-        <dt>Total</dt>
-        <dd>{euros(exemple.avecRemise)}</dd>
+        <dt>{m.total}</dt>
+        <dd>{e(ex.avecRemise)}</dd>
       </div>
     </dl>
   </div>
-  <p class="mention">{f(mentionTarifs)}</p>
+  <p class="mention">{f(mentionTarifs(l))}</p>
 </section>
 
 <style>

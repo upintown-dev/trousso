@@ -1,16 +1,61 @@
 ---
-const situations = [
-  { nom: "Une succession", texte: "Vider avant la vente, souvenirs mis de côté", lien: "/services?cas=succession" },
-  {
-    nom: "Une fin de bail",
-    texte: "Entre l'état des lieux et le prochain locataire",
-    lien: "/services?cas=fin-de-bail",
+import { langue, textes } from "../../i18n/langue";
+import { href } from "../../i18n/routes";
+import { formuleDe } from "./services";
+
+const l = langue(Astro.url);
+const services = formuleDe(l).page;
+const agences = await href({ kind: "agences" }, l);
+const m = textes({
+  fr: {
+    titre: "Vous venez pour",
+    situations: [
+      {
+        nom: "Une succession",
+        texte: "Vider avant la vente, souvenirs mis de côté",
+        lien: `${services}?cas=succession`,
+      },
+      {
+        nom: "Une fin de bail",
+        texte: "Entre l'état des lieux et le prochain locataire",
+        lien: `${services}?cas=fin-de-bail`,
+      },
+      { nom: "Agences et gestionnaires", texte: "Un devis par bien", lien: agences },
+    ],
   },
-  { nom: "Agences et gestionnaires", texte: "Un devis par bien", lien: "/agences" },
-];
+  nl: {
+    titre: "U komt voor",
+    situations: [
+      {
+        nom: "Een nalatenschap",
+        texte: "Leegmaken voor de verkoop, herinneringen apart gehouden",
+        lien: `${services}?cas=succession`,
+      },
+      {
+        nom: "Een einde van huur",
+        texte: "Tussen de plaatsbeschrijving en de volgende huurder",
+        lien: `${services}?cas=fin-de-bail`,
+      },
+      { nom: "Immokantoren en beheerders", texte: "Eén offerte per pand", lien: agences },
+    ],
+  },
+  en: {
+    titre: "You are here for",
+    situations: [
+      { nom: "An estate", texte: "Clearing before the sale, keepsakes set aside", lien: `${services}?cas=succession` },
+      {
+        nom: "The end of a tenancy",
+        texte: "Between the inspection and the next tenant",
+        lien: `${services}?cas=fin-de-bail`,
+      },
+      { nom: "Estate agents and managers", texte: "One quote per property", lien: agences },
+    ],
+  },
+})[l];
+const situations = m.situations;
 ---
 
-<nav class="pour-qui" aria-label="Vous venez pour">
+<nav class="pour-qui" aria-label={m.titre}>
   {situations.map((s) => (
     <a href={s.lien}>
       <span>

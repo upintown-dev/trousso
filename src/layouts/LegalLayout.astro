@@ -5,6 +5,8 @@ import Entete from "../sections/accueil/Entete.astro";
 import Pied from "../sections/accueil/Pied.astro";
 import Texte from "../sections/legal/Texte.astro";
 import { frenchSpacing } from "../lib/typography";
+import { localeMeta } from "../i18n/config";
+import { accueil, dateLongue, langue, textes } from "../i18n/langue";
 
 interface Props {
   title: string;
@@ -19,15 +21,42 @@ interface Props {
   /** The same text as a PDF in public/documents/, made by scripts/documents.mjs. */
   pdf?: string;
 }
-const { title, description, chemin, surtitre, misAJour, version, articles, unite = "articles", pdf } = Astro.props;
+const { title, description, chemin, surtitre, misAJour, version, articles, unite, pdf } = Astro.props;
 const nombre = articles.filter((a) => a.numero).length;
 const annexes = articles.length - nombre;
-const compte = `${nombre} ${unite}${annexes ? (annexes > 1 ? ` et ${annexes} annexes` : " et une annexe") : ""}`;
-const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" }).format(new Date(misAJour));
+const l = langue(Astro.url);
+const m = textes({
+  fr: {
+    accueil: "Accueil",
+    articles: "articles",
+    misAJour: "Mise à jour le",
+    pdf: "Télécharger en PDF",
+    sommaire: "Sommaire",
+    annexes: (n: number) => (n > 1 ? ` et ${n} annexes` : " et une annexe"),
+  },
+  nl: {
+    accueil: "Home",
+    articles: "artikelen",
+    misAJour: "Bijgewerkt op",
+    pdf: "Download als pdf",
+    sommaire: "Inhoud",
+    annexes: (n: number) => (n > 1 ? ` en ${n} bijlagen` : " en een bijlage"),
+  },
+  en: {
+    accueil: "Home",
+    articles: "articles",
+    misAJour: "Updated on",
+    pdf: "Download as PDF",
+    sommaire: "Contents",
+    annexes: (n: number) => (n > 1 ? ` and ${n} annexes` : " and an annex"),
+  },
+})[l];
+const compte = `${nombre} ${unite ?? m.articles}${annexes ? m.annexes(annexes) : ""}`;
+const date = misAJour && dateLongue(new Date(misAJour), l);
 ---
 
 <!doctype html>
-<html lang="fr-BE">
+<html lang={localeMeta[l].htmlLang}>
   <head>
     <Tete title={`${title} | Trousso`} description={description} chemin={chemin} noindex />
   </head>
@@ -35,17 +64,17 @@ const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" })
     <Entete racine="/" questions={false} />
     <main class="legal">
       <header class="panneau titre">
-        <a href="/" class="retour lien">
+        <a href={accueil(l)} class="retour lien">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path d="M15 5l-7 7 7 7"></path>
           </svg>
-          Accueil
+          {m.accueil}
         </a>
         {surtitre && <p class="surtitre">{surtitre}</p>}
         <h1>{title}</h1>
         {misAJour && (
           <p>
-            Mise à jour le <time datetime={misAJour}>{date}</time>
+            {m.misAJour} <time datetime={misAJour}>{date}</time>
           </p>
         )}
         {version && (
@@ -58,18 +87,18 @@ const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" })
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path d="M12 4v11m-5-5l5 5 5-5M5 20h14"></path>
             </svg>
-            Télécharger en PDF
+            {m.pdf}
           </a>
         )}
       </header>
       <div class="corps">
-        <nav class="sommaire large" aria-label="Sommaire">
-          <p>Sommaire</p>
+        <nav class="sommaire large" aria-label={m.sommaire}>
+          <p>{m.sommaire}</p>
           <ol>
             {articles.map((a) => (
               <li>
                 <a href={`#${a.id}`} data-vers={a.id}>
-                  <span class="n">{a.numero && `${a.numero}.`}</span> {frenchSpacing(a.titre, "fr")}
+                  <span class="n">{a.numero && `${a.numero}.`}</span> {frenchSpacing(a.titre, l)}
                 </a>
               </li>
             ))}
@@ -77,13 +106,13 @@ const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" })
         </nav>
         <details class="sommaire etroit">
           <summary>
-            Sommaire <span>{compte}</span>
+            {m.sommaire} <span>{compte}</span>
           </summary>
           <ol>
             {articles.map((a) => (
               <li>
                 <a href={`#${a.id}`}>
-                  <span class="n">{a.numero && `${a.numero}.`}</span> {frenchSpacing(a.titre, "fr")}
+                  <span class="n">{a.numero && `${a.numero}.`}</span> {frenchSpacing(a.titre, l)}
                 </a>
               </li>
             ))}

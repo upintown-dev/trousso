@@ -1,19 +1,45 @@
 ---
 import RapportVues from "./RapportVues.astro";
-import { pieces } from "./rapport";
+import { motsRapport, pieces } from "./rapport";
+import { frenchSpacing } from "../../lib/typography";
+import { langue, textes } from "../../i18n/langue";
+
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const mots = motsRapport[l];
+const m = textes({
+  fr: {
+    titre: "Vous voyez le résultat sans vous déplacer",
+    texte: "Vous recevez par e-mail les photos de chaque pièce, avant et après, prises du même endroit.",
+    oubli: "Un coin oublié ?",
+    retour: "Signalez-le dans les 48\u00a0h, l'équipe revient sans supplément.",
+  },
+  nl: {
+    titre: "U ziet het resultaat zonder u te verplaatsen",
+    texte: "U krijgt per e-mail foto's van elke ruimte, voor en na, telkens vanop dezelfde plek genomen.",
+    oubli: "Een hoekje vergeten?",
+    retour: "Meld het binnen 48 uur, en de ploeg komt kosteloos terug.",
+  },
+  en: {
+    titre: "See the result without making the trip",
+    texte: "You receive photos of every room by email, before and after, taken from the same spot.",
+    oubli: "A corner missed?",
+    retour: "Let us know within 48 hours and the team comes back at no extra cost.",
+  },
+})[l];
 ---
 
 <section id="rapport" class="rapport" data-rapport>
   <div class="dire">
-    <h2 data-reveal="titre">Vous voyez le résultat sans vous déplacer</h2>
-    <p>Vous recevez par e-mail les photos de chaque pièce, avant et après, prises du même endroit.</p>
+    <h2 data-reveal="titre">{m.titre}</h2>
+    <p>{m.texte}</p>
     <p>
-      <strong>Un coin oublié&nbsp;?</strong> Signalez-le dans les 48&nbsp;h, l'équipe revient sans supplément.
+      <strong>{f(m.oubli)}</strong> {m.retour}
     </p>
     <div class="exemple">
-      <p>Exemple de rapport</p>
-      <div class="choix" role="group" aria-label="Pièce">
-        {pieces.map((p, i) => (
+      <p>{mots.exemple}</p>
+      <div class="choix" role="group" aria-label={mots.piece}>
+        {pieces(l).map((p, i) => (
           <label>
             <input type="radio" name="piece" value={p.id} checked={i === 0} />
             {p.nom}

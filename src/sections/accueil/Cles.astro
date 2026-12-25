@@ -1,30 +1,82 @@
 ---
 import Marque from "../conseils/Marque.astro";
-import { frenchSpacing as f } from "../../lib/typography";
+import { frenchSpacing } from "../../lib/typography";
+import { langue, textes } from "../../i18n/langue";
 
-const points = [
-  {
-    nom: "Vos clés",
-    texte:
-      "On convient ensemble de la remise des clés : en main propre, à votre agence ou par la personne qui nous ouvre. Elles vous reviennent à la fin, avec le rapport photo.",
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const m = textes({
+  fr: {
+    titre: "Vos clés et vos affaires, entre de bonnes mains",
+    texte: "Vous n'avez pas besoin d'être là. Voici ce qui se passe pendant que nous travaillons.",
+    points: [
+      {
+        nom: "Vos clés",
+        texte:
+          "On convient ensemble de la remise des clés : en main propre, à votre agence ou par la personne qui nous ouvre. Elles vous reviennent à la fin, avec le rapport photo.",
+      },
+      {
+        nom: "Ce que nous retrouvons",
+        texte:
+          "Argent, bijoux, papiers, photos, clés : mis de côté, photographiés et rendus contre reçu, même si vous ne les aviez pas signalés. Rien ne part sans être trié.",
+      },
+      {
+        nom: "Qui vient",
+        texte:
+          "Des équipes partenaires sélectionnées, et un seul contact chez Trousso, du devis au rapport. C'est lui qui organise leur passage et vous répond.",
+      },
+    ],
   },
-  {
-    nom: "Ce que nous retrouvons",
-    texte:
-      "Argent, bijoux, papiers, photos, clés : mis de côté, photographiés et rendus contre reçu, même si vous ne les aviez pas signalés. Rien ne part sans être trié.",
+  nl: {
+    titre: "Uw sleutels en spullen in goede handen",
+    texte: "U hoeft er niet bij te zijn. Dit gebeurt er terwijl wij aan het werk zijn.",
+    points: [
+      {
+        nom: "Uw sleutels",
+        texte:
+          "We spreken samen af hoe we de sleutels krijgen: persoonlijk, via uw immokantoor of via wie ons binnenlaat. Op het einde krijgt u ze terug, samen met het fotoverslag.",
+      },
+      {
+        nom: "Wat we terugvinden",
+        texte:
+          "Geld, juwelen, papieren, foto's, sleutels: apart gelegd, gefotografeerd en tegen ontvangstbewijs teruggegeven, ook als u ze niet had vermeld. Niets verdwijnt zonder dat het gesorteerd is.",
+      },
+      {
+        nom: "Wie er komt",
+        texte:
+          "Geselecteerde partnerteams, en één aanspreekpunt bij Trousso, van offerte tot verslag. Die persoon plant hun komst en beantwoordt uw vragen.",
+      },
+    ],
   },
-  {
-    nom: "Qui vient",
-    texte:
-      "Des équipes partenaires sélectionnées, et un seul contact chez Trousso, du devis au rapport. C'est lui qui organise leur passage et vous répond.",
+  en: {
+    titre: "Your keys and belongings in safe hands",
+    texte: "You don't need to be there. Here is what happens while we work.",
+    points: [
+      {
+        nom: "Your keys",
+        texte:
+          "We agree together how the keys reach us: in person, through your agency or via whoever lets us in. You get them back at the end, with the photo report.",
+      },
+      {
+        nom: "What we find",
+        texte:
+          "Cash, jewellery, papers, photos, keys: set aside, photographed and returned against a receipt, even if you hadn't mentioned them. Nothing leaves without being sorted.",
+      },
+      {
+        nom: "Who comes",
+        texte:
+          "Selected partner teams, and one contact at Trousso from quote to report, who schedules their visits and answers your questions.",
+      },
+    ],
   },
-];
+})[l];
+const points = m.points;
 ---
 
 <section id="cles" class="panneau cles">
   <div class="tete">
-    <h2 data-reveal="titre">Vos clés et vos affaires, entre de bonnes mains</h2>
-    <p>{f("Vous n'avez pas besoin d'être là. Voici ce qui se passe pendant que nous travaillons.")}</p>
+    <h2 data-reveal="titre">{m.titre}</h2>
+    <p>{f(m.texte)}</p>
   </div>
   <ul class="points" data-reveal-group>
     {points.map((p) => (

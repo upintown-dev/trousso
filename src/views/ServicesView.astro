@@ -8,11 +8,13 @@ import Appel from "../sections/services/Appel.astro";
 import Photo from "../components/ui/Photo.astro";
 import Trousseau from "../components/trousseau/Trousseau.astro";
 import Etiquette from "../components/trousseau/Etiquette.astro";
-import { services } from "../sections/accueil/services";
-import { details, questions } from "../sections/services/contenu";
-import { devisPour, metiers, situations } from "../sections/services/orientation";
-import { couleur, etiquettes, vues } from "../sections/services/visuels";
-import { frenchSpacing as f } from "../lib/typography";
+import { servicesDe } from "../sections/accueil/services";
+import { details as detailsDe, questions as questionsDe } from "../sections/services/contenu";
+import { devisPour, metiers as metiersDe, situations as situationsDe } from "../sections/services/orientation";
+import { couleur, etiquettes, vues as vuesDe } from "../sections/services/visuels";
+import { frenchSpacing } from "../lib/typography";
+import { localeMeta } from "../i18n/config";
+import { accueil, euros as eurosDe, langue, textes } from "../i18n/langue";
 import { contactLinks, site } from "../data/site";
 import { mentionTarifs, tarifs } from "../data/tarifs";
 import { routes, type Route } from "../i18n/routes";
@@ -20,21 +22,90 @@ import { routes, type Route } from "../i18n/routes";
 const { route } = Astro.props as { route: Route };
 // A trade whose page is not built yet shows no link.
 const pages = new Set((await routes()).map((r) => r.path));
-const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const metiers = metiersDe(l);
+const situations = situationsDe(l);
+const details = detailsDe(l);
+const questions = questionsDe(l);
+const vues = vuesDe(l);
+const tarifsL = tarifs(l);
+const services = servicesDe(l);
+const m = textes({
+  fr: {
+    title: "Vidage, petits travaux, nettoyage et extérieurs à Bruxelles | Trousso",
+    description:
+      "Fin de bail, succession, vente ou location : ce qu'il faut à votre logement et ce que comprend chaque service. Vidage, petits travaux, nettoyage et extérieurs à Bruxelles, avec un seul devis.",
+    zone: "Services à Bruxelles et dans les communes voisines",
+    titre: "Ce qu'il faut à votre logement avant de le rendre, le louer ou le vendre",
+    pour: "Vous préparez le logement pour",
+    saisPas: "Je ne sais pas",
+    devisCas: "Demander un devis pour ce cas",
+    photosTexte: "Envoyez quelques photos prises au téléphone : nous vous disons quoi demander, et dans quel ordre.",
+    photosBouton: "Envoyer des photos",
+    detail: "Ce que comprend chaque service",
+    detailTexte: "Numérotés dans l'ordre où ils passent. Chacun se commande seul.",
+    compris: "Ce qui est compris",
+    pasCompris: "Pas compris :",
+    depend: "Le prix dépend de :",
+    aPartir: "À partir de",
+    devisService: "Devis pour ce service",
+    questions: "Avant de demander un devis",
+    autre: "Une autre question ? Appelez-nous au",
+  },
+  nl: {
+    title: "Ontruiming, kleine herstellingen, schoonmaak en tuin in Brussel | Trousso",
+    description:
+      "Einde huur, nalatenschap, verkoop of verhuur: wat uw woning nodig heeft en wat elke dienst omvat. Ontruiming, kleine herstellingen, schoonmaak en tuin in Brussel, met één offerte.",
+    zone: "Diensten in Brussel en de omliggende gemeenten",
+    titre: "Wat uw woning nodig heeft voor u ze teruggeeft, verhuurt of verkoopt",
+    pour: "U maakt de woning klaar voor",
+    saisPas: "Ik weet het niet",
+    devisCas: "Een offerte voor deze situatie",
+    photosTexte: "Stuur enkele foto's met uw gsm: wij zeggen u wat u kunt aanvragen, en in welke volgorde.",
+    photosBouton: "Foto's sturen",
+    detail: "Wat elke dienst omvat",
+    detailTexte: "Genummerd in de volgorde waarin ze langskomen. Elke dienst kunt u apart bestellen.",
+    compris: "Wat inbegrepen is",
+    pasCompris: "Niet inbegrepen:",
+    depend: "De prijs hangt af van:",
+    aPartir: "Vanaf",
+    devisService: "Offerte voor deze dienst",
+    questions: "Voor u een offerte aanvraagt",
+    autre: "Nog een vraag? Bel ons op",
+  },
+  en: {
+    title: "House clearance, repairs, cleaning and garden work in Brussels | Trousso",
+    description:
+      "End of tenancy, estate, sale or new let: what your property needs and what each service includes. Clearance, small repairs, cleaning and garden work in Brussels, with one quote.",
+    zone: "Services in Brussels and nearby municipalities",
+    titre: "What your property needs before you hand it back, let it or sell it",
+    pour: "You are getting the property ready for",
+    saisPas: "I'm not sure",
+    devisCas: "Get a quote for this case",
+    photosTexte: "Send a few photos taken on your phone: we'll tell you what to ask for, and in what order.",
+    photosBouton: "Send photos",
+    detail: "What each service includes",
+    detailTexte: "Numbered in the order they happen. Each one can be booked on its own.",
+    compris: "What's included",
+    pasCompris: "Not included:",
+    depend: "The price depends on:",
+    aPartir: "From",
+    devisService: "Quote for this service",
+    questions: "Before you ask for a quote",
+    autre: "Another question? Call us on",
+  },
+})[l];
+const numero = Object.fromEntries(metiers.map((x, i) => [x.id, i + 1]));
 const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
-const rangees = etiquettes;
-const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
+const rangees = etiquettes(l);
+const euros = (n: number) => eurosDe(n, l);
 ---
 
 <!doctype html>
-<html lang="fr-BE">
+<html lang={localeMeta[l].htmlLang}>
   <head>
-    <Tete
-      title="Vidage, petits travaux, nettoyage et extérieurs à Bruxelles | Trousso"
-      description="Fin de bail, succession, vente ou location : ce qu'il faut à votre logement et ce que comprend chaque service. Vidage, petits travaux, nettoyage et extérieurs à Bruxelles, avec un seul devis."
-      chemin={route.path}
-      partage="services"
-    />
+    <Tete title={m.title} description={f(m.description)} chemin={route.path} partage="services" />
   </head>
   <body class="accueil">
     <Entete racine="/" />
@@ -42,13 +113,13 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
       <section class="panneau haut" aria-labelledby="titre-page">
         <div class="dire">
           <h1 id="titre-page">
-            <span class="zone">Services à Bruxelles et dans les communes voisines</span>
-            <span class="gros">Ce qu'il faut à votre logement avant de le rendre, le louer ou le vendre</span>
+            <span class="zone">{m.zone}</span>
+            <span class="gros">{m.titre}</span>
           </h1>
         </div>
 
         <fieldset class="choisir" data-bouton-haut>
-          <legend>Vous préparez le logement pour</legend>
+          <legend>{m.pour}</legend>
           <div class="choix">
             {situations.map((s, i) => (
               <label>
@@ -58,7 +129,7 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
             ))}
             <label>
               <input type="radio" name="cas" value="sais-pas" />
-              Je ne sais pas
+              {m.saisPas}
             </label>
           </div>
         </fieldset>
@@ -78,19 +149,19 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
 
         <div class="place" aria-hidden="true">
           <Trousseau eager>
-            {metiers.map((m, i) => (
-              <div class:list={["pend", m.id]} style={`--rang:${i}`}>
-                <Etiquette couleur={couleur[m.id]} eager>
+            {metiers.map((x, i) => (
+              <div class:list={["pend", x.id]} style={`--rang:${i}`}>
+                <Etiquette couleur={couleur[x.id]} eager>
                   <Photo
                     class="vue"
-                    src={vues[m.id].photo}
+                    src={vues[x.id].photo}
                     alt=""
                     widths={[400, 800]}
                     sizes="320px"
-                    style={`object-position:${vues[m.id].x} 50%`}
+                    style={`object-position:${vues[x.id].x} 50%`}
                     loading="eager"
                   />
-                  <span class="nom">{court[m.id]}</span>
+                  <span class="nom">{court[x.id]}</span>
                 </Etiquette>
               </div>
             ))}
@@ -111,19 +182,23 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
                 ))}
               </ol>
               <div class="actions" data-bouton-haut>
-                <a class="bouton" href={devisPour(s.etapes.map((e) => e.id))}>
-                  Demander un devis pour ce cas
+                <a
+                  class="bouton"
+                  href={devisPour(
+                    s.etapes.map((e) => e.id),
+                    l,
+                  )}
+                >
+                  {m.devisCas}
                 </a>
               </div>
             </div>
           ))}
           <div class="cas" data-cas="sais-pas">
-            <p class="contexte">
-              {f("Envoyez quelques photos prises au téléphone : nous vous disons quoi demander, et dans quel ordre.")}
-            </p>
+            <p class="contexte">{f(m.photosTexte)}</p>
             <div class="actions" data-bouton-haut>
-              <a class="bouton" href="/#contact">
-                Envoyer des photos
+              <a class="bouton" href={accueil(l, "#contact")}>
+                {m.photosBouton}
               </a>
             </div>
           </div>
@@ -133,47 +208,47 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
       <section class="detail" aria-labelledby="detail-titre">
         <div class="tete">
           <h2 id="detail-titre" data-reveal="titre">
-            Ce que comprend chaque service
+            {m.detail}
           </h2>
-          <p>{f("Numérotés dans l'ordre où ils passent. Chacun se commande seul.")}</p>
+          <p>{f(m.detailTexte)}</p>
         </div>
         <ol class="rangees">
-          {metiers.map((m) => {
-            const d = details[m.id];
+          {metiers.map((x) => {
+            const d = details[x.id];
             return (
-              <li class:list={["rangee", m.id]} id={m.id} data-reveal="carte">
+              <li class:list={["rangee", x.id]} id={x.id} data-reveal="carte">
                 <div class="porte">
-                  <Etiquette couleur={couleur[m.id]} sizes="220px" eager>
+                  <Etiquette couleur={couleur[x.id]} sizes="220px" eager>
                     <Photo
                       class="vue"
-                      src={rangees[m.id].src}
-                      alt={rangees[m.id].alt}
+                      src={rangees[x.id].src}
+                      alt={rangees[x.id].alt}
                       widths={[400, 800]}
                       sizes="220px"
-                      style={`object-position:${rangees[m.id].x} 50%`}
+                      style={`object-position:${rangees[x.id].x} 50%`}
                       loading="eager"
                     />
                     <span class="nom">
-                      <span class="n">{numero[m.id]}</span>
-                      {court[m.id]}
+                      <span class="n">{numero[x.id]}</span>
+                      {court[x.id]}
                     </span>
                   </Etiquette>
                 </div>
                 <div class="contenu">
                   <div class="titre">
                     <h3>
-                      {pages.has(m.page) ? (
-                        <a class="titre-lien" href={m.page}>
-                          {m.nom}
+                      {pages.has(x.page) ? (
+                        <a class="titre-lien" href={x.page}>
+                          {x.nom}
                         </a>
                       ) : (
-                        m.nom
+                        x.nom
                       )}
                     </h3>
                     <p class="promesse">{f(d.promesse)}</p>
                   </div>
                   <div class="compris">
-                    <p class="libelle">Ce qui est compris</p>
+                    <p class="libelle">{m.compris}</p>
                     <ul>
                       {d.compris.map((c) => (
                         <li>{f(c)}</li>
@@ -183,25 +258,24 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
                   <div class="conditions">
                     {d.horsCadre && (
                       <p>
-                        <strong>Pas compris&nbsp;:</strong> {f(d.horsCadre)}
+                        <strong>{f(m.pasCompris)}</strong> {f(d.horsCadre)}
                       </p>
                     )}
                     <p>
-                      <strong>Le prix dépend de&nbsp;:</strong>{" "}
-                      {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
+                      <strong>{f(m.depend)}</strong> {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
                     </p>
                   </div>
                   <div class="pied">
                     <div class="tarif">
                       <p class="prix">
-                        <span class="des">À partir de</span>
-                        <strong>{euros(tarifs[m.id].des)}</strong>
+                        <span class="des">{m.aPartir}</span>
+                        <strong>{euros(tarifsL[x.id].des)}</strong>
                       </p>
-                      <p class="suite">{f(tarifs[m.id].unite)}</p>
-                      {tarifs[m.id].repere && <p class="suite">{f(tarifs[m.id].repere!)}</p>}
+                      <p class="suite">{f(tarifsL[x.id].unite)}</p>
+                      {tarifsL[x.id].repere && <p class="suite">{f(tarifsL[x.id].repere!)}</p>}
                     </div>
-                    <a class="bouton blanc" href={devisPour([m.id])}>
-                      Devis pour ce service
+                    <a class="bouton blanc" href={devisPour([x.id], l)}>
+                      {m.devisService}
                     </a>
                   </div>
                 </div>
@@ -209,12 +283,12 @@ const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0
             );
           })}
         </ol>
-        <p class="mention">{f(mentionTarifs)}</p>
+        <p class="mention">{f(mentionTarifs(l))}</p>
       </section>
 
-      <Questions titre="Avant de demander un devis" questions={questions.map((x) => [f(x.q), f(x.r)])}>
+      <Questions titre={m.questions} questions={questions.map((x) => [f(x.q), f(x.r)])}>
         <p class="autre">
-          {f("Une autre question ? Appelez-nous au")}{" "}
+          {f(m.autre)}{" "}
           <a class="lien" href={contactLinks.phone}>
             {site.phone.display}
           </a>

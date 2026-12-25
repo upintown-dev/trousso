@@ -1,11 +1,16 @@
 // The two e-mails of the quote form: the request for Trousso (photos attached) and, when the visitor gave an e-mail
-// address, the confirmation sent to them. French only, like the form.
-import { contactLinks, site } from "../data/site";
+// address, the confirmation sent to them. Trousso reads the request in French; the visitor's confirmation is written in
+// the language of the page they sent it from.
+import { contactLinks, site, type Locale } from "../data/site";
+import { localeMeta } from "../i18n/config";
+import { textes } from "../i18n/textes";
 import { frenchSpacing } from "../lib/typography";
+import { servicesDe, type ServiceId } from "../sections/accueil/services";
 import { button, details, esc, layout, multiline, paragraph, quote } from "./layout";
 
 export interface DevisRequest {
-  services: string[];
+  services: ServiceId[];
+  langue: Locale;
   name: string;
   email: string | null;
   phone: string | null;
@@ -17,24 +22,36 @@ export interface DevisRequest {
 
 const f = (text: string) => frenchSpacing(text, "fr");
 
-const longDate = (iso: string) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString("fr-BE", {
+const longDate = (iso: string, l: Locale) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString(localeMeta[l].intl, {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
   });
 
-function rows(r: DevisRequest): [string, string][] {
+const noms = (ids: ServiceId[], l: Locale) =>
+  servicesDe(l)
+    .filter((s) => ids.includes(s.id))
+    .map((s) => s.court);
+
+const libelles = textes({
+  fr: { services: "Services", commune: "Commune", date: "Date", sansDate: "Pas de date" },
+  nl: { services: "Diensten", commune: "Gemeente", date: "Datum", sansDate: "Geen datum" },
+  en: { services: "Services", commune: "Municipality", date: "Date", sansDate: "No date" },
+});
+
+function rows(r: DevisRequest, l: Locale): [string, string][] {
+  const m = libelles[l];
   return [
-    ["Services", r.services.join(", ")],
-    ["Commune", r.commune],
-    ["Date", r.date ? longDate(r.date) : "Pas de date"],
+    [m.services, noms(r.services, l).join(", ")],
+    [m.commune, r.commune],
+    [m.date, r.date ? longDate(r.date, l) : m.sansDate],
   ];
 }
 
 export function businessDevisEmail(r: DevisRequest) {
-  const services = r.services.join(" + ");
+  const services = noms(r.services, "fr").join(" + ");
   const contact: [string, string][] = [
     ["Nom", esc(r.name)],
     r.phone ? ["Téléphone", `<a href="tel:${esc(r.phone.replace(/[^\d+]/g, ""))}">${esc(r.phone)}</a>`] : null,
@@ -55,7 +72,11 @@ export function businessDevisEmail(r: DevisRequest) {
       title: "Nouvelle demande de devis",
       body: [
         paragraph(esc(`${r.name} a envoyé une demande depuis le site.`)),
-        details([...contact, ...rows(r).map(([l, v]): [string, string] => [l, esc(v)])]),
+        details([
+          ...contact,
+          ...rows(r, "fr").map(([l, v]): [string, string] => [l, esc(v)]),
+          ...(r.langue === "fr" ? [] : ([["Langue", localeMeta[r.langue].label]] as [string, string][])),
+        ]),
         r.message ? quote(multiline(r.message)) : "",
         paragraph(`<span style="font-size:14px">${esc(f(photos))}</span>`),
         `<div style="margin-top:24px">${buttons}</div>`,
@@ -74,7 +95,8 @@ export function businessDevisEmail(r: DevisRequest) {
       `Nom : ${r.name}`,
       r.phone ? `Téléphone : ${r.phone}` : null,
       r.email ? `E-mail : ${r.email}` : null,
-      ...rows(r).map(([l, v]) => `${l} : ${v}`),
+      ...rows(r, "fr").map(([l, v]) => `${l} : ${v}`),
+      r.langue === "fr" ? null : `Langue : ${localeMeta[r.langue].label}`,
       "",
       r.message ?? "",
       "",
@@ -86,36 +108,77 @@ export function businessDevisEmail(r: DevisRequest) {
   };
 }
 
+const client = textes({
+  fr: {
+    sujet: "Nous avons bien reçu votre demande de devis",
+    titre: "Nous avons bien reçu votre demande",
+    bonjour: (p: string) => `Bonjour ${p},`,
+    preheader: (p: string) => `Merci ${p}, votre devis arrive sous 24\u00a0h.`,
+    intro:
+      "Merci pour votre demande. Nous étudions ce qu'il y a à faire et vous envoyons un devis écrit sous 24\u00a0h. S'il nous manque une information, nous vous appelons ou vous écrivons d'abord.",
+    demande: "Votre demande :",
+    appeler: (n: string) => `Appeler le ${n}`,
+    ajouter: "Pour ajouter une photo ou une précision, répondez simplement à cet e-mail.",
+    note: "Vous recevez cet e-mail car vous avez demandé un devis sur trousso.be.",
+  },
+  nl: {
+    sujet: "We hebben uw offerteaanvraag goed ontvangen",
+    titre: "We hebben uw aanvraag goed ontvangen",
+    bonjour: (p: string) => `Beste ${p},`,
+    preheader: (p: string) => `Bedankt ${p}, uw offerte volgt binnen 24 uur.`,
+    intro:
+      "Bedankt voor uw aanvraag. We bekijken wat er moet gebeuren en sturen u binnen 24 uur een schriftelijke offerte. Ontbreekt er nog informatie, dan bellen of mailen we u eerst.",
+    demande: "Uw aanvraag:",
+    appeler: (n: string) => `Bel ${n}`,
+    ajouter: "Wilt u nog een foto of extra uitleg toevoegen? Beantwoord dan gewoon deze e-mail.",
+    note: "U ontvangt deze e-mail omdat u een offerte hebt aangevraagd op trousso.be.",
+  },
+  en: {
+    sujet: "We have received your quote request",
+    titre: "We have received your request",
+    bonjour: (p: string) => `Hello ${p},`,
+    preheader: (p: string) => `Thank you ${p}, your quote is on its way within 24 hours.`,
+    intro:
+      "Thank you for your request. We are looking at what needs doing and will send you a written quote within 24 hours. If anything is missing, we will call or email you first.",
+    demande: "Your request:",
+    appeler: (n: string) => `Call ${n}`,
+    ajouter: "To add a photo or more details, simply reply to this email.",
+    note: "You are receiving this email because you asked for a quote on trousso.be.",
+  },
+});
+
 export function customerDevisEmail(r: DevisRequest) {
+  const l = r.langue;
+  const m = client[l];
+  const g = (text: string) => frenchSpacing(text, l);
   const first = r.name.split(/\s+/)[0];
-  const intro = `Merci pour votre demande. Nous étudions ce qu'il y a à faire et vous envoyons un devis écrit sous 24 h. S'il nous manque une information, nous vous appelons ou vous écrivons d'abord.`;
   return {
-    subject: f("Nous avons bien reçu votre demande de devis"),
+    subject: g(m.sujet),
     html: layout({
-      locale: "fr",
-      preheader: esc(f(`Merci ${first}, votre devis arrive sous 24 h.`)),
-      title: f("Nous avons bien reçu votre demande"),
+      locale: l,
+      preheader: esc(g(m.preheader(first))),
+      title: g(m.titre),
       body: [
-        paragraph(esc(f(`Bonjour ${first},`))),
-        paragraph(esc(f(intro))),
-        paragraph(`<strong>${esc(f("Votre demande :"))}</strong>`),
-        details(rows(r).map(([l, v]): [string, string] => [l, esc(f(v))])),
+        paragraph(esc(g(m.bonjour(first)))),
+        paragraph(esc(g(m.intro))),
+        paragraph(`<strong>${esc(g(m.demande))}</strong>`),
+        details(rows(r, l).map(([k, v]): [string, string] => [k, esc(g(v))])),
         r.message ? quote(multiline(r.message)) : "",
-        `<div style="margin-top:24px">${button(esc(`Appeler le ${site.phone.display}`), contactLinks.phone)}</div>`,
-        paragraph(esc(f("Pour ajouter une photo ou une précision, répondez simplement à cet e-mail."))),
+        `<div style="margin-top:24px">${button(esc(m.appeler(site.phone.display)), contactLinks.phone)}</div>`,
+        paragraph(esc(g(m.ajouter))),
       ].join(""),
-      note: esc(f("Vous recevez cet e-mail car vous avez demandé un devis sur trousso.be.")),
+      note: esc(g(m.note)),
     }),
     text: [
-      f(`Bonjour ${first},`),
+      g(m.bonjour(first)),
       "",
-      f(intro),
+      g(m.intro),
       "",
-      f("Votre demande :"),
-      ...rows(r).map(([l, v]) => f(`${l} : ${v}`)),
+      g(m.demande),
+      ...rows(r, l).map(([k, v]) => (l === "fr" ? f(`${k} : ${v}`) : `${k}: ${v}`)),
       r.message ? `\n${r.message}` : "",
       "",
-      f("Pour ajouter une photo ou une précision, répondez simplement à cet e-mail."),
+      g(m.ajouter),
       site.phone.display,
       "",
       site.name,

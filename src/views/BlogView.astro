@@ -7,23 +7,50 @@ import Appel from "../sections/services/Appel.astro";
 import Photo from "../components/ui/Photo.astro";
 import Carte from "../sections/conseils/Carte.astro";
 import Marque from "../sections/conseils/Marque.astro";
-import { jour, minutes, serviceDe } from "../sections/conseils/articles";
+import { jour, lecture, minutes, serviceDe } from "../sections/conseils/articles";
 import { blogOrder, href, postId, postsIn, type Route } from "../i18n/routes";
-import { frenchSpacing as f } from "../lib/typography";
+import { frenchSpacing } from "../lib/typography";
+import { localeMeta } from "../i18n/config";
+import { textes } from "../i18n/langue";
 
 const { route } = Astro.props as { route: Route };
-const tous = await postsIn("fr");
+const l = route.locale;
+const f = (s: string) => frenchSpacing(s, l);
+const tous = await postsIn(l);
 const { lead: une, rest } = blogOrder(tous);
-const url = (p: (typeof tous)[number]) => href({ kind: "post", post: postId(p) }, "fr");
-const su = une && serviceDe(une);
-const intro =
-  "Vider, réparer, nettoyer, remettre le jardin en état : ce qu'il faut savoir avant de s'y mettre, à Bruxelles.";
+const url = (p: (typeof tous)[number]) => href({ kind: "post", post: postId(p) }, l);
+const su = une && serviceDe(une, l);
+const m = textes({
+  fr: {
+    title: "Blog : préparer un logement | Trousso",
+    titre: "Préparer un logement, dans le bon ordre",
+    intro:
+      "Vider, réparer, nettoyer, remettre le jardin en état : ce qu'il faut savoir avant de s'y mettre, à Bruxelles.",
+    une: "À lire d'abord",
+    tous: "Tous les articles",
+  },
+  nl: {
+    title: "Blog: een woning klaarmaken | Trousso",
+    titre: "Een woning klaarmaken, in de juiste volgorde",
+    intro: "Leegmaken, herstellen, schoonmaken, de tuin opknappen: wat u moet weten voor u eraan begint, in Brussel.",
+    une: "Eerst te lezen",
+    tous: "Alle artikels",
+  },
+  en: {
+    title: "Blog: getting a property ready | Trousso",
+    titre: "Getting a property ready, in the right order",
+    intro: "Clearing, repairing, cleaning, sorting out the garden: what to know before you start, in Brussels.",
+    une: "Read this first",
+    tous: "All articles",
+  },
+})[l];
+const intro = m.intro;
 ---
 
 <!doctype html>
-<html lang="fr-BE">
+<html lang={localeMeta[l].htmlLang}>
   <head>
-    <Tete title="Blog : préparer un logement | Trousso" description={intro} chemin={route.path} partage="blog" />
+    <Tete title={f(m.title)} description={f(intro)} chemin={route.path} partage="blog" />
   </head>
   <body class="accueil">
     <Entete racine="/" questions={false} />
@@ -31,7 +58,7 @@ const intro =
       <section class="panneau haut" aria-labelledby="titre-page">
         <div class="titre">
           <p class="sur">Blog</p>
-          <h1 id="titre-page">{f("Préparer un logement, dans le bon ordre")}</h1>
+          <h1 id="titre-page">{f(m.titre)}</h1>
         </div>
         <div class="choisir">
           <p class="intro">{f(intro)}</p>
@@ -39,7 +66,7 @@ const intro =
       </section>
 
       {une && (
-        <section class="panneau une carte-lien" aria-label="À lire d'abord">
+        <section class="panneau une carte-lien" aria-label={m.une}>
           <div class="photo">
             {une.data.cover && (
               <Photo
@@ -61,14 +88,14 @@ const intro =
             </h2>
             <p class="extrait">{f(une.data.excerpt)}</p>
             <p class="meta">
-              {jour(une.data.date)} · {minutes(une)} min de lecture
+              {jour(une.data.date, l)} · {lecture(minutes(une), l)}
             </p>
           </div>
         </section>
       )}
 
       {rest.length > 0 && (
-        <section class="liste" aria-label="Tous les articles">
+        <section class="liste" aria-label={m.tous}>
           {await Promise.all(rest.map(async (p) => <Carte post={p} url={await url(p)} />))}
         </section>
       )}

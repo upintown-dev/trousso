@@ -159,7 +159,7 @@ const nl: Dictionary = {
   slugs: {
     services: "diensten",
     agences: "makelaars",
-    blog: "advies",
+    blog: "blog",
     legal: "juridische-informatie",
     privacy: "privacybeleid",
     terms: "algemene-voorwaarden",
@@ -306,7 +306,7 @@ const en: Dictionary = {
   slugs: {
     services: "services",
     agences: "agencies",
-    blog: "advice",
+    blog: "blog",
     legal: "legal-notice",
     privacy: "privacy-policy",
     terms: "terms",

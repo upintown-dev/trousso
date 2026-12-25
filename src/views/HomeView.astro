@@ -10,12 +10,28 @@ import Questions from "../sections/accueil/Questions.astro";
 import Contact from "../sections/accueil/Contact.astro";
 import Pied from "../sections/accueil/Pied.astro";
 import Cles from "../sections/accueil/Cles.astro";
+import { langue, textes } from "../i18n/langue";
+
+const meta = textes({
+  fr: {
+    title: "Vide maison, débarras et nettoyage à Bruxelles | Trousso",
+    description:
+      "Vidage, petits travaux, nettoyage et extérieurs à Bruxelles, prêts pour votre date et en un seul devis. Un seul contact et un rapport photo à la fin.",
+  },
+  nl: {
+    title: "Woning leegmaken, ontruimen en schoonmaken in Brussel | Trousso",
+    description:
+      "Ontruiming, kleine herstellingen, schoonmaak en tuin in Brussel, klaar tegen uw datum en in één offerte. Eén aanspreekpunt en een fotoverslag achteraf.",
+  },
+  en: {
+    title: "House clearance and cleaning in Brussels | Trousso",
+    description:
+      "Clearance, small repairs, cleaning and garden work in Brussels, done by your date and in a single quote. One contact and a photo report at the end.",
+  },
+})[langue(Astro.url)];
 ---
 
-<Layout
-  title="Vide maison, débarras et nettoyage à Bruxelles | Trousso"
-  description="Vidage, petits travaux, nettoyage et extérieurs à Bruxelles, prêts pour votre date et en un seul devis. Un seul contact et un rapport photo à la fin."
->
+<Layout title={meta.title} description={meta.description}>
   <Entete />
   <main>
     <Haut />

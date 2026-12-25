@@ -1,3 +1,5 @@
+import { messages as m } from "./messages";
+
 const MAX = 8;
 const MAX_MO = 10;
 
@@ -28,11 +30,11 @@ for (const racine of document.querySelectorAll<HTMLElement>("[data-photos]")) {
       const li = document.createElement("li");
       const img = document.createElement("img");
       img.src = urls.get(f)!;
-      img.alt = `Photo ${i + 1} : ${f.name}`;
+      img.alt = m.photo(i + 1, f.name);
       const retirer = document.createElement("button");
       retirer.type = "button";
       retirer.className = "retirer";
-      retirer.setAttribute("aria-label", `Retirer la photo ${i + 1} (${f.name})`);
+      retirer.setAttribute("aria-label", m.retirer(i + 1, f.name));
       retirer.innerHTML =
         '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       retirer.addEventListener("click", () => {
@@ -42,7 +44,7 @@ for (const racine of document.querySelectorAll<HTMLElement>("[data-photos]")) {
         synchroniser();
         dessiner();
         etat.classList.add("hors-ecran");
-        etat.textContent = `Photo retirée. ${photos.length} photo${photos.length > 1 ? "s" : ""}.`;
+        etat.textContent = m.retiree(photos.length);
         (grille.querySelector<HTMLButtonElement>(".retirer") ?? champ).focus();
       });
       li.append(img, retirer);
@@ -64,13 +66,11 @@ for (const racine of document.querySelectorAll<HTMLElement>("[data-photos]")) {
     synchroniser();
     dessiner();
     const refus = [
-      autres && `${autres} fichier${autres > 1 ? "s" : ""} qui ne ${autres > 1 ? "sont" : "est"} pas une photo`,
-      tropLourdes.length && `${tropLourdes.length} photo${tropLourdes.length > 1 ? "s" : ""} de plus de ${MAX_MO} Mo`,
-      nouvelles.length > place && `${MAX} photos au plus`,
+      autres && m.pasPhoto(autres),
+      tropLourdes.length && m.tropLourdes(tropLourdes.length, MAX_MO),
+      nouvelles.length > place && m.auPlus(MAX),
     ].filter(Boolean);
-    etat.textContent =
-      `${photos.length} photo${photos.length > 1 ? "s" : ""} ajoutée${photos.length > 1 ? "s" : ""}.` +
-      (refus.length ? ` Non ajoutés : ${refus.join(", ")}.` : "");
+    etat.textContent = m.ajoutees(photos.length) + (refus.length ? m.refus(refus.join(", ")) : "");
     etat.classList.toggle("hors-ecran", refus.length === 0);
   }
 

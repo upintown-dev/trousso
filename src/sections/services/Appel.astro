@@ -1,32 +1,54 @@
 ---
 import { contactLinks, site } from "../../data/site";
-import { frenchSpacing as f } from "../../lib/typography";
+import { frenchSpacing } from "../../lib/typography";
+import { accueil, langue, textes } from "../../i18n/langue";
 
 // The closing call panel of the services pages.
-const { devis = "/#contact" } = Astro.props as { devis?: string };
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const { devis = accueil(l, "#contact") } = Astro.props as { devis?: string };
+const m = textes({
+  fr: {
+    titre: "Parlez-nous du logement",
+    texte:
+      "Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir, gratuitement.",
+    bouton: "Demander un devis",
+    rassure: "Devis gratuit, écrit sous 24\u00a0h.",
+  },
+  nl: {
+    titre: "Vertel ons over de woning",
+    texte:
+      "Laat ons weten waar ze ligt en wat er moet gebeuren. Enkele foto's volstaan vaak. Anders komen we gratis een kijkje nemen.",
+    bouton: "Offerte aanvragen",
+    rassure: "Gratis schriftelijke offerte binnen 24\u00a0uur.",
+  },
+  en: {
+    titre: "Tell us about the property",
+    texte:
+      "Let us know where it is and what needs doing. A few photos are often enough. Otherwise, we'll come and take a look, free of charge.",
+    bouton: "Get a quote",
+    rassure: "Free written quote within 24\u00a0hours.",
+  },
+})[l];
 ---
 
 <section class="panneau appel" aria-labelledby="appel-titre" data-bouton-haut>
   <div>
     <h2 id="appel-titre" data-reveal="titre">
-      Parlez-nous du logement
+      {m.titre}
     </h2>
-    <p>
-      {f(
-        "Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir, gratuitement.",
-      )}
-    </p>
+    <p>{f(m.texte)}</p>
   </div>
   <div class="appel-actions">
     <div class="actions">
       <a class="bouton" href={devis}>
-        Demander un devis
+        {m.bouton}
       </a>
       <a class="bouton blanc" href={contactLinks.phone}>
         {site.phone.display}
       </a>
     </div>
-    <p class="rassure">{f("Devis gratuit, écrit sous 24 h.")}</p>
+    <p class="rassure">{f(m.rassure)}</p>
   </div>
 </section>
 

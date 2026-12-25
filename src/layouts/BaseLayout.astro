@@ -36,7 +36,7 @@ const withName = `${title} | ${site.name}`;
 const fullTitle = frenchSpacing(withName.length > 60 ? title : withName, locale);
 const metaDescription = frenchSpacing(description, locale);
 const ogImage = new URL("/og/defaut.jpg", base).href;
-const ogAlt = cartes.find((c) => c.id === "defaut")!.alt;
+const ogAlt = cartes(locale).find((c) => c.id === "defaut")!.alt;
 const robots = preview || noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
 const translated = locales.filter((l) => alternates[l]);
 const jsonLd = [localBusiness(base, locale), webPage(canonical, fullTitle, metaDescription, locale), ...schema];

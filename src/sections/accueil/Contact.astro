@@ -5,12 +5,111 @@ import { contactLinks, site, t } from "../../data/site";
 import { preview } from "../../lib/env";
 import Calendrier from "./Calendrier.astro";
 import LogoWhatsApp from "./LogoWhatsApp.astro";
-import { services } from "./services";
+import { servicesDe } from "./services";
+import { frenchSpacing } from "../../lib/typography";
+import { langue, textes } from "../../i18n/langue";
+import { href } from "../../i18n/routes";
 
-const {
-  titre = "Parlez-nous du logement",
-  texte = "Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir, gratuitement.",
-} = Astro.props as { titre?: string; texte?: string };
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const services = servicesDe(l);
+const conditions = await href({ kind: "terms" }, l);
+const m = textes({
+  fr: {
+    titre: "Parlez-nous du logement",
+    texte:
+      "Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir, gratuitement.",
+    whatsapp: "Écrire sur WhatsApp",
+    partout: `Partout à Bruxelles, dans les ${site.communes.length} communes`,
+    autour: "et autour :",
+    aFaire: "À faire",
+    nom: "Votre nom",
+    joindre: "Téléphone ou e-mail",
+    commune: "Commune du logement",
+    exemple: "1050 ou Ixelles",
+    proposees: "Communes proposées",
+    horsZone: "Hors de notre zone habituelle : nous vous rappelons.",
+    date: "Date de la visite ou de l'acte",
+    message: "Message",
+    facultatif: "facultatif",
+    photos: "Photos",
+    ajoutez: "Ajoutez des photos du logement",
+    limites: "8 photos au plus, 10\u00a0Mo chacune",
+    enAjouter: "En ajouter",
+    pasRemplir: "Ne pas remplir",
+    cgAvant: "En envoyant votre demande, vous acceptez nos",
+    cg: "conditions générales",
+    envoyer: "Demander un devis",
+    gratuit: "Devis gratuit, écrit sous 24\u00a0h.",
+    merci: "Merci, nous revenons vers vous avec votre devis.",
+    maquette: "Ceci est une maquette : rien n'a été envoyé.",
+    suite:
+      "Votre devis écrit arrive sous 24\u00a0h. Si vous avez donné une adresse e-mail, une confirmation vous y attend.",
+  },
+  nl: {
+    titre: "Vertel ons over de woning",
+    texte:
+      "Laat ons weten waar ze ligt en wat er moet gebeuren. Enkele foto's volstaan vaak. Anders komen we gratis een kijkje nemen.",
+    whatsapp: "Stuur een bericht via WhatsApp",
+    partout: `Overal in Brussel, in alle ${site.communes.length} gemeenten`,
+    autour: "en in de buurt:",
+    aFaire: "Wat moet er gebeuren",
+    nom: "Uw naam",
+    joindre: "Telefoon of e-mail",
+    commune: "Gemeente van de woning",
+    exemple: "1050 of Elsene",
+    proposees: "Voorgestelde gemeenten",
+    horsZone: "Buiten ons gewone werkgebied: we bellen u terug.",
+    date: "Datum van de bezichtiging of de akte",
+    message: "Bericht",
+    facultatif: "optioneel",
+    photos: "Foto's",
+    ajoutez: "Voeg foto's van de woning toe",
+    limites: "Maximaal 8 foto's, 10\u00a0MB per foto",
+    enAjouter: "Meer toevoegen",
+    pasRemplir: "Niet invullen",
+    cgAvant: "Door uw aanvraag te versturen, aanvaardt u onze",
+    cg: "algemene voorwaarden",
+    envoyer: "Offerte aanvragen",
+    gratuit: "Gratis schriftelijke offerte binnen 24\u00a0uur.",
+    merci: "Bedankt, we komen bij u terug met uw offerte.",
+    maquette: "Dit is een voorbeeldsite: er werd niets verstuurd.",
+    suite:
+      "Uw schriftelijke offerte komt binnen 24\u00a0uur. Als u een e-mailadres hebt opgegeven, staat daar al een bevestiging klaar.",
+  },
+  en: {
+    titre: "Tell us about the property",
+    texte:
+      "Let us know where it is and what needs doing. A few photos are often enough. Otherwise, we'll come and take a look, free of charge.",
+    whatsapp: "Message us on WhatsApp",
+    partout: `Anywhere in Brussels, in all ${site.communes.length} municipalities`,
+    autour: "and nearby:",
+    aFaire: "What needs doing",
+    nom: "Your name",
+    joindre: "Phone or email",
+    commune: "Municipality of the property",
+    exemple: "1050 or Ixelles",
+    proposees: "Suggested municipalities",
+    horsZone: "Outside our usual area: we'll call you back.",
+    date: "Date of the viewing or the deed",
+    message: "Message",
+    facultatif: "optional",
+    photos: "Photos",
+    ajoutez: "Add photos of the property",
+    limites: "Up to 8 photos, 10\u00a0MB each",
+    enAjouter: "Add more",
+    pasRemplir: "Do not fill in",
+    cgAvant: "By sending your request, you accept our",
+    cg: "terms and conditions",
+    envoyer: "Get a quote",
+    gratuit: "Free written quote within 24\u00a0hours.",
+    merci: "Thank you, we'll get back to you with your quote.",
+    maquette: "This is a mockup: nothing was sent.",
+    suite:
+      "Your written quote arrives within 24\u00a0hours. If you gave an email address, a confirmation is waiting for you there.",
+  },
+})[l];
+const { titre = m.titre, texte = m.texte } = Astro.props as { titre?: string; texte?: string };
 const lieux = [
   ...brussels.communes.flatMap((c) => c.postalCodes.map((cp) => ({ cp, fr: c.name.fr, nl: c.name.nl }))),
   ...site.nearby.map((n) => ({ cp: n.postalCode, fr: t(n.name, "fr"), nl: n.name.nl ?? t(n.name, "fr") })),
@@ -19,8 +118,8 @@ const lieux = [
 
 <section id="contact" class="panneau contact">
   <div class="infos">
-    <h2 data-reveal="titre">{titre}</h2>
-    <p>{texte}</p>
+    <h2 data-reveal="titre">{f(titre)}</h2>
+    <p>{f(texte)}</p>
     <div class="joindre-nous">
       <p class="numero" id="telephone">
         <a class="lien" href={contactLinks.phone}>
@@ -31,8 +130,8 @@ const lieux = [
         <p id="whatsapp" class="whatsapp">
           <span class="ligne">
             <LogoWhatsApp />
-            <a class="lien" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
-              Écrire sur WhatsApp
+            <a class="lien" href={contactLinks.whatsapp(l)!} target="_blank" rel="noopener">
+              {m.whatsapp}
             </a>
           </span>
           {site.whatsapp.number !== site.phone.e164 && (
@@ -46,10 +145,11 @@ const lieux = [
       {site.hours.length > 0 && (
         <ul class="horaires">
           {site.hours.map((h) => {
-            const cut = h.label.fr.lastIndexOf(", ");
+            const label = f(h.label[l] ?? h.label.fr);
+            const cut = label.lastIndexOf(", ");
             return (
               <li>
-                {h.label.fr.slice(0, cut + 1)} <strong>{h.label.fr.slice(cut + 2)}</strong>
+                {label.slice(0, cut + 1)} <strong>{label.slice(cut + 2)}</strong>
               </li>
             );
           })}
@@ -62,13 +162,13 @@ const lieux = [
       </p>
     </div>
     <div class="communes">
-      <p class="partout">Partout à Bruxelles, dans les {site.communes.length} communes</p>
+      <p class="partout">{m.partout}</p>
       {site.nearby.length > 0 && (
         <p class="autour">
-          et autour&nbsp;:{" "}
+          {f(m.autour)}{" "}
           {site.nearby.map((n, i) => (
             <>
-              <span>{t(n.name, "fr")}</span>
+              <span>{t(n.name, l)}</span>
               {i < site.nearby.length - 1 ? ", " : ""}
             </>
           ))}
@@ -78,7 +178,8 @@ const lieux = [
   </div>
   <form method="post" action="/_actions/devis" enctype="multipart/form-data" novalidate data-devis data-reveal="carte">
     <fieldset>
-      <legend>À faire</legend>
+      <legend>{m.aFaire}</legend>
+      <input type="hidden" name="langue" value={l} />
       <div class="choix">
         {services.map((s) => (
           <label class={s.id}>
@@ -93,15 +194,15 @@ const lieux = [
     </fieldset>
     <div class="deux">
       <label class="champ">
-        Votre nom
+        {m.nom}
         <input name="name" required autocomplete="name" />
       </label>
       <label class="champ">
-        Téléphone ou e-mail
+        {m.joindre}
         <input name="joindre" required />
       </label>
       <div class="champ commune" data-commune>
-        <label for="commune">Commune du logement</label>
+        <label for="commune">{m.commune}</label>
         <input
           id="commune"
           name="commune"
@@ -112,25 +213,25 @@ const lieux = [
           aria-controls="communes-proposees"
           autocomplete="off"
           spellcheck="false"
-          placeholder="1050 ou Ixelles"
+          placeholder={m.exemple}
         />
-        <ul id="communes-proposees" class="propositions" role="listbox" aria-label="Communes proposées" hidden></ul>
+        <ul id="communes-proposees" class="propositions" role="listbox" aria-label={m.proposees} hidden></ul>
         <p id="commune-hors-zone" class="hors-zone" data-hors-zone hidden>
-          Hors de notre zone habituelle&nbsp;: nous vous rappelons.
+          {f(m.horsZone)}
         </p>
         <script type="application/json" data-lieux set:html={JSON.stringify(lieux)} />
       </div>
-      <Calendrier name="date" label="Date de la visite ou de l'acte" facultatif aligner="fin" />
+      <Calendrier name="date" label={m.date} facultatif aligner="fin" />
     </div>
     <label class="champ message">
       <span>
-        Message <small>facultatif</small>
+        {m.message} <small>{m.facultatif}</small>
       </span>
       <textarea name="message" rows="3"></textarea>
     </label>
     <div class="champ photos" data-photos>
       <span id="photos-titre">
-        Photos <small>facultatif</small>
+        {m.photos} <small>{m.facultatif}</small>
       </span>
       <input
         id="photos"
@@ -149,8 +250,8 @@ const lieux = [
             <circle cx="12" cy="12.5" r="3.5"></circle>
           </svg>
         </span>
-        <strong>Ajoutez des photos du logement</strong>
-        <small id="photos-limites">8 photos au plus, 10&nbsp;Mo chacune</small>
+        <strong>{m.ajoutez}</strong>
+        <small id="photos-limites">{m.limites}</small>
       </label>
       <ul class="miniatures" data-miniatures hidden>
         <li>
@@ -158,38 +259,32 @@ const lieux = [
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <path d="M12 5v14M5 12h14"></path>
             </svg>
-            En ajouter
+            {m.enAjouter}
           </label>
         </li>
       </ul>
       <p class="etat hors-ecran" role="status" data-etat></p>
     </div>
     <label class="hors-ecran" aria-hidden="true">
-      Ne pas remplir
+      {m.pasRemplir}
       <input name="website" tabindex="-1" autocomplete="off" />
     </label>
     <p class="erreur" role="alert" hidden></p>
     <p class="cg">
-      En envoyant votre demande, vous acceptez nos{" "}
-      <a class="lien" href="/conditions-generales">
-        conditions générales
+      {m.cgAvant}{" "}
+      <a class="lien" href={conditions}>
+        {m.cg}
       </a>
       .
     </p>
     <div class="actions">
-      <button class="bouton">Demander un devis</button>
-      <span>Devis gratuit, écrit sous 24 h.</span>
+      <button class="bouton">{m.envoyer}</button>
+      <span>{m.gratuit}</span>
     </div>
   </form>
   <div class="merci" role="status" tabindex="-1" hidden>
-    <h3 data-merci>Merci, nous revenons vers vous avec votre devis.</h3>
-    {preview ? (
-      <p>Ceci est une maquette&nbsp;: rien n'a été envoyé.</p>
-    ) : (
-      <p>
-        Votre devis écrit arrive sous 24&nbsp;h. Si vous avez donné une adresse e-mail, une confirmation vous y attend.
-      </p>
-    )}
+    <h3 data-merci>{m.merci}</h3>
+    {preview ? <p>{f(m.maquette)}</p> : <p>{m.suite}</p>}
   </div>
 </section>
 
@@ -636,15 +731,11 @@ const lieux = [
   import "./commune";
   import "./photos";
   import { envoyer } from "./envoi";
+  import { messages as m } from "./messages";
 
   const form = document.querySelector<HTMLFormElement>("[data-devis]")!;
   const erreur = form.querySelector<HTMLElement>(".erreur")!;
   const merci = document.querySelector<HTMLElement>(".merci")!;
-  const messages: Record<string, string> = {
-    name: "Indiquez votre nom.",
-    joindre: "Indiquez un téléphone ou un e-mail.",
-    commune: "Indiquez la commune du logement.",
-  };
   const bouton = form.querySelector<HTMLButtonElement>("button.bouton")!;
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -652,16 +743,16 @@ const lieux = [
     const vide = [...form.querySelectorAll<HTMLInputElement>("[required]")].find((c) => !c.value.trim());
     const aucun = !form.querySelector('[name="services"]:checked');
     erreur.hidden = !vide && !aucun;
-    if (aucun) erreur.textContent = "Choisissez au moins un service.";
+    if (aucun) erreur.textContent = m.champs.services;
     if (vide) {
-      erreur.textContent = messages[vide.name];
+      erreur.textContent = m.vides[vide.name];
       vide.focus();
     }
     if (vide || aucun) return;
 
     const libelle = bouton.textContent;
     bouton.disabled = true;
-    bouton.textContent = "Envoi en cours…";
+    bouton.textContent = m.envoi;
     const echec = await envoyer(form);
     bouton.disabled = false;
     bouton.textContent = libelle;
@@ -672,7 +763,7 @@ const lieux = [
       return;
     }
     const prenom = form.querySelector<HTMLInputElement>('[name="name"]')!.value.trim().split(/\s+/)[0];
-    merci.querySelector("[data-merci]")!.textContent = `Merci ${prenom}, nous revenons vers vous avec votre devis.`;
+    merci.querySelector("[data-merci]")!.textContent = m.merci(prenom);
     form.hidden = true;
     merci.hidden = false;
     merci.focus();

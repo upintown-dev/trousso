@@ -2,11 +2,14 @@
 import Photo from "../../components/ui/Photo.astro";
 import Marque from "./Marque.astro";
 import type { Post } from "../../i18n/routes";
-import { jour, minutes, serviceDe } from "./articles";
-import { frenchSpacing as f } from "../../lib/typography";
+import { jour, lecture, minutes, serviceDe } from "./articles";
+import { frenchSpacing } from "../../lib/typography";
+import { langue } from "../../i18n/langue";
 
 const { post, url, titre = "h3" } = Astro.props as { post: Post; url: string; titre?: "h2" | "h3" };
-const s = serviceDe(post);
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const s = serviceDe(post, l);
 const Titre = titre;
 ---
 
@@ -29,7 +32,7 @@ const Titre = titre;
   </Titre>
   <p class="extrait">{f(post.data.excerpt)}</p>
   <p class="meta">
-    {jour(post.data.date)} · {minutes(post)} min de lecture
+    {jour(post.data.date, l)} · {lecture(minutes(post), l)}
   </p>
 </article>
 

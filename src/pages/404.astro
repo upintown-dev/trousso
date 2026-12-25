@@ -1,8 +1,9 @@
 ---
 import NotFoundView from "../views/NotFoundView.astro";
 
-// Built ahead, like every other page, so its images are ready files. Old URLs are redirected by server.mjs.
-export const prerender = true;
+// Rendered on request, so a missing page under /nl or /en answers in that language. Old URLs are redirected by
+// server.mjs before they get here.
+export const prerender = false;
 ---
 
 <NotFoundView />

@@ -3,12 +3,71 @@ import Symbole from "../../assets/logo/trousso-symbole-blanc.svg";
 import { contactLinks, site } from "../../data/site";
 import Lien from "./Lien.astro";
 import LogoWhatsApp from "./LogoWhatsApp.astro";
-import { services } from "./services";
+import { formuleDe, servicesDe } from "./services";
 import { couleur } from "../services/visuels";
-import { frenchSpacing as f } from "../../lib/typography";
+import { frenchSpacing } from "../../lib/typography";
+import { accueil, langue, textes } from "../../i18n/langue";
+import { href } from "../../i18n/routes";
 
 // Reading pages drop the floating contact button: it would sit on the text.
 const { racine = "", flottant = true } = Astro.props as { racine?: string; flottant?: boolean };
+const l = langue(Astro.url);
+const f = (s: string) => frenchSpacing(s, l);
+const maison = racine ? accueil(l) : "";
+const m = textes({
+  fr: {
+    bce: "BCE",
+    phrase: `Vide maison, débarras, petits travaux et nettoyage ${site.area.fr}.`,
+    services: "Services",
+    tous: "Tous les services",
+    devis: "Demander un devis",
+    agences: "Agences et gestionnaires",
+    questions: "Questions fréquentes",
+    legal: "Informations légales",
+    mentions: "Mentions légales",
+    confidentialite: "Confidentialité",
+    conditions: "Conditions générales",
+    joindre: "Nous joindre",
+    appeler: "Appeler",
+  },
+  nl: {
+    bce: "KBO",
+    phrase: `Ontruiming, kleine herstellingen en schoonmaak ${site.area.nl}.`,
+    services: "Diensten",
+    tous: "Alle diensten",
+    devis: "Offerte aanvragen",
+    agences: "Immokantoren en beheerders",
+    questions: "Veelgestelde vragen",
+    legal: "Juridische informatie",
+    mentions: "Juridische informatie",
+    confidentialite: "Privacy",
+    conditions: "Algemene voorwaarden",
+    joindre: "Contact opnemen",
+    appeler: "Bellen",
+  },
+  en: {
+    bce: "CBE",
+    phrase: `House clearance, small repairs and cleaning ${site.area.en}.`,
+    services: "Services",
+    tous: "All services",
+    devis: "Get a quote",
+    agences: "Estate agents and managers",
+    questions: "Frequently asked questions",
+    legal: "Legal notice",
+    mentions: "Legal notice",
+    confidentialite: "Privacy",
+    conditions: "Terms and conditions",
+    joindre: "Contact us",
+    appeler: "Call",
+  },
+})[l];
+const liens = {
+  agences: await href({ kind: "agences" }, l),
+  blog: await href({ kind: "blog" }, l),
+  mentions: await href({ kind: "legal" }, l),
+  confidentialite: await href({ kind: "privacy" }, l),
+  conditions: await href({ kind: "terms" }, l),
+};
 ---
 
 <footer class="panneau fond-sombre">
@@ -18,76 +77,76 @@ const { racine = "", flottant = true } = Astro.props as { racine?: string; flott
         <Symbole class="symbole" aria-hidden="true" />
         trousso
       </p>
-      <p class="phrase">{f(`Vide maison, débarras, petits travaux et nettoyage ${site.area.fr}.`)}</p>
+      <p class="phrase">{f(m.phrase)}</p>
       {site.hours.length > 0 && (
         <p class="horaires">
           {site.hours.map((h) => (
-            <span>{f(h.label.fr)}</span>
+            <span>{f(h.label[l] ?? h.label.fr)}</span>
           ))}
         </p>
       )}
     </div>
     <nav class="colonne" aria-labelledby="pied-services">
       <p id="pied-services" class="titre">
-        Services
+        {m.services}
       </p>
-      {services.map((s) => (
+      {servicesDe(l).map((s) => (
         <Lien vers={s.page} class="lien service">
           <span class="oeil" style={`--c: var(--${couleur[s.id]})`} aria-hidden="true"></span>
           {s.nom}
         </Lien>
       ))}
-      <Lien vers="/services" class="lien">
-        Tous les services
+      <Lien vers={formuleDe(l).page} class="lien">
+        {m.tous}
       </Lien>
     </nav>
     <nav class="colonne" aria-labelledby="pied-trousso">
       <p id="pied-trousso" class="titre">
         Trousso
       </p>
-      <a class="lien" href={racine + "#contact"}>
-        Demander un devis
+      <a class="lien" href={maison + "#contact"}>
+        {m.devis}
       </a>
-      <a class="lien" href="/agences">
-        Agences et gestionnaires
+      <a class="lien" href={liens.agences}>
+        {m.agences}
       </a>
-      <a class="lien" href="/#questions">
-        Questions fréquentes
+      <a class="lien" href={accueil(l, "#questions")}>
+        {m.questions}
       </a>
-      <Lien vers="/blog" class="lien">
+      <Lien vers={liens.blog} class="lien">
         Blog
       </Lien>
     </nav>
   </div>
   <div class="bas-pied">
     <p>
-      © {new Date().getFullYear()} Trousso · BCE {site.legal.companyNumber}
+      © {new Date().getFullYear()} Trousso · {m.bce} {site.legal.companyNumber}
     </p>
-    <nav class="legal" aria-label="Informations légales">
-      <a class="lien" href="/mentions-legales">
-        Mentions légales
+    <nav class="legal" aria-label={m.legal}>
+      <a class="lien" href={liens.mentions}>
+        {m.mentions}
       </a>
-      <a class="lien" href="/confidentialite">
-        Confidentialité
+      <a class="lien" href={liens.confidentialite}>
+        {m.confidentialite}
       </a>
-      <a class="lien" href="/conditions-generales">
-        Conditions générales
+      <a class="lien" href={liens.conditions}>
+        {m.conditions}
       </a>
     </nav>
   </div>
 </footer>
 {flottant && (
   <details class="flottant" data-flottant data-cache>
-    <summary aria-label="Nous joindre">
+    <summary aria-label={m.joindre}>
       <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
         <path d="M5 4h4l2 5-2.6 1.6a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"></path>
       </svg>
     </summary>
     <div>
-      <a href={racine + "#contact"}>Demander un devis</a>
-      <a href={contactLinks.phone}>Appeler</a>
+      <a href={maison + "#contact"}>{m.devis}</a>
+      <a href={contactLinks.phone}>{m.appeler}</a>
       {site.whatsapp && (
-        <a class="wa" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
+        <a class="wa" href={contactLinks.whatsapp(l)!} target="_blank" rel="noopener">
           <LogoWhatsApp />
           WhatsApp
         </a>

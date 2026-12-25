@@ -1,4 +1,8 @@
+import { langueDoc } from "../../i18n/client";
+
 type Lieu = { cp: string; fr: string; nl: string };
+// On the Dutch site the Dutch name comes first, then the French one; elsewhere the French name first.
+const nlDabord = langueDoc() === "nl";
 
 const normaliser = (v: string) =>
   v
@@ -7,7 +11,7 @@ const normaliser = (v: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
-const libelle = (l: Lieu) => `${l.cp} ${l.fr}`;
+const libelle = (l: Lieu) => `${l.cp} ${nlDabord ? l.nl : l.fr}`;
 
 for (const racine of document.querySelectorAll<HTMLElement>("[data-commune]")) {
   const champ = racine.querySelector<HTMLInputElement>('[role="combobox"]')!;
@@ -55,16 +59,18 @@ for (const racine of document.querySelectorAll<HTMLElement>("[data-commune]")) {
         const cp = document.createElement("span");
         cp.className = "cp";
         cp.textContent = l.cp;
-        const fr = document.createElement("span");
-        fr.className = "fr";
-        fr.textContent = ` ${l.fr}`;
-        li.append(cp, fr);
+        const [premier, second] = nlDabord ? (["nl", "fr"] as const) : (["fr", "nl"] as const);
+        const nom = document.createElement("span");
+        nom.className = "fr";
+        nom.lang = premier;
+        nom.textContent = ` ${l[premier]}`;
+        li.append(cp, nom);
         if (l.nl !== l.fr) {
-          const nl = document.createElement("span");
-          nl.className = "nl";
-          nl.lang = "nl";
-          nl.textContent = ` ${l.nl}`;
-          li.append(nl);
+          const autre = document.createElement("span");
+          autre.className = "nl";
+          autre.lang = second;
+          autre.textContent = ` ${l[second]}`;
+          li.append(autre);
         }
         return li;
       }),

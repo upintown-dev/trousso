@@ -30,24 +30,36 @@ export const site = {
   /** Short line under the name, used in titles and the footer. */
   tagline: {
     fr: "Logements remis en état à Bruxelles",
+    nl: "Woningen opgeknapt in Brussel",
+    en: "Homes made ready in Brussels",
   } satisfies Localized,
   description: {
     fr: "Vidage, nettoyage complet et jardin : Trousso remet votre logement en état avant une location ou une vente. Un contact, un devis, un rapport photo.",
+    nl: "Ontruiming, grondige schoonmaak en tuin: Trousso maakt uw woning klaar voor verhuur of verkoop. Eén aanspreekpunt, één offerte, een fotoverslag.",
+    en: "Clearance, deep cleaning and garden: Trousso gets your property ready to let or sell. One contact, one quote, a photo report.",
   } satisfies Localized,
   /** The home page's <h1> and the line under it. */
   headline: {
     fr: "Votre logement remis en état, prêt à louer ou à vendre",
+    nl: "Uw woning opgeknapt, klaar om te verhuren of te verkopen",
+    en: "Your property made ready to let or sell",
   } satisfies Localized,
   intro: {
     fr: "Vous nous confiez les clés. Vidage, nettoyage complet, jardin : un seul contact, un seul devis, un rapport photo à la fin.",
+    nl: "U geeft ons de sleutels. Ontruiming, grondige schoonmaak, tuin: één aanspreekpunt, één offerte en een fotoverslag achteraf.",
+    en: "You hand us the keys. Clearance, deep cleaning, garden: one contact, one quote, and a photo report at the end.",
   } satisfies Localized,
   availability: facts.availability as Localized | null,
   /** schema.org types for JSON-LD, most specific first. */
   schemaType: "HomeAndConstructionBusiness",
-  trades: { fr: ["Vidage de logement", "Nettoyage de logement", "Entretien de jardin"] } satisfies Localized<string[]>,
+  trades: {
+    fr: ["Vidage de logement", "Nettoyage de logement", "Entretien de jardin"],
+    nl: ["Woningontruiming", "Schoonmaak van woningen", "Tuinonderhoud"],
+    en: ["House clearance", "Property cleaning", "Garden maintenance"],
+  } satisfies Localized<string[]>,
 
   /** Languages served, the first one is the default (no URL prefix). Remove one to switch it off. */
-  languages: ["fr"] as Locale[],
+  languages: ["fr", "nl", "en"] as Locale[],
 
   phone: { display: nationalPhone(facts.phone), international: internationalPhone(facts.phone), e164: facts.phone },
   whatsapp: facts.whatsapp
@@ -55,6 +67,8 @@ export const site = {
         number: facts.whatsapp,
         message: {
           fr: "Bonjour, je souhaite un devis pour ",
+          nl: "Goedendag, ik wil graag een offerte voor ",
+          en: "Hello, I would like a quote for ",
         } satisfies Localized,
       }
     : null,
@@ -64,7 +78,7 @@ export const site = {
     ...facts.legal,
     host: {
       name: "Hetzner Online GmbH",
-      address: "Industriestr. 25, 91710 Gunzenhausen, Allemagne",
+      address: "Industriestr. 25, 91710 Gunzenhausen",
       url: "https://www.hetzner.com",
     },
     noticeUpdated: "2026-12-21",

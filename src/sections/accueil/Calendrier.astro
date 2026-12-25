@@ -1,4 +1,6 @@
 ---
+import { frenchSpacing } from "../../lib/typography";
+import { langue, textes } from "../../i18n/langue";
 interface Props {
   name?: string;
   label: string;
@@ -8,13 +10,46 @@ interface Props {
   [attr: `data-${string}`]: string | boolean;
 }
 const { name, label, facultatif = false, aligner = "debut", sombre = false, ...data } = Astro.props;
+const l = langue(Astro.url);
+const m = textes({
+  fr: {
+    choisir: "Choisir une date",
+    dialogue: `${label} : choisir une date`,
+    precedent: "Mois précédent",
+    suivant: "Mois suivant",
+    jours: ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"],
+    effacer: "Effacer",
+    facultatif: "facultatif",
+    fermer: "Fermer",
+  },
+  nl: {
+    choisir: "Kies een datum",
+    dialogue: `${label}: kies een datum`,
+    precedent: "Vorige maand",
+    suivant: "Volgende maand",
+    jours: ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"],
+    effacer: "Wissen",
+    facultatif: "optioneel",
+    fermer: "Sluiten",
+  },
+  en: {
+    choisir: "Choose a date",
+    dialogue: `${label}: choose a date`,
+    precedent: "Previous month",
+    suivant: "Next month",
+    jours: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    effacer: "Clear",
+    facultatif: "optional",
+    fermer: "Close",
+  },
+})[l];
 const id = `cal-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <div class:list={["calendrier", aligner === "fin" && "fin", sombre && "sombre"]} data-calendrier>
   <span class="etiquette" id={`${id}-label`}>
     {label}
-    {facultatif && <small>facultatif</small>}
+    {facultatif && <small>{m.facultatif}</small>}
   </span>
   <input type="hidden" name={name} {...data} />
   <button
@@ -25,23 +60,23 @@ const id = `cal-${Math.random().toString(36).slice(2, 8)}`;
     aria-controls={`${id}-mois`}
     aria-labelledby={`${id}-label ${id}-valeur`}
   >
-    <span class="valeur" id={`${id}-valeur`} data-valeur>
-      Choisir une date
+    <span class="valeur" id={`${id}-valeur`} data-valeur data-vide={m.choisir}>
+      {m.choisir}
     </span>
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
       <rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect>
       <path d="M3.5 10h17M8 3v4M16 3v4"></path>
     </svg>
   </button>
-  <div class="mois" id={`${id}-mois`} role="dialog" aria-label={`${label} : choisir une date`} hidden>
+  <div class="mois" id={`${id}-mois`} role="dialog" aria-label={frenchSpacing(m.dialogue, l)} hidden>
     <div class="tete">
-      <button type="button" class="fleche" data-precedent aria-label="Mois précédent">
+      <button type="button" class="fleche" data-precedent aria-label={m.precedent}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <path d="M15 5l-7 7 7 7"></path>
         </svg>
       </button>
       <p class="titre" aria-live="polite" data-titre></p>
-      <button type="button" class="fleche" data-suivant aria-label="Mois suivant">
+      <button type="button" class="fleche" data-suivant aria-label={m.suivant}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <path d="M9 5l7 7-7 7"></path>
         </svg>
@@ -50,7 +85,7 @@ const id = `cal-${Math.random().toString(36).slice(2, 8)}`;
     <table role="grid" data-grille>
       <thead>
         <tr>
-          {["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"].map((j) => (
+          {m.jours.map((j) => (
             <th scope="col" abbr={j}>
               {j[0].toUpperCase()}
             </th>
@@ -62,11 +97,11 @@ const id = `cal-${Math.random().toString(36).slice(2, 8)}`;
     <div class="pied">
       {facultatif && (
         <button type="button" class="texte" data-effacer>
-          Effacer
+          {m.effacer}
         </button>
       )}
       <button type="button" class="texte" data-fermer>
-        Fermer
+        {m.fermer}
       </button>
     </div>
   </div>
@@ -256,12 +291,13 @@ const id = `cal-${Math.random().toString(36).slice(2, 8)}`;
 </style>
 
 <script>
+  import { intlDoc } from "../../i18n/client";
   const iso = (d: Date) =>
     [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
   const lire = (v: string) => (v ? new Date(`${v}T12:00`) : null);
   const long = (d: Date) =>
-    d.toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const court = (d: Date) => d.toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric" });
+    d.toLocaleDateString(intlDoc(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const court = (d: Date) => d.toLocaleDateString(intlDoc(), { day: "numeric", month: "long", year: "numeric" });
   const ajouter = (d: Date, n: number) => {
     const r = new Date(d);
     r.setDate(r.getDate() + n);
@@ -286,7 +322,7 @@ const id = `cal-${Math.random().toString(36).slice(2, 8)}`;
     };
     const afficherValeur = () => {
       const d = lire(champ.value);
-      valeur.textContent = d ? court(d) : "Choisir une date";
+      valeur.textContent = d ? court(d) : valeur.dataset.vide!;
       valeur.toggleAttribute("data-vide", !d);
     };
 
@@ -294,7 +330,7 @@ const id = `cal-${Math.random().toString(36).slice(2, 8)}`;
       const min = minimum();
       if (min && actif < min) actif = new Date(min);
       const premier = new Date(actif.getFullYear(), actif.getMonth(), 1, 12);
-      titre.textContent = premier.toLocaleDateString("fr-BE", { month: "long", year: "numeric" });
+      titre.textContent = premier.toLocaleDateString(intlDoc(), { month: "long", year: "numeric" });
       precedent.disabled = !!min && premier <= min;
       const debut = ajouter(premier, -((premier.getDay() + 6) % 7));
       const choisi = champ.value;

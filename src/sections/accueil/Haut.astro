@@ -2,50 +2,67 @@
 import Photo from "../../components/ui/Photo.astro";
 import Trousseau from "../../components/trousseau/Trousseau.astro";
 import Etiquette from "../../components/trousseau/Etiquette.astro";
-import fauteuil from "../../assets/images/fauteuil-sorti.jpg";
-import travaux from "../../assets/images/petits-travaux.jpg";
-import sejour from "../../assets/images/sejour-vide.jpg";
-import haie from "../../assets/images/taille-haie.jpg";
 import { site } from "../../data/site";
-import { services } from "./services";
+import { langue, textes } from "../../i18n/langue";
+import { servicesDe } from "./services";
+import { couleur, vues } from "../services/visuels";
 
-const vues = {
-  vidage: { couleur: "orange", photo: fauteuil, alt: "Deux personnes sortent un fauteuil d'une maison", x: "42%" },
-  travaux: { couleur: "bleu", photo: travaux, alt: "Une personne rebouche des trous dans un mur", x: "30%" },
-  nettoyage: { couleur: "violet", photo: sejour, alt: "Séjour vide et propre, fenêtre ouverte", x: "32%" },
-  jardin: { couleur: "vert", photo: haie, alt: "Une personne taille une haie", x: "48%" },
-} as const;
+const l = langue(Astro.url);
+const photos = vues(l);
+const m = textes({
+  fr: {
+    zone: "Bruxelles et communes voisines",
+    titre: "Vide maison, débarras et nettoyage en un seul devis",
+    intro: "Votre logement prêt à louer ou à vendre, sans rien coordonner vous-même.",
+    devis: "Demander un devis",
+    rassure: "Devis gratuit, écrit sous 24\u00a0h. Partenaires sélectionnés.",
+  },
+  nl: {
+    zone: "Brussel en omliggende gemeenten",
+    titre: "Woning leegmaken, herstellen en schoonmaken in één offerte",
+    intro: "Uw woning klaar om te verhuren of te verkopen, zonder dat u zelf iets hoeft te coördineren.",
+    devis: "Offerte aanvragen",
+    rassure: "Gratis schriftelijke offerte binnen 24 uur. Geselecteerde partners.",
+  },
+  en: {
+    zone: "Brussels and nearby municipalities",
+    titre: "House clearance, repairs and cleaning in one quote",
+    intro: "Your property ready to let or sell, without coordinating anything yourself.",
+    devis: "Get a quote",
+    rassure: "Free written quote within 24 hours. Carefully selected partners.",
+  },
+})[l];
 ---
 
 <section id="haut" class="panneau haut">
   <div class="dire">
     <h1>
-      <span class="zone">Bruxelles et communes voisines</span>
-      <span class="gros">Vide maison, débarras et nettoyage en un seul devis</span>
+      <span class="zone">{m.zone}</span>
+      <span class="gros">{m.titre}</span>
     </h1>
-    <p class="intro">Votre logement prêt à louer ou à vendre, sans rien coordonner vous-même.</p>
+    <p class="intro">{m.intro}</p>
     <div class="actions" data-bouton-haut>
       <a class="bouton" href="#contact">
-        Demander un devis
+        {m.devis}
       </a>
       <a class="bouton blanc" href="#telephone">
         {site.phone.display}
       </a>
     </div>
-    <p class="rassure">Devis gratuit, écrit sous 24 h. Partenaires sélectionnés.</p>
+    <p class="rassure">{m.rassure}</p>
   </div>
   <div class="place">
     <Trousseau eager>
-      {services.map((s, i) => (
+      {servicesDe(l).map((s, i) => (
         <div class="pend" style={`--k:${i - 1.5};--k2:${Math.abs(i - 1.5)};--rang:${i}`}>
-          <Etiquette couleur={vues[s.id].couleur} eager>
+          <Etiquette couleur={couleur[s.id]} eager>
             <Photo
               class="vue"
-              src={vues[s.id].photo}
-              alt={vues[s.id].alt}
+              src={photos[s.id].photo}
+              alt={photos[s.id].alt}
               widths={[400, 800]}
               sizes="400px"
-              style={`object-position:${vues[s.id].x} 50%`}
+              style={`object-position:${photos[s.id].x} 50%`}
               loading="eager"
             />
             <span class="nom">{s.court}</span>

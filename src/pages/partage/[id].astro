@@ -2,19 +2,23 @@
 import "../../sections/accueil/accueil.css";
 import { Font } from "astro:assets";
 import Carte from "../../sections/partage/Carte.astro";
-import { cartes } from "../../sections/partage/cartes";
+import { cartes, fichierCarte } from "../../sections/partage/cartes";
+import { locales, localeMeta } from "../../i18n/config";
 
 // Drawn only in development, where scripts/partage.mjs saves each one as a 1200 × 630 image.
 export function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
-  return cartes.map((carte) => ({ params: { id: carte.id }, props: { carte } }));
+  // The id is the image's file name: "accueil" in French, "nl-accueil" in Dutch.
+  return locales.flatMap((l) =>
+    cartes(l).map((carte) => ({ params: { id: fichierCarte(l, carte.id).slice(4, -4) }, props: { carte } })),
+  );
 }
 
 const { carte } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="fr-BE">
+<html lang={localeMeta[carte.langue].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <Font cssVariable="--font-brand" preload />

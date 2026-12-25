@@ -1,4 +1,4 @@
-// Saves the legal pages as PDF in public/documents/, the files their "Télécharger en PDF" link serves.
+// Saves the legal pages as PDF in public/documents/, in every language, the files their download link serves.
 // Run it after changing src/legal/: `astro dev` then `node scripts/documents.mjs`.
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
@@ -7,6 +7,10 @@ const base = process.env.BASE_URL ?? "http://localhost:4321";
 const documents = {
   "/conditions-generales": "trousso-conditions-generales.pdf",
   "/confidentialite": "trousso-confidentialite.pdf",
+  "/nl/algemene-voorwaarden": "trousso-algemene-voorwaarden.pdf",
+  "/nl/privacybeleid": "trousso-privacybeleid.pdf",
+  "/en/terms": "trousso-terms-and-conditions.pdf",
+  "/en/privacy-policy": "trousso-privacy-policy.pdf",
 };
 const dossier = new URL("../public/documents/", import.meta.url);
 await mkdir(dossier, { recursive: true });

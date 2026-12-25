@@ -4,19 +4,23 @@ import Symbole from "../../assets/logo/trousso-symbole.svg";
 import Photo from "../../components/ui/Photo.astro";
 import Trousseau from "../../components/trousseau/Trousseau.astro";
 import Etiquette from "../../components/trousseau/Etiquette.astro";
-import { services, type ServiceId } from "../accueil/services";
+import { servicesDe, type ServiceId } from "../accueil/services";
 import { couleur, etiquettes, vues } from "../services/visuels";
-import { frenchSpacing as f } from "../../lib/typography";
+import { frenchSpacing } from "../../lib/typography";
 
 // Structure B: the words in the middle square (kept when an app crops square), a bunch of tags on each side.
 const { carte } = Astro.props as { carte: Carte };
+const l = carte.langue;
+const f = (s: string) => frenchSpacing(s, l);
+const etiquettesL = etiquettes(l);
+const vuesL = vues(l);
 const seul = carte.etiquettes.length === 1;
 // A single trade shows on both sides, with its two photos.
 const gauche = seul ? carte.etiquettes : carte.etiquettes.slice(0, 2);
 const droite = seul ? carte.etiquettes : carte.etiquettes.slice(2);
 const photo = (id: ServiceId, cote: number) =>
-  seul && cote ? { src: etiquettes[id].src, x: etiquettes[id].x } : { src: vues[id].photo, x: vues[id].x };
-const court = (id: ServiceId) => services.find((s) => s.id === id)!.court;
+  seul && cote ? { src: etiquettesL[id].src, x: etiquettesL[id].x } : { src: vuesL[id].photo, x: vuesL[id].x };
+const court = (id: ServiceId) => servicesDe(l).find((s) => s.id === id)!.court;
 const place = (n: number, i: number) => (n === 1 ? 0 : i - (n - 1) / 2);
 ---
 

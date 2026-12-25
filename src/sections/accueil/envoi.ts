@@ -1,6 +1,7 @@
 // Sends the quote form to the `devis` action. Photos are shrunk in the browser first: a phone photo of 4 to 8 MB
 // becomes a JPEG of a few hundred KB, enough to judge the work, and the request stays small.
 import { actions, isInputError } from "astro:actions";
+import { messages as m } from "./messages";
 
 const COTE_MAX = 1600;
 const QUALITE = 0.8;
@@ -23,16 +24,6 @@ async function reduire(photo: File): Promise<Blob | null> {
   return photo.size <= OCTETS_MAX ? photo : null;
 }
 
-const messages: Record<string, string> = {
-  services: "Choisissez au moins un service.",
-  name: "Indiquez votre nom.",
-  joindre: "Indiquez un numéro de téléphone ou une adresse e-mail valable.",
-  commune: "Indiquez la commune du logement.",
-  date: "Choisissez une date valable.",
-  message: "Le message est trop long.",
-  photos: "Une photo n'a pas pu être envoyée. Retirez-la ou envoyez-la plus tard par e-mail.",
-};
-
 /** Sends the form. Returns null when it went through, otherwise the message to show and the field to focus. */
 export async function envoyer(form: HTMLFormElement): Promise<{ texte: string; champ?: string } | null> {
   const donnees = new FormData(form);
@@ -40,7 +31,7 @@ export async function envoyer(form: HTMLFormElement): Promise<{ texte: string; c
   donnees.delete("photos");
   for (const [i, photo] of photos.entries()) {
     const reduite = await reduire(photo);
-    if (!reduite) return { texte: messages.photos };
+    if (!reduite) return { texte: m.champs.photos };
     donnees.append("photos", reduite, `photo-${i + 1}.jpg`);
   }
 
@@ -48,10 +39,7 @@ export async function envoyer(form: HTMLFormElement): Promise<{ texte: string; c
   if (!error) return null;
   if (isInputError(error)) {
     const champ = Object.keys(error.fields)[0];
-    return { texte: messages[champ] ?? messages.joindre, champ };
+    return { texte: m.champs[champ] ?? m.champs.joindre, champ };
   }
-  return {
-    texte:
-      "La demande n'est pas partie, à cause d'un problème de notre côté. Réessayez dans un instant, ou appelez-nous.",
-  };
+  return { texte: m.panne };
 }
