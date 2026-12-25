@@ -1,6 +1,6 @@
 ---
 title: Privacybeleid
-version: Versie 1, bijgewerkt op 24 december 2026. Vertaling ter informatie: bij verschil geldt de Franse tekst.
+version: Versie 2, bijgewerkt op 25 december 2026. Vertaling ter informatie: bij verschil geldt de Franse tekst.
 ---
 
 ## 1. Wie is verantwoordelijk
@@ -21,7 +21,7 @@ De foto's dienen om de offerte op te stellen, de dienstverlening uit te voeren, 
 
 ## 4. Wat deze site niet doet
 
-De site plaatst geen enkele cookie en laadt niets bij Google: de lettertypes komen van de site zelf. Er zijn geen reclametools, geen tracking op andere sites en geen bezoekersstatistieken. Uw gegevens worden nooit verkocht, en er wordt geen enkele geautomatiseerde beslissing over u genomen.
+De site plaatst geen enkele cookie en laadt niets bij Google: de lettertypes komen van de site zelf. Er zijn geen reclametools en geen tracking op andere sites. Om te weten welke pagina's gelezen worden en welke knoppen gebruikt worden (bellen, WhatsApp, het formulier versturen), gebruiken we Umami, een tool voor bezoekersstatistieken zonder cookies die op onze eigen server draait. Hij telt anonieme bezoeken: hij bewaart uw IP-adres niet, volgt u niet op andere sites en registreert niets van wat u in het formulier schrijft (gerechtvaardigd belang, artikel 6.1.f). Uw gegevens worden nooit verkocht, en er wordt geen enkele geautomatiseerde beslissing over u genomen.
 
 ## 5. Bewaartermijn
 
@@ -34,7 +34,7 @@ De site plaatst geen enkele cookie en laadt niets bij Google: de lettertypes kom
 
 We vertrouwen uw gegevens alleen toe aan de bedrijven die voor de dienst nodig zijn, gebonden door een verwerkersovereenkomst:
 
-- Hetzner Online GmbH (Duitsland): hosting van de site, van ons opvolgingssysteem voor dossiers en van de foto's.
+- Hetzner Online GmbH (Duitsland): hosting van de site, van de bezoekersstatistieken, van ons opvolgingssysteem voor dossiers en van de foto's.
 - Zoho Corporation B.V. (Nederland): e-mail, in zijn datacenters in de Europese Unie.
 - Resend (Verenigde Staten): verzending van de e-mails van de site. Doorgifte gebeurt binnen het kader voor gegevensbescherming EU-VS en met de standaardcontractbepalingen.
 - Meta Platforms Ireland Ltd (Ierland), WhatsApp Business-platform: WhatsApp-berichten. Doorgiften buiten de Europese Unie zijn mogelijk, met de standaardcontractbepalingen.

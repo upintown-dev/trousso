@@ -82,7 +82,7 @@ export const site = {
       url: "https://www.hetzner.com",
     },
     noticeUpdated: "2026-12-21",
-    privacyUpdated: "2026-12-14",
+    privacyUpdated: "2026-12-25",
     termsUpdated: "2026-12-21",
   },
   communes: facts.communes,

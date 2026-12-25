@@ -1,6 +1,6 @@
 ---
 import { Font } from "astro:assets";
-import { preview } from "../../lib/env";
+import { preview, umami } from "../../lib/env";
 import Mouvement from "../../components/Mouvement.astro";
 import { cartes, fichierCarte } from "../partage/cartes";
 import { langue } from "../../i18n/langue";
@@ -23,6 +23,8 @@ const carte = cartes(l).find((c) => c.id === partage);
 // The same page in the other languages, for search engines; x-default is the French page.
 const alternates = (await routes()).find((r) => r.path === chemin)?.alternates ?? {};
 const versions = Object.entries(alternates);
+// Umami counts only the production domain: a preview or a local copy never sends a visit.
+const domaines = Astro.site ? Astro.site.hostname.replace(/^www\./, "") : "";
 if (!carte) throw new Error(`No share image "${partage}" in src/sections/partage/cartes.ts`);
 ---
 
@@ -61,3 +63,9 @@ if (!carte) throw new Error(`No share image "${partage}" in src/sections/partage
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={image?.alt ?? carte.alt} />
 <meta name="twitter:card" content="summary_large_image" />
+{umami && !preview && (
+  <script is:inline defer src={umami.src} data-website-id={umami.websiteId} data-domains={domaines}></script>
+)}
+<script>
+  import "./mesure";
+</script>

@@ -1,3 +1,4 @@
+import { suivre } from "./mesure";
 import { langueDoc } from "../../i18n/client";
 
 type Lieu = { cp: string; fr: string; nl: string };
@@ -121,6 +122,9 @@ for (const racine of document.querySelectorAll<HTMLElement>("[data-commune]")) {
   });
   champ.addEventListener("blur", () => {
     fermer();
-    noter(!connu(champ.value));
+    const dehors = !connu(champ.value);
+    noter(dehors);
+    // Demand outside the area, by postal code only: the field may hold anything else the visitor typed.
+    if (dehors) suivre("hors-zone", { code: champ.value.match(/\b\d{4}\b/)?.[0] ?? "autre" });
   });
 }

@@ -1,6 +1,6 @@
 ---
 title: Politique de confidentialité
-version: Version 1, mise à jour le 24 décembre 2026
+version: Version 2, mise à jour le 25 décembre 2026
 ---
 
 ## 1. Qui est responsable
@@ -21,7 +21,7 @@ Les photos servent à établir le devis, à exécuter la prestation, à rédiger
 
 ## 4. Ce que ce site ne fait pas
 
-Le site ne dépose aucun cookie et ne charge rien chez Google : les polices sont servies par le site lui-même. Il n'a ni outil publicitaire, ni suivi sur d'autres sites, ni mesure d'audience. Vos données ne sont jamais vendues, et aucune décision automatisée n'est prise à votre sujet.
+Le site ne dépose aucun cookie et ne charge rien chez Google : les polices sont servies par le site lui-même. Il n'a ni outil publicitaire, ni suivi sur d'autres sites. Pour savoir quelles pages sont lues et quels boutons servent (appel, WhatsApp, envoi du formulaire), nous utilisons Umami, un outil de mesure d'audience sans cookie installé sur notre propre serveur. Il compte des visites anonymes : il ne garde pas votre adresse IP, ne vous suit pas sur d'autres sites et n'enregistre rien de ce que vous écrivez dans le formulaire (intérêt légitime, article 6.1.f). Vos données ne sont jamais vendues, et aucune décision automatisée n'est prise à votre sujet.
 
 ## 5. Durée de conservation
 
@@ -34,7 +34,7 @@ Le site ne dépose aucun cookie et ne charge rien chez Google : les polices sont
 
 Nous ne confions vos données qu'aux entreprises nécessaires au service, liées par un contrat de traitement :
 
-- Hetzner Online GmbH (Allemagne) : hébergement du site, de notre outil de suivi des dossiers et des photos.
+- Hetzner Online GmbH (Allemagne) : hébergement du site, de la mesure d'audience, de notre outil de suivi des dossiers et des photos.
 - Zoho Corporation B.V. (Pays-Bas) : messagerie e-mail, dans ses centres de données de l'Union européenne.
 - Resend (États-Unis) : envoi des e-mails du site. Transfert encadré par le cadre de protection des données UE-États-Unis et par les clauses contractuelles types.
 - Meta Platforms Ireland Ltd (Irlande), plateforme WhatsApp Business : messages WhatsApp. Des transferts hors de l'Union européenne sont possibles, encadrés par les clauses contractuelles types.

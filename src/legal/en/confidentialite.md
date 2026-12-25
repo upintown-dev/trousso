@@ -1,6 +1,6 @@
 ---
 title: Privacy policy
-version: Version 1, updated on 24 December 2026. Translation for information: in case of discrepancy, the French text prevails.
+version: Version 2, updated on 25 December 2026. Translation for information: in case of discrepancy, the French text prevails.
 ---
 
 ## 1. Who is responsible
@@ -21,7 +21,7 @@ The photos are used to draw up the quote, perform the service, write the report 
 
 ## 4. What this site does not do
 
-The site sets no cookies and loads nothing from Google: the fonts are served by the site itself. It has no advertising tools, no tracking on other sites and no audience measurement. Your data is never sold, and no automated decision is made about you.
+The site sets no cookies and loads nothing from Google: the fonts are served by the site itself. It has no advertising tools and no tracking on other sites. To know which pages are read and which buttons are used (call, WhatsApp, sending the form), we use Umami, a cookie-free analytics tool installed on our own server. It counts anonymous visits: it does not keep your IP address, does not follow you on other sites and records nothing of what you type in the form (legitimate interest, Article 6(1)(f)). Your data is never sold, and no automated decision is made about you.
 
 ## 5. How long we keep it
 
@@ -34,7 +34,7 @@ The site sets no cookies and loads nothing from Google: the fonts are served by 
 
 We only entrust your data to the companies needed to provide the service, bound by a data processing agreement:
 
-- Hetzner Online GmbH (Germany): hosting of the site, our case management tool and the photos.
+- Hetzner Online GmbH (Germany): hosting of the site, the analytics tool, our case management tool and the photos.
 - Zoho Corporation B.V. (Netherlands): email, in its data centres in the European Union.
 - Resend (United States): sending the site's emails. Transfers are covered by the EU-US Data Privacy Framework and by standard contractual clauses.
 - Meta Platforms Ireland Ltd (Ireland), WhatsApp Business platform: WhatsApp messages. Transfers outside the European Union are possible, covered by standard contractual clauses.
