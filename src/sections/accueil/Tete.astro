@@ -2,15 +2,19 @@
 import { Font } from "astro:assets";
 import { preview } from "../../lib/env";
 import Mouvement from "../../components/Mouvement.astro";
+import { cartes } from "../partage/cartes";
 
 interface Props {
   title: string;
   description: string;
   chemin?: string;
   noindex?: boolean;
+  partage?: string;
 }
-const { title, description, chemin = "/", noindex = false } = Astro.props;
+const { title, description, chemin = "/", noindex = false, partage = "defaut" } = Astro.props;
 const adresse = new URL(chemin, Astro.site).href;
+const carte = cartes.find((c) => c.id === partage);
+if (!carte) throw new Error(`No share image "${partage}" in src/sections/partage/cartes.ts`);
 ---
 
 <meta charset="utf-8" />
@@ -26,7 +30,14 @@ const adresse = new URL(chemin, Astro.site).href;
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#211838" />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Trousso" />
+<meta property="og:locale" content="fr_BE" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={adresse} />
-<meta property="og:image" content={new URL("/og-image.png", Astro.site).href} />
+<meta property="og:image" content={new URL(`/og/${carte.id}.jpg`, Astro.site).href} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={carte.alt} />
+<meta name="twitter:card" content="summary_large_image" />
