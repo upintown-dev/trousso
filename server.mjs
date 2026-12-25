@@ -16,8 +16,9 @@ const YEAR = "public, max-age=31536000, immutable";
 
 // What a page may load: only this site's own files, plus Umami when it is set up. Astro writes small inline scripts and
 // styles (and components set style attributes), hence 'unsafe-inline'; no other site can run code, frame a page or
-// receive a form. blob: and data: cover the previews of the photos chosen in the quote form.
-const umami = process.env.PUBLIC_UMAMI_SRC ? ` ${new URL(process.env.PUBLIC_UMAMI_SRC).origin}` : "";
+// receive a form. The Umami origin comes from the build (dist/client/csp.json). blob: and data: cover the previews of the photos chosen in the quote form.
+const built = JSON.parse(await readFile(new URL("./dist/client/csp.json", import.meta.url), "utf8"));
+const umami = built.umami ? ` ${built.umami}` : "";
 const CSP = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${umami}`,
