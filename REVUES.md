@@ -427,3 +427,9 @@ Deux structures : A « le trousseau des biens » (chaque étiquette du trousseau
 - Directeur : on montre. Retouches faites : « Extérieurs » n'est plus caché par l'étiquette de devant sur téléphone ; pas de bouton d'appel flottant sur cette page courte (il se posait sur le pied). Laissé : le prix de « Vidage », très penchée, reste petit sur ordinateur.
 - Visiteur (Nadia, vide l'appartement de sa mère, ancien lien Google, téléphone) : ne savait pas qu'on peut toucher les étiquettes. L'accroche le dit maintenant : « touchez un service pour ouvrir sa page ». Le rond blanc des boutons orange lui a semblé un défaut : c'est le bouton du site, laissé tel quel.
 - Panneau d'appel retiré : lavande comme le haut, il le collait et répétait le téléphone.
+
+## Images de partage, structures en gris (25/12/2026)
+
+- A : texte centré dans le carré de 630 px, étiquettes en éventail le long du bas. B : texte au centre, étiquettes sur les côtés.
+- Directeur : on montre, A. B perd ses étiquettes au recadrage carré. À l'habillage de A : l'anneau et la clé reviennent (sinon des cartes à jouer), les étiquettes pendent et remontent vers le texte, les côtés portent ce qu'on peut perdre (clé, bords de l'éventail). En vignette, surtitre et logo ne se lisent plus : ils grossissent ou on les perd. Prix sur l'image : reste en cache longtemps chez WhatsApp et Facebook.
+- Visiteur (gestionnaire locatif, lien reçu sur WhatsApp) : A, le titre suffit à ouvrir ; B fait brouillon. « Bruxelles » trop fin en vignette ; le « dès 190 € » de la page service donne envie.

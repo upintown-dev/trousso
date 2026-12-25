@@ -60,7 +60,7 @@ const schema = [
 <!doctype html>
 <html lang="fr-BE">
   <head>
-    <Tete title={`${titre} | Trousso`} description={description} chemin={route.path} />
+    <Tete title={`${titre} | Trousso`} description={description} chemin={route.path} partage={id} />
     {schema.map((s) => (
       <script type="application/ld+json" set:html={JSON.stringify(s)} />
     ))}

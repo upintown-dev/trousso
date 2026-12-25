@@ -15,7 +15,7 @@ export function localBusiness(base: URL, locale: Locale) {
     url: new URL("/", base).href,
     telephone: site.phone.e164,
     email: site.email,
-    image: new URL("/og-image.png", base).href,
+    image: new URL("/og/defaut.jpg", base).href,
     ...(sameAs.length ? { sameAs } : {}),
     taxID: site.legal.vatNumber,
     knowsLanguage: site.languages.map((l) => localeMeta[l].htmlLang),

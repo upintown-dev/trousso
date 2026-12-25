@@ -1,0 +1,34 @@
+---
+import "../../sections/accueil/accueil.css";
+import { Font } from "astro:assets";
+import Carte from "../../sections/partage/Carte.astro";
+import { cartes } from "../../sections/partage/cartes";
+
+// Drawn only in development, where scripts/partage.mjs saves each one as a 1200 × 630 image.
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return cartes.map((carte) => ({ params: { id: carte.id }, props: { carte } }));
+}
+
+const { carte } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <meta charset="utf-8" />
+    <Font cssVariable="--font-brand" preload />
+    <meta name="robots" content="noindex" />
+    <title>{carte.titre}</title>
+  </head>
+  <body class="accueil">
+    <Carte carte={carte} />
+  </body>
+</html>
+
+<style is:global>
+  body.accueil {
+    margin: 0;
+    padding: 0;
+  }
+</style>

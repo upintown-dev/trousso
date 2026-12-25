@@ -121,7 +121,7 @@ appear on the next build. A local page is translated the same way in `src/conten
 4. `src/styles/tokens.css`: the client's overrides of the base tokens (see "A client on this base").
    Keep the e-mail colours in `src/emails/layout.ts` in step.
 5. Font: replace `src/assets/fonts/archivo.woff2` and the family name in `astro.config.mjs`.
-6. Images in `src/assets/images/` (through `astro:assets`), `public/og-image.png` (1200 × 630), `public/favicon.svg`.
+6. Images in `src/assets/images/` (through `astro:assets`), share images in `public/og/` (`src/sections/partage/cartes.ts`, saved by `scripts/partage.mjs` from the dev server), `public/favicon.svg`.
 7. `src/data/redirects.ts`: the old site's URLs.
 8. Coolify: build args `SITE_URL` (and `PUBLIC_PREVIEW=true` for the mockup), env `RESEND_API_KEY`,
    `CONTACT_FROM_EMAIL` (domain verified in Resend), `CONTACT_TO_EMAIL`, optional `PUBLIC_UMAMI_SRC` and
