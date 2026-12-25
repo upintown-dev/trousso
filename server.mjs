@@ -14,6 +14,24 @@ const PORT = Number(process.env.PORT ?? 4321);
 
 const YEAR = "public, max-age=31536000, immutable";
 
+// What a page may load: only this site's own files, plus Umami when it is set up. Astro writes small inline scripts and
+// styles (and components set style attributes), hence 'unsafe-inline'; no other site can run code, frame a page or
+// receive a form. blob: and data: cover the previews of the photos chosen in the quote form.
+const umami = process.env.PUBLIC_UMAMI_SRC ? ` ${new URL(process.env.PUBLIC_UMAMI_SRC).origin}` : "";
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${umami}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src 'self'${umami}`,
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 function cacheControl(path) {
   if (path.startsWith("/_astro/")) return YEAR; // hashed file names, safe forever
   if (/\.(ico|png|svg|webp|jpg|avif|woff2)$/.test(path)) return "public, max-age=604800";
@@ -34,6 +52,7 @@ http
     res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "SAMEORIGIN");
+    res.setHeader("Content-Security-Policy", CSP);
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
     res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), interest-cohort=()");
     handler(req, res);

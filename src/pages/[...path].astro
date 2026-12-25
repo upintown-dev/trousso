@@ -11,7 +11,7 @@ import BlogView from "../views/BlogView.astro";
 import PostView from "../views/PostView.astro";
 import { routes, type Route } from "../i18n/routes";
 
-// Every static page in every enabled language, from the routes map. The contact pages are server-rendered.
+// Every static page in every enabled language, from the routes map. The contact route only redirects to the quote form (src/data/redirects.ts).
 export const getStaticPaths = (async () =>
   (await routes())
     .filter((route) => route.ref.kind !== "contact")

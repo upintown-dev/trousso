@@ -41,5 +41,5 @@ export async function envoyer(form: HTMLFormElement): Promise<{ texte: string; c
     const champ = Object.keys(error.fields)[0];
     return { texte: m.champs[champ] ?? m.champs.joindre, champ };
   }
-  return { texte: m.panne };
+  return { texte: error.code === "TOO_MANY_REQUESTS" ? m.limite : m.panne };
 }

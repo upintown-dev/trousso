@@ -2,17 +2,22 @@ import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 
 const base = process.env.BASE_URL ?? "http://localhost:4321";
-// Every page in the sitemap plus the ones it leaves out (contact and legal pages), unless paths are given.
+// Every page in the sitemap plus the ones it leaves out (the legal pages), unless paths are given.
 const fromSitemap = async () => {
   const xml = await fetch(`${base}/sitemap.xml`).then((r) => (r.ok ? r.text() : ""));
   const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   return [
     ...new Set([
       ...(listed.length ? listed : ["/"]),
-      "/contact",
       "/mentions-legales",
       "/conditions-generales",
       "/confidentialite",
+      "/nl/juridische-informatie",
+      "/nl/algemene-voorwaarden",
+      "/nl/privacybeleid",
+      "/en/legal-notice",
+      "/en/terms",
+      "/en/privacy-policy",
     ]),
   ];
 };

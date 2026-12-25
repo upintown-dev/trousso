@@ -23,6 +23,8 @@ const parLangue = textes({
     panne:
       "La demande n'est pas partie, à cause d'un problème de notre côté. Réessayez dans un instant, ou appelez-nous.",
     envoi: "Envoi en cours…",
+    limite:
+      "Nous avons déjà reçu plusieurs demandes de votre part. Pour aller plus vite, appelez-nous ou écrivez-nous sur WhatsApp.",
     merci: (prenom: string) => `Merci ${prenom}, nous revenons vers vous avec votre devis.`,
     photo: (i: number, nom: string) => `Photo ${i}\u00a0: ${nom}`,
     retirer: (i: number, nom: string) => `Retirer la photo ${i} (${nom})`,
@@ -50,6 +52,7 @@ const parLangue = textes({
     } as Record<string, string>,
     panne: "De aanvraag is niet vertrokken door een probleem bij ons. Probeer het zo meteen opnieuw, of bel ons.",
     envoi: "Bezig met verzenden…",
+    limite: "We kregen al meerdere aanvragen van u. Bel ons of stuur een WhatsApp-bericht, dan gaat het sneller.",
     merci: (prenom: string) => `Bedankt ${prenom}, we komen bij u terug met uw offerte.`,
     photo: (i: number, nom: string) => `Foto ${i}: ${nom}`,
     retirer: (i: number, nom: string) => `Foto ${i} verwijderen (${nom})`,
@@ -78,6 +81,8 @@ const parLangue = textes({
     panne:
       "Your request did not go through because of a problem on our side. Try again in a moment, or give us a call.",
     envoi: "Sending…",
+    limite:
+      "We have already received several requests from you. Call us or send a WhatsApp message, it will be quicker.",
     merci: (prenom: string) => `Thank you ${prenom}, we'll get back to you with your quote.`,
     photo: (i: number, nom: string) => `Photo ${i}: ${nom}`,
     retirer: (i: number, nom: string) => `Remove photo ${i} (${nom})`,
