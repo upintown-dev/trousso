@@ -48,7 +48,8 @@ export const factsSchema = z
     booking: url.nullable(),
     /** "From" prices with VAT, in euros, by service id. Shown only for the services listed. */
     prices: z.record(z.string(), z.number().positive()),
-    googleReviewUrl: url,
+    /** Google review form ("Demander des avis" link). Null until the profile is verified: /review then goes home. */
+    googleReviewUrl: url.nullable(),
     /** Google rating as shown on the profile, with the date it was read. Never in JSON-LD. Null to hide. */
     rating: z
       .object({ value: z.number().min(1).max(5), count: z.number().int().positive(), readOn: z.iso.date(), url })

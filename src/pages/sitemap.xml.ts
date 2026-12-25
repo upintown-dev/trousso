@@ -6,6 +6,8 @@ import { preview } from "../lib/env";
 
 // The legal pages stay out of search engines until a lawyer has read them (LegalLayout sets noindex too).
 const enRelecture = ["legal", "privacy", "terms"];
+// /contact redirects to the quote form on the home page (src/data/redirects.ts).
+const ailleurs = ["contact"];
 
 // Every indexable page with its translations as hreflang alternates (and x-default), from the routes map.
 export const GET: APIRoute = async ({ site }) => {
@@ -13,7 +15,7 @@ export const GET: APIRoute = async ({ site }) => {
   const entries = preview
     ? []
     : (await routes())
-        .filter((route) => !enRelecture.includes(route.ref.kind))
+        .filter((route) => !enRelecture.includes(route.ref.kind) && !ailleurs.includes(route.ref.kind))
         .map((route) => {
           const translated = locales.filter((l) => route.alternates[l]);
           const links =

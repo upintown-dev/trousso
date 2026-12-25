@@ -1,7 +1,7 @@
 ---
 title: Conditions générales de service
 kicker: Remise en état de biens immobiliers à Bruxelles
-version: Version 1, [date]
+version: Version 1, 25 décembre 2026
 ---
 
 ## Article 1. Identité de Trousso, services et champ d'application {.break}
@@ -139,7 +139,7 @@ version: Version 1, [date]
 
 11.4. **Consommateurs.** Envers un Consommateur, la responsabilité de Trousso s'exerce dans les conditions prévues par la loi. Aucune clause des présentes conditions ne limite les droits que la loi lui reconnaît.
 
-11.5. Trousso est couverte par une assurance de responsabilité civile professionnelle, souscrite auprès de [assureur], police n° [numéro]. Elle exige de chaque Entreprise partenaire une assurance couvrant son activité et les travaux qu'elle exécute.
+11.5. Trousso exige de chaque Entreprise partenaire une assurance couvrant son activité et les travaux qu'elle exécute.
 
 ## Article 12. Objets trouvés, biens évacués et déchets
 

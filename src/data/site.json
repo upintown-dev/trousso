@@ -1,8 +1,6 @@
 {
   "version": 1,
-  "fake": [
-    "googleReviewUrl"
-  ],
+  "fake": [],
   "name": "Trousso",
   "phone": "+3228861553",
   "whatsapp": "+3228861553",
@@ -240,7 +238,7 @@
   ],
   "booking": null,
   "prices": {},
-  "googleReviewUrl": "https://g.page/r/EXEMPLE/review",
+  "googleReviewUrl": null,
   "rating": null,
   "socials": {
     "facebook": "",
