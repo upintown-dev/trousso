@@ -1,8 +1,12 @@
 ---
-import TextLayout from "../layouts/TextLayout.astro";
-import { site, t } from "../data/site";
+import LegalLayout from "../layouts/LegalLayout.astro";
+import Article from "../sections/legal/Article.astro";
+import Texte from "../sections/legal/Texte.astro";
+import { faits } from "../sections/legal/faits";
+import { site } from "../data/site";
+import { href, type Route } from "../i18n/routes";
 import { ui } from "../i18n/ui";
-import type { Route } from "../i18n/routes";
+import { umami } from "../lib/env";
 import { frenchSpacing } from "../lib/typography";
 
 const { route } = Astro.props as { route: Route };
@@ -10,29 +14,123 @@ const { locale } = route;
 const s = ui[locale];
 const l = site.legal;
 const f = (text: string) => frenchSpacing(text, locale);
+const conditions = await href({ kind: "terms" }, locale);
+const confidentialite = await href({ kind: "privacy" }, locale);
+const articles = [
+  { id: "editeur", numero: 1, titre: "Éditeur du site" },
+  { id: "hebergement", numero: 2, titre: "Hébergement" },
+  { id: "propriete", numero: 3, titre: "Propriété intellectuelle" },
+  { id: "contenu", numero: 4, titre: "Contenu et liens" },
+  { id: "donnees", numero: 5, titre: "Données personnelles et cookies" },
+  { id: "droit", numero: 6, titre: "Droit applicable" },
+];
+const fiche = [
+  { terme: "Nom commercial", valeur: site.name },
+  { terme: "Responsable", valeur: faits.responsable },
+  { terme: "Forme juridique", valeur: faits.forme },
+  { terme: "Siège", valeur: faits.siege },
+  { terme: "Numéro d'entreprise (BCE)", valeur: faits.bce, insecable: true },
+  {
+    terme: "TVA",
+    valeur: `${faits.tva.replace(" ", "\u00a0")}. Régime de la franchise des petites entreprises. TVA non applicable.`,
+  },
+  { terme: "E-mail", valeur: faits.email },
+  { terme: "Téléphone", valeur: faits.telephone, insecable: true },
+];
+const statistiques = umami
+  ? "Les statistiques de visite sont mesurées sans cookie, avec un outil auto-hébergé."
+  : "Aucune mesure d'audience n'est active.";
 ---
 
-<TextLayout
-  locale={locale}
+<LegalLayout
   title={s.legal.title}
-  description={`${s.legal.title}, ${site.name}`}
-  alternates={route.alternates}
-  updated={{ label: s.legal.updated, date: l.noticeUpdated }}
+  description={f(`${s.legal.title} du site de ${site.name} : éditeur, hébergement et propriété intellectuelle.`)}
+  chemin={route.path}
+  misAJour={l.noticeUpdated}
+  articles={articles}
 >
-  <h2>{s.legal.publisher}</h2>
-  <p>
-    {l.owner}, {t(l.form, locale)}
-    <br />
-    {site.address.street}, {site.address.postalCode} {t(site.address.city, locale)}
-    <br />
-    {s.footer.company} {l.companyNumber} · {s.footer.vat} {l.vatNumber}
-    <br />
-    <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`tel:${site.phone.e164}`}>{site.phone.display}</a>
-  </p>
-  <h2>{s.legal.host}</h2>
-  <p>
-    {l.host.name}, {l.host.address}, <a href={l.host.url}>{l.host.url}</a>
-  </p>
-  <h2>{s.legal.ip}</h2>
-  <p>{f(s.legal.ipText)}</p>
-</TextLayout>
+  <Article n={1} {...articles[0]}>
+    <p>Ce site est édité par&nbsp;:</p>
+    <dl class="fiche">
+      {fiche.map(({ terme, valeur, insecable }) => (
+        <>
+          <dt>{terme}</dt>
+          <dd class:list={{ insecable }}>
+            <Texte texte={f(valeur)} />
+          </dd>
+        </>
+      ))}
+    </dl>
+  </Article>
+  <Article n={2} {...articles[1]}>
+    <p>
+      {l.host.name}, {l.host.address}.
+      <br />
+      <a class="lien" href={l.host.url}>
+        {l.host.url.replace("https://", "")}
+      </a>
+    </p>
+  </Article>
+  <Article n={3} {...articles[2]}>
+    <p>
+      {f(
+        `Les textes, le logo et les photos de ce site appartiennent à ${site.name}, sauf mention contraire. Toute reproduction, même partielle, demande un accord écrit préalable.`,
+      )}
+    </p>
+    <p>{f("Les marques et logos de tiers cités sur ce site appartiennent à leurs propriétaires respectifs.")}</p>
+  </Article>
+  <Article n={4} {...articles[3]}>
+    <p>
+      {f(
+        "Les informations de ce site sont données à titre général et peuvent changer. Pour une prestation, seuls le devis accepté et les ",
+      )}
+      <a class="lien" href={conditions}>
+        conditions générales
+      </a>
+      {` engagent ${site.name}.`}
+    </p>
+    <p>
+      {f(
+        `Les liens vers d'autres sites sont fournis pour votre confort. ${site.name} n'est pas responsable de leur contenu.`,
+      )}
+    </p>
+  </Article>
+  <Article n={5} {...articles[4]}>
+    <p>
+      {"Ce site ne dépose aucun cookie. "}
+      <Texte texte={f(statistiques)} />
+      {" Le traitement de vos données est décrit dans la "}
+      <a class="lien" href={confidentialite}>
+        politique de confidentialité
+      </a>
+      .
+    </p>
+  </Article>
+  <Article n={6} {...articles[5]}>
+    <p>Ce site et ces mentions sont soumis au droit belge.</p>
+  </Article>
+</LegalLayout>
+
+<style>
+  .fiche {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    margin: 16px 0 0;
+  }
+  dt {
+    color: var(--gris);
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    .fiche {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    dd + dt {
+      margin-top: 12px;
+    }
+  }
+</style>

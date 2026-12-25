@@ -1,0 +1,160 @@
+---
+const parDefaut = [
+  [
+    "Comment faire un devis sans voir le logement ?",
+    "Sur vos photos, pièce par pièce, caves et extérieurs compris. Si elles ne suffisent pas, nous demandons quelques photos de plus, un appel vidéo ou une visite.",
+  ],
+  [
+    "Le devis m'engage-t-il ?",
+    "Non. Vous le recevez par écrit sous 24 h, il est gratuit et reste valable 15 jours. Rien n'est commandé tant que vous ne l'avez pas accepté par écrit.",
+  ],
+  [
+    "Le prix peut-il changer en cours de route ?",
+    "Pas sans votre accord. Si nous découvrons quelque chose d'imprévu, comme une cave pleine que personne n'avait vue, nous vous envoyons des photos et un prix avant de continuer.",
+  ],
+  [
+    "Et si je dois annuler ou changer de date ?",
+    "C'est sans frais jusqu'à 48 heures avant l'intervention. Plus tard, nous ne facturons que les frais réellement engagés, jamais plus d'un quart du prix.",
+  ],
+  [
+    "Que faut-il prévoir dans le logement ?",
+    "L'eau et l'électricité pour le nettoyage et les réparations. Dites-nous aussi l'étage, s'il y a un ascenseur, où se garer et les horaires imposés par l'immeuble.",
+  ],
+  [
+    "Faut-il vous appeler avant ou après l'état des lieux de sortie ?",
+    "Réservez la date avec nous avant l'état des lieux, et nous intervenons juste après. Dans un logement déjà vidé et nettoyé, certains dégâts ne peuvent plus être constatés. Notre rapport photo ne remplace pas l'état des lieux.",
+  ],
+  [
+    "Faites-vous de la rénovation ?",
+    "Non. Nous rebouchons, repeignons, refaisons des joints et remplaçons une poignée ou une clenche. Une cuisine ou une salle de bain à refaire, nous vous le disons dans le devis.",
+  ],
+  [
+    "Le locataire a laissé ses meubles, ou c'est une succession. Pouvez-vous vider ?",
+    "Oui, dès que vous avez le droit d'en disposer, confirmé par écrit. Pour une succession, nous demandons l'accord écrit de tous les héritiers avant de commencer.",
+  ],
+  [
+    "Rachetez-vous les meubles ?",
+    "Non, et nous ne gardons rien pour nous. Ce qui peut encore servir part au réemploi, le reste vers une installation autorisée. L'amiante, les produits chimiques et les bouteilles de gaz ne sont repris que si le devis le prévoit.",
+  ],
+  [
+    "Et si quelque chose n'est pas bien fait ?",
+    "Signalez-le dans les 48 heures après le rapport photo, avec une photo si possible. Nous corrigeons gratuitement, dans les 48 heures ouvrables ou à la date qui vous arrange.",
+  ],
+  [
+    "Quand et comment payer ?",
+    "La moitié à l'acceptation du devis : c'est elle qui réserve votre date. Le solde arrive avec le rapport photo, à payer dans les 8 jours. Par virement instantané ou par carte, avec le lien joint. Pour un professionnel, le devis fixe l'acompte et le délai est de 30 jours.",
+  ],
+];
+const { titre = "Avant de nous confier un logement", questions = parDefaut } = Astro.props as {
+  titre?: string;
+  questions?: string[][];
+};
+---
+
+<section id="questions" class="questions">
+  <div class="dire">
+    <h2 data-reveal="titre">{titre}</h2>
+    <slot />
+  </div>
+  <div data-reveal-group>
+    {questions.map(([q, r], i) => (
+      <details data-reveal name="faq" open={i === 0}>
+        <summary>
+          {q.replace(" ?", "\u00a0?")}
+          <span aria-hidden="true" />
+        </summary>
+        <p>{r}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .dire {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+  }
+  .questions {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 32px clamp(32px, 4vw, 68px);
+    align-items: start;
+    padding: clamp(64px, 6.4vw, 104px) 0 clamp(64px, 6.4vw, 104px) var(--marge);
+  }
+  details {
+    border-radius: 18px;
+    background: var(--pale);
+    interpolate-size: allow-keywords;
+    transition: background 0.3s;
+  }
+  details[open] {
+    background: var(--lavande);
+  }
+  details + details {
+    margin-top: 8px;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.38s var(--ease-out),
+      content-visibility 0.38s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  summary {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 26px;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary span {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin: -5px 5px 0 0;
+    border: solid currentColor;
+    border-width: 0 2.5px 2.5px 0;
+    rotate: 45deg;
+    transition: rotate 0.38s var(--ease-out);
+  }
+  details[open] summary span {
+    margin-top: 5px;
+    rotate: 225deg;
+  }
+  details p {
+    max-width: 68ch;
+    padding: 0 26px 26px;
+  }
+  @media (max-width: 1000px) {
+    .questions {
+      grid-template-columns: 1fr;
+      padding-left: 0;
+    }
+    .dire {
+      padding: 0 12px;
+    }
+  }
+  @media (max-width: 600px) {
+    summary {
+      padding: 18px;
+      font-size: 18px;
+    }
+    details p {
+      padding: 0 18px 20px;
+    }
+  }
+  @media (max-width: 700px) {
+  }
+</style>

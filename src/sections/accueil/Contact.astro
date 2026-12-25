@@ -1,0 +1,680 @@
+---
+import { nationalPhone } from "../../data/format";
+import brussels from "../../data/brussels.json";
+import { contactLinks, site, t } from "../../data/site";
+import { preview } from "../../lib/env";
+import Calendrier from "./Calendrier.astro";
+import LogoWhatsApp from "./LogoWhatsApp.astro";
+import { services } from "./services";
+
+const {
+  titre = "Parlez-nous du logement",
+  texte = "Dites-nous où il se trouve et ce qu'il y a à faire. Quelques photos suffisent souvent. Sinon, nous passons voir, gratuitement.",
+} = Astro.props as { titre?: string; texte?: string };
+const lieux = [
+  ...brussels.communes.flatMap((c) => c.postalCodes.map((cp) => ({ cp, fr: c.name.fr, nl: c.name.nl }))),
+  ...site.nearby.map((n) => ({ cp: n.postalCode, fr: t(n.name, "fr"), nl: n.name.nl ?? t(n.name, "fr") })),
+];
+---
+
+<section id="contact" class="panneau contact">
+  <div class="infos">
+    <h2 data-reveal="titre">{titre}</h2>
+    <p>{texte}</p>
+    <div class="joindre-nous">
+      <p class="numero" id="telephone">
+        <a class="lien" href={contactLinks.phone}>
+          {site.phone.display}
+        </a>
+      </p>
+      {site.whatsapp && (
+        <p id="whatsapp" class="whatsapp">
+          <span class="ligne">
+            <LogoWhatsApp />
+            <a class="lien" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
+              Écrire sur WhatsApp
+            </a>
+          </span>
+          {site.whatsapp.number !== site.phone.e164 && (
+            <>
+              {" "}
+              <span class="sous">{nationalPhone(site.whatsapp.number)}</span>
+            </>
+          )}
+        </p>
+      )}
+      {site.hours.length > 0 && (
+        <ul class="horaires">
+          {site.hours.map((h) => {
+            const cut = h.label.fr.lastIndexOf(", ");
+            return (
+              <li>
+                {h.label.fr.slice(0, cut + 1)} <strong>{h.label.fr.slice(cut + 2)}</strong>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <p>
+        <a class="lien" href={contactLinks.email}>
+          {site.email}
+        </a>
+      </p>
+    </div>
+    <div class="communes">
+      <p class="partout">Partout à Bruxelles, dans les {site.communes.length} communes</p>
+      {site.nearby.length > 0 && (
+        <p class="autour">
+          et autour&nbsp;:{" "}
+          {site.nearby.map((n, i) => (
+            <>
+              <span>{t(n.name, "fr")}</span>
+              {i < site.nearby.length - 1 ? ", " : ""}
+            </>
+          ))}
+        </p>
+      )}
+    </div>
+  </div>
+  <form method="post" action="/_actions/devis" enctype="multipart/form-data" novalidate data-devis data-reveal="carte">
+    <fieldset>
+      <legend>À faire</legend>
+      <div class="choix">
+        {services.map((s) => (
+          <label class={s.id}>
+            <input type="checkbox" name="services" value={s.id} data-cle={s.id} checked />
+            {s.court}
+          </label>
+        ))}
+      </div>
+      <p class="total" aria-live="polite">
+        <span data-quoi></span> <strong data-somme></strong>
+      </p>
+    </fieldset>
+    <div class="deux">
+      <label class="champ">
+        Votre nom
+        <input name="name" required autocomplete="name" />
+      </label>
+      <label class="champ">
+        Téléphone ou e-mail
+        <input name="joindre" required />
+      </label>
+      <div class="champ commune" data-commune>
+        <label for="commune">Commune du logement</label>
+        <input
+          id="commune"
+          name="commune"
+          required
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="communes-proposees"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="1050 ou Ixelles"
+        />
+        <ul id="communes-proposees" class="propositions" role="listbox" aria-label="Communes proposées" hidden></ul>
+        <p id="commune-hors-zone" class="hors-zone" data-hors-zone hidden>
+          Hors de notre zone habituelle&nbsp;: nous vous rappelons.
+        </p>
+        <script type="application/json" data-lieux set:html={JSON.stringify(lieux)} />
+      </div>
+      <Calendrier name="date" label="Date de la visite ou de l'acte" facultatif aligner="fin" />
+    </div>
+    <label class="champ message">
+      <span>
+        Message <small>facultatif</small>
+      </span>
+      <textarea name="message" rows="3"></textarea>
+    </label>
+    <div class="champ photos" data-photos>
+      <span id="photos-titre">
+        Photos <small>facultatif</small>
+      </span>
+      <input
+        id="photos"
+        class="hors-ecran"
+        type="file"
+        name="photos"
+        accept="image/*"
+        multiple
+        aria-labelledby="photos-titre"
+        aria-describedby="photos-limites"
+      />
+      <label for="photos" class="depot" data-depot>
+        <span class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26">
+            <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5Z"></path>
+            <circle cx="12" cy="12.5" r="3.5"></circle>
+          </svg>
+        </span>
+        <strong>Ajoutez des photos du logement</strong>
+        <small id="photos-limites">8 photos au plus, 10&nbsp;Mo chacune</small>
+      </label>
+      <ul class="miniatures" data-miniatures hidden>
+        <li>
+          <label for="photos" class="ajouter" data-ajouter>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            En ajouter
+          </label>
+        </li>
+      </ul>
+      <p class="etat hors-ecran" role="status" data-etat></p>
+    </div>
+    <label class="hors-ecran" aria-hidden="true">
+      Ne pas remplir
+      <input name="website" tabindex="-1" autocomplete="off" />
+    </label>
+    <p class="erreur" role="alert" hidden></p>
+    <p class="cg">
+      En envoyant votre demande, vous acceptez nos{" "}
+      <a class="lien" href="/conditions-generales">
+        conditions générales
+      </a>
+      .
+    </p>
+    <div class="actions">
+      <button class="bouton">Demander un devis</button>
+      <span>Devis gratuit, écrit sous 24 h.</span>
+    </div>
+  </form>
+  <div class="merci" role="status" tabindex="-1" hidden>
+    <h3 data-merci>Merci, nous revenons vers vous avec votre devis.</h3>
+    {preview ? (
+      <p>Ceci est une maquette&nbsp;: rien n'a été envoyé.</p>
+    ) : (
+      <p>
+        Votre devis écrit arrive sous 24&nbsp;h. Si vous avez donné une adresse e-mail, une confirmation vous y attend.
+      </p>
+    )}
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 40px clamp(32px, 4vw, 68px);
+    padding: 24px 24px 24px var(--marge);
+    background: var(--lavande);
+  }
+  .infos {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 18px;
+    /* Same padding as the form: the title starts with its first line and the area ends with its button. */
+    padding: clamp(22px, 2.9vw, 46px) 0;
+  }
+  /* The free height is shared above the contact details and above the area. */
+  .joindre-nous {
+    margin-top: auto;
+  }
+  .communes {
+    display: grid;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 22px;
+    border-top: 1.5px solid rgb(33 24 56 / 0.15);
+  }
+  .partout {
+    max-width: 20ch;
+    font-size: clamp(24px, 2.1vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .autour {
+    color: var(--gris);
+    font-size: 18px;
+  }
+  .autour span {
+    white-space: nowrap;
+  }
+  .total {
+    margin-bottom: 14px;
+  }
+  .infos > p {
+    max-width: 46ch;
+  }
+  .horaires {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .joindre-nous {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    max-width: 520px;
+  }
+  .numero {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    scroll-margin-top: 140px;
+  }
+  form,
+  .merci {
+    display: grid;
+    align-content: start;
+    gap: 26px;
+    padding: clamp(22px, 2.9vw, 46px);
+    border-radius: 20px;
+    background: #fff;
+  }
+  .merci {
+    align-content: center;
+    gap: 10px;
+    min-height: 420px;
+  }
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    margin-bottom: 10px;
+    padding: 0;
+  }
+  legend,
+  .champ {
+    font-weight: 500;
+  }
+  .vidage:has(:checked) {
+    background: var(--orange);
+    color: var(--encre);
+  }
+  .nettoyage:has(:checked) {
+    background: var(--violet);
+  }
+  .jardin:has(:checked) {
+    background: var(--vert);
+    color: var(--encre);
+  }
+  .travaux:has(:checked) {
+    background: var(--bleu);
+    color: var(--encre);
+  }
+  .cg {
+    margin-bottom: -8px;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .cg a {
+    color: #5b3fd6;
+    font-weight: 500;
+  }
+  .cg a:hover {
+    color: var(--encre);
+  }
+  /* WhatsApp stays a quiet line: only its logo carries the green. */
+  .whatsapp {
+    margin-top: 4px;
+    font-size: 19px;
+    font-weight: 500;
+    scroll-margin-top: 140px;
+  }
+  .whatsapp :global(svg) {
+    display: inline-block;
+    width: 1.3em;
+    height: 1.3em;
+    margin-right: 8px;
+    vertical-align: -0.32em;
+    color: var(--whatsapp-fonce);
+  }
+  .whatsapp .ligne {
+    white-space: nowrap;
+  }
+  .whatsapp .sous {
+    color: var(--gris);
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .total {
+    margin-top: 14px;
+  }
+  .total strong {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .deux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+  }
+  .champ {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    align-content: end;
+  }
+  .champ small {
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 400;
+  }
+  .champ input,
+  textarea {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    border: 1.5px solid #8d82ab;
+    border-radius: 14px;
+    background: #fff;
+    font-weight: 400;
+  }
+  form {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .message {
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .commune {
+    position: relative;
+  }
+  .propositions {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    z-index: 30;
+    max-height: 312px;
+    margin: 0;
+    padding: 8px;
+    overflow-y: auto;
+    border-radius: 20px;
+    background: #fff;
+    list-style: none;
+    box-shadow:
+      0 0 0 1.5px var(--lavande),
+      0 18px 40px rgb(33 24 56 / 0.22);
+  }
+  @media (min-width: 601px) {
+    .propositions {
+      right: auto;
+      width: max(100%, 380px);
+    }
+  }
+  .propositions :global(li) {
+    display: grid;
+    grid-template-columns: 4.5ch 1fr;
+    column-gap: 12px;
+    align-content: center;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .propositions :global(li:hover) {
+    background: var(--pale);
+  }
+  .propositions :global(li[aria-selected="true"]) {
+    background: var(--lavande);
+  }
+  .propositions :global(.cp) {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .propositions :global(.nl) {
+    grid-column: 2;
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .etat {
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .hors-zone {
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .hors-ecran {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .depot {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 18px;
+    align-items: center;
+    padding: 18px 22px;
+    border: 2px dashed #8d82ab;
+    border-radius: 16px;
+    background: var(--pale);
+    font-weight: 400;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .depot .icone {
+    display: grid;
+    place-items: center;
+    grid-row: span 2;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--lavande);
+  }
+  .depot strong {
+    font-weight: 600;
+  }
+  .depot span:not(.icone) {
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .depot small,
+  .ajouter {
+    color: var(--gris);
+    font-size: 14px;
+  }
+  .photos :global(svg) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .depot:hover,
+  .ajouter:hover,
+  .photos.survol .depot,
+  .photos.survol .ajouter {
+    border-color: var(--violet);
+    background: var(--lavande);
+  }
+  .photos:has(#photos:focus-visible) :is(.depot, .ajouter) {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 3px;
+  }
+  .miniatures {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .miniatures :global(li) {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--pale);
+  }
+  .miniatures :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .miniatures :global(.retirer) {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--encre);
+    box-shadow: 0 2px 8px rgb(33 24 56 / 0.25);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .miniatures :global(.retirer:hover) {
+    background: var(--lavande);
+  }
+  .miniatures :global(.retirer svg) {
+    stroke-width: 2.4;
+  }
+  .ajouter {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 4px;
+    height: 100%;
+    border: 2px dashed #8d82ab;
+    border-radius: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .erreur {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #ffe3d3;
+    font-weight: 500;
+  }
+  @media (max-width: 1000px) {
+    .communes {
+      order: 2;
+      margin-top: 0;
+      padding: 0 0 24px;
+      border-top: 0;
+    }
+    .contact {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 0 14px 14px;
+    }
+    .infos {
+      display: contents;
+    }
+    .infos > * {
+      min-width: 0;
+      margin-right: 10px;
+      margin-left: 10px;
+    }
+    h2 {
+      padding-top: 34px;
+    }
+    .joindre-nous {
+      order: 1;
+      margin-top: 0;
+      padding: 10px 0 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .contact {
+      padding: 0 8px 8px;
+    }
+    .deux {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .choix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .choix label {
+      justify-content: center;
+      padding: 0 12px;
+    }
+    form {
+      padding: 24px 16px;
+    }
+    form .actions .bouton {
+      width: 100%;
+    }
+    .depot {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 6px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .depot .icone {
+      grid-row: auto;
+    }
+  }
+</style>
+
+<script>
+  import "./commune";
+  import "./photos";
+  import { envoyer } from "./envoi";
+
+  const form = document.querySelector<HTMLFormElement>("[data-devis]")!;
+  const erreur = form.querySelector<HTMLElement>(".erreur")!;
+  const merci = document.querySelector<HTMLElement>(".merci")!;
+  const messages: Record<string, string> = {
+    name: "Indiquez votre nom.",
+    joindre: "Indiquez un téléphone ou un e-mail.",
+    commune: "Indiquez la commune du logement.",
+  };
+  const bouton = form.querySelector<HTMLButtonElement>("button.bouton")!;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (bouton.disabled) return;
+    const vide = [...form.querySelectorAll<HTMLInputElement>("[required]")].find((c) => !c.value.trim());
+    const aucun = !form.querySelector('[name="services"]:checked');
+    erreur.hidden = !vide && !aucun;
+    if (aucun) erreur.textContent = "Choisissez au moins un service.";
+    if (vide) {
+      erreur.textContent = messages[vide.name];
+      vide.focus();
+    }
+    if (vide || aucun) return;
+
+    const libelle = bouton.textContent;
+    bouton.disabled = true;
+    bouton.textContent = "Envoi en cours…";
+    const echec = await envoyer(form);
+    bouton.disabled = false;
+    bouton.textContent = libelle;
+    if (echec) {
+      erreur.textContent = echec.texte;
+      erreur.hidden = false;
+      form.querySelector<HTMLInputElement>(`[name="${echec.champ}"]`)?.focus();
+      return;
+    }
+    const prenom = form.querySelector<HTMLInputElement>('[name="name"]')!.value.trim().split(/\s+/)[0];
+    merci.querySelector("[data-merci]")!.textContent = `Merci ${prenom}, nous revenons vers vous avec votre devis.`;
+    form.hidden = true;
+    merci.hidden = false;
+    merci.focus();
+  });
+</script>

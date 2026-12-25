@@ -1,0 +1,59 @@
+---
+import Photo from "../ui/Photo.astro";
+import orange from "../../assets/images/etiquette-orange.png";
+import violet from "../../assets/images/etiquette-violet.png";
+import vert from "../../assets/images/etiquette-vert.png";
+import bleu from "../../assets/images/etiquette-bleu.png";
+
+interface Props {
+  couleur: "orange" | "violet" | "vert" | "bleu";
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { couleur, sizes = "340px", class: classe, eager = false } = Astro.props;
+const images = { orange, violet, vert, bleu };
+---
+
+<div class:list={["etiquette-cle", classe]}>
+  <Photo
+    class="fond"
+    src={images[couleur]}
+    alt=""
+    widths={[320, 631]}
+    sizes={sizes}
+    loading={eager ? "eager" : "lazy"}
+  />
+  <div class="papier">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .etiquette-cle {
+    position: relative;
+    aspect-ratio: 631 / 1300;
+  }
+  .etiquette-cle :global(.fond) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* The tag turns by --angle-total: the offset is turned back so the shadow falls the same way on screen.
+       In a bunch, --ombre shortens it to a contact shadow seen on the tag behind; the bunch casts the long one. */
+    --angle-total: calc(var(--tourne, 0deg) + var(--chute, 0deg) + var(--balance, 0deg));
+    filter: drop-shadow(
+      calc(sin(var(--lumiere, 10deg) + var(--angle-total)) * var(--ombre, 16px))
+        calc(cos(var(--lumiere, 10deg) + var(--angle-total)) * var(--ombre, 16px)) var(--ombre, 16px)
+        rgb(33 24 56 / 0.2)
+    );
+  }
+  .papier {
+    position: absolute;
+    inset: 33.7% 9.3% 5.9% 9.7%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 5% / 3.5%;
+  }
+</style>

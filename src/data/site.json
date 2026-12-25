@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "fake": [],
+  "name": "Trousso",
+  "phone": "+3228861553",
+  "whatsapp": "+3228861553",
+  "email": "bonjour@trousso.be",
+  "address": {
+    "street": "Kerkedelle 51 boîte A",
+    "postalCode": "1200",
+    "city": {
+      "fr": "Woluwe-Saint-Lambert",
+      "nl": "Sint-Lambrechts-Woluwe",
+      "en": "Woluwe-Saint-Lambert"
+    },
+    "country": "BE",
+    "public": false
+  },
+  "legal": {
+    "owner": "Raphaël Genu",
+    "form": {
+      "fr": "Personne physique (indépendant)",
+      "nl": "Natuurlijk persoon (zelfstandige)",
+      "en": "Sole trader"
+    },
+    "companyNumber": "1034.448.184",
+    "vatNumber": "BE 1034.448.184"
+  },
+  "communes": [
+    {
+      "id": "anderlecht",
+      "name": {
+        "fr": "Anderlecht",
+        "nl": "Anderlecht"
+      },
+      "postalCode": "1070"
+    },
+    {
+      "id": "auderghem",
+      "name": {
+        "fr": "Auderghem",
+        "nl": "Oudergem"
+      },
+      "postalCode": "1160"
+    },
+    {
+      "id": "berchem-sainte-agathe",
+      "name": {
+        "fr": "Berchem-Sainte-Agathe",
+        "nl": "Sint-Agatha-Berchem"
+      },
+      "postalCode": "1082"
+    },
+    {
+      "id": "bruxelles",
+      "name": {
+        "fr": "Bruxelles",
+        "nl": "Brussel"
+      },
+      "postalCode": "1000"
+    },
+    {
+      "id": "etterbeek",
+      "name": {
+        "fr": "Etterbeek",
+        "nl": "Etterbeek"
+      },
+      "postalCode": "1040"
+    },
+    {
+      "id": "evere",
+      "name": {
+        "fr": "Evere",
+        "nl": "Evere"
+      },
+      "postalCode": "1140"
+    },
+    {
+      "id": "forest",
+      "name": {
+        "fr": "Forest",
+        "nl": "Vorst"
+      },
+      "postalCode": "1190"
+    },
+    {
+      "id": "ganshoren",
+      "name": {
+        "fr": "Ganshoren",
+        "nl": "Ganshoren"
+      },
+      "postalCode": "1083"
+    },
+    {
+      "id": "ixelles",
+      "name": {
+        "fr": "Ixelles",
+        "nl": "Elsene"
+      },
+      "postalCode": "1050"
+    },
+    {
+      "id": "jette",
+      "name": {
+        "fr": "Jette",
+        "nl": "Jette"
+      },
+      "postalCode": "1090"
+    },
+    {
+      "id": "koekelberg",
+      "name": {
+        "fr": "Koekelberg",
+        "nl": "Koekelberg"
+      },
+      "postalCode": "1081"
+    },
+    {
+      "id": "molenbeek-saint-jean",
+      "name": {
+        "fr": "Molenbeek-Saint-Jean",
+        "nl": "Sint-Jans-Molenbeek"
+      },
+      "postalCode": "1080"
+    },
+    {
+      "id": "saint-gilles",
+      "name": {
+        "fr": "Saint-Gilles",
+        "nl": "Sint-Gillis"
+      },
+      "postalCode": "1060"
+    },
+    {
+      "id": "saint-josse-ten-noode",
+      "name": {
+        "fr": "Saint-Josse-ten-Noode",
+        "nl": "Sint-Joost-ten-Node"
+      },
+      "postalCode": "1210"
+    },
+    {
+      "id": "schaerbeek",
+      "name": {
+        "fr": "Schaerbeek",
+        "nl": "Schaarbeek"
+      },
+      "postalCode": "1030"
+    },
+    {
+      "id": "uccle",
+      "name": {
+        "fr": "Uccle",
+        "nl": "Ukkel"
+      },
+      "postalCode": "1180"
+    },
+    {
+      "id": "watermael-boitsfort",
+      "name": {
+        "fr": "Watermael-Boitsfort",
+        "nl": "Watermaal-Bosvoorde"
+      },
+      "postalCode": "1170"
+    },
+    {
+      "id": "woluwe-saint-lambert",
+      "name": {
+        "fr": "Woluwe-Saint-Lambert",
+        "nl": "Sint-Lambrechts-Woluwe"
+      },
+      "postalCode": "1200"
+    },
+    {
+      "id": "woluwe-saint-pierre",
+      "name": {
+        "fr": "Woluwe-Saint-Pierre",
+        "nl": "Sint-Pieters-Woluwe"
+      },
+      "postalCode": "1150"
+    }
+  ],
+  "nearby": [
+    {
+      "name": {
+        "fr": "Zaventem",
+        "nl": "Zaventem"
+      },
+      "postalCode": "1930"
+    },
+    {
+      "name": {
+        "fr": "Dilbeek",
+        "nl": "Dilbeek"
+      },
+      "postalCode": "1700"
+    },
+    {
+      "name": {
+        "fr": "Kraainem",
+        "nl": "Kraainem"
+      },
+      "postalCode": "1950"
+    },
+    {
+      "name": {
+        "fr": "Rhode-Saint-Genèse",
+        "nl": "Sint-Genesius-Rode"
+      },
+      "postalCode": "1640"
+    }
+  ],
+  "area": {
+    "fr": "à Bruxelles et dans les communes voisines",
+    "nl": "in Brussel en de omliggende gemeenten",
+    "en": "in Brussels and nearby municipalities"
+  },
+  "availability": null,
+  "hours": [
+    {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "days": [
+        "Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "13:00"
+    }
+  ],
+  "booking": null,
+  "prices": {},
+  "googleReviewUrl": null,
+  "rating": null,
+  "socials": {
+    "facebook": "",
+    "instagram": "",
+    "linkedin": ""
+  }
+}

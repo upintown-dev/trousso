@@ -1,0 +1,258 @@
+---
+import Photo from "../../components/ui/Photo.astro";
+import Trousseau from "../../components/trousseau/Trousseau.astro";
+import Etiquette from "../../components/trousseau/Etiquette.astro";
+import fauteuil from "../../assets/images/fauteuil-sorti.jpg";
+import travaux from "../../assets/images/petits-travaux.jpg";
+import sejour from "../../assets/images/sejour-vide.jpg";
+import haie from "../../assets/images/taille-haie.jpg";
+import { site } from "../../data/site";
+import { services } from "./services";
+
+const vues = {
+  vidage: { couleur: "orange", photo: fauteuil, alt: "Deux personnes sortent un fauteuil d'une maison", x: "42%" },
+  travaux: { couleur: "bleu", photo: travaux, alt: "Une personne rebouche des trous dans un mur", x: "30%" },
+  nettoyage: { couleur: "violet", photo: sejour, alt: "Séjour vide et propre, fenêtre ouverte", x: "32%" },
+  jardin: { couleur: "vert", photo: haie, alt: "Une personne taille une haie", x: "48%" },
+} as const;
+---
+
+<section id="haut" class="panneau haut">
+  <div class="dire">
+    <h1>
+      <span class="zone">Bruxelles et communes voisines</span>
+      <span class="gros">Vide maison, débarras et nettoyage en un seul devis</span>
+    </h1>
+    <p class="intro">Votre logement prêt à louer ou à vendre, sans rien coordonner vous-même.</p>
+    <div class="actions" data-bouton-haut>
+      <a class="bouton" href="#contact">
+        Demander un devis
+      </a>
+      <a class="bouton blanc" href="#telephone">
+        {site.phone.display}
+      </a>
+    </div>
+    <p class="rassure">Devis gratuit, écrit sous 24 h. Partenaires sélectionnés.</p>
+  </div>
+  <div class="place">
+    <Trousseau eager>
+      {services.map((s, i) => (
+        <div class="pend" style={`--k:${i - 1.5};--k2:${Math.abs(i - 1.5)};--rang:${i}`}>
+          <Etiquette couleur={vues[s.id].couleur} eager>
+            <Photo
+              class="vue"
+              src={vues[s.id].photo}
+              alt={vues[s.id].alt}
+              widths={[400, 800]}
+              sizes="400px"
+              style={`object-position:${vues[s.id].x} 50%`}
+              loading="eager"
+            />
+            <span class="nom">{s.court}</span>
+          </Etiquette>
+        </div>
+      ))}
+    </Trousseau>
+  </div>
+</section>
+
+<style>
+  .haut {
+    height: 804px;
+    background: var(--lavande);
+  }
+  .dire {
+    position: absolute;
+    inset: 0 auto 0 var(--marge);
+    display: grid;
+    align-content: center;
+    gap: 24px;
+    width: 45%;
+  }
+  .zone {
+    display: block;
+    margin-bottom: 22px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .gros {
+    display: block;
+    font-size: clamp(40px, 4.2vw, 74px);
+    line-height: 1.02;
+  }
+  .intro {
+    max-width: 42ch;
+    font-size: 20px;
+  }
+  .rassure {
+    margin-top: -6px;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .actions {
+    flex-wrap: nowrap;
+  }
+  .place {
+    position: absolute;
+    top: 64px;
+    left: 71%;
+  }
+  .place :global(.trousseau) {
+    scale: var(--e, 0.86);
+  }
+  .pend {
+    --pas: 92px;
+    --angle: 14deg;
+  }
+  .pend > :global(.etiquette-cle) {
+    transform-origin: 50% 4%;
+  }
+  .pend:hover :global(.vue) {
+    scale: 1.04;
+  }
+  .pend :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+    transition: scale 0.6s var(--ease-out);
+  }
+  .nom {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 14px 12px;
+    background: #fff;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  @media (max-width: 1500px) {
+    .haut {
+      height: 720px;
+    }
+    .place {
+      --e: 0.72;
+      left: 72%;
+    }
+    .intro {
+      max-width: 29ch;
+    }
+  }
+  @media (max-width: 1200px) {
+    .haut {
+      height: 700px;
+    }
+    .place {
+      --e: 0.56;
+    }
+    .intro {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 900px) {
+    .haut {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: var(--ecran);
+      padding: 22px 18px 26px;
+    }
+    .dire {
+      display: contents;
+    }
+    .zone {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .gros {
+      font-size: clamp(36px, 10vw, 62px);
+    }
+    .actions {
+      gap: 8px;
+      margin-top: 18px;
+      order: 3;
+    }
+    .rassure {
+      order: 4;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+    h1,
+    .actions {
+      position: relative;
+      z-index: 1;
+    }
+    .actions .bouton {
+      flex: 1 1 auto;
+      gap: 8px;
+      min-height: 54px;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+    .actions .bouton::before {
+      width: 12px;
+      height: 12px;
+    }
+    .pend {
+      --pas: 76px;
+      --angle: 21deg;
+    }
+    .place {
+      --e: 0.62;
+      position: relative;
+      inset: auto;
+      order: 5;
+      width: 0;
+      height: 610px;
+      margin: auto auto 0;
+    }
+    .place :global(.trousseau) {
+      top: 136px;
+    }
+    .intro {
+      order: 2;
+      max-width: none;
+      margin-top: 14px;
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 600px) {
+    .place {
+      --e: 0.36;
+      height: 400px;
+    }
+    .place :global(.trousseau) {
+      top: 94px;
+    }
+    .nom {
+      font-size: 30px;
+    }
+  }
+  @media (max-width: 420px) {
+    .haut {
+      padding-inline: 14px;
+    }
+    .actions .bouton {
+      gap: 7px;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 380px) {
+    .place {
+      --e: 0.33;
+    }
+  }
+  @media (max-width: 349px) {
+    .actions {
+      flex-wrap: wrap;
+    }
+  }
+</style>

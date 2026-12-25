@@ -30,10 +30,12 @@ const s = ui[locale];
         <Icon name="phone" class="size-4" />
         {site.phone.display}
       </a>
-      <a href={contactLinks.whatsapp(locale)} class="inline-flex min-h-6 items-center gap-2 text-on-ink">
-        <Icon name="whatsapp" class="size-4" />
-        {s.cta.whatsapp}
-      </a>
+      {site.whatsapp && (
+        <a href={contactLinks.whatsapp(locale)!} class="inline-flex min-h-6 items-center gap-2 text-on-ink">
+          <Icon name="whatsapp" class="size-4" />
+          {s.cta.whatsapp}
+        </a>
+      )}
       <a href={contactLinks.email} class="inline-flex min-h-6 items-center gap-2 text-on-ink">
         <Icon name="mail" class="size-4" />
         {site.email}

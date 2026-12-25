@@ -1,0 +1,406 @@
+---
+import Photo from "../../components/ui/Photo.astro";
+import { euros, tarifs, exemple, mentionTarifs, remise } from "../../data/tarifs";
+import { frenchSpacing as f } from "../../lib/typography";
+import { photosServices as photos } from "./images";
+import Lien from "./Lien.astro";
+import Marque from "../conseils/Marque.astro";
+import { couleur } from "../services/visuels";
+import { formule, services } from "./services";
+
+const nom = (id: string) => services.find((s) => s.id === id)!.court;
+---
+
+<section id="offre" class="offre">
+  <div class="tete">
+    <h2 data-reveal="titre">{formule.nom}&nbsp;: quatre métiers, un seul contact</h2>
+    <p>
+      Vous choisissez les services, nous coordonnons le reste. Le prix exact se fixe sur photos ou après une visite,
+      selon ce qu'il reste dans le logement.
+    </p>
+    <Lien vers={formule.page} class="detail lien">
+      La formule en détail
+    </Lien>
+  </div>
+  <ol class="rang" data-reveal-group tabindex="0" aria-label="Les quatre métiers">
+    {services.map((s, i) => (
+      <li class:list={["volet", "carte-lien", s.id]} data-reveal="carte">
+        <span class="trou" aria-hidden="true">
+          {i + 1}
+        </span>
+        <div class="carton">
+          <Photo
+            src={photos[s.id].src}
+            alt={photos[s.id].alt}
+            widths={[400, 800]}
+            sizes="(max-width: 600px) 80vw, (max-width: 1100px) 46vw, 24vw"
+            style={`object-position:${photos[s.id].x} 50%`}
+          />
+          <div class="dit">
+            <h3>
+              <Lien vers={s.page} class="titre-lien">
+                {s.nom}
+              </Lien>
+            </h3>
+            <p>{s.texte}</p>
+            <p class="montant">
+              <small>dès</small> <span>{euros(tarifs[s.id].des)}</span>
+            </p>
+            <div class="sous-prix">
+              <p>{f(tarifs[s.id].unite)}</p>
+              {tarifs[s.id].repere && <p class="repere">{f(tarifs[s.id].repere!)}</p>}
+            </div>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div id="exemple" class="formule" data-reveal="carte">
+    <div class="remise">
+      <p>{formule.nom}</p>
+      <strong>{Math.round(remise.taux * 100)}&nbsp;% de remise dès trois services</strong>
+    </div>
+    <div class="exemple">
+      <p class="pour">
+        <span class="mot">Exemple</span> {exemple.logement}
+      </p>
+      <ul>
+        {exemple.lignes.map((l) => (
+          <li>
+            <Marque couleur={couleur[l.id]} nom={`${nom(l.id)}, ${l.quoi}`} />
+            <span class="combien">{euros(l.montant)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <dl class="somme">
+      <div>
+        <dt>Sous-total</dt>
+        <dd>{euros(exemple.total)}</dd>
+      </div>
+      <div>
+        <dt>
+          Remise {formule.nom}, {Math.round(remise.taux * 100)}&nbsp;%
+        </dt>
+        <dd>&minus;&nbsp;{euros(exemple.total - exemple.avecRemise)}</dd>
+      </div>
+      <div class="total">
+        <dt>Total</dt>
+        <dd>{euros(exemple.avecRemise)}</dd>
+      </div>
+    </dl>
+  </div>
+  <p class="mention">{f(mentionTarifs)}</p>
+</section>
+
+<style>
+  .offre {
+    padding: clamp(64px, 6.4vw, 104px) 0;
+  }
+  .tete {
+    display: grid;
+    gap: 14px;
+    max-width: 760px;
+    margin-bottom: 32px;
+    padding: 0 var(--marge);
+  }
+  .tete p {
+    color: var(--gris);
+  }
+  .offre :global(.detail) {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  :global(.detail.bientot) {
+    display: none;
+  }
+  .formule {
+    scroll-margin-top: 110px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    gap: 28px clamp(40px, 4.4vw, 72px);
+    align-items: center;
+    margin-top: 12px;
+    padding: clamp(28px, 3vw, 44px) var(--marge);
+    border-radius: var(--coin);
+    background: var(--lavande);
+  }
+  .remise {
+    display: grid;
+    gap: 6px;
+  }
+  .remise p {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .remise strong {
+    font-size: clamp(28px, 2.6vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .exemple {
+    display: grid;
+    gap: 14px;
+  }
+  .pour {
+    font-size: 16px;
+  }
+  .mot {
+    margin-right: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--encre);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .exemple ul {
+    display: grid;
+    grid-template-columns: max-content auto;
+    gap: 10px 28px;
+    justify-content: start;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .exemple li {
+    display: contents;
+    font-size: 17px;
+  }
+  .exemple li :global(.marque) {
+    justify-self: start;
+  }
+  /* The eyelet is a hole through to the panel, so the tag never reads as a checkbox. */
+  .exemple li :global(.oeil) {
+    border-color: var(--encre);
+    background: var(--lavande);
+  }
+  .combien {
+    font-size: 17px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .somme {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+  }
+  .somme div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    font-size: 16px;
+  }
+  .somme dd {
+    margin: 0;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .somme .total {
+    margin-top: 10px;
+  }
+  .somme .total dt {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .somme .total dd {
+    font-size: clamp(44px, 4.4vw, 68px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .repere {
+    font-size: 14px;
+  }
+  .mention {
+    margin-top: 18px;
+    padding: 0 var(--marge);
+    color: var(--gris);
+    font-size: 15px;
+  }
+  .rang {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .volet {
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px 12px;
+    border-radius: var(--coin);
+  }
+  .vidage {
+    background: var(--orange);
+  }
+  .travaux {
+    background: var(--bleu);
+  }
+  .nettoyage {
+    background: var(--violet);
+  }
+  .jardin {
+    background: var(--vert);
+  }
+  .trou {
+    position: relative;
+    height: 62px;
+    padding-left: 8px;
+    color: var(--encre);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 62px;
+  }
+  .trou::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: calc(50% - 18px);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      inset 0 3px 4px rgb(33 24 56 / 0.3),
+      0 0 0 7px rgb(33 24 56 / 0.12);
+  }
+  .carton {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .carton :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .dit {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px 20px;
+  }
+  h3 {
+    min-height: 2.4em;
+    font-size: 23px;
+  }
+  .dit > p:not(.montant) {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .montant {
+    margin-top: 6px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .montant small {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  /* Same height under every price, so the four prices line up. */
+  .sous-prix {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    min-height: 4.4em;
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  @media (max-width: 1100px) {
+    .formule {
+      grid-template-columns: 1fr auto;
+    }
+    .remise {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 1100px) {
+    .rang {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    h3 {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 700px) {
+    .tete {
+      margin-bottom: 24px;
+      padding: 0 12px;
+    }
+    .formule {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding: 26px 20px;
+      border-radius: 20px;
+    }
+    .mention {
+      padding: 0 12px;
+    }
+    .rang {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      gap: 8px;
+      margin-inline: calc(var(--bord) * -1);
+      padding-inline: var(--bord);
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--bord);
+      scrollbar-width: none;
+    }
+    .volet {
+      padding: 0 8px 8px;
+      border-radius: 20px;
+      scroll-snap-align: start;
+    }
+    /* In a sideways row, the cards still out of view arrive from the side, not from below. */
+    :global(html.motion) .volet:not(:global(.is-in)) {
+      transform: translateX(2rem);
+    }
+    .trou {
+      height: 52px;
+      font-size: 28px;
+      line-height: 52px;
+    }
+    .trou::after {
+      top: 11px;
+      width: 30px;
+      height: 30px;
+      left: calc(50% - 15px);
+    }
+    .carton {
+      border-radius: 13px;
+    }
+    .dit {
+      padding: 14px 16px 16px;
+    }
+    h3 {
+      font-size: 20px;
+    }
+    .montant {
+      font-size: 26px;
+    }
+  }
+</style>

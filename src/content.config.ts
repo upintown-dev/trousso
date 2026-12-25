@@ -19,6 +19,8 @@ const services = defineCollection({
       imageAlt: z.string().optional(),
       included: z.array(z.string()).default([]),
       faq: z.array(faqItem).default([]),
+      etapes: z.array(z.object({ titre: z.string(), texte: z.string() })).default([]),
+      textes: z.array(z.object({ titre: z.string(), paragraphes: z.array(z.string()) })).default([]),
     }),
 });
 

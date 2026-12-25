@@ -1,29 +1,76 @@
 ---
-import TextLayout from "../layouts/TextLayout.astro";
+import LegalLayout from "../layouts/LegalLayout.astro";
+import Article from "../sections/legal/Article.astro";
+import Texte from "../sections/legal/Texte.astro";
+import { lire } from "../sections/legal/document";
+import { remplir } from "../sections/legal/faits";
+import source from "../legal/confidentialite.md?raw";
 import { site } from "../data/site";
-import { ui } from "../i18n/ui";
-import type { Route } from "../i18n/routes";
-import { umami } from "../lib/env";
+import { href, type Route } from "../i18n/routes";
 import { frenchSpacing } from "../lib/typography";
 
 const { route } = Astro.props as { route: Route };
-const { locale } = route;
-const s = ui[locale].privacy;
-const f = (text: string) => frenchSpacing(text, locale);
+const { meta, sections } = lire(source);
+const conditions = await href({ kind: "terms" }, route.locale);
+const liens = {
+  "conditions générales, article 13": { href: `${conditions}#article-13`, texte: "conditions générales, article 13" },
+  "www.autoriteprotectiondonnees.be": {
+    href: "https://www.autoriteprotectiondonnees.be",
+    texte: "www.autoriteprotectiondonnees.be",
+  },
+};
+const f = (texte: string) => frenchSpacing(remplir(texte), "fr");
 ---
 
-<TextLayout
-  locale={locale}
-  title={s.title}
-  description={f(s.intro)}
-  alternates={route.alternates}
-  updated={{ label: ui[locale].legal.updated, date: site.legal.privacyUpdated }}
+<LegalLayout
+  title={meta.title}
+  version={meta.version}
+  description={f(`Comment ${site.name} traite les données envoyées par le formulaire et pendant une prestation.`)}
+  chemin={route.path}
+  pdf="/documents/trousso-confidentialite.pdf"
+  articles={sections.map(({ id, numero, titre }) => ({ id, numero, titre }))}
+  unite="sections"
 >
-  <p>{f(s.intro)}</p>
-  <h2>{s.form}</h2>
-  <p>{f(s.formText)}</p>
-  {umami && <h2>{s.stats}</h2>}
-  {umami && <p>{f(s.statsText)}</p>}
-  <h2>{s.rights}</h2>
-  <p>{f(s.rightsText(site.email))}</p>
-</TextLayout>
+  {sections.map((s) => (
+    <Article n={s.numero} id={s.id} titre={frenchSpacing(s.titre, "fr")}>
+      {s.blocs.map((b) =>
+        b.type === "liste" ? (
+          <ul>
+            {b.items.map((i) => (
+              <li>
+                <Texte texte={f(i)} liens={liens} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          b.type !== "formulaire" && (
+            <p>
+              <Texte texte={f(b.texte)} liens={liens} />
+            </p>
+          )
+        ),
+      )}
+    </Article>
+  ))}
+</LegalLayout>
+
+<style>
+  p + ul {
+    margin-top: 12px;
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  li::marker {
+    color: var(--gris);
+  }
+  li + li {
+    margin-top: 10px;
+  }
+  li :global(em) {
+    font-style: normal;
+    font-weight: 700;
+  }
+</style>

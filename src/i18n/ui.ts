@@ -6,12 +6,19 @@
 import type { Locale } from "../data/site";
 
 const fr = {
-  slugs: { services: "services", blog: "conseils", legal: "mentions-legales", privacy: "politique-de-confidentialite" },
+  slugs: {
+    services: "services",
+    agences: "agences",
+    blog: "blog",
+    legal: "mentions-legales",
+    privacy: "confidentialite",
+    terms: "conditions-generales",
+  },
   skip: "Aller au contenu",
   nav: {
     home: "Accueil",
     services: "Services",
-    blog: "Conseils",
+    blog: "Blog",
     zone: "Zone desservie",
     faq: "Questions",
     contact: "Contact",
@@ -32,6 +39,7 @@ const fr = {
   hero: { eyebrow: "Plombier à Bruxelles" },
   services: {
     title: "Nos services",
+    from: (price: string) => `À partir de ${price}`,
     intro: "Ce que nous faisons, expliqué simplement.",
     more: "En savoir plus",
     all: "Tous nos services",
@@ -39,9 +47,21 @@ const fr = {
     faq: "Questions fréquentes",
     other: "Autres services",
   },
-  zone: { title: "Où nous intervenons", intro: "Nous intervenons", pages: "Nos pages par commune" },
+  zone: {
+    title: "Où nous intervenons",
+    intro: "Nous intervenons",
+    pages: "Nos pages par commune",
+    map: "Carte des communes de Bruxelles où nous intervenons",
+    served: "Communes desservies",
+    nearby: "Et aussi",
+    ask: "Votre commune ou code postal",
+    example: "1050 ou Ixelles",
+    yes: (place: string) => `Oui, nous venons à ${place}.`,
+    yesNearby: (place: string) => `Oui, ${place} fait partie des communes voisines où nous allons.`,
+    no: "Ce n'est pas dans notre zone habituelle. Appelez-nous : on vous dit si c'est possible.",
+  },
   blog: {
-    title: "Conseils",
+    title: "Blog",
     intro: "Ce qu'il faut savoir avant d'appeler, et ce que nous voyons sur le terrain.",
     read: "Lire l'article",
     updated: "mis à jour le",
@@ -124,7 +144,7 @@ const fr = {
     intro: "Ce site collecte le moins de données possible.",
     form: "Formulaire de contact",
     formText:
-      "Les informations envoyées par le formulaire (nom, e-mail, téléphone, message) servent uniquement à répondre à votre demande. Elles sont transmises par e-mail via Resend et conservées le temps nécessaire au suivi de votre demande.",
+      "Les informations envoyées par le formulaire (nom, téléphone ou e-mail, commune, date, message et photos) servent uniquement à répondre à votre demande. Elles sont transmises par e-mail via Resend et conservées le temps nécessaire au suivi de votre demande.",
     stats: "Statistiques de visite",
     statsText: "Nous mesurons la fréquentation avec Umami, sans cookie et sans donnée personnelle.",
     rights: "Vos droits",
@@ -136,7 +156,14 @@ const fr = {
 type Dictionary = typeof fr;
 
 const nl: Dictionary = {
-  slugs: { services: "diensten", blog: "advies", legal: "juridische-informatie", privacy: "privacybeleid" },
+  slugs: {
+    services: "diensten",
+    agences: "makelaars",
+    blog: "advies",
+    legal: "juridische-informatie",
+    privacy: "privacybeleid",
+    terms: "algemene-voorwaarden",
+  },
   skip: "Naar de inhoud",
   nav: {
     home: "Home",
@@ -162,6 +189,7 @@ const nl: Dictionary = {
   hero: { eyebrow: "Loodgieter in Brussel" },
   services: {
     title: "Onze diensten",
+    from: (price: string) => `Vanaf ${price}`,
     intro: "Wat we doen, eenvoudig uitgelegd.",
     more: "Meer weten",
     all: "Al onze diensten",
@@ -169,7 +197,19 @@ const nl: Dictionary = {
     faq: "Veelgestelde vragen",
     other: "Andere diensten",
   },
-  zone: { title: "Waar we werken", intro: "We komen", pages: "Onze pagina's per gemeente" },
+  zone: {
+    title: "Waar we werken",
+    intro: "We komen",
+    pages: "Onze pagina's per gemeente",
+    map: "Kaart van de Brusselse gemeenten waar we werken",
+    served: "Gemeenten waar we werken",
+    nearby: "En ook",
+    ask: "Uw gemeente of postcode",
+    example: "1050 of Elsene",
+    yes: (place: string) => `Ja, we komen naar ${place}.`,
+    yesNearby: (place: string) => `Ja, ${place} hoort bij de omliggende gemeenten waar we komen.`,
+    no: "Dat valt buiten ons gewone werkgebied. Bel ons: we zeggen u of het kan.",
+  },
   blog: {
     title: "Advies",
     intro: "Wat u moet weten voor u belt, en wat we op het terrein zien.",
@@ -263,7 +303,14 @@ const nl: Dictionary = {
 };
 
 const en: Dictionary = {
-  slugs: { services: "services", blog: "advice", legal: "legal-notice", privacy: "privacy-policy" },
+  slugs: {
+    services: "services",
+    agences: "agencies",
+    blog: "advice",
+    legal: "legal-notice",
+    privacy: "privacy-policy",
+    terms: "terms",
+  },
   skip: "Skip to content",
   nav: {
     home: "Home",
@@ -289,6 +336,7 @@ const en: Dictionary = {
   hero: { eyebrow: "Plumber in Brussels" },
   services: {
     title: "Our services",
+    from: (price: string) => `From ${price}`,
     intro: "What we do, explained simply.",
     more: "Learn more",
     all: "All our services",
@@ -296,7 +344,19 @@ const en: Dictionary = {
     faq: "Frequently asked questions",
     other: "Other services",
   },
-  zone: { title: "Where we work", intro: "We work", pages: "Our pages by municipality" },
+  zone: {
+    title: "Where we work",
+    intro: "We work",
+    pages: "Our pages by municipality",
+    map: "Map of the Brussels municipalities where we work",
+    served: "Municipalities served",
+    nearby: "And also",
+    ask: "Your municipality or postcode",
+    example: "1050 or Ixelles",
+    yes: (place: string) => `Yes, we come to ${place}.`,
+    yesNearby: (place: string) => `Yes, ${place} is one of the nearby municipalities we cover.`,
+    no: "That is outside our usual area. Call us: we will tell you if we can come.",
+  },
   blog: {
     title: "Advice",
     intro: "What to know before you call, and what we see on the job.",

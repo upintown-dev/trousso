@@ -1,0 +1,194 @@
+---
+import { frenchSpacing as f } from "../../lib/typography";
+import Calendrier from "./Calendrier.astro";
+
+// Mockup commitments: to confirm with Trousso.
+const engagements = [
+  { nom: "Une date de fin écrite", texte: "Elle figure dans le devis, à côté du prix. C'est elle qui nous engage." },
+  {
+    nom: "Prévenu le jour même",
+    texte: "Un empêchement de notre côté : vous le savez le jour même, et nous cherchons d'abord à tenir votre date.",
+  },
+  { nom: "Rien à surveiller", texte: "Un message quand le logement est prêt, puis le rapport photo." },
+];
+---
+
+<section id="date" class="delai">
+  <div class="dire">
+    <h2 data-reveal="titre">Donnez-nous une date, pas un planning</h2>
+    <p>
+      {f(
+        "Qui passe quand, quelles équipes travaillent ensemble, dans quel ordre : c'est notre travail, et il change d'un logement à l'autre. Vous, vous avez une date à tenir.",
+      )}
+    </p>
+  </div>
+  <ul class="engagements" data-reveal-group>
+    {engagements.map((e) => (
+      <li data-reveal="carte">
+        <h3>{e.nom}</h3>
+        <p>{f(e.texte)}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="etiquette-date" data-reveal="carte">
+    <span class="oeil" aria-hidden="true"></span>
+    <Calendrier label={"Votre visite, l'acte, l'état des lieux ou la remise des clés\u00a0?"} data-visite />
+    <p class="reponse" aria-live="polite">
+      <span data-reponse-avant>Tout est prêt la veille</span>
+      <strong data-reponse-date></strong>
+      <span data-reponse-apres>rapport photo compris</span>
+    </p>
+    <a class="bouton" href="#contact" data-avec-date>
+      Un devis pour cette date
+    </a>
+  </div>
+</section>
+
+<style>
+  .delai {
+    position: relative;
+    border-radius: var(--coin);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "dire date"
+      "promesses date";
+    gap: 28px clamp(36px, 5vw, 96px);
+    align-items: center;
+    padding: clamp(56px, 5.6vw, 92px) var(--marge);
+    background: var(--encre);
+    color: #fff;
+  }
+  .dire {
+    display: grid;
+    grid-area: dire;
+    align-self: end;
+    gap: 16px;
+  }
+  .dire p {
+    color: rgb(255 255 255 / 0.82);
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  /* The paper tag of the page: clipped corners on the hole side, an eyelet, the visitor's date written on it. */
+  .etiquette-date {
+    --bec: 22px;
+    position: relative;
+    grid-area: date;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 18px;
+    padding: 30px 32px 32px 76px;
+    color: var(--encre);
+    isolation: isolate;
+  }
+  /* The paper is cut on a pseudo-element so the calendar is never clipped. Kept straight: a tilted field reads crooked. */
+  .etiquette-date::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 0 18px 18px 0;
+    background: var(--pale);
+    clip-path: polygon(var(--bec) 0, 100% 0, 100% 100%, var(--bec) 100%, 0 calc(100% - var(--bec)), 0 var(--bec));
+  }
+  .oeil {
+    position: absolute;
+    top: 30px;
+    left: 24px;
+    width: 26px;
+    height: 26px;
+    border: 4px solid rgb(33 24 56 / 0.25);
+    border-radius: 50%;
+    background: var(--encre);
+  }
+  .etiquette-date :global(.calendrier) {
+    width: 100%;
+  }
+  .reponse {
+    display: grid;
+    gap: 2px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .reponse strong {
+    font-size: clamp(34px, 3.4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .reponse strong::first-letter {
+    text-transform: uppercase;
+  }
+  .reponse span:empty,
+  .reponse strong:empty {
+    display: none;
+  }
+  .engagements {
+    display: grid;
+    grid-area: promesses;
+    align-self: start;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Each promise hangs from a pale eyelet, the hole of the site's tags. */
+  .engagements li {
+    position: relative;
+    padding-left: 36px;
+  }
+  .engagements li::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 4px solid var(--pale);
+    border-radius: 50%;
+  }
+  .engagements h3 {
+    font-size: 20px;
+  }
+  .engagements p {
+    margin-top: 4px;
+    color: rgb(255 255 255 / 0.82);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  @media (max-width: 1000px) {
+    .delai {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "dire" "date" "promesses";
+      gap: 32px;
+    }
+  }
+  @media (max-width: 700px) {
+    .delai {
+      padding: 40px 20px;
+    }
+    .dire p {
+      font-size: 17px;
+    }
+    .etiquette-date {
+      --bec: 16px;
+      padding: 24px 16px 24px 48px;
+    }
+    .etiquette-date .bouton {
+      width: 100%;
+      padding: 0 16px;
+    }
+    .oeil {
+      top: 24px;
+      left: 13px;
+      width: 22px;
+      height: 22px;
+      border-width: 3px;
+    }
+    .reponse {
+      font-size: 17px;
+    }
+  }
+</style>

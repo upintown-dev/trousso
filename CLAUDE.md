@@ -10,8 +10,8 @@ The example business, "Exemple Plomberie", is fake: every value marked FAKE must
 
 - `npm run dev`: dev server (prefer `astro dev --background`, see AGENTS.md)
 - `npm run build`: production build (`dist/client` static files, `dist/server` Node server). It refuses to build while
-  example content remains (`FAKE`, "Texte d'exemple", `example.com`, no `SITE_URL`) unless `PUBLIC_PREVIEW=true`
-- `npm run check:placeholders`: lists that example content without building
+  example content remains (`FAKE`, "Texte d'exemple", `example.com`, `<Provisoire>`, "[… à confirmer]", no `SITE_URL`) unless `PUBLIC_PREVIEW=true`
+- `npm run check:placeholders`: lists that example content without building, including the `fake` paths of `site.json`
 - `npm run check:a11y` and `npm run check:links`: axe at 390 and 1440, dead links (Docker); against a running server,
   `BASE_URL` to change it (default `http://localhost:4321`)
 - `npm run check`: `astro check` (TypeScript strict, content schemas, missing translations)
@@ -25,8 +25,14 @@ One branch, `main`. A base is a folder (`src/styles/bases/<base>/`), never a bra
 
 ## Structure
 
-- `src/data/site.ts`: the only source of business data (name, trades, phone, WhatsApp, email, address, BCE and VAT,
-  communes served, hours, Google review link, socials, languages, reviews). Never repeat these values elsewhere.
+- `src/data/site.json`: the business facts (name, phone, WhatsApp, email, address, BCE and VAT, communes served and
+  nearby, area, availability, hours, booking link, "from" prices, Google review link and rating, socials). Foundry edits
+  this file from the dashboard through a pull request. `fake` lists the values still invented for the mockup.
+  `src/data/facts.ts` validates it at build (a wrong value stops the build with its path), `src/data/format.ts` writes
+  phone numbers (`0470 12 34 56`) and opening hours (`Du lundi au vendredi, 8 h à 18 h`) from it.
+- `src/data/site.ts`: what pages import. It exposes the facts with the site's own words (tagline, description,
+  headline, intro, trades, schema type, languages, WhatsApp message, reviews). Never repeat a fact anywhere else.
+- `src/data/brussels.json`: outlines of the 19 Brussels communes (UrbIS) for `ZoneMap`.
 - `src/data/redirects.ts`: old URLs of the client's previous site (301). `/review` redirects to the Google review form.
 - `src/content/services/<locale>/<id>.md`: one file per service and language (title, `urlSlug`, summary, description,
   included list, FAQ). The file name is the service id, the same in every language.
@@ -34,13 +40,15 @@ One branch, `main`. A base is a folder (`src/styles/bases/<base>/`), never a bra
 - `src/content/posts/<locale>/<id>.md`: one article per file (title, `urlSlug`, excerpt, description, date, cover,
   linked `service`, `communes`, FAQ). The blog page (`conseils`) and the nav link exist only once an article exists.
   Order on the blog: `featured: true` takes the large slot at the top (the newest if several), then `position: 1, 2…`,
-  then the newest first. `draft: true` is built in development only. A wrong service or commune id stops the build.
+  then the newest first. `draft: true` is built in development and on a mockup only. A wrong service or commune id stops the build.
 - `src/i18n/`: `config.ts` (languages), `ui.ts` (interface strings, one dictionary per language), `routes.ts` (the map of
   every page in every language: paths, hreflang, switcher, sitemap).
 - `src/pages/[...path].astro`: renders every static page from the routes map with a view from `src/views/`.
-  `contact.astro`, `[locale]/contact.astro`, `404.astro`, `review.ts` and `api/health.ts` run on the server.
+  `contact.astro`, `[locale]/contact.astro`, `review.ts` and `api/health.ts` run on the server. `404.astro` is built
+  ahead; `redirects.json.ts` writes the old URLs for `server.mjs`, which answers them with a 301.
 - `src/components/ui/`: primitives (Button, Card, Field, Icon). `src/components/`: sections (Header, Hero, Services,
-  Reviews, Zone, Process, Faq, Cta, Footer, FloatingContact, LanguageSwitcher, PreviewBanner).
+  Reviews, Zone, Process, Faq, Cta, Footer, FloatingContact, LanguageSwitcher, PreviewBanner) and `ZoneMap` (map of
+  the communes served with a "do you come to my place?" field, restyled through `--zone-*` variables; mockups use it).
 - `src/styles/bases/depannage/`: the dépannage base (urgent home trades), see "Dépannage base" below.
   `src/styles/tokens.css`: the client's overrides of the base tokens only. `src/styles/global.css`: imports, in order.
 - `src/data/media.ts`: logo and hero image (optional, the layout adapts when they are missing).
@@ -52,6 +60,8 @@ One branch, `main`. A base is a folder (`src/styles/bases/<base>/`), never a bra
 ## Rules
 
 - Pages and components read business data from `site.ts`, texts from `src/content` or `ui.ts`. No copy in pages.
+  `npm run check:data` (part of `check` and `build`, mockups included) refuses a phone number, an e-mail, a VAT or BCE
+  number or opening hours typed outside `src/data`.
 - Components use tokens only (Tailwind utilities from `tokens.css`): never a hardcoded colour, font, radius or shadow.
   A new visual pattern used twice becomes a primitive in `src/components/ui/`.
 - Images through `astro:assets` (`<Image>` with width and height), `loading="lazy"` below the fold, meaningful `alt`.
@@ -111,7 +121,7 @@ appear on the next build. A local page is translated the same way in `src/conten
 4. `src/styles/tokens.css`: the client's overrides of the base tokens (see "A client on this base").
    Keep the e-mail colours in `src/emails/layout.ts` in step.
 5. Font: replace `src/assets/fonts/archivo.woff2` and the family name in `astro.config.mjs`.
-6. Images in `src/assets/images/` (through `astro:assets`), `public/og-image.png` (1200 × 630), `public/favicon.svg`.
+6. Images in `src/assets/images/` (through `astro:assets`), share images in `public/og/` (`src/sections/partage/cartes.ts`, saved by `scripts/partage.mjs` from the dev server), `public/favicon.svg`.
 7. `src/data/redirects.ts`: the old site's URLs.
 8. Coolify: build args `SITE_URL` (and `PUBLIC_PREVIEW=true` for the mockup), env `RESEND_API_KEY`,
    `CONTACT_FROM_EMAIL` (domain verified in Resend), `CONTACT_TO_EMAIL`, optional `PUBLIC_UMAMI_SRC` and

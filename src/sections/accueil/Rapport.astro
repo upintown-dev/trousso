@@ -1,0 +1,60 @@
+---
+import RapportVues from "./RapportVues.astro";
+import { pieces } from "./rapport";
+---
+
+<section id="rapport" class="rapport" data-rapport>
+  <div class="dire">
+    <h2 data-reveal="titre">Vous voyez le résultat sans vous déplacer</h2>
+    <p>Vous recevez par e-mail les photos de chaque pièce, avant et après, prises du même endroit.</p>
+    <p>
+      <strong>Un coin oublié&nbsp;?</strong> Signalez-le dans les 48&nbsp;h, l'équipe revient sans supplément.
+    </p>
+    <div class="exemple">
+      <p>Exemple de rapport</p>
+      <div class="choix" role="group" aria-label="Pièce">
+        {pieces.map((p, i) => (
+          <label>
+            <input type="radio" name="piece" value={p.id} checked={i === 0} />
+            {p.nom}
+          </label>
+        ))}
+      </div>
+    </div>
+  </div>
+  <RapportVues />
+</section>
+
+<style>
+  .rapport {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 40px clamp(32px, 4vw, 68px);
+    align-items: center;
+    padding: clamp(64px, 6.4vw, 104px) 0 clamp(64px, 6.4vw, 104px) var(--marge);
+  }
+  .dire {
+    display: grid;
+    gap: 20px;
+  }
+  strong {
+    font-weight: 800;
+  }
+  .exemple {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    font-weight: 500;
+  }
+  @media (max-width: 1000px) {
+    .rapport {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-left: 0;
+    }
+    .dire {
+      max-width: 640px;
+      padding: 0 12px;
+    }
+  }
+</style>

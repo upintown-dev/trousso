@@ -1,0 +1,45 @@
+---
+import { Font } from "astro:assets";
+import { preview } from "../../lib/env";
+import Mouvement from "../../components/Mouvement.astro";
+import { cartes } from "../partage/cartes";
+
+interface Props {
+  title: string;
+  description: string;
+  chemin?: string;
+  noindex?: boolean;
+  partage?: string;
+  /** A page's own share image (an article cover), 1200 × 630 JPEG, used instead of the share card. */
+  image?: { src: string; alt: string };
+}
+const { title, description, chemin = "/", noindex = false, partage = "defaut", image } = Astro.props;
+const adresse = new URL(chemin, Astro.site).href;
+const carte = cartes.find((c) => c.id === partage);
+if (!carte) throw new Error(`No share image "${partage}" in src/sections/partage/cartes.ts`);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<Mouvement />
+<Font cssVariable="--font-brand" preload />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={preview ? "noindex, nofollow" : noindex ? "noindex, follow" : "index, follow"} />
+<link rel="canonical" href={adresse} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#211838" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Trousso" />
+<meta property="og:locale" content="fr_BE" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={adresse} />
+<meta property="og:image" content={new URL(image?.src ?? `/og/${carte.id}.jpg`, Astro.site).href} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={image?.alt ?? carte.alt} />
+<meta name="twitter:card" content="summary_large_image" />

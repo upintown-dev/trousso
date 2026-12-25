@@ -1,0 +1,364 @@
+/* Every view shares one stylesheet: these rules stay on the home page. */
+/* Angles the swing and the fall animate: registered so they interpolate, and so shadows can read them. */
+@property --chute {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --balance {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+html:has(.accueil) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+@media (max-width: 700px) {
+  html:has(.accueil) {
+    scroll-padding-top: 74px;
+  }
+}
+:where(.accueil) {
+  & {
+    --lavande: #d9cffb;
+    --pale: #f5f2ff;
+    --encre: #211838;
+    --gris: #574d70;
+    --orange: #ff7a2b;
+    --violet: #7a5cf0;
+    --vert: #35b36b;
+    --bleu: #5e99f2;
+    --whatsapp: #25d366;
+    /* The logo on white: the brand green is too light there to read as a shape at 3:1. */
+    --whatsapp-fonce: #128c4a;
+    --coin: 28px;
+    --bord: 16px;
+    --marge: clamp(22px, 3.6vw, 60px);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    /* First screen on a phone under the 64 px header: svh stays put when the address bar slides away. */
+    --ecran: calc(100svh - 64px - var(--bord));
+  }
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  & {
+    margin: 0;
+    padding: 0 var(--bord);
+    background: #fff;
+    color: var(--encre);
+    font:
+      400 18px/1.5 var(--font-brand),
+      sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  fieldset {
+    margin: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(30px, 3.1vw, 50px);
+    line-height: 1.07;
+  }
+  h3 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  input,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  :focus-visible {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 3px;
+  }
+  .fond-sombre :focus-visible {
+    outline-color: #fff;
+  }
+  .lien {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.2em;
+    transition:
+      color 0.2s,
+      text-decoration-color 0.2s,
+      text-decoration-thickness 0.2s;
+  }
+  .lien:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.12em;
+  }
+  /* A service title that leads to its page: the arrow says it, the underline confirms it on hover. */
+  .titre-lien {
+    color: inherit;
+    text-decoration: none;
+  }
+  a.titre-lien::after {
+    content: "";
+    display: inline-block;
+    width: 0.82em;
+    height: 0.82em;
+    margin-left: 0.28em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m0 0-6-6m6 6-6 6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: translate 0.2s var(--ease-out);
+  }
+  a.titre-lien:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.18em;
+  }
+  a.titre-lien:hover::after {
+    translate: 0.15em 0;
+  }
+  /* The whole card answers the click, the title stays the link. */
+  .carte-lien {
+    position: relative;
+  }
+  .carte-lien a.titre-lien::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .panneau {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--coin);
+  }
+  .petit {
+    font-size: 16px;
+  }
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 58px;
+    padding: 0 26px 0 20px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--orange);
+    color: var(--encre);
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      scale 0.16s var(--ease-out);
+  }
+  .bouton::before {
+    content: "";
+    flex: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: inset 0 1.5px 2px rgb(33 24 56 / 0.45);
+  }
+  .bouton:hover {
+    background: #ff9350;
+  }
+  .bouton:active {
+    scale: 0.97;
+  }
+  .bouton.blanc {
+    padding: 0 24px;
+    background: #fff;
+  }
+  .bouton.blanc::before {
+    content: none;
+  }
+  .bouton.blanc:hover {
+    background: var(--pale);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .choix label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 0 20px;
+    border-radius: 12px;
+    background: var(--pale);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .choix label:hover {
+    background: var(--lavande);
+  }
+  .choix label:has(:checked) {
+    background: var(--encre);
+    color: #fff;
+  }
+  .choix label:has(:focus-visible) {
+    outline: 3px solid #5b3fd6;
+    outline-offset: 3px;
+  }
+  .choix input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  @media (max-width: 1200px) {
+    .bouton {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 700px) {
+    & {
+      --bord: 10px;
+      --coin: 24px;
+    }
+    & {
+      font-size: 17px;
+    }
+    .bouton {
+      min-height: 54px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion [data-reveal] {
+    transition:
+      opacity 0.9s var(--ease-out),
+      transform 0.9s var(--ease-out),
+      filter 0.9s var(--ease-out);
+    transition-delay: calc(min(var(--i, 0), 6) * 90ms);
+  }
+  html.motion [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  html.motion [data-reveal="titre"]:not(.is-in) {
+    transform: translateY(0.4em);
+    filter: blur(6px);
+  }
+  html.motion [data-reveal="carte"]:not(.is-in) {
+    transform: translateY(2.25rem) scale(0.98);
+  }
+
+  /* The key tags swing on their ring: on hover, and when a bunch further down enters the screen. */
+  html.motion .balance {
+    rotate: var(--balance);
+    animation: balance 1.5s var(--ease-out);
+  }
+  /* The ring fades in and each tag falls onto it in turn. The turn comes from a hold at the start of the animation and
+     a negative delay (rank 3 waits longest): a negative delay starts at once, while Safari holds a positive one until
+     the whole page has loaded. The swing turns `transform`, never --chute: a custom property would recompute every
+     tag's shadow on each frame, which stutters on phones. */
+  html.motion .haut :is(.place, .grande, .visuel) {
+    animation: apparait 0.6s var(--ease-out);
+  }
+  html.motion .haut .pend {
+    animation: tombe 2.09s linear both;
+    animation-delay: calc(var(--rang) * 90ms - 270ms);
+  }
+  html.motion :is(.haut .dire, .haut > .titre, .haut > .choisir, .legal > .titre) > * {
+    animation: monte 0.8s var(--ease-out) both;
+  }
+  /* No delay on load: Safari holds a delayed animation until the whole page has loaded, the button stayed hidden. */
+}
+@keyframes balance {
+  0% {
+    --balance: 0deg;
+  }
+  14% {
+    --balance: 7deg;
+  }
+  36% {
+    --balance: -4.5deg;
+  }
+  58% {
+    --balance: 2.4deg;
+  }
+  78% {
+    --balance: -1deg;
+  }
+  100% {
+    --balance: 0deg;
+  }
+}
+@keyframes tombe {
+  0%,
+  18.6% {
+    opacity: 0;
+    translate: 0 -160px;
+    transform: rotate(6deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  23.5% {
+    opacity: 1;
+  }
+  38.2% {
+    translate: 0 0;
+    transform: rotate(-9deg);
+    animation-timing-function: ease-in-out;
+  }
+  54.5% {
+    transform: rotate(5.5deg);
+    animation-timing-function: ease-in-out;
+  }
+  69.9% {
+    transform: rotate(-3deg);
+    animation-timing-function: ease-in-out;
+  }
+  84.6% {
+    transform: rotate(1.2deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes apparait {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+}

@@ -1,32 +1,839 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Services from "../components/Services.astro";
-import Zone from "../components/Zone.astro";
-import Cta from "../components/Cta.astro";
-import { site, t } from "../data/site";
-import { ui } from "../i18n/ui";
-import { servicesIn, type Route } from "../i18n/routes";
-import { frenchSpacing } from "../lib/typography";
+import "../sections/accueil/accueil.css";
+import Tete from "../sections/accueil/Tete.astro";
+import Entete from "../sections/accueil/Entete.astro";
+import Questions from "../sections/accueil/Questions.astro";
+import Pied from "../sections/accueil/Pied.astro";
+import Appel from "../sections/services/Appel.astro";
+import Photo from "../components/ui/Photo.astro";
+import Trousseau from "../components/trousseau/Trousseau.astro";
+import Etiquette from "../components/trousseau/Etiquette.astro";
+import { services } from "../sections/accueil/services";
+import { details, questions } from "../sections/services/contenu";
+import { devisPour, metiers, situations } from "../sections/services/orientation";
+import { couleur, etiquettes, vues } from "../sections/services/visuels";
+import { frenchSpacing as f } from "../lib/typography";
+import { contactLinks, site } from "../data/site";
+import { mentionTarifs, tarifs } from "../data/tarifs";
+import { routes, type Route } from "../i18n/routes";
 
 const { route } = Astro.props as { route: Route };
-const { locale } = route;
-const s = ui[locale];
-const services = await servicesIn(locale);
+// A trade whose page is not built yet shows no link.
+const pages = new Set((await routes()).map((r) => r.path));
+const numero = Object.fromEntries(metiers.map((m, i) => [m.id, i + 1]));
+const court = Object.fromEntries(services.map((s) => [s.id, s.court]));
+const rangees = etiquettes;
+const euros = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
 ---
 
-<BaseLayout
-  locale={locale}
-  title={s.services.title}
-  description={t(site.description, locale)}
-  alternates={route.alternates}
->
-  <section class="section bg-paper">
-    <div class="site-width">
-      <h1 class="text-display font-bold">{s.services.title}</h1>
-      <p class="mt-4 max-w-text text-lead text-muted">{frenchSpacing(t(site.description, locale), locale)}</p>
-    </div>
-  </section>
-  <Services locale={locale} services={services} title={s.services.all} />
-  <Zone locale={locale} />
-  <Cta locale={locale} />
-</BaseLayout>
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <Tete
+      title="Vidage, petits travaux, nettoyage et extérieurs à Bruxelles | Trousso"
+      description="Fin de bail, succession, vente ou location : ce qu'il faut à votre logement et ce que comprend chaque service. Vidage, petits travaux, nettoyage et extérieurs à Bruxelles, avec un seul devis."
+      chemin={route.path}
+      partage="services"
+    />
+  </head>
+  <body class="accueil">
+    <Entete racine="/" />
+    <main>
+      <section class="panneau haut" aria-labelledby="titre-page">
+        <div class="dire">
+          <h1 id="titre-page">
+            <span class="zone">Services à Bruxelles et dans les communes voisines</span>
+            <span class="gros">Ce qu'il faut à votre logement avant de le rendre, le louer ou le vendre</span>
+          </h1>
+        </div>
+
+        <fieldset class="choisir" data-bouton-haut>
+          <legend>Vous préparez le logement pour</legend>
+          <div class="choix">
+            {situations.map((s, i) => (
+              <label>
+                <input type="radio" name="cas" value={s.id} checked={i === 0} />
+                {s.court}
+              </label>
+            ))}
+            <label>
+              <input type="radio" name="cas" value="sais-pas" />
+              Je ne sais pas
+            </label>
+          </div>
+        </fieldset>
+        <script is:inline>
+          {
+            // A link from another page opens a situation before the first paint: /services?cas=succession.
+            const cas = new URLSearchParams(location.search).get("cas");
+            const choix = cas && document.querySelector(`.choisir input[value="${CSS.escape(cas)}"]`);
+            if (choix) {
+              choix.checked = true;
+              const rangee = choix.closest(".choix");
+              const gauche = choix.parentElement.getBoundingClientRect().left - rangee.getBoundingClientRect().left;
+              rangee.scrollLeft = gauche - 24;
+            }
+          }
+        </script>
+
+        <div class="place" aria-hidden="true">
+          <Trousseau eager>
+            {metiers.map((m, i) => (
+              <div class:list={["pend", m.id]} style={`--rang:${i}`}>
+                <Etiquette couleur={couleur[m.id]} eager>
+                  <Photo
+                    class="vue"
+                    src={vues[m.id].photo}
+                    alt=""
+                    widths={[400, 800]}
+                    sizes="320px"
+                    style={`object-position:${vues[m.id].x} 50%`}
+                    loading="eager"
+                  />
+                  <span class="nom">{court[m.id]}</span>
+                </Etiquette>
+              </div>
+            ))}
+          </Trousseau>
+        </div>
+
+        <div class="cas-pile">
+          {situations.map((s) => (
+            <div class="cas" data-cas={s.id}>
+              <ol class="etapes" aria-label={s.titre}>
+                {s.etapes.map((e) => (
+                  <li class={e.id}>
+                    <span class="num" aria-label={court[e.id]}>
+                      {numero[e.id]}
+                    </span>
+                    {f(e.fait)}
+                  </li>
+                ))}
+              </ol>
+              <div class="actions" data-bouton-haut>
+                <a class="bouton" href={devisPour(s.etapes.map((e) => e.id))}>
+                  Demander un devis pour ce cas
+                </a>
+              </div>
+            </div>
+          ))}
+          <div class="cas" data-cas="sais-pas">
+            <p class="contexte">
+              {f("Envoyez quelques photos prises au téléphone : nous vous disons quoi demander, et dans quel ordre.")}
+            </p>
+            <div class="actions" data-bouton-haut>
+              <a class="bouton" href="/#contact">
+                Envoyer des photos
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail" aria-labelledby="detail-titre">
+        <div class="tete">
+          <h2 id="detail-titre" data-reveal="titre">
+            Ce que comprend chaque service
+          </h2>
+          <p>{f("Numérotés dans l'ordre où ils passent. Chacun se commande seul.")}</p>
+        </div>
+        <ol class="rangees">
+          {metiers.map((m) => {
+            const d = details[m.id];
+            return (
+              <li class:list={["rangee", m.id]} id={m.id} data-reveal="carte">
+                <div class="porte">
+                  <Etiquette couleur={couleur[m.id]} sizes="220px" eager>
+                    <Photo
+                      class="vue"
+                      src={rangees[m.id].src}
+                      alt={rangees[m.id].alt}
+                      widths={[400, 800]}
+                      sizes="220px"
+                      style={`object-position:${rangees[m.id].x} 50%`}
+                      loading="eager"
+                    />
+                    <span class="nom">
+                      <span class="n">{numero[m.id]}</span>
+                      {court[m.id]}
+                    </span>
+                  </Etiquette>
+                </div>
+                <div class="contenu">
+                  <div class="titre">
+                    <h3>
+                      {pages.has(m.page) ? (
+                        <a class="titre-lien" href={m.page}>
+                          {m.nom}
+                        </a>
+                      ) : (
+                        m.nom
+                      )}
+                    </h3>
+                    <p class="promesse">{f(d.promesse)}</p>
+                  </div>
+                  <div class="compris">
+                    <p class="libelle">Ce qui est compris</p>
+                    <ul>
+                      {d.compris.map((c) => (
+                        <li>{f(c)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="conditions">
+                    {d.horsCadre && (
+                      <p>
+                        <strong>Pas compris&nbsp;:</strong> {f(d.horsCadre)}
+                      </p>
+                    )}
+                    <p>
+                      <strong>Le prix dépend de&nbsp;:</strong>{" "}
+                      {f(d.prixDepend.charAt(0).toLowerCase() + d.prixDepend.slice(1))}
+                    </p>
+                  </div>
+                  <div class="pied">
+                    <div class="tarif">
+                      <p class="prix">
+                        <span class="des">À partir de</span>
+                        <strong>{euros(tarifs[m.id].des)}</strong>
+                      </p>
+                      <p class="suite">{f(tarifs[m.id].unite)}</p>
+                      {tarifs[m.id].repere && <p class="suite">{f(tarifs[m.id].repere!)}</p>}
+                    </div>
+                    <a class="bouton blanc" href={devisPour([m.id])}>
+                      Devis pour ce service
+                    </a>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p class="mention">{f(mentionTarifs)}</p>
+      </section>
+
+      <Questions titre="Avant de demander un devis" questions={questions.map((x) => [f(x.q), f(x.r)])}>
+        <p class="autre">
+          {f("Une autre question ? Appelez-nous au")}{" "}
+          <a class="lien" href={contactLinks.phone}>
+            {site.phone.display}
+          </a>
+          .
+        </p>
+      </Questions>
+
+      <Appel />
+    </main>
+    <Pied racine="/" />
+  </body>
+</html>
+
+<script>
+  // A choice picked while half hidden slides fully into the row.
+  const rangee = document.querySelector<HTMLElement>(".choisir .choix");
+  rangee?.addEventListener("change", (e) => {
+    const label = (e.target as HTMLElement).closest("label");
+    if (!label) return;
+    const x = label.getBoundingClientRect().left - rangee.getBoundingClientRect().left + rangee.scrollLeft;
+    const debut = x - 24;
+    const fin = x + label.offsetWidth + 44 - rangee.clientWidth;
+    const gauche = Math.min(Math.max(rangee.scrollLeft, fin), debut);
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rangee.scrollTo({ left: gauche, behavior: calme ? "auto" : "smooth" });
+  });
+</script>
+
+<style>
+  .vidage {
+    --c: var(--orange);
+  }
+  .travaux {
+    --c: var(--bleu);
+  }
+  .nettoyage {
+    --c: var(--violet);
+    --sur: #fff;
+  }
+  .jardin {
+    --c: var(--vert);
+  }
+
+  /* Top: the visitor picks a situation, the bunch keeps only the tags it needs. */
+  .haut {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    /* The spacer rows take the height the bunch adds, so the text stays together and centred. */
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas:
+      ". place"
+      "dire place"
+      "choisir place"
+      "cas place"
+      ". place";
+    gap: 22px clamp(32px, 4vw, 72px);
+    min-height: 800px;
+    padding: 44px var(--marge) 48px;
+    background: var(--lavande);
+  }
+  .dire {
+    grid-area: dire;
+    display: grid;
+    gap: 16px;
+  }
+  .zone {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  .gros {
+    display: block;
+    font-size: clamp(38px, 3.2vw, 54px);
+    line-height: 1.04;
+  }
+  .choisir {
+    grid-area: choisir;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  .choisir legend {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  /* One row that scrolls sideways; it runs past the column edge so a cut choice shows there is more. */
+  .choisir .choix {
+    flex-wrap: nowrap;
+    margin: -3px -24px;
+    padding: 7px 44px 7px 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 24px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 40px), transparent);
+  }
+  .choisir .choix::-webkit-scrollbar {
+    display: none;
+  }
+  .choisir .choix label {
+    flex: none;
+    min-height: 44px;
+    padding: 0 16px;
+    background: #fff;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  .choisir .choix label:hover {
+    background: var(--pale);
+  }
+  .choisir .choix label:has(:checked) {
+    background: var(--encre);
+  }
+  .cas-pile {
+    grid-area: cas;
+    display: grid;
+    min-width: 0;
+  }
+  .cas {
+    grid-area: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 6px;
+    visibility: hidden;
+  }
+  .haut:has([value="fin-de-bail"]:checked) [data-cas="fin-de-bail"],
+  .haut:has([value="succession"]:checked) [data-cas="succession"],
+  .haut:has([value="vente"]:checked) [data-cas="vente"],
+  .haut:has([value="sais-pas"]:checked) [data-cas="sais-pas"] {
+    visibility: visible;
+  }
+  .cas > :not(.actions) {
+    max-width: 34em;
+  }
+  .contexte {
+    color: var(--gris);
+    font-size: 17px;
+  }
+  .etapes {
+    display: grid;
+    gap: 7px;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .etapes li {
+    display: flex;
+    gap: 12px;
+    align-items: start;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--sur, var(--encre));
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .cas .actions {
+    padding-top: 8px;
+  }
+
+  .place {
+    grid-area: place;
+    position: relative;
+    align-self: stretch;
+    min-height: 640px;
+  }
+  .place :global(.trousseau) {
+    top: 150px;
+    left: 50%;
+    scale: var(--e, 0.52);
+  }
+  .haut:has([value="vente"]:checked) .place :global(.trousseau),
+  .haut:has([value="sais-pas"]:checked) .place :global(.trousseau) {
+    left: 40%;
+  }
+  .place {
+    --taille: 1.55;
+  }
+  .pend {
+    scale: var(--taille);
+    /* Close to the middle so every tag's own ring passes through the big one; the tags fan out by angle. */
+    --pas: calc(58px * var(--ecart, 1));
+    --angle: 19deg;
+    transition:
+      opacity 0.35s var(--ease-out),
+      left 0.5s var(--ease-out),
+      top 0.5s var(--ease-out),
+      rotate 0.5s var(--ease-out);
+  }
+  .pend > :global(.etiquette-cle) {
+    transform-origin: 50% 4%;
+  }
+  .haut:has([value="fin-de-bail"]:checked),
+  .haut:has([value="succession"]:checked) {
+    .pend {
+      --k: 0;
+      --k2: 0;
+    }
+  }
+  .haut:has([value="fin-de-bail"]:checked) {
+    .vidage {
+      --k: -1;
+      --k2: 1;
+    }
+    .nettoyage {
+      --k: 1;
+      --k2: 1;
+    }
+    .jardin {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  .haut:has([value="succession"]:checked) {
+    .vidage {
+      --k: -1;
+      --k2: 1;
+    }
+    .jardin {
+      --k: 1;
+      --k2: 1;
+    }
+    .travaux {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  .haut:has([value="vente"]:checked),
+  .haut:has([value="sais-pas"]:checked) {
+    .pend {
+      --ecart: 1.05;
+    }
+    .vidage {
+      --k: -1.5;
+      --k2: 1.5;
+    }
+    .travaux {
+      --k: -0.5;
+      --k2: 0.5;
+    }
+    .nettoyage {
+      --k: 0.5;
+      --k2: 0.5;
+    }
+    .jardin {
+      --k: 1.5;
+      --k2: 1.5;
+    }
+  }
+  .place :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .place :global(.papier) {
+    background: #fff;
+  }
+  .place .nom {
+    position: relative;
+    padding: 13px 14px 12px;
+    background: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* Each service: its tag carries the photo, the number and the colour; the text says what is included. */
+  .detail {
+    padding: clamp(64px, 6.4vw, 104px) 0 0;
+  }
+  .tete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px 32px;
+    margin-bottom: 32px;
+    padding: 0 var(--marge);
+  }
+  .tete p {
+    color: var(--gris);
+  }
+  .rangees {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rangee {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: clamp(28px, 3.4vw, 56px);
+    align-items: center;
+    padding: 34px clamp(28px, 3.4vw, 56px);
+    border-radius: var(--coin);
+    background: var(--pale);
+  }
+  .porte {
+    justify-self: center;
+    width: 200px;
+    rotate: -3deg;
+  }
+  .rangee:nth-child(even) .porte {
+    rotate: 2.5deg;
+  }
+  .porte :global(.etiquette-cle) {
+    --ombre: 12px;
+  }
+  .porte :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .porte .nom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 8px 8px;
+    background: #fff;
+    font-size: 16px;
+    white-space: nowrap;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .n {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--sur, var(--encre));
+    font-size: 13px;
+  }
+  .contenu {
+    display: grid;
+    gap: 22px;
+  }
+  .titre {
+    display: grid;
+    gap: 6px;
+  }
+  .titre h3 {
+    font-size: clamp(28px, 2.3vw, 36px);
+  }
+  .promesse {
+    color: var(--gris);
+    font-size: 19px;
+  }
+  .libelle {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .compris ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .compris li {
+    position: relative;
+    padding-left: 32px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .compris li::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--c);
+  }
+  .compris li::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    width: 5px;
+    height: 9px;
+    border: solid var(--sur, var(--encre));
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+  }
+  .conditions {
+    display: grid;
+    gap: 4px;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .conditions strong {
+    color: var(--encre);
+    font-weight: 500;
+  }
+  .pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px 32px;
+    padding-top: 6px;
+  }
+  .prix {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+  }
+  .des {
+    flex-basis: 100%;
+    color: var(--gris);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .prix strong {
+    font-size: clamp(36px, 3vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .tarif {
+    display: grid;
+    gap: 6px;
+  }
+  .suite {
+    max-width: 34em;
+    color: var(--gris);
+    font-size: 16px;
+  }
+  .mention {
+    margin-top: 18px;
+    padding: 0 var(--marge);
+    color: var(--gris);
+    font-size: 15px;
+  }
+
+  .autre {
+    color: var(--gris);
+    font-size: 17px;
+  }
+  .autre a {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1500px) {
+    .cas > :not(.actions) {
+      max-width: 29em;
+    }
+    .place :global(.trousseau) {
+      --e: 0.5;
+      top: 138px;
+    }
+  }
+  @media (max-width: 1200px) {
+    .haut {
+      min-height: 0;
+    }
+    .place :global(.trousseau) {
+      --e: 0.42;
+      top: 125px;
+    }
+    .pend {
+      --pas: calc(56px * var(--ecart, 1));
+    }
+    .place {
+      min-height: 520px;
+    }
+    .rangee {
+      grid-template-columns: 180px minmax(0, 1fr);
+    }
+    .porte {
+      width: 170px;
+    }
+    .compris ul {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 900px) {
+    .haut:has([value="vente"]:checked) .place :global(.trousseau),
+    .haut:has([value="sais-pas"]:checked) .place :global(.trousseau) {
+      left: 50%;
+    }
+    .haut {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas:
+        "dire"
+        "place"
+        "choisir"
+        "cas";
+      gap: 20px;
+      padding: 22px 18px 18px;
+    }
+    .place {
+      min-height: 0;
+      height: 340px;
+      margin: -6px -18px 0;
+    }
+    .place :global(.trousseau) {
+      --e: 0.28;
+      top: 72px;
+    }
+    .pend {
+      --pas: calc(54px * var(--ecart, 1));
+      --angle: 19deg;
+    }
+    .zone {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .gros {
+      font-size: clamp(32px, 9vw, 52px);
+    }
+    .choisir .choix {
+      gap: 6px;
+      margin-inline: -18px;
+      padding-inline: 18px 40px;
+      scroll-padding-inline: 18px;
+    }
+    .choisir .choix label {
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 16px;
+    }
+    .cas {
+      display: none;
+      padding-top: 0;
+    }
+    .haut:has([value="fin-de-bail"]:checked) [data-cas="fin-de-bail"],
+    .haut:has([value="succession"]:checked) [data-cas="succession"],
+    .haut:has([value="vente"]:checked) [data-cas="vente"],
+    .haut:has([value="sais-pas"]:checked) [data-cas="sais-pas"] {
+      display: flex;
+    }
+    .cas .actions {
+      gap: 8px;
+    }
+    .cas .actions .bouton {
+      flex: 1 1 100%;
+      gap: 8px;
+      min-height: 54px;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+    .cas .actions .bouton::before {
+      width: 12px;
+      height: 12px;
+    }
+    .tete {
+      display: grid;
+      padding: 0 12px;
+    }
+    .mention {
+      padding: 0 12px;
+    }
+    .rangee {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 26px 18px 18px;
+      border-radius: var(--coin);
+    }
+    .porte {
+      width: 160px;
+    }
+    .porte .nom {
+      gap: 4px;
+      padding: 8px 4px 7px;
+      font-size: 13px;
+    }
+    .n {
+      width: 21px;
+      height: 21px;
+      font-size: 12px;
+    }
+    .pied {
+      display: grid;
+      justify-content: stretch;
+    }
+  }
+  @media (max-width: 420px) {
+    .cas .actions .bouton {
+      gap: 7px;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+    .place :global(.trousseau) {
+      --e: 0.26;
+    }
+    .pend {
+      --pas: calc(52px * var(--ecart, 1));
+    }
+  }
+</style>

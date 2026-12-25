@@ -6,17 +6,20 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import { defaultLocale, site, t, type Locale } from "../data/site";
 import { localePrefix, locales } from "./config";
 import { ui } from "./ui";
+import { preview } from "../lib/env";
 
 export type PageRef =
   | { kind: "home" }
   | { kind: "services" }
+  | { kind: "agences" }
   | { kind: "service"; service: string }
   | { kind: "local"; commune: string; service: string }
   | { kind: "blog" }
   | { kind: "post"; post: string }
   | { kind: "contact" }
   | { kind: "legal" }
-  | { kind: "privacy" };
+  | { kind: "privacy" }
+  | { kind: "terms" };
 
 export type Alternates = Partial<Record<Locale, string>>;
 
@@ -61,11 +64,11 @@ export const communeById = (id: string) => site.communes.find((c) => c.id === id
 
 export const postId = (p: Post) => split(p.id)[1];
 
-/** Published articles in a language, in blog order: forced positions first, then newest first. Drafts in dev only. */
+/** Published articles in a language, in blog order: forced positions first, then newest first. Drafts in dev and on a mockup only. */
 export async function postsIn(locale: Locale): Promise<Post[]> {
   const posts = await getCollection(
     "posts",
-    (p) => split(p.id)[0] === locale && (import.meta.env.DEV || !p.data.draft),
+    (p) => split(p.id)[0] === locale && (import.meta.env.DEV || preview || !p.data.draft),
   );
   return posts.sort(
     (a, b) =>
@@ -91,6 +94,8 @@ function pathFor(ref: PageRef, locale: Locale, services: Service[], posts: Post[
       return prefix || "/";
     case "services":
       return `${prefix}/${slugs.services}`;
+    case "agences":
+      return `${prefix}/${slugs.agences}`;
     case "service":
       return `${prefix}/${slugs.services}/${serviceSlug(ref.service)}`;
     case "local":
@@ -105,6 +110,8 @@ function pathFor(ref: PageRef, locale: Locale, services: Service[], posts: Post[
       return `${prefix}/${slugs.legal}`;
     case "privacy":
       return `${prefix}/${slugs.privacy}`;
+    case "terms":
+      return `${prefix}/${slugs.terms}`;
   }
 }
 
@@ -131,6 +138,8 @@ async function build(): Promise<Route[]> {
     const refs: PageRef[] = [
       { kind: "home" },
       { kind: "services" },
+      // Written in French only.
+      ...(locale === "fr" ? [{ kind: "agences" } as PageRef] : []),
       ...services.map((s): PageRef => ({ kind: "service", service: serviceId(s) })),
       ...(await localTextsIn(locale))
         .filter((l) => communeById(l.data.commune) && ids.has(l.data.service))
@@ -142,6 +151,7 @@ async function build(): Promise<Route[]> {
       { kind: "contact" },
       { kind: "legal" },
       { kind: "privacy" },
+      { kind: "terms" },
     ];
     for (const ref of refs) all.push({ key: keyOf(ref), locale, path: pathFor(ref, locale, services, posts), ref });
   }

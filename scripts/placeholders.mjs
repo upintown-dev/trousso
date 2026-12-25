@@ -7,7 +7,17 @@ import { loadEnv } from "vite";
 const env = loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), "");
 if (env.PUBLIC_PREVIEW === "true") process.exit(0);
 
-const MARKERS = [/\bFAKE\b/, /Texte d'exemple/i, /Voorbeeldtekst/i, /Example text/i, /Sample text/i, /example\.com/i];
+// <Provisoire> wraps an invented passage, "[… à confirmer]" an invented figure: both wait for the client.
+const MARKERS = [
+  /\bFAKE\b/,
+  /<Provisoire\b/,
+  /\[[^\]\n]*à confirmer\]/,
+  /Texte d'exemple/i,
+  /Voorbeeldtekst/i,
+  /Example text/i,
+  /Sample text/i,
+  /example\.com/i,
+];
 const TEXT = /\.(astro|ts|mjs|js|md|mdx|json|css|svg|txt|html)$/;
 
 function* files(dir) {
@@ -18,17 +28,27 @@ function* files(dir) {
   }
 }
 
+// In the legal texts, any [bracket] still to fill, except the values that come from site.json (its "fake" list covers them).
+const LEGAL_BLANK =
+  /(?<!TVA )\[(?!(?:forme juridique|adresse|BCE|e-mail|téléphone|responsable|adresse du site|conditions générales, article 13|www\.autoriteprotectiondonnees\.be)\])[^\]\n]+\]/;
+
 const found = [];
 for (const root of ["src", "public"]) {
   for (const file of files(root)) {
+    if (file.endsWith("site.json")) continue;
     readFileSync(file, "utf8")
       .split("\n")
       .forEach((line, i) => {
-        if (MARKERS.some((m) => m.test(line)))
+        const legal = file.startsWith(join("src", "legal")) && LEGAL_BLANK.test(line);
+        if (legal || MARKERS.some((m) => m.test(line)))
           found.push(`${relative(".", file)}:${i + 1}  ${line.trim().slice(0, 100)}`);
       });
   }
 }
+
+const facts = JSON.parse(readFileSync("src/data/site.json", "utf8"));
+for (const path of facts.fake ?? [])
+  found.push(`src/data/site.json  "${path}" est encore une valeur d'exemple (liste "fake")`);
 
 const site = env.SITE_URL ?? "";
 if (!site || /example\.com/i.test(site)) found.unshift(`SITE_URL: "${site}" (the client's domain is required)`);

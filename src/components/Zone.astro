@@ -2,6 +2,7 @@
 import { getEntry } from "astro:content";
 import Icon from "./ui/Icon.astro";
 import Section from "./Section.astro";
+import ZoneMap from "./ZoneMap.astro";
 import { site, t, type Locale } from "../data/site";
 import { ui } from "../i18n/ui";
 import { communeById, routes } from "../i18n/routes";
@@ -17,13 +18,6 @@ const pageLinks = await Promise.all(
     return { href: r.path, label: entry?.data.title ?? t(communeById(ref.commune)!.name, locale) };
   }),
 );
-// Brussels street plates carry both names: the page's language first, the other one under it when it differs.
-const other = locale === "nl" ? "fr" : "nl";
-const names = site.communes.map((c) => {
-  const main = t(c.name, locale);
-  const second = c.name[other];
-  return { id: c.id, main, second: second && second !== main ? second : undefined, postalCode: c.postalCode };
-});
 ---
 
 <Section
@@ -34,18 +28,7 @@ const names = site.communes.map((c) => {
   tone="paper"
   zone="zone"
 >
-  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-reveal>
-    {names.map((n) => (
-      <li class="plate grid min-h-20 content-center rounded-control bg-sign px-4 py-3 text-on-sign">
-        <span class="display-face text-lead leading-tight">{n.main}</span>
-        {n.second && (
-          <span class="text-small opacity-85" lang={other}>
-            {n.second}
-          </span>
-        )}
-      </li>
-    ))}
-  </ul>
+  <ZoneMap locale={locale} />
   {pageLinks.length > 0 && (
     <div class="mt-12">
       <h3 class="text-title font-bold">{s.zone.pages}</h3>

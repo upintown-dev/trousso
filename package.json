@@ -8,15 +8,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/placeholders.mjs && astro build",
+    "build": "node scripts/hardcoded.mjs && node scripts/placeholders.mjs && astro build",
     "preview": "astro preview",
     "start": "node server.mjs",
-    "check": "astro check",
+    "check": "node scripts/hardcoded.mjs && astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:links": "docker run --rm --network host lycheeverse/lychee@sha256:1aaa191f3f39831cdae1bcdcb158030b3ccbc038cc8d31c0d399b42360e5d26f --no-progress --include-fragments --exclude google.com/maps --exclude g.page/ ${BASE_URL:-http://localhost:4321}/",
     "check:a11y": "node scripts/a11y.mjs",
-    "check:placeholders": "node scripts/placeholders.mjs"
+    "check:placeholders": "node scripts/placeholders.mjs",
+    "check:data": "node scripts/hardcoded.mjs"
   },
   "dependencies": {
     "@astrojs/node": "11.1.14",

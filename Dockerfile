@@ -1,4 +1,4 @@
-# Build: static pages + Node server for the contact form, /review, /api/health and the 404.
+# Build: static pages + Node server for the contact form, /review and /api/health. server.mjs redirects old URLs.
 FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

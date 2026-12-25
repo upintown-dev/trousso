@@ -1,0 +1,219 @@
+---
+import Symbole from "../../assets/logo/trousso-symbole.svg";
+import { contactLinks, site } from "../../data/site";
+
+// Only what a visitor looks for: the services, the prices, the answers.
+// `questions`: the page has its own questions; otherwise the link goes to those of the home page.
+const { racine = "", questions = true } = Astro.props as { racine?: string; questions?: boolean };
+const ici = Astro.url.pathname.replace(/\/$/, "");
+// A service page keeps "Services" marked in the menu.
+const actuel = (vers: string) => (vers === ici ? "page" : ici.startsWith(vers + "/") ? "true" : undefined);
+
+const liens = [
+  { texte: "Services", vers: "/services" },
+  { texte: "Agences", vers: "/agences" },
+  { texte: "Tarifs", vers: racine + "#offre" },
+  { texte: "Questions", vers: questions ? "#questions" : racine + "#questions" },
+];
+---
+
+<header class="entete">
+  <a href={racine || "#haut"} class="marque">
+    <Symbole class="symbole" aria-hidden="true" />
+    trousso
+  </a>
+  <nav aria-label="Menu principal">
+    {liens.map((l) => (
+      <a href={l.vers} aria-current={actuel(l.vers)}>
+        {l.texte}
+      </a>
+    ))}
+  </nav>
+  <a href={contactLinks.phone} class="tel">
+    {site.phone.display}
+  </a>
+  <a href={racine + "#contact"} class="bouton devis">
+    Demander un devis
+  </a>
+  <details>
+    <summary>Menu</summary>
+    <div>
+      {liens.map((l) => (
+        <a href={l.vers} aria-current={actuel(l.vers)}>
+          {l.texte}
+        </a>
+      ))}
+      <a href={racine + "#contact"}>Demander un devis</a>
+      <a href={contactLinks.phone} class="appel">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M5 4h4l2 5-2.6 1.6a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"></path>
+        </svg>
+        Appeler le {site.phone.display}
+      </a>
+    </div>
+  </details>
+</header>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    height: 80px;
+    margin: 0 calc(var(--bord) * -1);
+    padding: 0 calc(var(--marge) + var(--bord));
+    background: #fff;
+  }
+  .marque {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-right: auto;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .marque:hover {
+    opacity: 0.75;
+  }
+  .symbole {
+    flex: none;
+    width: auto;
+    height: 40px;
+  }
+  nav {
+    display: flex;
+    gap: 32px;
+    font-weight: 500;
+  }
+  nav a {
+    padding: 8px 0;
+    white-space: nowrap;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 2px no-repeat;
+    transition: background-size 0.2s var(--ease-out);
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    background-size: 100% 2px;
+  }
+  .tel {
+    font-weight: 800;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .tel:hover {
+    color: #5b3fd6;
+  }
+  .devis {
+    min-height: 50px;
+    font-size: 17px;
+  }
+  details {
+    display: none;
+  }
+  @media (max-width: 1040px) {
+    .entete {
+      gap: 20px;
+    }
+    nav,
+    .tel {
+      display: none;
+    }
+    details {
+      display: block;
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--pale);
+      font-weight: 500;
+      list-style: none;
+      cursor: pointer;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary:hover {
+      background: var(--lavande);
+    }
+    details div {
+      position: absolute;
+      inset: 80px 0 auto;
+      display: grid;
+      padding: 8px 28px 24px;
+      border-radius: 0 0 var(--coin) var(--coin);
+      background: #fff;
+      box-shadow: 0 24px 40px rgb(33 24 56 / 0.18);
+    }
+    details div a {
+      padding: 12px 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    details div a:hover,
+    details div a[aria-current] {
+      color: #5b3fd6;
+    }
+    /* The call stands apart, in the orange of the floating call button. */
+    details div a.appel {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: var(--orange);
+      color: var(--encre);
+      font-size: 21px;
+    }
+    details div a.appel:hover {
+      color: var(--encre);
+      background: color-mix(in srgb, var(--orange) 88%, #000);
+    }
+    .appel svg {
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linejoin: round;
+    }
+  }
+  @media (max-width: 900px) {
+    .entete {
+      height: 64px;
+      padding: 0 var(--bord) 0 calc(var(--bord) + 18px);
+    }
+    .marque {
+      gap: 8px;
+      font-size: 26px;
+    }
+    .symbole {
+      height: 34px;
+    }
+    .devis {
+      display: none;
+    }
+    details div {
+      inset: 64px 0 auto;
+    }
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".entete details")!;
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (menu.open = false)));
+  addEventListener("keydown", (e) => e.key === "Escape" && (menu.open = false));
+  addEventListener("pointerdown", (e) => menu.contains(e.target as Node) || (menu.open = false));
+</script>

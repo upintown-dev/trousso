@@ -21,11 +21,13 @@ const s = ui[locale];
     <Icon name="phone" class="size-5" />
     <span class="tabular-nums">{site.phone.display}</span>
   </a>
-  <a
-    href={contactLinks.whatsapp(locale)}
-    class="pressable plate grid min-h-13 min-w-13 place-items-center rounded-control bg-whatsapp px-4 text-on-whatsapp [--plate-rule:var(--color-whatsapp-rule)]"
-    aria-label={s.cta.whatsapp}
-  >
-    <Icon name="whatsapp" class="size-6" />
-  </a>
+  {site.whatsapp && (
+    <a
+      href={contactLinks.whatsapp(locale)!}
+      class="pressable plate grid min-h-13 min-w-13 place-items-center rounded-control bg-whatsapp px-4 text-on-whatsapp [--plate-rule:var(--color-whatsapp-rule)]"
+      aria-label={s.cta.whatsapp}
+    >
+      <Icon name="whatsapp" class="size-6" />
+    </a>
+  )}
 </nav>

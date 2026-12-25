@@ -142,7 +142,7 @@ export function customerEmail(r: ContactRequest) {
         paragraph(`<strong>${esc(f(c.yourRequest))}</strong>`),
         r.serviceLabel ? details([[esc(f(c.service)), esc(r.serviceLabel)]]) : "",
         quote(multiline(r.message)),
-        `<div style="margin-top:24px">${button(esc(c.callUs(site.phone.display)), contactLinks.phone)}${button("WhatsApp", contactLinks.whatsapp(r.locale), "light")}</div>`,
+        `<div style="margin-top:24px">${button(esc(c.callUs(site.phone.display)), contactLinks.phone)}${site.whatsapp ? button("WhatsApp", contactLinks.whatsapp(r.locale)!, "light") : ""}</div>`,
         paragraph(esc(f(c.faster))),
       ].join(""),
       note: esc(f(c.note)),

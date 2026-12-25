@@ -1,0 +1,78 @@
+---
+import Photo from "../../components/ui/Photo.astro";
+import Marque from "./Marque.astro";
+import type { Post } from "../../i18n/routes";
+import { jour, minutes, serviceDe } from "./articles";
+import { frenchSpacing as f } from "../../lib/typography";
+
+const { post, url, titre = "h3" } = Astro.props as { post: Post; url: string; titre?: "h2" | "h3" };
+const s = serviceDe(post);
+const Titre = titre;
+---
+
+<article class="carte carte-lien">
+  <div class="cadre">
+    {post.data.cover && (
+      <Photo
+        src={post.data.cover}
+        alt={post.data.coverAlt ?? ""}
+        widths={[480, 800]}
+        sizes="(max-width: 700px) 86vw, 30vw"
+      />
+    )}
+  </div>
+  {s && <Marque couleur={s.couleur} nom={s.court} />}
+  <Titre>
+    <a class="titre-lien" href={url}>
+      {f(post.data.title)}
+    </a>
+  </Titre>
+  <p class="extrait">{f(post.data.excerpt)}</p>
+  <p class="meta">
+    {jour(post.data.date)} · {minutes(post)} min de lecture
+  </p>
+</article>
+
+<style>
+  .carte {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .cadre {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 6px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--pale);
+  }
+  .cadre :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.5s var(--ease-out);
+  }
+  .carte:hover .cadre :global(img) {
+    scale: 1.03;
+  }
+  .carte :is(h2, h3) {
+    font-size: 23px;
+    line-height: 1.22;
+  }
+  .extrait {
+    color: var(--gris);
+    font-size: 17px;
+  }
+  .meta {
+    margin-top: auto;
+    color: var(--gris);
+    font-size: 15px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cadre :global(img) {
+      transition: none;
+    }
+  }
+</style>

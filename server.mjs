@@ -4,6 +4,10 @@ import http from "node:http";
 // Use the standalone handler (pages and static files) without letting it start its own server.
 process.env.ASTRO_NODE_AUTOSTART = "disabled";
 const { handler } = await import("./dist/server/entry.mjs");
+const { readFile } = await import("node:fs/promises");
+
+// Old URLs of the client's previous site (src/data/redirects.ts), written to this file by the build.
+const redirects = JSON.parse(await readFile(new URL("./dist/client/redirects.json", import.meta.url), "utf8"));
 
 const HOST = process.env.HOST ?? "0.0.0.0";
 const PORT = Number(process.env.PORT ?? 4321);
@@ -19,6 +23,12 @@ function cacheControl(path) {
 http
   .createServer((req, res) => {
     const path = (req.url ?? "/").split("?")[0];
+    const target = redirects[path.replace(/(.)\/$/, "$1")];
+    if (target) {
+      res.writeHead(301, { Location: target });
+      res.end();
+      return;
+    }
     const cache = cacheControl(path);
     if (cache) res.setHeader("Cache-Control", cache);
     res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");

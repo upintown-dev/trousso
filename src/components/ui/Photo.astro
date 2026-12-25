@@ -1,0 +1,11 @@
+---
+import { Picture } from "astro:assets";
+import type { ComponentProps } from "astro/types";
+
+type Props = ComponentProps<typeof Picture>;
+const props = Astro.props;
+// The fallback src is the largest width asked for, never the full-size original.
+const attributes = { ...props, width: props.widths ? Math.max(...props.widths) : props.width } as Props;
+---
+
+<Picture formats={["avif"]} fallbackFormat="webp" pictureAttributes={{ style: "display: contents" }} {...attributes} />

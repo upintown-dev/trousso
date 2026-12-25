@@ -1,0 +1,24 @@
+---
+import "../sections/accueil/accueil.css";
+import Tete from "../sections/accueil/Tete.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <Tete title={title} description={description} partage="accueil" />
+  </head>
+  <body class="accueil">
+    <slot />
+    <script>
+      import "../sections/accueil/choix";
+      import "../sections/accueil/mouvement";
+    </script>
+  </body>
+</html>

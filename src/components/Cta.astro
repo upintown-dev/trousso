@@ -2,7 +2,7 @@
 import Button from "./ui/Button.astro";
 import CallPlate from "./ui/CallPlate.astro";
 import Icon from "./ui/Icon.astro";
-import { contactLinks, type Locale } from "../data/site";
+import { contactLinks, site, type Locale } from "../data/site";
 import { ui } from "../i18n/ui";
 import { href } from "../i18n/routes";
 import { frenchSpacing } from "../lib/typography";
@@ -24,10 +24,12 @@ const s = ui[locale];
       <div class="grid gap-3">
         <CallPlate locale={locale} inverse />
         <div class="grid gap-3 min-[480px]:grid-cols-[auto_1fr]">
-          <Button href={contactLinks.whatsapp(locale)} size="lg" variant="whatsapp">
-            <Icon name="whatsapp" />
-            {s.cta.whatsapp}
-          </Button>
+          {site.whatsapp && (
+            <Button href={contactLinks.whatsapp(locale)!} size="lg" variant="whatsapp">
+              <Icon name="whatsapp" />
+              {s.cta.whatsapp}
+            </Button>
+          )}
           <Button href={await href({ kind: "contact" }, locale)} size="lg" variant="inverse" data-quote>
             {s.cta.quote}
           </Button>

@@ -1,0 +1,87 @@
+---
+import Photo from "../ui/Photo.astro";
+import anneau from "../../assets/images/anneau-acier.png";
+import cle from "../../assets/images/cle-nickel.png";
+
+interface Props {
+  class?: string;
+  eager?: boolean;
+  /** Where the ring passes in front of the tags' own rings, in the ring image's pixels. */
+  croisements?: [number, number][];
+}
+const { class: classe, eager = false, croisements = [] } = Astro.props;
+const masque = [
+  ...croisements.map(([x, y]) => `radial-gradient(circle 29px at ${x}px ${y}px, #000 97%, transparent) no-repeat`),
+  "linear-gradient(#000 82%, transparent) 280px 120px / 88px 147px no-repeat",
+].join(", ");
+const loading = eager ? "eager" : "lazy";
+---
+
+<div class:list={["trousseau", classe]}>
+  <Photo class="anneau" src={anneau} alt="" width={420} densities={[1, 2]} loading={loading} />
+  <slot />
+  <Photo class="cle" src={cle} alt="" width={263} densities={[1, 2]} loading={loading} />
+  <Photo
+    class="anneau devant"
+    src={anneau}
+    alt=""
+    width={420}
+    densities={[1, 2]}
+    loading={loading}
+    style={`mask:${masque}`}
+  />
+</div>
+
+<style is:global>
+  .trousseau {
+    /* One light for the whole bunch, above and a little to the left. */
+    --lumiere: 10deg;
+    --ombre: 5px;
+    position: absolute;
+    /* One shadow on the wall for the whole bunch: where pieces overlap, it does not get darker. */
+    filter: drop-shadow(calc(sin(var(--lumiere)) * 16px) calc(cos(var(--lumiere)) * 16px) 16px rgb(33 24 56 / 0.2));
+    width: 0;
+    transform-origin: 0 0;
+  }
+  .trousseau .anneau {
+    position: absolute;
+    top: -206px;
+    left: -184px;
+    width: 368px;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+  .trousseau .pend {
+    position: absolute;
+    width: 318px;
+    margin-left: -159px;
+    transform-origin: 50% 4%;
+    /* --k: the tag's place from the middle of the ring (-1.5, -0.5, 0, 0.5…), --k2: its absolute value. */
+    top: calc(96px - var(--k2, 0) * 36px);
+    left: calc(var(--k, 0) * var(--pas, 100px));
+    z-index: calc(10 - var(--k2, 0) * 2);
+    --tourne: calc(1.5deg - var(--k, 0) * var(--angle, 17deg));
+    rotate: calc(var(--tourne) + var(--chute, 0deg));
+  }
+  .trousseau .anneau.devant {
+    z-index: 20;
+  }
+  .trousseau .cle {
+    position: absolute;
+    top: -10px;
+    left: 59px;
+    width: 190px;
+    height: auto;
+    max-width: none;
+    transform-origin: 50% 14%;
+    z-index: 20;
+    --tourne-cle: -62deg;
+    rotate: var(--tourne-cle);
+    filter: drop-shadow(
+      calc(sin(var(--lumiere) + var(--tourne-cle)) * var(--ombre))
+        calc(cos(var(--lumiere) + var(--tourne-cle)) * var(--ombre)) var(--ombre) rgb(33 24 56 / 0.2)
+    );
+    pointer-events: none;
+  }
+</style>

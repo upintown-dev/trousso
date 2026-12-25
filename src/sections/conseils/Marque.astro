@@ -1,0 +1,37 @@
+---
+// The paper tag of the home agenda, small and in the service colour (or white on lavande): it names what follows.
+const { couleur, nom } = Astro.props as { couleur: string; nom: string };
+// White on violet only: the other colours keep the ink, AA on each.
+const texte = couleur === "violet" ? "#fff" : "var(--encre)";
+---
+
+<span class="marque" style={`--c: ${couleur === "blanc" ? "#fff" : `var(--${couleur})`}; --t: ${texte}`}>
+  <span class="oeil" aria-hidden="true"></span>
+  {nom}
+</span>
+
+<style>
+  .marque {
+    --bec: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 14px 7px 13px;
+    border-radius: 0 9px 9px 0;
+    background: var(--c);
+    color: var(--t);
+    clip-path: polygon(var(--bec) 0, 100% 0, 100% 100%, var(--bec) 100%, 0 calc(100% - var(--bec)), 0 var(--bec));
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .oeil {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border: 2.5px solid rgb(33 24 56 / 0.25);
+    border-radius: 50%;
+    background: #fff;
+  }
+</style>

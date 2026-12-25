@@ -1,0 +1,313 @@
+---
+import Symbole from "../../assets/logo/trousso-symbole-blanc.svg";
+import { contactLinks, site } from "../../data/site";
+import Lien from "./Lien.astro";
+import LogoWhatsApp from "./LogoWhatsApp.astro";
+import { services } from "./services";
+import { couleur } from "../services/visuels";
+import { frenchSpacing as f } from "../../lib/typography";
+
+// Reading pages drop the floating contact button: it would sit on the text.
+const { racine = "", flottant = true } = Astro.props as { racine?: string; flottant?: boolean };
+---
+
+<footer class="panneau fond-sombre">
+  <div class="haut-pied">
+    <div class="marque-bloc">
+      <p class="marque">
+        <Symbole class="symbole" aria-hidden="true" />
+        trousso
+      </p>
+      <p class="phrase">{f(`Vide maison, débarras, petits travaux et nettoyage ${site.area.fr}.`)}</p>
+      {site.hours.length > 0 && (
+        <p class="horaires">
+          {site.hours.map((h) => (
+            <span>{f(h.label.fr)}</span>
+          ))}
+        </p>
+      )}
+    </div>
+    <nav class="colonne" aria-labelledby="pied-services">
+      <p id="pied-services" class="titre">
+        Services
+      </p>
+      {services.map((s) => (
+        <Lien vers={s.page} class="lien service">
+          <span class="oeil" style={`--c: var(--${couleur[s.id]})`} aria-hidden="true"></span>
+          {s.nom}
+        </Lien>
+      ))}
+      <Lien vers="/services" class="lien">
+        Tous les services
+      </Lien>
+    </nav>
+    <nav class="colonne" aria-labelledby="pied-trousso">
+      <p id="pied-trousso" class="titre">
+        Trousso
+      </p>
+      <a class="lien" href={racine + "#contact"}>
+        Demander un devis
+      </a>
+      <a class="lien" href="/agences">
+        Agences et gestionnaires
+      </a>
+      <a class="lien" href="/#questions">
+        Questions fréquentes
+      </a>
+      <Lien vers="/blog" class="lien">
+        Blog
+      </Lien>
+    </nav>
+  </div>
+  <div class="bas-pied">
+    <p>
+      © {new Date().getFullYear()} Trousso · BCE {site.legal.companyNumber}
+    </p>
+    <nav class="legal" aria-label="Informations légales">
+      <a class="lien" href="/mentions-legales">
+        Mentions légales
+      </a>
+      <a class="lien" href="/confidentialite">
+        Confidentialité
+      </a>
+      <a class="lien" href="/conditions-generales">
+        Conditions générales
+      </a>
+    </nav>
+  </div>
+</footer>
+{flottant && (
+  <details class="flottant" data-flottant data-cache>
+    <summary aria-label="Nous joindre">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <path d="M5 4h4l2 5-2.6 1.6a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"></path>
+      </svg>
+    </summary>
+    <div>
+      <a href={racine + "#contact"}>Demander un devis</a>
+      <a href={contactLinks.phone}>Appeler</a>
+      {site.whatsapp && (
+        <a class="wa" href={contactLinks.whatsapp("fr")!} target="_blank" rel="noopener">
+          <LogoWhatsApp />
+          WhatsApp
+        </a>
+      )}
+    </div>
+  </details>
+)}
+
+<style>
+  footer {
+    display: grid;
+    gap: 56px;
+    margin: 16px 0;
+    padding: 56px var(--marge) 32px;
+    background: var(--encre);
+    color: #fff;
+  }
+  .haut-pied {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 40px clamp(32px, 4vw, 64px);
+  }
+  .marque-bloc {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+  .marque {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .symbole {
+    flex: none;
+    width: auto;
+    height: 44px;
+  }
+  .phrase {
+    max-width: 22em;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .horaires {
+    display: grid;
+    gap: 2px;
+    color: rgb(255 255 255 / 0.72);
+    font-size: 16px;
+  }
+  .colonne {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+  }
+  .titre {
+    margin-bottom: 10px;
+    color: rgb(255 255 255 / 0.6);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .colonne :global(a) {
+    justify-self: start;
+    padding: 4px 0;
+  }
+  .colonne :global(.service) {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+  }
+  /* The tag's eyelet in each service colour, as on the home agenda. */
+  .oeil {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border: 3px solid var(--c);
+    border-radius: 50%;
+  }
+  .bas-pied {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: center;
+    justify-content: space-between;
+    color: rgb(255 255 255 / 0.72);
+    font-size: 15px;
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+  footer :global(a:hover) {
+    color: var(--orange);
+  }
+  .colonne :global(.bientot) {
+    display: none;
+  }
+  @media (max-width: 1100px) {
+    .haut-pied {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .flottant {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    footer {
+      gap: 40px;
+      margin: 10px 0;
+      padding: 36px 22px 28px;
+    }
+    .haut-pied {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+    .flottant {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+      display: block;
+      transition:
+        opacity 0.2s,
+        visibility 0.2s;
+    }
+    /* Hidden while the visitor reads downwards, so it never sits on the text; back on the way up. */
+    .flottant[data-cache],
+    .flottant[data-lecture]:not([open]) {
+      opacity: 0;
+      visibility: hidden;
+    }
+    summary {
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      margin-left: auto;
+      border-radius: 50%;
+      background: var(--orange);
+      list-style: none;
+      box-shadow: 0 6px 20px rgb(33 24 56 / 0.35);
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    path {
+      fill: none;
+      stroke: var(--encre);
+      stroke-width: 2;
+      stroke-linejoin: round;
+    }
+    .flottant div {
+      position: absolute;
+      right: 0;
+      bottom: 78px;
+      display: grid;
+      gap: 8px;
+    }
+    .flottant div a {
+      padding: 15px 22px;
+      border-radius: 14px;
+      background: var(--encre);
+      color: #fff;
+      font-weight: 500;
+      text-align: center;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgb(33 24 56 / 0.3);
+      transition: background 0.2s;
+    }
+    .flottant div a:hover {
+      background: #3b2f5c;
+    }
+    .flottant div a.wa {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+    .flottant div a.wa :global(svg) {
+      width: 20px;
+      height: 20px;
+      color: var(--whatsapp);
+    }
+    .flottant div a:focus-visible,
+    summary:focus-visible {
+      outline-color: var(--encre);
+      outline-offset: 2px;
+      box-shadow:
+        0 0 0 6px #fff,
+        0 6px 20px rgb(33 24 56 / 0.3);
+    }
+  }
+</style>
+<script>
+  const flottant = document.querySelector<HTMLDetailsElement>("[data-flottant]");
+  if (flottant) {
+    const visibles = new Set<Element>();
+    const zones = document.querySelectorAll("[data-bouton-haut], #contact, footer");
+    const vue = new IntersectionObserver((entrees) => {
+      for (const e of entrees) e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target);
+      flottant.toggleAttribute("data-cache", visibles.size > 0);
+      if (visibles.size) flottant.open = false;
+    });
+    zones.forEach((z) => vue.observe(z));
+    let avant = scrollY;
+    addEventListener(
+      "scroll",
+      () => {
+        const ecart = scrollY - avant;
+        if (Math.abs(ecart) < 12) return;
+        flottant.toggleAttribute("data-lecture", ecart > 0);
+        avant = scrollY;
+      },
+      { passive: true },
+    );
+    flottant.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (flottant.open = false)));
+  }
+</script>
