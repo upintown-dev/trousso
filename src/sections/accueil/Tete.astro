@@ -36,6 +36,8 @@ if (!carte) throw new Error(`No share image "${partage}" in src/sections/partage
 <meta name="description" content={description} />
 <meta name="robots" content={preview ? "noindex, nofollow" : noindex ? "noindex, follow" : "index, follow"} />
 <link rel="canonical" href={adresse} />
+{/* Proves to Google Search Console that trousso.be is ours (property read by Foundry). Remove it and the property is lost. */}
+<meta name="google-site-verification" content="OTHUMC_bcbht8KXjv2XOpHlcW4NhutOtM5p7706gWfY" />
 {versions.length > 1 &&
   versions.map(([code, chemin]) => (
     <link
