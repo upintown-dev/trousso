@@ -1,6 +1,7 @@
 ---
 import Symbole from "../../assets/logo/trousso-symbole-blanc.svg";
 import { contactLinks, site } from "../../data/site";
+import UpInTownCredit from "../../components/UpInTownCredit.astro";
 import Lien from "./Lien.astro";
 import LogoWhatsApp from "./LogoWhatsApp.astro";
 import { formuleDe, servicesDe } from "./services";
@@ -27,6 +28,7 @@ const m = textes({
     mentions: "Mentions légales",
     confidentialite: "Confidentialité",
     conditions: "Conditions générales",
+    sitePar: "Site par",
     joindre: "Nous joindre",
     appeler: "Appeler",
   },
@@ -42,6 +44,7 @@ const m = textes({
     mentions: "Juridische informatie",
     confidentialite: "Privacy",
     conditions: "Algemene voorwaarden",
+    sitePar: "Website door",
     joindre: "Contact opnemen",
     appeler: "Bellen",
   },
@@ -57,6 +60,7 @@ const m = textes({
     mentions: "Legal notice",
     confidentialite: "Privacy",
     conditions: "Terms and conditions",
+    sitePar: "Website by",
     joindre: "Contact us",
     appeler: "Call",
   },
@@ -122,17 +126,20 @@ const liens = {
     <p>
       © {new Date().getFullYear()} Trousso · {m.bce} {site.legal.companyNumber}
     </p>
-    <nav class="legal" aria-label={m.legal}>
-      <a class="lien" href={liens.mentions}>
-        {m.mentions}
-      </a>
-      <a class="lien" href={liens.confidentialite}>
-        {m.confidentialite}
-      </a>
-      <a class="lien" href={liens.conditions}>
-        {m.conditions}
-      </a>
-    </nav>
+    <div class="fin">
+      <nav class="legal" aria-label={m.legal}>
+        <a class="lien" href={liens.mentions}>
+          {m.mentions}
+        </a>
+        <a class="lien" href={liens.confidentialite}>
+          {m.confidentialite}
+        </a>
+        <a class="lien" href={liens.conditions}>
+          {m.conditions}
+        </a>
+      </nav>
+      <UpInTownCredit label={m.sitePar} />
+    </div>
   </div>
 </footer>
 {flottant && (
@@ -237,12 +244,16 @@ const liens = {
     color: rgb(255 255 255 / 0.72);
     font-size: 15px;
   }
+  .fin,
   .legal {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 24px;
   }
-  footer :global(a:hover) {
+  .fin {
+    align-items: center;
+  }
+  footer :global(a:not([href="https://upintown.dev"]):hover) {
     color: var(--orange);
   }
   .colonne :global(.bientot) {
