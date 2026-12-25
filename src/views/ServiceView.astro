@@ -65,7 +65,10 @@ const schema = [
       <script type="application/ld+json" set:html={JSON.stringify(s)} />
     ))}
   </head>
-  <body class="accueil" style={`--c: var(--${couleur[id]})`}>
+  <body
+    class="accueil"
+    style={`--c: var(--${couleur[id]}); --sur-c: ${couleur[id] === "violet" ? "#fff" : "var(--encre)"}`}
+  >
     <Entete racine="/" />
     <main>
       <section class="panneau haut" aria-labelledby="titre-page">
@@ -453,6 +456,7 @@ const schema = [
   }
   .deroule li.fin {
     background: var(--c);
+    color: var(--sur-c);
   }
   .trou {
     position: absolute;

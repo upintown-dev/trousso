@@ -27,6 +27,7 @@ const f = (texte: string) => frenchSpacing(remplir(texte), "fr");
   version={meta.version}
   description={f(`Comment ${site.name} traite les données envoyées par le formulaire et pendant une prestation.`)}
   chemin={route.path}
+  pdf="/documents/trousso-confidentialite.pdf"
   articles={sections.map(({ id, numero, titre }) => ({ id, numero, titre }))}
   unite="sections"
 >

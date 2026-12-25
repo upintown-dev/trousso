@@ -16,8 +16,10 @@ interface Props {
   version?: string;
   articles: { id: string; numero?: number; titre: string }[];
   unite?: string;
+  /** The same text as a PDF in public/documents/, made by scripts/documents.mjs. */
+  pdf?: string;
 }
-const { title, description, chemin, surtitre, misAJour, version, articles, unite = "articles" } = Astro.props;
+const { title, description, chemin, surtitre, misAJour, version, articles, unite = "articles", pdf } = Astro.props;
 const nombre = articles.filter((a) => a.numero).length;
 const annexes = articles.length - nombre;
 const compte = `${nombre} ${unite}${annexes ? (annexes > 1 ? ` et ${annexes} annexes` : " et une annexe") : ""}`;
@@ -50,6 +52,14 @@ const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" })
           <p>
             <Texte texte={version} />
           </p>
+        )}
+        {pdf && (
+          <a class="telecharger lien" href={pdf} download>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M12 4v11m-5-5l5 5 5-5M5 20h14"></path>
+            </svg>
+            Télécharger en PDF
+          </a>
         )}
       </header>
       <div class="corps">
@@ -141,7 +151,15 @@ const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" })
     margin-bottom: clamp(8px, 2vw, 28px);
     font-weight: 500;
   }
-  .retour svg {
+  .telecharger {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 500;
+  }
+  .retour svg,
+  .telecharger svg {
     fill: none;
     stroke: currentColor;
     stroke-width: 2.4;
@@ -304,6 +322,30 @@ const date = misAJour && new Intl.DateTimeFormat("fr-BE", { dateStyle: "long" })
     .etroit a {
       min-height: 44px;
       align-items: center;
+    }
+  }
+  /* The PDF and a printed copy: the text alone, on white, without the site around it. */
+  @media print {
+    :global(.entete),
+    :global(footer),
+    .retour,
+    .telecharger,
+    .sommaire {
+      display: none !important;
+    }
+    .titre {
+      padding: 0 0 24px;
+      background: none;
+    }
+    h1 {
+      font-size: 30pt;
+    }
+    .legal {
+      padding-bottom: 0;
+    }
+    .corps {
+      display: block;
+      padding: 0;
     }
   }
 </style>

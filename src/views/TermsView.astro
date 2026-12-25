@@ -23,6 +23,7 @@ const ancre = (numero: string) => `point-${numero.replace(".", "-")}`;
   version={meta.version}
   description={`Conditions générales de service de ${site.name} : devis, prix, exécution, annulation, rétractation, paiement et responsabilité.`}
   chemin={route.path}
+  pdf="/documents/trousso-conditions-generales.pdf"
   articles={sections.map(({ id, numero, titre }) => ({ id, numero, titre }))}
 >
   {sections.map((s) => (
