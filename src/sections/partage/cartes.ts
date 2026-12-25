@@ -17,7 +17,7 @@ const service = (id: ServiceId, titre: string): Carte => {
   const s = services.find((x) => x.id === id)!;
   return {
     id,
-    sur: `Services · ${s.court}`,
+    sur: "Services",
     titre,
     sous: `Dès ${euros(tarifs[id].des)}, devis gratuit sous 24 h`,
     etiquettes: [id],
@@ -38,6 +38,7 @@ export const cartes: Carte[] = [
     id: "accueil",
     sur: "Bruxelles et communes voisines",
     titre: "Vide maison, débarras et nettoyage en un seul devis",
+    sous: "Devis gratuit sous 24 h",
     etiquettes: tous,
     alt: "Trousso : un trousseau de clés avec les étiquettes vidage, petits travaux, nettoyage et extérieurs",
   },
@@ -63,7 +64,7 @@ export const cartes: Carte[] = [
   },
   {
     id: "blog",
-    sur: "Conseils",
+    sur: "Blog",
     titre: "Préparer un logement, dans le bon ordre",
     etiquettes: tous,
     alt: "Trousso, conseils pour préparer un logement",

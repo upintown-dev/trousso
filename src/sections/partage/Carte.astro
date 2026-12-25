@@ -1,0 +1,157 @@
+---
+import type { Carte } from "./cartes";
+import Symbole from "../../assets/logo/trousso-symbole.svg";
+import Photo from "../../components/ui/Photo.astro";
+import Trousseau from "../../components/trousseau/Trousseau.astro";
+import Etiquette from "../../components/trousseau/Etiquette.astro";
+import { services, type ServiceId } from "../accueil/services";
+import { couleur, etiquettes, vues } from "../services/visuels";
+import { frenchSpacing as f } from "../../lib/typography";
+
+// Structure B: the words in the middle square (kept when an app crops square), a bunch of tags on each side.
+const { carte } = Astro.props as { carte: Carte };
+const seul = carte.etiquettes.length === 1;
+// A single trade shows on both sides, with its two photos.
+const gauche = seul ? carte.etiquettes : carte.etiquettes.slice(0, 2);
+const droite = seul ? carte.etiquettes : carte.etiquettes.slice(2);
+const photo = (id: ServiceId, cote: number) =>
+  seul && cote ? { src: etiquettes[id].src, x: etiquettes[id].x } : { src: vues[id].photo, x: vues[id].x };
+const court = (id: ServiceId) => services.find((s) => s.id === id)!.court;
+const place = (n: number, i: number) => (n === 1 ? 0 : i - (n - 1) / 2);
+---
+
+<div class:list={["carte", seul && "seul"]}>
+  <div class="texte">
+    <p class="marque">
+      <Symbole class="symbole" aria-hidden="true" />
+      trousso
+    </p>
+    <p class="sur">{carte.sur}</p>
+    <p class="titre">{f(carte.titre)}</p>
+    {carte.sous && <p class="sous">{f(carte.sous)}</p>}
+  </div>
+  {[gauche, droite].map((ids, cote) => (
+    <div class:list={["cote", cote ? "droite" : "gauche"]}>
+      <Trousseau eager>
+        {ids.map((id, i) => (
+          <div class="pend" style={`--k:${place(ids.length, i)};--k2:${Math.abs(place(ids.length, i))}`}>
+            <Etiquette couleur={couleur[id]} eager>
+              <Photo
+                class="vue"
+                src={photo(id, cote).src}
+                alt=""
+                widths={[640]}
+                sizes="320px"
+                style={`object-position:${photo(id, cote).x} 50%`}
+                loading="eager"
+              />
+              <span class="nom">{court(id)}</span>
+            </Etiquette>
+          </div>
+        ))}
+      </Trousseau>
+    </div>
+  ))}
+</div>
+
+<style>
+  .carte {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--lavande);
+    color: var(--encre);
+  }
+  .texte {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 590px;
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    text-align: center;
+    translate: -50% -50%;
+  }
+  .marque {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .marque :global(.symbole) {
+    width: auto;
+    height: 54px;
+  }
+  .sur {
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: var(--encre);
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .titre {
+    font-size: 58px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .sous {
+    color: var(--encre);
+    font-size: 29px;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .cote {
+    position: absolute;
+    top: 128px;
+  }
+  .gauche {
+    left: 172px;
+  }
+  .droite {
+    left: 1044px;
+  }
+  .cote :global(.trousseau) {
+    scale: 0.47;
+  }
+  .gauche :global(.trousseau) {
+    rotate: 6deg;
+  }
+  .droite :global(.trousseau) {
+    rotate: -6deg;
+  }
+  /* One key for the picture, on the right where it points out of the frame, never into the words. */
+  .gauche :global(.cle) {
+    display: none;
+  }
+  .seul :global(.trousseau .anneau) {
+    scale: 0.78;
+    transform-origin: 50% 90%;
+  }
+  .pend {
+    --pas: 150px;
+    --angle: 14deg;
+  }
+  .pend :global(.vue) {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .nom {
+    padding: 14px 10px 18px;
+    background: #fff;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-align: center;
+  }
+</style>

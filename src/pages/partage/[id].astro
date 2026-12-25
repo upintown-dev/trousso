@@ -1,14 +1,20 @@
 ---
 import "../../sections/accueil/accueil.css";
+import { Font } from "astro:assets";
 import Gris from "../../sections/partage/Gris.astro";
+import Carte from "../../sections/partage/Carte.astro";
 import { cartes } from "../../sections/partage/cartes";
 
 // Drawn only in development, where scripts/partage.mjs saves each one as a 1200 × 630 image.
 export function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
-  return cartes.flatMap((carte) =>
-    ["a", "b"].map((structure) => ({ params: { id: `gris-${structure}-${carte.id}` }, props: { carte, structure } })),
-  );
+  return cartes.flatMap((carte) => [
+    { params: { id: carte.id }, props: { carte, structure: "" } },
+    ...["a", "b"].map((structure) => ({
+      params: { id: `gris-${structure}-${carte.id}` },
+      props: { carte, structure },
+    })),
+  ]);
 }
 
 const { carte, structure } = Astro.props;
@@ -18,12 +24,11 @@ const { carte, structure } = Astro.props;
 <html lang="fr-BE">
   <head>
     <meta charset="utf-8" />
+    <Font cssVariable="--font-brand" preload />
     <meta name="robots" content="noindex" />
     <title>{carte.titre}</title>
   </head>
-  <body class="accueil">
-    <Gris carte={carte} structure={structure} />
-  </body>
+  <body class="accueil">{structure ? <Gris carte={carte} structure={structure} /> : <Carte carte={carte} />}</body>
 </html>
 
 <style is:global>
