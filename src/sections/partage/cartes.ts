@@ -21,7 +21,7 @@ const service = (id: ServiceId, titre: string): Carte => {
     titre,
     sous: `Dès ${euros(tarifs[id].des)}, devis gratuit sous 24 h`,
     etiquettes: [id],
-    alt: `Trousso, ${titre.toLowerCase()} : étiquette de porte-clés ${s.court.toLowerCase()}`,
+    alt: `Trousso, ${titre} : deux étiquettes de porte-clés ${s.court.toLowerCase()} avec leurs photos`,
   };
 };
 
