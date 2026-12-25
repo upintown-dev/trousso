@@ -4,14 +4,15 @@ import { localeMeta } from "../i18n/config";
 
 // Same values as the colour tokens in src/styles/tokens.css: mail clients cannot read CSS variables.
 export const colors = {
-  ink: "#0f1a2b",
-  muted: "#4a5568",
-  paper: "#f2f3ef",
-  line: "#d9dcd4",
-  primary: "#1a3a8f",
-  onPrimary: "#ffffff",
+  ink: "#211838",
+  muted: "#574d70",
+  paper: "#f5f2ff",
+  line: "#ddd6f2",
+  primary: "#ff7a2b",
+  onPrimary: "#211838",
 };
-const font = "'Archivo', 'Helvetica Neue', Arial, sans-serif";
+// Mail clients cannot load the site's font: a common sans-serif stands in for it.
+const font = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 
 export const esc = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -55,8 +56,8 @@ export function layout(o: { locale: Locale; preheader: string; title: string; bo
     <tr><td style="padding:0 32px 32px">${o.body}</td></tr>
     <tr><td style="padding:24px 32px;border-top:1px solid ${colors.line};font-family:${font};font-size:13px;line-height:1.6;color:${colors.muted}">
       <strong style="color:${colors.ink}">${esc(site.name)}</strong>, ${esc(t(site.tagline, o.locale))}<br>
-      <a href="tel:${site.phone.e164}" style="color:${colors.primary};text-decoration:none">${site.phone.display}</a>
-      &nbsp;·&nbsp; <a href="${base}" style="color:${colors.primary};text-decoration:none">${new URL(base).hostname}</a>
+      <a href="tel:${site.phone.e164}" style="color:${colors.ink};text-decoration:underline">${site.phone.display}</a>
+      &nbsp;·&nbsp; <a href="${base}" style="color:${colors.ink};text-decoration:underline">${new URL(base).hostname}</a>
       ${o.note ? `<br><span style="font-size:12px">${o.note}</span>` : ""}
     </td></tr>
   </table>

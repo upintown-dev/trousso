@@ -24,7 +24,8 @@ export default defineConfig({
 
   // Pages are static; only the contact pages, /review, /api/health and the 404 run on the Node server.
   // server.mjs wraps the handler to add caching and security headers.
-  adapter: node({ mode: "standalone", bodySizeLimit: 64 * 1024 }),
+  // The quote form sends up to 8 photos of at most 3 MB each (shrunk in the browser first): 25 MB covers them.
+  adapter: node({ mode: "standalone", bodySizeLimit: 25 * 1024 * 1024 }),
   // Behind Coolify's proxy, lets Astro trust the forwarded host so the form's origin check sees the real site.
   security: {
     allowedDomains: [{ hostname: new URL(SITE_URL).hostname, protocol: "https" }],
@@ -49,7 +50,7 @@ export default defineConfig({
   env: {
     schema: {
       RESEND_API_KEY: envField.string({ context: "server", access: "secret" }),
-      // Sender on a domain verified in Resend, e.g. "Exemple Plomberie <site@exemple.be>".
+      // Sender on a domain verified in Resend, e.g. "Trousso <devis@trousso.be>".
       CONTACT_FROM_EMAIL: envField.string({ context: "server", access: "secret" }),
       // The business inbox that receives the requests.
       CONTACT_TO_EMAIL: envField.string({ context: "server", access: "secret" }),

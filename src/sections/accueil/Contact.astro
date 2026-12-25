@@ -2,6 +2,7 @@
 import { nationalPhone } from "../../data/format";
 import brussels from "../../data/brussels.json";
 import { contactLinks, site, t } from "../../data/site";
+import { preview } from "../../lib/env";
 import Calendrier from "./Calendrier.astro";
 import LogoWhatsApp from "./LogoWhatsApp.astro";
 import { services } from "./services";
@@ -75,7 +76,7 @@ const lieux = [
       )}
     </div>
   </div>
-  <form novalidate data-devis data-reveal="carte">
+  <form method="post" action="/_actions/devis" enctype="multipart/form-data" novalidate data-devis data-reveal="carte">
     <fieldset>
       <legend>À faire</legend>
       <div class="choix">
@@ -163,6 +164,10 @@ const lieux = [
       </ul>
       <p class="etat hors-ecran" role="status" data-etat></p>
     </div>
+    <label class="hors-ecran" aria-hidden="true">
+      Ne pas remplir
+      <input name="website" tabindex="-1" autocomplete="off" />
+    </label>
     <p class="erreur" role="alert" hidden></p>
     <p class="cg">
       En envoyant votre demande, vous acceptez nos{" "}
@@ -178,7 +183,13 @@ const lieux = [
   </form>
   <div class="merci" role="status" tabindex="-1" hidden>
     <h3 data-merci>Merci, nous revenons vers vous avec votre devis.</h3>
-    <p>Ceci est une maquette&nbsp;: rien n'a été envoyé.</p>
+    {preview ? (
+      <p>Ceci est une maquette&nbsp;: rien n'a été envoyé.</p>
+    ) : (
+      <p>
+        Votre devis écrit arrive sous 24&nbsp;h. Si vous avez donné une adresse e-mail, une confirmation vous y attend.
+      </p>
+    )}
   </div>
 </section>
 
@@ -624,6 +635,7 @@ const lieux = [
 <script>
   import "./commune";
   import "./photos";
+  import { envoyer } from "./envoi";
 
   const form = document.querySelector<HTMLFormElement>("[data-devis]")!;
   const erreur = form.querySelector<HTMLElement>(".erreur")!;
@@ -633,8 +645,10 @@ const lieux = [
     joindre: "Indiquez un téléphone ou un e-mail.",
     commune: "Indiquez la commune du logement.",
   };
-  form.addEventListener("submit", (e) => {
+  const bouton = form.querySelector<HTMLButtonElement>("button.bouton")!;
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (bouton.disabled) return;
     const vide = [...form.querySelectorAll<HTMLInputElement>("[required]")].find((c) => !c.value.trim());
     const aucun = !form.querySelector('[name="services"]:checked');
     erreur.hidden = !vide && !aucun;
@@ -644,6 +658,19 @@ const lieux = [
       vide.focus();
     }
     if (vide || aucun) return;
+
+    const libelle = bouton.textContent;
+    bouton.disabled = true;
+    bouton.textContent = "Envoi en cours…";
+    const echec = await envoyer(form);
+    bouton.disabled = false;
+    bouton.textContent = libelle;
+    if (echec) {
+      erreur.textContent = echec.texte;
+      erreur.hidden = false;
+      form.querySelector<HTMLInputElement>(`[name="${echec.champ}"]`)?.focus();
+      return;
+    }
     const prenom = form.querySelector<HTMLInputElement>('[name="name"]')!.value.trim().split(/\s+/)[0];
     merci.querySelector("[data-merci]")!.textContent = `Merci ${prenom}, nous revenons vers vous avec votre devis.`;
     form.hidden = true;
