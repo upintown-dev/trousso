@@ -3,12 +3,11 @@ title: "Vider le logement d'un proche décédé : par où commencer"
 urlSlug: vider-logement-proche-decede
 excerpt: "Les papiers d'abord, les souvenirs ensuite, les meubles en dernier. L'ordre qui évite de jeter ce qu'il fallait garder."
 description: "Succession à Bruxelles : dans quel ordre vider le logement d'un proche, quoi garder, quoi donner et quand parler au notaire avant de commencer."
-date: 2026-12-02
+date: 2026-12-25
 cover: ../../../assets/images/sejour-avant.jpg
 coverAlt: "Séjour ancien encore meublé, des cartons et un tapis roulé au sol"
 service: vidage
 featured: true
-draft: true
 faq:
   - question: Faut-il attendre le notaire pour vider ?
     answer: "Pour les papiers et les souvenirs, non. Pour donner, vendre ou jeter les biens, parlez-lui d'abord : dans certains cas, en disposer peut valoir acceptation de la succession."

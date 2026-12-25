@@ -3,11 +3,10 @@ title: "Avant les visites : remettre la cour ou le jardin en état"
 urlSlug: jardin-avant-les-visites
 excerpt: "Une pelouse tondue, une haie nette et une terrasse lavée : c'est souvent la première chose qu'on voit par la fenêtre du séjour."
 description: "Vente ou location à Bruxelles : remettre un jardin de ville ou une cour en état avant les visites, et ce qui demande un permis."
-date: 2026-11-18
+date: 2026-12-25
 cover: ../../../assets/images/dechets-verts.jpg
 coverAlt: "Une personne ratisse des déchets verts dans un jardin de ville"
 service: jardin
-draft: true
 ---
 
 À Bruxelles, beaucoup de maisons ont un jardin étroit derrière le séjour, ou une simple cour. On le voit par la fenêtre dès l'entrée. Laissé à l'abandon, il donne l'impression que toute la maison l'est.

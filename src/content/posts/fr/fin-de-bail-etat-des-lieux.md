@@ -3,11 +3,10 @@ title: "Fin de bail : préparer le logement avant l'état des lieux de sortie"
 urlSlug: fin-de-bail-etat-des-lieux-de-sortie
 excerpt: "Vider, réparer les petites traces, nettoyer, puis seulement l'état des lieux. Dans cet ordre, la garantie locative a moins de raisons de fondre."
 description: "Fin de bail à Bruxelles : comment préparer le logement avant l'état des lieux de sortie, de l'usure normale aux petites réparations et au nettoyage."
-date: 2026-12-09
+date: 2026-12-25
 cover: ../../../assets/images/cuisine-apres.jpg
 coverAlt: "Cuisine vide et propre, carrelage ancien au sol"
 service: nettoyage
-draft: true
 faq:
   - question: Le propriétaire peut-il retenir de l'argent pour l'usure normale ?
     answer: "Non. L'usure normale d'un logement habité reste à sa charge. Les dégâts et le manque d'entretien peuvent, eux, être retenus sur la garantie."
