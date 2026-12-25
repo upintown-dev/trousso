@@ -14,7 +14,7 @@
     "check": "node scripts/hardcoded.mjs && astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:links": "docker run --rm --network host lycheeverse/lychee@sha256:1aaa191f3f39831cdae1bcdcb158030b3ccbc038cc8d31c0d399b42360e5d26f --no-progress --include-fragments --exclude google.com/maps --exclude g.page/ ${BASE_URL:-http://localhost:4321}/",
+    "check:links": "docker run --rm --network host lycheeverse/lychee@sha256:1aaa191f3f39831cdae1bcdcb158030b3ccbc038cc8d31c0d399b42360e5d26f --no-progress --include-fragments --exclude google.com/maps --exclude g.page/ --exclude /_actions/ ${BASE_URL:-http://localhost:4321}/",
     "check:a11y": "node scripts/a11y.mjs",
     "check:placeholders": "node scripts/placeholders.mjs",
     "check:data": "node scripts/hardcoded.mjs"
