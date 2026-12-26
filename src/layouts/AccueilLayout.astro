@@ -10,12 +10,14 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const l = langue(Astro.url);
+// Each language's home is its own canonical page (/, /nl, /en), never the French one.
+const chemin = l === "fr" ? "/" : `/${l}`;
 ---
 
 <!doctype html>
 <html lang={localeMeta[l].htmlLang}>
   <head>
-    <Tete title={title} description={description} partage="accueil" />
+    <Tete title={title} description={description} chemin={chemin} partage="accueil" />
   </head>
   <body class="accueil">
     <slot />

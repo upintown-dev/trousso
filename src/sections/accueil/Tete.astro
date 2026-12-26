@@ -65,6 +65,13 @@ if (!carte) throw new Error(`No share image "${partage}" in src/sections/partage
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={image?.alt ?? carte.alt} />
 <meta name="twitter:card" content="summary_large_image" />
+{/* Open any page once with ?notrack on a device of ours and Umami stops counting it (?notrack=off counts it again). */}
+{umami && !preview && (
+  <script
+    is:inline
+    set:html={`(function(){var v=new URLSearchParams(location.search).get("notrack");if(v===null)return;try{v==="off"?localStorage.removeItem("umami.disabled"):localStorage.setItem("umami.disabled","1")}catch(e){}})();`}
+  />
+)}
 {umami && !preview && (
   <script is:inline defer src={umami.src} data-website-id={umami.websiteId} data-domains={domaines}></script>
 )}
